@@ -144,6 +144,18 @@
       "delivery": "توصيل سريع وموثوق"
     }
   },
+  "Checkout": {
+    "shippingTitle": "عنوان الشحن",
+    "or": "أو",
+    "addNewAddress": "إضافة عنوان جديد",
+    "next": "التالي",
+    "back": "رجوع",
+    "stepOf": "الخطوة {current} من {total}",
+    "addressRequired": "من فضلك اختاري عنوان الشحن",
+    "addressesLoading": "جارٍ تحميل العناوين...",
+    "addressesError": "تعذر تحميل عناوينك",
+    "retry": "إعادة المحاولة"
+  },
   "Footer": {
     "discover": "اكتشف موقعنا",
     "brand": "تطبيق روز للتجارة الإلكترونية",
