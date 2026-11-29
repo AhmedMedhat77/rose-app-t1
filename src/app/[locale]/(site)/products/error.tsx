@@ -1,21 +1,16 @@
 "use client";
 
-import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/shared/ui/button";
 
 type ProductsErrorProps = {
-  error: Error & { digest?: string };
+  error: unknown;
   retry: () => void;
 };
 
-export default function ProductsError({ error, retry }: ProductsErrorProps) {
+export default function ProductsError({ retry }: ProductsErrorProps) {
   const t = useTranslations("Product");
-
-  useEffect(() => {
-    console.error(error);
-  }, [error]);
 
   return (
     <section
