@@ -85,7 +85,7 @@ function Rating({ rating, ratings, variant = "default" }: RatingProps) {
   const t = useTranslations("ProductRow");
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex flex-wrap items-center gap-1.5">
       {variant === "badge" ? (
         <span className="bg-bg-warning flex items-center gap-1 rounded-md px-2 py-0.5 text-sm font-medium text-zinc-900">
           <Star aria-hidden="true" size={16} className="fill-current" />
@@ -147,11 +147,11 @@ function Price({
   const hasDiscount = unitPrice < price;
 
   return (
-    <div className="flex items-end gap-1.5">
+    <div className="flex flex-wrap items-end gap-1.5">
       {quantity !== undefined && (
         <p className="text-text-maroon text-sm font-medium">(×{quantity})</p>
       )}
-      <span className="text-text-plain text-2xl font-bold">
+      <span className="text-text-plain text-xl font-bold sm:text-2xl">
         {(unitPrice * multiplier).toFixed(2)}
       </span>
       <p className="text-text-plain text-base font-medium">{t("currency")}</p>
