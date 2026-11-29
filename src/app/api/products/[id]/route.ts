@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { getProductById } from "@/shared/lib/apis/products.api";
+import type { IProductOverview } from "@/features/products/types/product";
 
 export async function GET(
   request: NextRequest,
@@ -10,7 +11,7 @@ export async function GET(
   try {
     const { id } = await params;
 
-    const product = await getProductById(id, {
+    const product = await getProductById<IProductOverview>(id, {
       signal: request.signal,
     });
 
