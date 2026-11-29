@@ -68,8 +68,8 @@ async function ProductsCarouselSlides({
         ))}
       </CarouselContent>
 
-      <CarouselPrevious size="icon" className={CAROUSEL_NAV_BUTTONS_CLASS} />
-      <CarouselNext size="icon" className={CAROUSEL_NAV_BUTTONS_CLASS} />
+      <CarouselPrevious className={CAROUSEL_NAV_BUTTONS_CLASS} />
+      <CarouselNext className={CAROUSEL_NAV_BUTTONS_CLASS} />
     </Carousel>
   );
 }

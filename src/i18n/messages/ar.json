@@ -76,6 +76,7 @@
     }
   },
   "Header": {
+    "deliver": "توصيل إلى",
     "searchPlaceholder": "ما هي الهدية الرائعة التي تبحث عنها؟",
     "searchLabel": "بحث",
     "login": "تسجيل الدخول",

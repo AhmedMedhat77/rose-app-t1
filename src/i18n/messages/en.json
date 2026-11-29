@@ -76,6 +76,7 @@
     }
   },
   "Header": {
+    "deliver": "Deliver to",
     "searchPlaceholder": "What awesome gift are you looking for?",
     "searchLabel": "Search",
     "login": "Login",

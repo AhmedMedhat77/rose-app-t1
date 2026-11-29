@@ -28,7 +28,7 @@ export function ThemeMode() {
         if (next) setTheme(parseTheme(next));
       }}
       className={cn(
-        "inline-flex h-10 w-27 items-center gap-0",
+        "inline-flex h-9 w-24 items-center gap-0 sm:h-10 sm:w-27",
         "border-border-soft bg-bg-plain rounded-full border p-0.75",
       )}
     >
@@ -42,7 +42,7 @@ export function ThemeMode() {
             aria-label={t(mode)}
             title={t(mode)}
             className={cn(
-              "text-text-plain size-8.5 min-w-0 flex-1 rounded-full px-0",
+              "text-text-plain size-7 min-w-0 flex-1 rounded-full px-0 sm:size-8.5",
               "hover:bg-transparent",
               "focus-visible:ring-ring focus-visible:ring-2",
               "focus-visible:ring-offset-background focus-visible:ring-offset-1",

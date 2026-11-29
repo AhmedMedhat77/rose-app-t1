@@ -54,7 +54,7 @@ export function SearchBar() {
     >
       <DropdownMenuTrigger
         nativeButton={false}
-        render={<div className="relative flex-1" />}
+        render={<div className="relative mx-auto flex-1" />}
       >
         <Input
           type="search"
@@ -72,7 +72,7 @@ export function SearchBar() {
           placeholder={t("searchPlaceholder")}
           aria-label={t("searchLabel")}
           autoComplete="off"
-          className="h-11 w-full rounded-lg text-sm shadow-none"
+          className="h-11 w-full max-w-3xl rounded-lg text-sm shadow-none"
         />
       </DropdownMenuTrigger>
 
