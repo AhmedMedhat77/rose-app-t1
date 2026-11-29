@@ -1,5 +1,5 @@
-import { notFound } from "next/navigation";
+import React from "react";
 
 export default function ContactPage() {
-  notFound();
+  return <div className="text-3xl">ContactPage</div>;
 }

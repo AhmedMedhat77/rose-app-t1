@@ -41,7 +41,7 @@ When rules conflict, apply this order: written rules in `nextjs.md` and `api-fet
 - [ ] **Medium:** Check each page has exactly one `<h1>` and a logical, non-skipping heading hierarchy.
 - [ ] **Medium:** Check semantic structure uses appropriate landmarks and elements, including `<main>`, `<nav>`, `<section>`, `<article>`, and `<footer>` where applicable.
 - [ ] **Medium:** Check `<html>` has the correct `lang` and locale-appropriate `dir`; check robots and sitemap behavior when present.
-- [ ] **High:** Check missing-resource behavior uses the right `notFound()` path and HTTP status, and that redirects and error responses return appropriate status codes rather than rendering success responses.
+- [ ] **High:** Check missing-resource behavior and that redirects and error responses return appropriate status codes rather than rendering success responses. For a single-item API result of `null`, whether the page calls `notFound()` is TBD by the team; report it as a question, not a violation.
 
 ## Logic and correctness
 
@@ -50,6 +50,39 @@ When rules conflict, apply this order: written rules in `nextjs.md` and `api-fet
 - [ ] **High/Medium:** Check null, missing, empty, and malformed values, including empty results and optional fields, do not crash or show incorrect content.
 - [ ] **High:** Check pagination uses response metadata and preserves current filters in the URL; verify first/last page and changed-filter behavior.
 - [ ] **High:** Check successful mutations refresh all affected data and auth redirects preserve the active locale.
+
+## Data states: loading, error, empty
+
+Apply this checklist to **every component, page, or route segment that displays data from an API or database**.
+
+### Loading
+
+- [ ] **Medium:** For server-fetched data, check that the async component is inside `<Suspense>` with a matching skeleton fallback. Feature skeletons belong in `features/<feature>/skeletons/` and should be built from `shared/skeletons/`.
+- [ ] A route-level `loading.tsx` counts only when the fetch blocks the whole page.
+- [ ] For allowed client-fetching exceptions, check that `isLoading` renders a skeleton.
+- [ ] **Medium:** Flag data-driven UI without a skeleton or a `<Suspense>` boundary whose child cannot suspend.
+- [ ] **Low:** Flag a skeleton that does not match the loaded layout and risks layout shift.
+
+### Error
+
+- [ ] **High:** For server-fetched data, check that the route segment has an `error.tsx` client boundary with its own translated error message and a retry button. Use `reset()` only when intentionally clearing the error state without re-fetching. It must render its own fallback UI; it must not render `children`.
+- [ ] **High:** For allowed client-fetching exceptions, check that `isError` renders a user-friendly translated message and offers retry. Never show a raw error message.
+- [ ] Flag a missing error boundary for a server-fetched segment or a missing client `isError` branch as High severity.
+
+### Empty and not found
+
+- [ ] **Medium:** Check that every list renders an `EmptyState` or `NoItemsFound` component when the result is empty.
+- [ ] For a single-item page, check how a `null` result is handled. The `notFound()` decision is TBD by the team: report it as a question for the team, not as a violation.
+
+### Data-state coverage table
+
+Include this table in the review report, with one row per data-driven component or page. Use only ✅, ❌, or N/A in the state columns.
+
+| Component/page                             | Suspense/Skeleton | Error         | Empty         |
+| ------------------------------------------ | ----------------- | ------------- | ------------- |
+| `<one row per data-driven component/page>` | ✅ / ❌ / N/A     | ✅ / ❌ / N/A | ✅ / ❌ / N/A |
+
+Severity: missing error boundary or missing `isError` is **High**; missing skeleton or Suspense is **Medium**; missing empty state is **Medium**; skeleton/layout mismatch is **Low**.
 
 ## Conventions and maintainability
 
@@ -60,6 +93,8 @@ When rules conflict, apply this order: written rules in `nextjs.md` and `api-fet
 - [ ] **Medium:** Check feature code lives in the appropriate feature folder and features do not import from sibling features; shared code belongs in `shared/`.
 
 ## Report format
+
+Report categories: Data fetching and mutations; Data states: loading, error, empty; Performance and rendering; Accessibility; SEO and document semantics; Logic and correctness; Conventions and maintainability.
 
 | ID  | Category | Severity | File:line | Violated rule | Problem | Suggested fix | Status |
 | --- | -------- | -------- | --------- | ------------- | ------- | ------------- | ------ |

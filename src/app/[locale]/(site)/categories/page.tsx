@@ -1,5 +1,5 @@
-import { notFound } from "next/navigation";
+import React from "react";
 
 export default function CategoriesPage() {
-  notFound();
+  return <div className="text-3xl">CategoriesPAge</div>;
 }

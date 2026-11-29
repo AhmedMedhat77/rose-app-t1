@@ -250,13 +250,13 @@ export default function Summary({ className, variant }: SummaryProps) {
           {isReadOnly ? (
             <div className="flex items-center gap-2.5">
               <hr className="border-border-soft w-full border" />
-              <p className="text-text-plain shrink-0 text-base font-semibold">
+              <span className="text-text-plain shrink-0 text-base font-semibold">
                 {isReady ? (
                   `${discountPercentage} ${t("discount")}`
                 ) : (
                   <SummaryAmountSkeleton />
                 )}
-              </p>
+              </span>
               <hr className="border-border-soft w-full border" />
             </div>
           ) : (
