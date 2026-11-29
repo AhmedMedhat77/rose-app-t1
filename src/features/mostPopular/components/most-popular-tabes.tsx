@@ -33,21 +33,21 @@ export default function MostPopularTabs({
 
   return (
     <div className="flex flex-col">
-      <div className="my-6 flex justify-between">
+      <div className="my-4 flex flex-col gap-4 sm:my-6 lg:flex-row lg:items-center lg:justify-between">
         {sectionTitle}
 
         <Tabs
           value={selectedOccasionId}
           onValueChange={handleOccasionChange}
-          className="w-fit"
+          className="w-full min-w-0 lg:w-fit"
         >
-          <TabsList>
+          <TabsList className="h-auto max-w-full justify-start overflow-x-auto">
             {occasions.map((occasion) => (
               <TabsTrigger
                 key={occasion.id}
                 value={occasion.id}
                 className={cn(
-                  "hover:bg-bg-muted dark:text-text-muted bg-bg-plain dark:bg-bg-subtle border-0",
+                  "hover:bg-bg-muted dark:text-text-muted bg-bg-plain dark:bg-bg-subtle min-h-11 border-0",
                   "data-active:bg-bg-plain data-active:text-text-maroon",
                   "data-active:dark:bg-bg-subtle",
                   "data-active:hover:bg-bg-muted",

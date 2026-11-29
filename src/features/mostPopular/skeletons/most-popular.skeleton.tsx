@@ -6,17 +6,17 @@ const PRODUCT_COUNT = 12;
 
 export function MostPopularSkeleton() {
   return (
-    <section className="container my-20" aria-busy="true">
-      <div className="my-6 flex items-center justify-between gap-4">
+    <section className="container my-10 lg:my-20" aria-busy="true">
+      <div className="my-4 flex flex-col gap-4 sm:my-6 lg:flex-row lg:items-center lg:justify-between">
         <Skeleton className="h-10 w-48" />
-        <div className="flex gap-2">
+        <div className="flex gap-2 overflow-hidden">
           {Array.from({ length: TAB_COUNT }).map((_, index) => (
-            <Skeleton key={index} className="h-9 w-24 rounded-md" />
+            <Skeleton key={index} className="h-11 w-24 shrink-0 rounded-md" />
           ))}
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {Array.from({ length: PRODUCT_COUNT }).map((_, index) => (
           <ProductCardSkeleton key={index} />
         ))}

@@ -1,19 +1,20 @@
 "use client";
+
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/shared/ui/button";
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { ArrowRightIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export default function BestSellingExploreGift() {
   const t = useTranslations();
-  const locale = useLocale();
+
   return (
-    <div className="font-primary flex h-[22.4rem] w-[18.18rem] flex-col justify-between align-middle text-[30px] leading-none font-bold tracking-normal">
+    <div className="flex w-full flex-col gap-6 lg:h-[22.4rem] lg:w-72 lg:shrink-0 lg:justify-between">
       <div>
-        <p className="text-text-secondary font-primary h-[1.9rem] w-[18.18rem] align-middle text-[16px] leading-none font-bold tracking-[25%] uppercase">
+        <p className="text-text-secondary text-sm leading-relaxed font-bold tracking-[0.2em] uppercase rtl:tracking-normal">
           {t("bestSelling.label")}
         </p>
-        <p className="text-text-primary pb-2 leading-[120%]">
+        <p className="text-text-primary mt-2 text-2xl leading-snug font-bold sm:text-3xl">
           <span className="text-text-secondary">
             {t("bestSelling.title.highlight")}
           </span>{" "}
@@ -23,21 +24,18 @@ export default function BestSellingExploreGift() {
           </span>{" "}
           {t("bestSelling.title.now")}
         </p>
-        <p className="font-primary align-middle text-[16px] leading-[120%] font-normal tracking-normal text-zinc-500">
+        <p className="text-text-soft mt-3 text-sm leading-relaxed sm:text-base">
           {t("bestSelling.description")}
         </p>
       </div>
 
-      <Button className="text-text-inverse bg-bg-maroon-secondary w-fit">
-        <Link href="/products" className="align-items flex justify-between">
-          {" "}
-          <p className=""> {t("bestSelling.exploreGift")} </p>{" "}
-          {locale === "ar" ? (
-            <ArrowLeftIcon className="translate-y-[25%]" />
-          ) : (
-            <ArrowRightIcon className="translate-y-[25%]" />
-          )}{" "}
-        </Link>
+      <Button
+        render={<Link href="/products" />}
+        nativeButton={false}
+        className="bg-bg-maroon-secondary text-text-inverse min-h-11 w-fit"
+      >
+        {t("bestSelling.exploreGift")}
+        <ArrowRightIcon className="rtl:rotate-180" />
       </Button>
     </div>
   );
