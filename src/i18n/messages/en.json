@@ -20,6 +20,9 @@
   },
   "Hero": {
     "buy": "I'm buying!",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "goToSlide": "Go to slide {number}",
     "side": {
       "badge": "Staring from 10.99 EGP",
       "title": "Special Gifts For The People You Love",
@@ -42,15 +45,15 @@
     "cards": {
       "wedding": {
         "title": "Celebrate Her Forever with a Gift She'll Always Remember",
-        "badge": "wedding"
+        "badge": "Wedding"
       },
       "engagement": {
         "title": "Start Your Engagement Journey with a Gift She'll Love",
-        "badge": "engagement"
+        "badge": "Engagement"
       },
       "anniversary": {
         "title": "Celebrate Your Anniversary with a Gift She'll Always Remember",
-        "badge": "anniversary"
+        "badge": "Anniversary"
       }
     },
     "features": {
@@ -434,7 +437,6 @@
     "chooseSecurePassword": "Choose a secure password to protect your account",
     "password": "Password",
     "confirmPassword": "Confirm Password",
-    "passwordPlaceholder": "********",
     "confirmRequired": "Please confirm your password",
     "passwordsMismatch": "Passwords do not match",
     "passwordRules": "Use at least 8 characters, with uppercase and lowercase letters, a number and a special character",
@@ -488,7 +490,8 @@
   },
   "Gallery": {
     "label": "Gallery",
-    "text": "Check Out our Wonderful Gallery"
+    "text": "Check Out our Wonderful Gallery",
+    "imageAlt": "Gallery photo {number}"
   },
   "Testimonials": {
     "label": "Testimonials",

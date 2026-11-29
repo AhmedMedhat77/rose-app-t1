@@ -61,10 +61,9 @@ export function Header() {
           </div>
 
           {/* Actions */}
-          <div className="flex shrink-0 items-center justify-center gap-2 sm:gap-4">
+          <div className="flex max-w-full min-w-0 flex-wrap items-center justify-end gap-x-1 gap-y-2 sm:gap-x-2 lg:shrink-0 lg:flex-nowrap lg:justify-center lg:gap-4">
             <AuthMenu loginLabel={t("login")} />
-            {/* Wishlist Heart Icon */}
-            <div className="border-border flex items-center gap-1 border-s ps-4">
+            <div className="border-border flex items-center border-s ps-1 sm:gap-1 sm:ps-4">
               <WishlistLink className={ICON_BUTTON} />
 
               <Link href="/cart" aria-label={t("cart")} className={ICON_BUTTON}>
@@ -73,16 +72,17 @@ export function Header() {
               </Link>
 
               <NotificationsMenu label={t("notifications")} />
-              <NotificationToggle />
             </div>
 
-            <div className="border-border flex items-center gap-2 border-s py-1.5 ps-2 sm:ps-4">
+            <div className="border-border flex items-center border-s ps-1 sm:ps-4">
               <LocaleSwitcher />
             </div>
 
-            <div className="border-border flex items-center gap-2 border-s ps-2 sm:ps-4">
+            <div className="border-border flex items-center border-s ps-1 sm:ps-4">
               <ThemeMode />
             </div>
+
+            <NotificationToggle />
           </div>
         </div>
       </div>

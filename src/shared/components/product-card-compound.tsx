@@ -16,7 +16,7 @@ function Root({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "group relative isolate flex w-full flex-col gap-3",
+        "group @container relative isolate flex w-full flex-col gap-3",
         className,
       )}
       {...props}
@@ -35,13 +35,13 @@ function Media({
   priority?: boolean;
 }) {
   return (
-    <div className="relative h-68 w-full overflow-hidden rounded-xl">
+    <div className="relative aspect-[7/6] w-full overflow-hidden rounded-xl">
       {product.cover && (
         <Image
           src={product.cover}
           alt={product.title}
           fill
-          sizes="320px"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           priority={priority}
           className="object-cover transition-transform duration-300 group-hover:scale-105"
         />
@@ -116,7 +116,7 @@ function Details({ product }: { product: IProduct }) {
 
   return (
     <div className="space-y-2">
-      <p className="font-primary text-text-primary truncate text-base leading-none font-semibold">
+      <p className="font-primary text-text-primary truncate text-sm leading-snug font-semibold @min-[16rem]:text-base">
         <Link
           href={`/products/${product.id}`}
           className="focus-visible:after:outline-ring after:absolute after:inset-0 after:z-10 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2"
