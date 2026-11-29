@@ -8,8 +8,8 @@ import { useCartContext } from "@/features/cart/context/cart-provider";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";
 import { addToast } from "@/shared/ui/toast";
-import type { IProductOverviewResponse } from "@/features/products/types/product";
-import type { IApiResponse } from "@/shared/lib/types/api";
+import type { IProductOverview } from "@/features/products/types/product";
+import type { IErrorResponse } from "@/shared/lib/types/api";
 import { cn } from "cn";
 
 // types
@@ -55,16 +55,13 @@ export default function AddToCartButton({
         `/api/products/${encodeURIComponent(productId)}`,
         { cache: "no-store" },
       );
-      const result: IApiResponse<IProductOverviewResponse> =
-        await response.json();
 
-      if (!response.ok || !result.status) {
-        throw new Error(
-          "message" in result ? result.message : "Product request failed",
-        );
+      if (!response.ok) {
+        const error: IErrorResponse = await response.json();
+        throw new Error(error.message);
       }
 
-      const product = result.payload.product;
+      const product: IProductOverview = await response.json();
 
       if (product.stock <= 0) {
         throw new Error("Product is out of stock");
@@ -123,6 +120,7 @@ export default function AddToCartButton({
       disabled={isDisabled}
       loading={isAdding}
       onClick={handleAddToCart}
+      aria-label={variant === "icon" ? t("addToCart") : undefined}
       className={cn(
         "bg-bg-maroon-secondary relative size-10.5 rounded-full",
         isPopular && "translate-y-[50%]",

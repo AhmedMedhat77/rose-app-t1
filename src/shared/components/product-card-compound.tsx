@@ -61,7 +61,7 @@ function WishlistCorner({ productId }: { productId: string }) {
 // version WITH hover: eye + heart appear when the card is hovered
 function HoverActions({ productId }: { productId: string }) {
   return (
-    <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 bg-[#E7969F]/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-within:opacity-100">
+    <div className="bg-product-overlay/50 pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-within:opacity-100">
       <button
         type="button"
         aria-label="Quick view"
@@ -139,7 +139,7 @@ function Details({ product }: { product: IProduct }) {
       <div className="flex flex-wrap items-center gap-2">
         {hasDiscount && (
           <span className="text-text-maroon-700 align-bottom leading-none font-medium">
-            {discountedPrice} {t("Product.currency")}
+            {discountedPrice.toFixed(2)} {t("Product.currency")}
           </span>
         )}
 
@@ -151,7 +151,7 @@ function Details({ product }: { product: IProduct }) {
               : "text-text-maroon-700",
           )}
         >
-          {product.price} {t("Product.currency")}
+          {Number(product.price).toFixed(2)} {t("Product.currency")}
         </span>
       </div>
     </div>
