@@ -3,12 +3,12 @@ import { Link } from "@/i18n/navigation";
 import { getDiscountedPrice } from "@/shared/lib/utils/price";
 import { Badge } from "@/shared/ui/badge";
 import { cn } from "cn";
-import { Eye, HeartMinus, Star, HeartPlus } from "lucide-react";
+import { Eye, Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 import AddToCartButton from "./add-to-cart-button";
 import { WishlistButton } from "@/features/wishlist/components/wishlist-button";
-import { useState } from "react";
 import Image from "next/image";
+import { mapToGuestCartProduct } from "@/features/cart/utils/cart-mapper";
 
 export interface ProductCardProduct {
   id: string | number;
@@ -16,6 +16,7 @@ export interface ProductCardProduct {
   cover?: string | null;
   stock: number;
   rating?: number | null;
+  ratings?: number | null;
   price: number | string;
   discountType?: string | null;
   discountValue?: number | string | null;
@@ -47,16 +48,10 @@ export default function ProductCard({
   const t = useTranslations();
   const isPopular = variant === "mostPopular";
 
-  const [isWishlisted, setIsWishlisted] = useState(false);
-
   const starsCount = isPopular ? 5 : 4;
 
   const discountedPrice = getDiscountedPrice(product);
   const hasDiscount = discountedPrice < Number(product.price);
-
-  const toggleWishlist = () => {
-    setIsWishlisted((prev) => !prev);
-  };
 
   return (
     <div
@@ -95,46 +90,10 @@ export default function ProductCard({
 
         {/* Wishlist Button */}
         {variant === "displayAllProduct" && (
-          <button
-            type="button"
-            aria-label={
-              isWishlisted
-                ? t("Product.removeFromWishlist")
-                : t("Product.addToWishlist")
-            }
-            aria-pressed={isWishlisted}
-            onClick={toggleWishlist}
-            className={cn(
-              "group/wishlist insert-s-2 absolute top-2 z-30 cursor-pointer",
-              "flex h-8 w-8 items-center justify-start gap-2",
-              "mx-2 rounded-full px-2",
-              "transition-all duration-300 ease-in-out",
-              "hover:w-45",
-              isWishlisted
-                ? "bg-bg-inverse text-text-inverse"
-                : "bg-bg-plain text-text-maron-700",
-            )}
-          >
-            {isWishlisted ? (
-              <HeartMinus size={16} className="shrink-0" />
-            ) : (
-              <HeartPlus size={16} className="text-text-maroon shrink-0" />
-            )}
-
-            <span
-              className={cn(
-                "max-w-0 overflow-hidden text-xs font-medium whitespace-nowrap opacity-0",
-                "transition-all duration-300",
-                "group-hover/wishlist:max-w-37.5",
-                "group-hover/wishlist:opacity-100",
-                isWishlisted === false && "text-text-maroon",
-              )}
-            >
-              {isWishlisted
-                ? t("WishList.removeFromWishlist")
-                : t("WishList.addToWishlist")}
-            </span>
-          </button>
+          <WishlistButton
+            productId={String(product.id)}
+            className="absolute inset-s-2.5 top-2.5 z-30"
+          />
         )}
 
         {/* Popular Hover Actions */}
@@ -228,9 +187,8 @@ export default function ProductCard({
 
           <div className="relative z-20">
             <AddToCartButton
-              productId={String(product.id)}
+              product={mapToGuestCartProduct(product)}
               variant="icon"
-              stock={product.stock}
             />
           </div>
         </div>
