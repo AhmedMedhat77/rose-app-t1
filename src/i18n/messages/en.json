@@ -631,6 +631,11 @@
     "loading": "Loading addresses",
     "loadError": "Couldn't load your addresses",
     "retry": "Try again",
-    "deleting": "Deleting..."
+    "deleting": "Deleting...",
+
+    "findMyLocation": "Find My Location",
+    "selectLocation": "Please select a location on the map",
+    "locationError": "Unable to get your current location. Please allow location access and try again.",
+    "locationNotSupported": "Your browser does not support location services."
   }
 }
