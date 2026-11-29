@@ -3,13 +3,15 @@
 import { Phone } from "lucide-react";
 import { useFormContext } from "react-hook-form";
 
-import type { IAddress, ICheckoutFormValues } from "../types/checkout.types";
+import type { ICheckoutFormValues } from "../types/checkout.types";
+import { IAddress } from "@/features/addresses/types/addresses.types";
+import { Label } from "@/shared/ui/label";
 
 export default function AddressCard({ address }: { address: IAddress }) {
   const { register } = useFormContext<ICheckoutFormValues>();
 
   return (
-    <label className="group border-border-muted bg-bg-plain text-text-plain has-checked:bg-bg-primary has-checked:text-text-inverse has-focus-visible:ring-ring flex cursor-pointer items-center justify-between gap-4 rounded-lg border p-4 transition-colors has-checked:border-transparent has-focus-visible:ring-2">
+    <Label className="group border-border-muted bg-bg-plain text-text-plain has-checked:bg-bg-primary has-checked:text-text-inverse has-focus-visible:ring-ring flex cursor-pointer items-center justify-between gap-4 rounded-lg border p-4 transition-colors has-checked:border-transparent has-focus-visible:ring-2">
       <input
         type="radio"
         value={address.id}
@@ -35,6 +37,6 @@ export default function AddressCard({ address }: { address: IAddress }) {
           {address.phone}
         </span>
       </span>
-    </label>
+    </Label>
   );
 }

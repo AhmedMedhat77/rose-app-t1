@@ -43,6 +43,14 @@ export default function CheckoutFlow() {
   // Handlers
   const handleNext = async () => {
     const isValid = await methods.trigger(fields);
+    console.log(
+      "isValid:",
+      isValid,
+      "value:",
+      methods.getValues("addressId"),
+      "error:",
+      methods.getFieldState("addressId").error,
+    );
     if (!isValid) return;
 
     setStepIndex((index) => Math.min(index + 1, STEPS.length - 1));
