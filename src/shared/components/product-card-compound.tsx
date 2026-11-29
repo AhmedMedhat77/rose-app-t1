@@ -28,9 +28,11 @@ function Root({ className, ...props }: ComponentProps<"div">) {
 function Media({
   product,
   children,
+  priority = false,
 }: {
   product: IProduct;
   children?: ReactNode;
+  priority?: boolean;
 }) {
   return (
     <div className="relative h-68 w-full overflow-hidden rounded-xl">
@@ -40,6 +42,7 @@ function Media({
           alt={product.title}
           fill
           sizes="320px"
+          priority={priority}
           className="object-cover transition-transform duration-300 group-hover:scale-105"
         />
       )}

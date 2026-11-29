@@ -35,9 +35,8 @@ export function Header() {
                 src="/images/logo.png"
                 alt="Rose"
                 width={64}
-                height={64}
+                height={60}
                 priority
-                style={{ width: "auto", height: "auto" }}
               />
             </Link>
           </div>

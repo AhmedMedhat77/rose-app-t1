@@ -46,6 +46,7 @@ export function HeroSlider() {
                 alt={t(`slides.${slide.id}.title`)}
                 fill
                 priority={i === 0}
+                sizes="(min-width: 1024px) 67vw, 90vw"
                 className="h-[27.4rem] object-cover object-center"
               />
               <div className="absolute inset-0 bg-linear-to-r from-black/60 to-transparent rtl:bg-linear-to-l" />
