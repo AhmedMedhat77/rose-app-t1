@@ -10,27 +10,12 @@ interface GetOrdersParams {
   limit: number;
 }
 
-export async function getOrders(
-  accessToken: string,
-  { page, limit }: GetOrdersParams,
-) {
+export async function getOrders({ page, limit }: GetOrdersParams) {
   const result = await apiFetch<IPaginatedPayload<IOrder>>("/orders", {
-    auth: accessToken,
+    auth: true,
     query: { page, limit },
     cache: "no-store",
   });
 
   return result.payload;
-}
-
-export async function getOrderById(accessToken: string, orderId: string) {
-  const result = await apiFetch<{ order: IOrder }>(
-    `/orders/${encodeURIComponent(orderId)}`,
-    {
-      auth: accessToken,
-      cache: "no-store",
-    },
-  );
-
-  return result.payload.order;
 }

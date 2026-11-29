@@ -1,13 +1,11 @@
-import { getServerSession } from "next-auth";
 import { getTranslations } from "next-intl/server";
 
-import { authOptions } from "@/auth";
 import { Link, redirect } from "@/i18n/navigation";
 import { Button } from "@/shared/ui/button";
 import { Pagination } from "@/shared/ui/pagination";
 
 import { getOrders } from "../lib/apis/orders.api";
-import { IOrder } from "../lib/types/order.types";
+import type { IOrder } from "../lib/types/order.types";
 import { OrderCard } from "./order-card";
 
 interface OrdersListProps {
@@ -20,18 +18,8 @@ export async function OrdersList({ locale, page, limit }: OrdersListProps) {
   // Translation
   const t = await getTranslations("Orders");
 
-  // Query
-  const session = await getServerSession(authOptions);
-  const accessToken = session?.accessToken;
-
-  if (!accessToken) {
-    redirect({ href: "/login", locale });
-    return null;
-  }
-
-  const result = await getOrders(accessToken, { page, limit }).catch(
-    () => null,
-  );
+  // Query (proxy.ts sends signed-out users to /login before this renders)
+  const result = await getOrders({ page, limit }).catch(() => null);
 
   // Error state
   if (!result) {
@@ -44,7 +32,7 @@ export async function OrdersList({ locale, page, limit }: OrdersListProps) {
 
   const { data: orders, metadata } = result;
 
-  // Empty state (an out-of-range page is clamped by Pagination)
+  // Empty state
   if (!metadata.total) {
     return (
       <div className="flex flex-col items-center gap-4 py-10">
@@ -54,6 +42,12 @@ export async function OrdersList({ locale, page, limit }: OrdersListProps) {
         </Button>
       </div>
     );
+  }
+
+  // Out-of-range page: the API returns no orders and Pagination is not mounted.
+  if (page > metadata.totalPages) {
+    redirect({ href: "/orders", locale });
+    return null;
   }
 
   return (
