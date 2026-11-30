@@ -1,5 +1,6 @@
 import Summary from "@/features/summary/components/summary";
 import ProductsYouMayLike from "@/features/products/components/products-you-may-like";
+import Payment from "@/features/payment/components/payment";
 
 export default async function CheckoutPage() {
   return (
@@ -8,7 +9,7 @@ export default async function CheckoutPage() {
         <div className="flex-5">
           {/* Checkout Stepper */}
           <h1 className="text-text-plain text-2xl font-semibold">
-            Shipping Address
+            <Payment />
           </h1>
         </div>
         <div className="flex-3">

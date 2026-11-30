@@ -583,5 +583,17 @@
   "WishList": {
     "addToWishlist": "Add to Wishlist",
     "removeFromWishlist": "Remove from Wishlist"
+  },
+  "payment": {
+    "cash": "Cash on Delivery",
+    "cashTitle": "You’ll pay in cash when your order is delivered.",
+    "creditCard": "Credit Card",
+    "creditCardTitle": "You’ll be securely redirected to Stripe to complete your payment."
+  },
+  "paymentMethod": {
+    "paymentMethod": "Payment Method"
+  },
+  "checkout": {
+    "checkout": "Check Out"
   }
 }
