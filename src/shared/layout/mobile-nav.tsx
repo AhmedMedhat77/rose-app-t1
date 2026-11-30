@@ -45,7 +45,7 @@ export function MobileNav({ children }: { children?: ReactNode }) {
             variant="ghost"
             size="icon-lg"
             aria-label={t("openMenu")}
-            className="lg:hidden"
+            className="bg-transparent lg:hidden"
           />
         }
       >

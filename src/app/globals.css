@@ -620,3 +620,8 @@
   width: max(90vw, 90%);
   margin-inline: auto;
 }
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}

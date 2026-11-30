@@ -7,6 +7,7 @@ import { Star } from "lucide-react";
 import { useDebouncedCallback } from "use-debounce";
 import { Link } from "@/i18n/navigation";
 import { Input } from "@/shared/ui/input";
+import { Button } from "@/shared/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,6 +16,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
+import { X } from "lucide-react";
 
 import { HighlightedText } from "./HighlightedText";
 import { useProductsSearch } from "../lib/hooks/use-products-search";
@@ -75,6 +77,18 @@ export function SearchBar() {
           autoComplete="off"
           className="h-11 w-full max-w-3xl rounded-lg text-sm shadow-none"
         />
+        {query && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Clear search"
+            onClick={() => setQuery("")}
+            className="text-text-muted hover:text-text-default absolute top-1/2 right-5 h-4 w-4 -translate-y-1/2 hover:bg-transparent"
+          >
+            <X className="size-4" />
+          </Button>
+        )}
       </DropdownMenuTrigger>
 
       <DropdownMenuContent className="max-h-96 p-0">
