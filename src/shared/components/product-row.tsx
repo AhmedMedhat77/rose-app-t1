@@ -28,16 +28,25 @@ type ImageProps = {
   src: string;
   alt: string;
   dimmed?: boolean;
+  width: number;
+  height: number;
   className?: string;
 };
 
-function ProductImage({ src, alt, dimmed = false, className }: ImageProps) {
+function ProductImage({
+  src,
+  alt,
+  dimmed = false,
+  width = 117,
+  height = 140,
+  className,
+}: ImageProps) {
   return (
     <Image
       src={src}
       alt={alt}
-      width={117}
-      height={140}
+      width={width}
+      height={height}
       className={cn(
         "h-24 w-20 shrink-0 rounded-lg object-cover sm:h-28 sm:w-24 lg:h-35 lg:w-29.25",
         dimmed && "opacity-50",
@@ -69,7 +78,10 @@ function Info({ className, ...props }: ComponentProps<"div">) {
 function Title({ className, ...props }: ComponentProps<"h3">) {
   return (
     <h3
-      className={cn("text-text-maroon-700 text-lg font-semibold", className)}
+      className={cn(
+        "text-text-maroon-700 text-base font-semibold md:text-lg",
+        className,
+      )}
       {...props}
     />
   );

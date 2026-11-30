@@ -140,7 +140,7 @@ export default function Summary({ className, variant }: SummaryProps) {
     <div
       className={cn(
         summaryVariants({ variant }),
-        "flex h-151.25 w-full min-w-0 flex-col gap-6 rounded-md",
+        "flex h-151.25 w-full min-w-0 flex-col items-center gap-6 rounded-md",
         className,
       )}
     >
@@ -309,7 +309,7 @@ export default function Summary({ className, variant }: SummaryProps) {
           disabled={isCheckoutDisabled}
           render={isCheckoutDisabled ? <span /> : <Link href="/checkout" />}
           className={cn(
-            "bg-bg-maroon-secondary h-17.5 w-full rounded-xl text-xl",
+            "bg-bg-maroon-secondary h-17.5 w-full max-w-114.5 rounded-xl text-xl",
             "data-disabled:pointer-events-none data-disabled:bg-gray-200 data-disabled:text-gray-500",
           )}
         >

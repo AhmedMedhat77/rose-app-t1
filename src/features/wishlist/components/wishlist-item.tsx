@@ -1,12 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import { ProductRow } from "@/shared/components/product-row";
 import { Button } from "@/shared/ui/button";
-import { cn } from "cn";
 import { WishlistViewItem } from "../lib/types/wishlist.types";
 import { FILTER_KEYS } from "@/features/products/lib/constants/filters.constant";
 import AddToCartButton from "@/shared/components/add-to-cart-button";
@@ -25,17 +23,14 @@ export default function WishlistItem({ item, onRemove }: WishlistRowProps) {
 
   return (
     <ProductRow className="flex-col gap-4 px-0 md:flex-row md:items-stretch">
-      {/* Info row — always horizontal: image + text column */}
       <div className="flex min-w-0 flex-1 items-stretch gap-4">
-        <Image
-          src={item.cover}
-          alt={item.title}
+        <ProductRow.Image
+          className="h-33.75 w-33.75"
           width={135}
           height={135}
-          className={cn(
-            "h-33.75 w-33.75 shrink-0 rounded-lg object-cover md:h-35 md:w-29.25",
-            !inStock && "opacity-50",
-          )}
+          src={item.cover}
+          alt={item.title}
+          dimmed={!inStock}
         />
 
         <div className="flex min-w-0 flex-1 flex-col gap-1 md:gap-2.5">

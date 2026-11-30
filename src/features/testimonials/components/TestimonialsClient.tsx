@@ -60,9 +60,9 @@ function TestimonialSet({
 
 function TestimonialCard({ item, locale }: { item: Review; locale: string }) {
   return (
-    <article className="shadow-bg-primary-saturated/10 relative mt-12 flex min-h-62.5 flex-col rounded-3xl bg-white px-5 pt-16 pb-6 text-center shadow-[0_4px_50.5px] sm:px-6">
-      <div className="absolute start-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2">
-        <div className="relative size-24 overflow-hidden rounded-full border-3 border-white bg-gray-200 sm:size-30">
+    <article className="shadow-bg-primary-saturated/10 bg-bg-plain relative mt-12 flex min-h-62.5 flex-col rounded-3xl px-5 pt-16 pb-6 text-center shadow-[0_4px_50.5px] sm:px-6">
+      <div className="absolute inset-s-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2">
+        <div className="border-border-inverse relative size-24 overflow-hidden rounded-full border-3 sm:size-30">
           {item.image ? (
             <Image
               src={item.image}

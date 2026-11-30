@@ -58,6 +58,7 @@ export function SearchBar() {
       >
         <Input
           type="search"
+          variant="search"
           value={query}
           ref={inputRef}
           onChange={(e) => {
