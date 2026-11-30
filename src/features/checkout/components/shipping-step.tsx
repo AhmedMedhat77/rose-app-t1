@@ -11,14 +11,17 @@ import type {
   ICheckoutStepProps,
 } from "../types/checkout.types";
 import { useAddresses } from "@/features/addresses/hooks/use-addresses";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import AddressListSkeleton from "../skeletons/address-list-skeleton";
 import AddressCard from "./address-card";
 import FetchFeedback from "@/shared/components/fetch-feedback";
+import AddressesDialog from "@/features/addresses/components/addresses-dialog";
 
 export default function ShippingStep({ onNext }: ICheckoutStepProps) {
   // Translation
   const t = useTranslations("Checkout");
+  //State
+  const [open, setOpen] = useState(false);
 
   // Form
   const { setValue, control } = useFormContext<ICheckoutFormValues>();
@@ -88,8 +91,13 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
       )}
 
       {isSuccess && (
-        // TODO: opens the Addresses Modal (other ticket)
-        <Button type="button" variant="secondary" className="w-full">
+        <Button
+          type="button"
+          variant="secondary"
+          className="w-full"
+          onClick={() => setOpen(true)}
+        >
+          <AddressesDialog open={open} onOpenChange={setOpen} />
           {t("addNewAddress")}
         </Button>
       )}
