@@ -38,9 +38,9 @@ export function ThemeMode() {
 
   return (
     <>
-      {/* mobile nav bar drop down menu below sm*/}
+      {/* mobile nav bar drop down menu below sm */}
 
-      {/* Single icon menu below lg and above md*/}
+      {/* Single icon menu below lg and above md */}
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
@@ -77,7 +77,7 @@ export function ThemeMode() {
         </DropdownMenuContent>
       </DropdownMenu>
 
-      {/* Segmented control from lg up. */}
+      {/* Segmented control from lg up */}
       <ToggleGroup
         aria-label={t("label")}
         value={[theme]}
