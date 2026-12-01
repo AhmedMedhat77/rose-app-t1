@@ -7,6 +7,7 @@ import { ProfileForm } from "@/features/account-settings/components/profile-form
 import { ProfileLoadError } from "@/features/account-settings/components/profile-load-error";
 import { getProfile } from "@/features/account-settings/lib/apis/profile.api";
 import { ProfileFormSkeleton } from "@/features/account-settings/skeletons/profile-form-skeleton";
+import { ChangePasswordSkeleton } from "@/features/account-settings/skeletons/change-password-skeleton";
 import { redirect } from "@/i18n/navigation";
 
 interface AccountSettingsPageProps {
@@ -14,7 +15,7 @@ interface AccountSettingsPageProps {
   searchParams: Promise<{ tab?: string }>;
 }
 
-export default function AccountSettingsPage({
+export default async function AccountSettingsPage({
   params,
   searchParams,
 }: AccountSettingsPageProps) {
@@ -33,6 +34,7 @@ async function AccountSettingsContent({
 }: AccountSettingsPageProps) {
   const { locale } = await params;
   const { tab } = await searchParams;
+  const isProfileTab = tab === "profile";
   const session = await getServerSession(authOptions);
   const userId = session?.user?.id;
 
@@ -41,12 +43,20 @@ async function AccountSettingsContent({
     return null;
   }
 
-  if (tab === "change-password") {
-    return <ChangePasswordForm />;
-  }
-
   const profile = await getProfile(userId).catch(() => null);
   if (!profile) return <ProfileLoadError />;
 
-  return <ProfileForm profile={profile} />;
+  return (
+    <Suspense
+      fallback={
+        isProfileTab ? <ProfileFormSkeleton /> : <ChangePasswordSkeleton />
+      }
+    >
+      {isProfileTab ? (
+        <ProfileForm profile={profile} />
+      ) : (
+        <ChangePasswordForm />
+      )}
+    </Suspense>
+  );
 }

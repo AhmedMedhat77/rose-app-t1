@@ -199,7 +199,7 @@ export function ProfileForm({ profile }: ProfileFormProps) {
         <Button
           type="submit"
           disabled={isPending}
-          className="bg-bg-primary h-11 rounded-xl sm:min-w-56"
+          className="h-11 rounded-xl sm:min-w-56"
         >
           {isPending ? t("actions.saving") : t("actions.save")}
         </Button>

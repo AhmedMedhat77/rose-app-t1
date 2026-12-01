@@ -47,8 +47,6 @@ export function ThemeMode({ variant = "header" }: ThemeModeProps) {
 
   return (
     <>
-      {/* mobile nav bar drop down menu below sm */}
-
       {/* Single icon menu below lg and above md */}
       <DropdownMenu>
         <DropdownMenuTrigger
@@ -128,6 +126,9 @@ export function ThemeMode({ variant = "header" }: ThemeModeProps) {
   );
 }
 
+{
+  /* mobile nav bar drop down menu below sm */
+}
 function ThemeModeDrawer() {
   const t = useTranslations("theme");
   const { theme, setTheme } = useTheme();

@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { AccountSettingsSidebar } from "@/features/account-settings/layout/account-settings-sidebar";
+import { AccountSettingsTabs } from "@/features/account-settings/layout/account-settings-tabs";
 
 interface AccountSettingsLayoutProps {
   children: ReactNode;
@@ -19,10 +20,15 @@ export default async function AccountSettingsLayout({
         </h1>
       </div>
 
-      <div className="flex flex-row gap-6">
+      <div className="hidden flex-row gap-6 lg:flex">
         <AccountSettingsSidebar />
 
-        <section className="flex-1 p-6">{children}</section>
+        <section className="grow p-6">{children}</section>
+      </div>
+      <div className="flex flex-col gap-6 lg:hidden">
+        <AccountSettingsTabs />
+
+        <section className="grow p-6">{children}</section>
       </div>
     </div>
   );

@@ -11,7 +11,7 @@ export default function Deliver({ label }: { label: string }) {
     return (
       <div
         aria-hidden="true"
-        className="bg-muted h-12 w-18 animate-pulse rounded-md"
+        className="bg-muted h-9 w-18 animate-pulse rounded-md sm:h-12"
       />
     );
   }

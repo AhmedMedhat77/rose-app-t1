@@ -1,6 +1,5 @@
 "use client";
 
-import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
 import { cn } from "cn";
@@ -55,9 +54,9 @@ function SidebarContent() {
   }
 
   return (
-    <aside className="bg-bg-subtle border-border-muted flex h-full min-h-[720px] w-75 flex-col justify-between rounded-lg border p-4">
+    <aside className="bg-bg-subtle border-border-muted flex h-full min-h-180 w-75 flex-col justify-between rounded-lg border p-4">
       {/* Top Navigation Items */}
-      <nav className="flex flex-col gap-[10px]">
+      <nav className="flex flex-col gap-2.5">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = currentTab === item.id;
@@ -96,13 +95,5 @@ function SidebarContent() {
 }
 
 export function AccountSettingsSidebar() {
-  return (
-    <Suspense
-      fallback={
-        <div className="bg-muted h-[720px] w-full animate-pulse rounded-lg border md:w-[299px]" />
-      }
-    >
-      <SidebarContent />
-    </Suspense>
-  );
+  return <SidebarContent />;
 }

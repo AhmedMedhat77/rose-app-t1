@@ -45,8 +45,8 @@ export function DeleteAccountDialog() {
         render={
           <Button
             type="button"
-            variant="ghost"
-            className="text-text-primary hover:text-text-primary h-auto justify-start px-0 hover:bg-transparent"
+            variant="destructive"
+            className="text-maroon-500 hover:text-maroon-600 h-auto justify-start bg-transparent px-0 hover:bg-transparent dark:text-red-500 dark:hover:text-red-400"
           />
         }
       >
