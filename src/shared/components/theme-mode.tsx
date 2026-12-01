@@ -1,6 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Check, ChevronDown, Monitor, Moon, Sun, SunMoon } from "lucide-react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 import {
   parseTheme,
   themeModes,
@@ -23,7 +24,11 @@ const icons = {
   dark: Moon,
 } as const;
 
-export function ThemeMode() {
+type ThemeModeProps = {
+  variant?: "header" | "drawer";
+};
+
+export function ThemeMode({ variant = "header" }: ThemeModeProps) {
   const t = useTranslations("theme");
   const { theme, setTheme } = useTheme();
 
@@ -35,6 +40,10 @@ export function ThemeMode() {
     ) : (
       <Monitor aria-hidden="true" className="size-6" />
     );
+
+  if (variant === "drawer") {
+    return <ThemeModeDrawer />;
+  }
 
   return (
     <>
@@ -116,5 +125,105 @@ export function ThemeMode() {
         })}
       </ToggleGroup>
     </>
+  );
+}
+
+function ThemeModeDrawer() {
+  const t = useTranslations("theme");
+  const { theme, setTheme } = useTheme();
+
+  // State
+  const [isOpen, setIsOpen] = useState(false);
+  const panelId = useId();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  // Functions
+  const closePanel = () => {
+    setIsOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  const handleSelectTheme = (mode: (typeof themeModes)[number]) => {
+    setTheme(parseTheme(mode));
+    closePanel();
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closePanel();
+    }
+  };
+
+  const handleToggle = () => setIsOpen((open) => !open);
+
+  // Variables (derived)
+  const isSelected = (mode: (typeof themeModes)[number]) => theme === mode;
+
+  return (
+    <div onKeyDown={handleKeyDown} className="sm:hidden">
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={panelId}
+        onClick={handleToggle}
+        className="hover:bg-bg-muted focus-visible:outline-ring flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start text-base font-medium transition-colors focus-visible:outline-2"
+      >
+        <SunMoon aria-hidden="true" className="size-5 shrink-0" />
+        <span className="flex-1">{t("label")}</span>
+        <ChevronDown
+          aria-hidden="true"
+          className={cn(
+            "ms-auto size-5 shrink-0 transition-transform duration-200",
+            isOpen && "rotate-180",
+          )}
+        />
+      </button>
+
+      <div
+        className="grid transition-all duration-200 ease-in-out"
+        style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
+      >
+        <div className="overflow-hidden">
+          <div
+            id={panelId}
+            role="radiogroup"
+            aria-label={t("label")}
+            className="flex flex-col gap-1 p-3"
+          >
+            {themeModes.map((mode) => {
+              const Icon = icons[mode];
+              const selected = isSelected(mode);
+
+              return (
+                <button
+                  key={mode}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  onClick={() => handleSelectTheme(mode)}
+                  className={cn(
+                    "flex w-full items-center gap-3 rounded-lg px-3 py-3 text-start text-sm font-medium transition-colors",
+                    selected
+                      ? "bg-bg-muted text-text-primary"
+                      : "text-text-plain hover:bg-bg-muted",
+                  )}
+                >
+                  <Icon aria-hidden="true" className="size-4.5 shrink-0" />
+                  <span className="flex-1">{t(mode)}</span>
+                  {selected ? (
+                    <Check
+                      aria-hidden="true"
+                      className="text-text-primary size-4.5 shrink-0"
+                    />
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

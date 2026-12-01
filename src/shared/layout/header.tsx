@@ -34,8 +34,8 @@ export function Header() {
                 <div className="flex items-center justify-between gap-2 py-2.5">
                   <div className="flex shrink-0 items-center gap-1">
                     <MobileNav>
-                      <LocaleSwitcher />
-                      <ThemeMode />
+                      <LocaleSwitcher variant="drawer" />
+                      <ThemeMode variant="drawer" />
                     </MobileNav>
                     <Link href="/" className="shrink-0">
                       <Image
