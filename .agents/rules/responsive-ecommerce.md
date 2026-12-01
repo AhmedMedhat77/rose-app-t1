@@ -57,15 +57,16 @@ Extends "Navigation & Filters". The mobile/desktop header switch is `md`, matchi
 
 ### Mobile (below `sm`)
 
-- Row 1: menu trigger (inline-start), logo, cart (inline-end). Nothing else.
+- Row 1: menu trigger (inline-start), logo, account, wishlist, cart, notifications
 - Row 2: full-width search input, always visible. Never collapse it behind an icon.
 - Row 3: slim clickable delivery-location strip ("Deliver to {city}").
-- Account, wishlist, notifications, orders, language, theme, and help go inside the menu drawer.
+- Language and theme, and anything else go inside the menu drawer as a collapsible row.
 - Rows 1–2 are sticky with safe-area top padding. The location strip scrolls away.
 
 ### Tablet (below `md` and above `sm`)
 
 - Row 1: menu trigger (inline-start), logo, deliver to | account | wishlist, cart, notifications | language | theme.
+- Theme: a single icon button that opens a 3-option menu. The segmented control appears from `lg`.
 - Row 2: full-width search input, always visible. Never collapse it behind an icon.
 - Rows 1–2 are sticky with safe-area top padding.
 
@@ -100,7 +101,7 @@ One primary row, in this DOM order:
 ### All widths
 
 - Wishlist, cart, and notifications each get a count badge capped at "99+", hidden when the count is 0, with an `aria-label` that includes the count.
-- Account: "Hello, Sign in" when signed out, "Hello" + truncated name when signed in. The account menu opens on click/focus, never hover-only.
+- Account: "Login" when signed out, "Hello" + truncated name when signed in. The account menu opens on click/focus, never hover-only.
 - Theme control is a radio group (or menu) with a label per option. Show the current choice with `aria-checked`, not by color alone.
 - Heart, cart, bell, pin, theme icons and the account chevron are not directional, so do not mirror them.
 - Keep header height constant on scroll. No promo banners inside the sticky header.

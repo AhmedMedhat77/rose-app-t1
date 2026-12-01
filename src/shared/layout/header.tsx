@@ -83,7 +83,6 @@ export function Header() {
                 <div className="ms-auto flex">
                   <div className="flex pe-3">
                     <Deliver label={t("deliver")} />
-                    <div className="border-border-muted dark:border-border-subtle mx-3 shrink-0 border-e"></div>
                     <AuthMenu loginLabel={t("login")} />
                   </div>
                   <div className="border-border-muted dark:border-border-subtle flex items-center gap-1 border-s px-3 lg:px-4">
