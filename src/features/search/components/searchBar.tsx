@@ -75,7 +75,7 @@ export function SearchBar() {
           placeholder={t("searchPlaceholder")}
           aria-label={t("searchLabel")}
           autoComplete="off"
-          className="h-11 w-full max-w-3xl rounded-lg text-sm shadow-none"
+          className="h-11 w-full rounded-lg text-sm"
         />
         {query && (
           <Button

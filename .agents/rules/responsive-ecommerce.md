@@ -1,5 +1,5 @@
 ---
-description: >-
+description:
   Mobile-first Tailwind layout for an e-commerce screen whose page logic
   already works. Apply only when adapting breakpoints, spacing, grids, images,
   navigation, touch targets, or RTL layout so that screen works on mobile,
@@ -50,6 +50,89 @@ This narrows the Tailwind token rule in `.agents/rules/clean-code.md` while adap
 - Complex mobile filters and menus use drawers or bottom sheets instead of full-page replacements.
 - Show applied filters as removable chips.
 - Search and filter changes follow `.agents/rules/nextjs.md`: write them to the URL, debounce the update, and fetch already-filtered data from the server.
+
+## E-commerce Header (Amazon / Noon patterns)
+
+Extends "Navigation & Filters". The mobile/desktop header switch is `md`, matching `hidden md:flex` / `md:hidden`. Do not add another header breakpoint. If a rule here conflicts with a general rule above, this section wins for headers only.
+
+### Mobile (below `sm`)
+
+- Row 1: menu trigger (inline-start), logo, cart (inline-end). Nothing else.
+- Row 2: full-width search input, always visible. Never collapse it behind an icon.
+- Row 3: slim clickable delivery-location strip ("Deliver to {city}").
+- Account, wishlist, notifications, orders, language, theme, and help go inside the menu drawer.
+- Rows 1–2 are sticky with safe-area top padding. The location strip scrolls away.
+
+### Tablet (below `md` and above `sm`)
+
+- Row 1: menu trigger (inline-start), logo, deliver to | account | wishlist, cart, notifications | language | theme.
+- Row 2: full-width search input, always visible. Never collapse it behind an icon.
+- Rows 1–2 are sticky with safe-area top padding.
+
+- Separate the groups with a `border-s` divider using a semantic border token: deliver to | account | wishlist, cart, notifications | language | theme.
+- Order search bar with `order-last`
+
+### Desktop (`md` and up)
+
+One primary row, in this DOM order:
+
+1. Logo
+2. Delivery location ("Deliver to:" label above the city, with a pin icon)
+3. Search (`grow`)
+4. Account ("Hello" label above the name, with a dropdown chevron)
+5. Wishlist
+6. Cart
+7. Notifications (signed-in only)
+8. Language switch (text label of the other language, e.g. "العربية")
+9. Theme toggle (light / system / dark)
+
+- Separate the groups with a `border-s` divider using a semantic border token: account | wishlist, cart, notifications | language | theme.
+- Navigation bar sits in a secondary row below, using the existing `hidden md:flex` nav.
+- Never reorder with `order-*` or `flex-row-reverse`. DOM order plus `dir="rtl"` handles mirroring.
+
+### Between `md` and `lg`
+
+- Delivery location: pin icon + city only, no "Deliver to:" label.
+- Account: icon only. The "Hello {name}" text appears from `lg`.
+- Theme: a single icon button that opens a 3-option menu. The segmented control appears from `lg`.
+- Wishlist, cart, notifications, and the language label stay as they are.
+
+### All widths
+
+- Wishlist, cart, and notifications each get a count badge capped at "99+", hidden when the count is 0, with an `aria-label` that includes the count.
+- Account: "Hello, Sign in" when signed out, "Hello" + truncated name when signed in. The account menu opens on click/focus, never hover-only.
+- Theme control is a radio group (or menu) with a label per option. Show the current choice with `aria-checked`, not by color alone.
+- Heart, cart, bell, pin, theme icons and the account chevron are not directional, so do not mirror them.
+- Keep header height constant on scroll. No promo banners inside the sticky header.
+- Search suggestions: full-screen overlay (`dvh`) on mobile, dropdown anchored to the input on desktop.
+
+## Product Filters: Desktop vs. Mobile
+
+Extends "Navigation & Filters". URL state, debouncing, and server-side filtering stay governed by `.agents/rules/nextjs.md`. The filter layout switch is `lg`, not `md`, so the sidebar never squeezes the product grid.
+
+### Desktop (`lg` and up)
+
+- Persistent sidebar at inline-start (`start`), sticky, scrollable on its own.
+- Collapsible groups. Open the first 3–4 by default (category, price, brand, rating).
+- Show 5–6 options per group, then a "Show more" toggle. Use checkboxes with result counts.
+- Price: min/max inputs (slider optional) with an explicit apply control.
+- Toolbar above the grid: result count, applied chips, "Clear all", and a sort dropdown.
+- Filters apply immediately (debounced per `nextjs.md`).
+
+### Mobile and tablet (below `lg`)
+
+- No sidebar. A sticky toolbar under the header holds a "Filters" button (with active-count badge) and a "Sort" button.
+- Filters open in a bottom sheet (about `90dvh`) with accordion groups. Sort opens in a smaller bottom sheet.
+- The sheet footer is sticky with safe-area padding: "Clear" plus a primary "Show {n} results" button.
+- Applied filters appear as a horizontally scrollable chip row below the toolbar. Each chip is removable.
+- Selections are held in local draft state and written to the URL once, when the user taps "Show {n} results". This is the only exception to per-change URL updates. Closing the sheet without applying discards the draft.
+- Optional: one row of 3–5 quick-filter chips (e.g. "Free delivery", "Rating 4+") above the grid. These write to the URL immediately.
+
+### Both
+
+- Use the same URL param names and filter components at every width. Only the container (sidebar or sheet) changes.
+- Do not render both containers. Swap with `hidden lg:block` / `lg:hidden` on the wrappers, and mount the sheet's contents only when open.
+- Show a no-results state with a "Clear all filters" action.
 
 ## Touch, Hover & Interactive Elements
 

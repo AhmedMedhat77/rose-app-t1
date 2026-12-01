@@ -58,7 +58,7 @@ export default function UserDropdown({
           <span className="text-text-soft text-xs font-normal">
             {t("hello")}
           </span>
-          <span className="text-text-maroon-700 max-w-40 truncate text-base font-semibold">
+          <span className="text-text-maroon-700 max-w-40 truncate text-base font-medium">
             {firstName}
           </span>
         </span>
