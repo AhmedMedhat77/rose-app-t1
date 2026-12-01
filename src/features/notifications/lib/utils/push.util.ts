@@ -1,9 +1,9 @@
 "use client";
 
 import {
-  deleteSubscriptionFromServer,
-  sendSubscriptionToServer,
-} from "../apis/notification-subscriptions.api";
+  subscribePushAction,
+  unsubscribePushAction,
+} from "../actions/notifications.actions";
 import { getVapidPublicKey } from "../apis/notification-vapid-public-key.api";
 
 function urlBase64ToUint8Array(base64String: string) {
@@ -39,7 +39,9 @@ export async function enablePush(): Promise<"subscribed" | "denied"> {
       applicationServerKey: urlBase64ToUint8Array(publicKey),
     }));
 
-  await sendSubscriptionToServer(subscription);
+  const result = await subscribePushAction(subscription.toJSON());
+  if (!result.ok) throw new Error(result.message);
+
   return "subscribed";
 }
 
@@ -48,12 +50,23 @@ export async function disablePush() {
   const subscription = await registration?.pushManager.getSubscription();
   if (!subscription) return;
 
-  const endpoint = subscription.endpoint;
+  const result = await unsubscribePushAction(subscription.endpoint);
+  if (!result.ok) throw new Error(result.message);
+
   await subscription.unsubscribe();
-  await deleteSubscriptionFromServer(endpoint);
 }
 
 export async function hasActiveSubscription() {
   const registration = await navigator.serviceWorker.getRegistration();
   return !!(await registration?.pushManager.getSubscription());
+}
+
+export async function syncPushSubscription() {
+  if (!isPushSupported() || Notification.permission !== "granted") return;
+
+  const registration = await navigator.serviceWorker.getRegistration();
+  const subscription = await registration?.pushManager.getSubscription();
+  if (!subscription) return;
+
+  await subscribePushAction(subscription.toJSON());
 }

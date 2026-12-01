@@ -126,7 +126,8 @@
     "empty": "No notifications to display.",
     "options": "Notification options",
     "markAsRead": "Mark as read",
-    "delete": "Delete notification"
+    "delete": "Delete notification",
+    "loading": "Loading..."
   },
   "About": {
     "label": "ABOUT",

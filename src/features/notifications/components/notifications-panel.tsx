@@ -17,10 +17,14 @@ import { INotificationItem } from "../lib/types/notification";
 
 interface NotificationsPanelProps {
   notifications?: INotificationItem[];
+  total?: number;
+  isLoading?: boolean;
+  isPending?: boolean;
   onClearAll?: () => void;
   onMarkAllAsRead?: () => void;
   onMarkAsRead?: (id: string) => void;
   onDelete?: (id: string) => void;
+  onSelect?: (notification: INotificationItem) => void;
   className?: string;
 }
 
@@ -29,10 +33,14 @@ const actionClass =
 
 export default function NotificationsPanel({
   notifications = [],
+  total = notifications.length,
+  isLoading = false,
+  isPending = false,
   onClearAll,
   onMarkAllAsRead,
   onMarkAsRead,
   onDelete,
+  onSelect,
   className,
 }: NotificationsPanelProps) {
   const t = useTranslations("NotificationsPanel");
@@ -50,13 +58,18 @@ export default function NotificationsPanel({
       <header className="bg-maroon-700 px-4 py-4">
         <h2 className="text-xl leading-tight font-bold text-white">
           {t("title")}
-          {!isEmpty && ` (${notifications.length})`}
+          {!isEmpty && ` (${total})`}
         </h2>
       </header>
 
       {/* Actions */}
       <div className="flex items-center justify-between border-b border-white px-5 py-3">
-        <Button variant="ghost" className={actionClass} onClick={onClearAll}>
+        <Button
+          variant="ghost"
+          className={actionClass}
+          disabled={isPending || isEmpty}
+          onClick={onClearAll}
+        >
           <BrushCleaning />
           {t("clearAll")}
         </Button>
@@ -64,6 +77,7 @@ export default function NotificationsPanel({
         <Button
           variant="ghost"
           className={actionClass}
+          disabled={isPending || isEmpty}
           onClick={onMarkAllAsRead}
         >
           <CheckCheck />
@@ -78,7 +92,9 @@ export default function NotificationsPanel({
           isEmpty ? "justify-center gap-4 p-6" : "max-h-80 overflow-y-auto",
         )}
       >
-        {isEmpty ? (
+        {isLoading ? (
+          <p className="text-text-soft text-sm">{t("loading")}</p>
+        ) : isEmpty ? (
           <>
             <BellOff className="text-text-soft size-20" strokeWidth={1.25} />
             <p className="text-text-soft text-xl">{t("empty")}</p>
@@ -93,19 +109,23 @@ export default function NotificationsPanel({
                   n.isRead && "bg-zinc-300",
                 )}
               >
-                <div className="flex-1">
-                  <p
+                <button
+                  type="button"
+                  onClick={() => onSelect?.(n)}
+                  className="flex-1 text-start"
+                >
+                  <span
                     className={cn(
-                      "text-sm",
+                      "block text-sm",
                       n.isRead ? "text-text-soft font-normal" : "font-bold",
                     )}
                   >
                     {n.title}
-                  </p>
-                  <p className="text-text-soft line-clamp-2 text-xs">
+                  </span>
+                  <span className="text-text-soft line-clamp-2 block text-xs">
                     {n.message}
-                  </p>
-                </div>
+                  </span>
+                </button>
 
                 <Popover>
                   <PopoverTrigger
@@ -117,7 +137,7 @@ export default function NotificationsPanel({
                   <PopoverContent align="end" className="gap-1 p-1">
                     <button
                       type="button"
-                      disabled={n.isRead}
+                      disabled={n.isRead || isPending}
                       onClick={() => onMarkAsRead?.(n.id)}
                       className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-zinc-100 disabled:cursor-not-allowed disabled:text-zinc-400 disabled:hover:bg-transparent"
                     >
@@ -126,8 +146,9 @@ export default function NotificationsPanel({
                     </button>
                     <button
                       type="button"
+                      disabled={isPending}
                       onClick={() => onDelete?.(n.id)}
-                      className="text-text-danger flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-zinc-100"
+                      className="text-text-danger flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-zinc-100 disabled:opacity-50"
                     >
                       <Trash2 className="size-4" />
                       {t("delete")}
