@@ -561,6 +561,7 @@
   --font-mono: var(--font-geist-mono);
   --font-monsieur: var(--font-monsieur);
   --font-great-vibes: var(--font-great-vibes);
+  --font-aref-ruqaa: var(--font-aref-ruqaa);
   --radius-sm: 4px;
   --radius-md: var(--radius);
   --radius-lg: 8px;
@@ -620,3 +621,8 @@
   width: max(90vw, 90%);
   margin-inline: auto;
 }
+
+/* input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+} */

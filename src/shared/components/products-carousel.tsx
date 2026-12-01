@@ -58,9 +58,12 @@ async function ProductsCarouselSlides({
       className="w-full"
     >
       <CarouselContent>
-        {products.map((product) => (
-          <CarouselItem key={product.id} className="basis-79.5">
-            <ProductCard product={product} />
+        {products.map((product, index) => (
+          <CarouselItem
+            key={product.id}
+            className="basis-full sm:basis-1/2 lg:basis-1/3"
+          >
+            <ProductCard product={product} priority={index === 0} />
           </CarouselItem>
         ))}
       </CarouselContent>

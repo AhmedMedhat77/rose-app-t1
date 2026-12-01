@@ -9,15 +9,15 @@ export default function AboutSection() {
   const t = useTranslations("About");
 
   return (
-    <section className="container flex flex-wrap items-center gap-10 py-16">
+    <section className="container flex flex-col items-center gap-8 py-10 lg:flex-row lg:items-center lg:gap-10 lg:py-16">
       <AboutImages />
 
-      <div className="min-w-80 flex-1">
-        <p className="text-soft-pink-500 dark:text-maroon-400 text-sm font-medium tracking-[0.3em]">
+      <div className="w-full min-w-0 flex-1">
+        <p className="text-soft-pink-500 dark:text-maroon-400 text-sm leading-relaxed font-medium tracking-[0.3em] rtl:tracking-normal">
           {t("label")}
         </p>
 
-        <h2 className="text-maroon-700 dark:text-soft-pink-200 mt-3 text-3xl font-bold">
+        <h2 className="text-maroon-700 dark:text-soft-pink-200 mt-3 text-2xl leading-snug font-bold sm:text-3xl">
           {t("titleStart")}{" "}
           <span className="text-soft-pink-500 dark:text-maroon-400">
             {t("titleHighlight1")}
@@ -29,13 +29,13 @@ export default function AboutSection() {
           {t("titleEnd")}
         </h2>
 
-        <p className="text-text-soft dark:text-text-muted mt-3 text-base">
+        <p className="text-text-soft dark:text-text-muted mt-3 text-sm leading-relaxed sm:text-base">
           {t("description")}
         </p>
         <Button
           render={<Link href="/products" />}
           nativeButton={false}
-          className="dark:bg-bg-primary-saturated mt-6 h-9 gap-2.5 rounded-xl px-4 py-2.5 text-sm"
+          className="dark:bg-bg-primary-saturated mt-6 min-h-11 gap-2.5 rounded-xl px-4"
         >
           {t("discover")}
           <ArrowRight className="size-4 rtl:rotate-180" />

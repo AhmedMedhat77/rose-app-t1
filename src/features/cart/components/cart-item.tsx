@@ -26,80 +26,71 @@ export default function CartItem({
   const isOutOfStock = item.stock === 0;
 
   return (
-    <ProductRow>
-      <ProductRow.Image
-        src={item.cover}
-        alt={item.title}
-        dimmed={isOutOfStock}
-      />
+    <ProductRow className="flex-col gap-4 sm:flex-row sm:items-stretch">
+      <div className="flex min-w-0 flex-1 items-stretch gap-4">
+        <ProductRow.Image
+          className="h-33.75 w-33.75"
+          width={135}
+          height={135}
+          src={item.cover}
+          alt={item.title}
+          dimmed={isOutOfStock}
+        />
 
-      <ProductRow.Content>
-        <ProductRow.Header className="items-start">
-          <ProductRow.Info className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-2">
-              <ProductRow.Title>{item.title}</ProductRow.Title>
+        <div className="flex min-w-0 flex-1 flex-col gap-1 text-wrap sm:gap-2.5">
+          <ProductRow.Title>{item.title}</ProductRow.Title>
 
-              {/* Mobile: Icon only */}
-              <div className="sm:hidden">
-                <ProductRow.RemoveButton
-                  label={t("remove")}
-                  iconOnly
-                  onClick={onRemove}
-                  disabled={isRemoving}
-                  className="size-10 shrink-0"
-                />
-              </div>
+          <ProductRow.Rating
+            rating={Number(item.rating.toFixed(2))}
+            ratings={item.ratings}
+          />
 
-              {/* Desktop: Icon + Text */}
-              <div className="hidden sm:block">
-                <ProductRow.RemoveButton
-                  label={t("remove")}
-                  onClick={onRemove}
-                  disabled={isRemoving}
-                />
-              </div>
-            </div>
+          {isOutOfStock && <ProductRow.StockStatus inStock={false} />}
 
-            <ProductRow.Rating
-              rating={Number(item.rating.toFixed(2))}
-              ratings={item.ratings}
-            />
-
-            {isOutOfStock && <ProductRow.StockStatus inStock={false} />}
-          </ProductRow.Info>
-        </ProductRow.Header>
-
-        <ProductRow.Footer className="flex-col items-start justify-between sm:flex-row sm:items-end">
-          <div className="flex w-full flex-col items-start gap-3">
+          {/* Price sits at the bottom of the info column */}
+          <div className="mt-auto pt-1 sm:pt-2">
             <ProductRow.Price
               price={item.price}
               discountType={item.discountType}
               discountValue={item.discountValue}
               quantity={item.quantity}
             />
-
-            {/* Mobile Quantity */}
-            <div className="flex w-full items-center justify-end gap-2 pt-5 sm:hidden">
-              <QuantityStepper
-                value={item.quantity}
-                max={item.stock}
-                disabled={isUpdating || isOutOfStock}
-                onChange={onUpdateQuantity}
-              />
-            </div>
           </div>
+        </div>
+      </div>
 
-          {/* Desktop Quantity */}
-          <div className="hidden sm:block">
-            <QuantityStepper
-              value={item.quantity}
-              max={item.stock}
-              disabled={isUpdating || isOutOfStock}
-              onChange={onUpdateQuantity}
-            />
-          </div>
-        </ProductRow.Footer>
-      </ProductRow.Content>
+      {/* Actions — horizontal row on mobile, right-aligned column on desktop */}
+      <div className="flex items-center gap-4 sm:flex-col sm:items-end sm:justify-between sm:gap-4">
+        {/* Mobile: Icon only — pinned to the right of the action row */}
+        <div className="order-last sm:hidden">
+          <ProductRow.RemoveButton
+            label={t("remove")}
+            iconOnly
+            onClick={onRemove}
+            disabled={isRemoving}
+            className="size-10 shrink-0"
+          />
+        </div>
+
+        {/* Desktop: Icon + Text — top of the right-aligned column */}
+        <div className="hidden sm:order-first sm:block">
+          <ProductRow.RemoveButton
+            label={t("remove")}
+            onClick={onRemove}
+            disabled={isRemoving}
+          />
+        </div>
+
+        {/* Quantity stepper (replaces the wishlist action button) */}
+        <div className="min-w-0 flex-1 sm:order-last sm:w-auto sm:flex-none">
+          <QuantityStepper
+            value={item.quantity}
+            max={item.stock}
+            disabled={isUpdating || isOutOfStock}
+            onChange={onUpdateQuantity}
+          />
+        </div>
+      </div>
     </ProductRow>
   );
 }

@@ -42,8 +42,8 @@ export function WishlistButton({
       className={cn(
         "gap-0 rounded-full shadow-sm transition-all duration-200",
         showLabel
-          ? "h-7.5 px-1.5 hover:pe-4 focus-visible:pe-4"
-          : "size-7.5 shrink-0 p-0",
+          ? "min-h-11 px-2.5 hover:pe-4 focus-visible:pe-4"
+          : "size-11 shrink-0 p-0",
         isActive
           ? "text-text-inverse hover:text-text-inverse dark:text-secondary-foreground dark:hover:text-secondary-foreground bg-neutral-800 hover:bg-neutral-800"
           : "bg-bg-plain text-text-maroon hover:bg-bg-plain hover:text-text-maroon dark:bg-secondary-foreground dark:text-maroon-700 dark:hover:bg-secondary-foreground dark:hover:text-maroon-700",

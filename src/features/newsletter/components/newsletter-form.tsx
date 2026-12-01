@@ -42,15 +42,14 @@ export default function NewsletterForm() {
     <form
       noValidate
       onSubmit={handleSubmit(onSubmit)}
-      className="mt-5 flex flex-col gap-2"
+      className="flex flex-col gap-2"
     >
-      <div className="relative">
+      <div className="flex flex-col gap-2 sm:relative">
         <Input
           type="email"
           placeholder={t("emailPlaceholder")}
           aria-label={t("emailPlaceholder")}
-
-          className="placeholder:text-text-muted h-12 w-full rounded-full bg-zinc-600 ps-6 pe-40 text-base text-white focus-visible:ring-2 focus-visible:outline-none"
+          className="placeholder:text-text-muted text-text-white h-12 w-full min-w-0 rounded-full border-0 bg-zinc-600 ps-6 text-base font-medium focus-visible:ring-2 focus-visible:outline-none sm:pe-40"
           {...register("email")}
         />
 
@@ -59,7 +58,7 @@ export default function NewsletterForm() {
           variant="secondary"
           disabled={isPending}
           loading={isPending}
-          className="dark:bg-bg-primary dark:text-text-inverse absolute inset-y-0 inset-e-0 flex h-full items-center gap-3 rounded-full px-6"
+          className="dark:bg-bg-primary dark:text-text-inverse flex h-12 w-full items-center gap-3 rounded-full px-6 sm:absolute sm:inset-y-0 sm:inset-e-0 sm:h-full sm:w-auto"
         >
           {t("subscribe")}
           <ArrowRight className="rtl:rotate-180" />

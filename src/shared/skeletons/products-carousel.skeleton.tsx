@@ -8,9 +8,12 @@ export function ProductsCarouselSkeleton() {
       <div className="overflow-hidden">
         <div className="-ms-4 flex">
           {Array.from({ length: VISIBLE_CARD_COUNT }).map((_, index) => (
-            <div key={index} className="min-w-0 shrink-0 grow-0 basis-80 ps-4">
+            <div
+              key={index}
+              className="min-w-0 shrink-0 grow-0 basis-full ps-4 sm:basis-1/2 lg:basis-1/3"
+            >
               <div className="flex w-full flex-col gap-3">
-                <Skeleton className="h-68 w-full rounded-xl" />
+                <Skeleton className="aspect-[7/6] w-full rounded-xl" />
                 <div className="space-y-2">
                   <Skeleton className="h-4 w-3/4" />
                   <div className="flex items-center justify-between">
@@ -25,8 +28,8 @@ export function ProductsCarouselSkeleton() {
         </div>
       </div>
 
-      <Skeleton className="absolute top-1/2 -left-3.75 z-20 size-9 -translate-y-1/2 rounded-full" />
-      <Skeleton className="absolute top-1/2 -right-3.75 z-20 size-9 -translate-y-1/2 rounded-full" />
+      <Skeleton className="absolute start-1 top-1/2 z-20 size-11 -translate-y-1/2 rounded-full" />
+      <Skeleton className="absolute end-1 top-1/2 z-20 size-11 -translate-y-1/2 rounded-full" />
     </div>
   );
 }

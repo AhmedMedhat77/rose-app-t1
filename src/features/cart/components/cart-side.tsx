@@ -94,7 +94,7 @@ export default function CartSide() {
 
   return (
     <ProductCollection>
-      <ProductCollection.Header>
+      <ProductCollection.Header className="flex-wrap">
         <ProductCollection.Heading>
           <ProductCollection.Title>{t("title")}</ProductCollection.Title>
 

@@ -15,12 +15,12 @@ export default function SectionsTitle({
     <div>
       <div
         className={cn(
-          "text-text-maroon flex flex-col items-center justify-center gap-4",
-          { className },
+          "text-text-maroon flex flex-col items-start justify-center gap-4 text-start md:items-center",
+          className,
         )}
       >
         {sideTitle && (
-          <p className="text-text-soft-pink-500 text-center align-middle font-[Sarabun] leading-none font-bold tracking-[0.25em] uppercase">
+          <p className="text-text-soft-pink-500 text-start leading-relaxed font-bold tracking-[0.25em] uppercase rtl:tracking-normal">
             {sideTitle}
           </p>
         )}

@@ -11,30 +11,35 @@ import { CARDS } from "../../constants/hero";
 const OVERLAY =
   "absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent";
 const LIGHT_BUTTON = "w-fit bg-red-50 text-red-800 hover:bg-red-100";
+const PANEL_HEIGHT = "h-80 sm:h-96 lg:h-110";
 
 export function Hero() {
   const t = useTranslations("Hero");
 
   return (
-    <section className="container flex flex-col gap-6 py-4 pt-11 pb-10">
-      <div className="grid gap-6 lg:grid-cols-[1fr_3fr]">
-        <div className="text-text-inverse dark:text-secondary-foreground relative h-110 overflow-hidden rounded-2xl">
+    <section className="container flex flex-col gap-4 py-6 sm:gap-6 lg:pt-11 lg:pb-10">
+      <div className="grid gap-4 lg:grid-cols-[1fr_3fr] lg:gap-6">
+        <div
+          className={cn(
+            "text-text-inverse dark:text-secondary-foreground relative overflow-hidden rounded-2xl",
+            PANEL_HEIGHT,
+          )}
+        >
           <Image
             src="/images/red-gifts.png"
             alt=""
             fill
-            className="h-110 object-cover"
+            priority
+            sizes="(min-width: 1024px) 22vw, 90vw"
+            className="object-cover"
           />
           <div className={OVERLAY} />
-          <div className="absolute inset-0 flex flex-col justify-end gap-3 p-5">
+          <div className="absolute inset-0 flex flex-col justify-end gap-3 p-4 sm:p-5">
             <HeroBadge>{t("side.badge")}</HeroBadge>
-            <h2 className="text-2xl font-semibold">{t("side.title")}</h2>
-            <Button
-              size="sm"
-              type="button"
-
-              className={cn(LIGHT_BUTTON, "h-9 w-[8.12rem]")}
-            >
+            <h2 className="text-xl leading-snug font-semibold sm:text-2xl">
+              {t("side.title")}
+            </h2>
+            <Button type="button" className={cn(LIGHT_BUTTON, "min-h-11 px-4")}>
               {t("side.button")}
               <ArrowRight className="rtl:rotate-180" />
             </Button>
@@ -43,17 +48,23 @@ export function Hero() {
         <HeroSlider />
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {CARDS.map((card) => (
           <div
             key={card.id}
-            className="text-text-inverse dark:text-secondary-foreground relative h-[16.9rem] overflow-hidden rounded-2xl"
+            className="text-text-inverse dark:text-secondary-foreground relative h-56 overflow-hidden rounded-2xl sm:h-64 lg:h-[16.9rem]"
           >
-            <Image src={card.image} alt="" fill className="object-cover" />
+            <Image
+              src={card.image}
+              alt=""
+              fill
+              sizes="(max-width: 768px) 90vw, (max-width: 1024px) 45vw, 30vw"
+              className="object-cover"
+            />
             <div className={OVERLAY} />
             <div className="absolute inset-0 flex flex-col justify-end gap-2 p-4">
               <HeroBadge>{t(`cards.${card.id}.badge`)}</HeroBadge>
-              <h3 className="text-lg leading-tight font-semibold">
+              <h3 className="text-base leading-snug font-semibold sm:text-lg">
                 {t(`cards.${card.id}.title`)}
               </h3>
             </div>

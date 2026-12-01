@@ -58,7 +58,7 @@ export function NotificationsMenu({ label }: { label: string }) {
         aria-label={label}
         className={cn(ICON_BUTTON, "relative")}
       >
-        <BellIcon />
+        <BellIcon className="size-6" />
         {unreadCount > 0 && (
           <Badge className="bg-bg-danger dark:bg-bg-danger text-text-inverse dark:text-secondary-foreground absolute inset-e-0 -top-1 flex size-3.5 items-center justify-center rounded-full">
             {unreadCount}
@@ -66,10 +66,7 @@ export function NotificationsMenu({ label }: { label: string }) {
         )}
       </PopoverTrigger>
 
-      <PopoverContent
-        align="end"
-        className="border-0 bg-transparent p-0 shadow-none"
-      >
+      <PopoverContent align="end" className="w-96 gap-0 overflow-hidden p-0">
         <NotificationsPanel
           notifications={notifications}
           onClearAll={() => setNotifications([])}

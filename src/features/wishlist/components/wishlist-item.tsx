@@ -22,44 +22,52 @@ export default function WishlistItem({ item, onRemove }: WishlistRowProps) {
   const inStock = item.stock > 0;
 
   return (
-    <ProductRow className="px-0">
-      <ProductRow.Image src={item.cover} alt={item.title} dimmed={!inStock} />
+    <ProductRow className="flex-col gap-4 px-0 md:flex-row md:items-stretch">
+      <div className="flex min-w-0 flex-1 items-stretch gap-4">
+        <ProductRow.Image
+          className="h-33.75 w-33.75"
+          width={135}
+          height={135}
+          src={item.cover}
+          alt={item.title}
+          dimmed={!inStock}
+        />
 
-      <ProductRow.Content>
-        <ProductRow.Header>
-          <ProductRow.Info>
-            <ProductRow.StockStatus inStock={inStock} />
-            <ProductRow.Title className="text-xl text-zinc-800 dark:text-zinc-100">
-              {item.title}
-            </ProductRow.Title>
-            <ProductRow.Rating
-              rating={Number(item.rating.toFixed(1))}
-              ratings={item.ratings}
-              variant="badge"
+        <div className="flex min-w-0 flex-1 flex-col gap-1 md:gap-2.5">
+          <ProductRow.StockStatus inStock={inStock} />
+
+          <ProductRow.Title className="text-xl text-zinc-800 md:line-clamp-1 dark:text-zinc-100">
+            {item.title}
+          </ProductRow.Title>
+
+          <ProductRow.Rating
+            rating={Number(item.rating.toFixed(1))}
+            ratings={item.ratings}
+            variant="badge"
+          />
+
+          {/* Price sits at the bottom of the info column */}
+          <div className="mt-auto pt-1 md:pt-2">
+            <ProductRow.Price
+              price={item.price}
+              discountType={item.discountType}
+              discountValue={item.discountValue}
+              showOriginal
             />
-          </ProductRow.Info>
+          </div>
+        </div>
+      </div>
 
-          <ProductRow.RemoveButton
-            iconOnly
-            className="h-12 w-13 bg-red-50 text-red-500 hover:bg-red-100"
-            label={t("remove")}
-            onClick={onRemove}
-          />
-        </ProductRow.Header>
-
-        <ProductRow.Footer>
-          <ProductRow.Price
-            price={item.price}
-            discountType={item.discountType}
-            discountValue={item.discountValue}
-            showOriginal
-          />
-
+      {/* Actions — horizontal row on mobile, right-aligned column on desktop */}
+      <div className="flex items-center gap-4 md:flex-col md:items-end md:justify-between md:gap-4">
+        {/* Primary action — flex-grow + full-width on mobile */}
+        <div className="min-w-0 flex-1 md:w-auto md:flex-none">
           {inStock ? (
             <AddToCartButton
               productId={String(item.productId)}
               variant="full"
               stock={item.stock}
+              className="h-auto min-h-11 max-w-55 rounded-xl px-6 py-3.5"
             />
           ) : (
             <Button
@@ -73,12 +81,21 @@ export default function WishlistItem({ item, onRemove }: WishlistRowProps) {
                   }}
                 />
               }
+              className="h-auto min-h-11 max-w-55 rounded-xl px-6 py-3.5"
             >
               {t("exploreSimilar")}
             </Button>
           )}
-        </ProductRow.Footer>
-      </ProductRow.Content>
+        </div>
+
+        {/* Delete — end of action row on mobile; top-right on desktop */}
+        <ProductRow.RemoveButton
+          iconOnly
+          className="bg-bg-danger-fade text-text-danger hover:bg-bg-danger-faint h-12 w-13 shrink-0 px-4 py-3.5 md:order-first md:h-12 md:w-13"
+          label={t("remove")}
+          onClick={onRemove}
+        />
+      </div>
     </ProductRow>
   );
 }

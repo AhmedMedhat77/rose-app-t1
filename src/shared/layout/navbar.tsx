@@ -21,7 +21,7 @@ export function NavBar() {
       aria-label={t("mainNavigation")}
       className="bg-bg-primary-saturated hidden lg:block"
     >
-      <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-1 px-6">
+      <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-1">
         {MAIN_LINKS.map(({ key, href }) => {
           const active = isActiveNavLink(pathname, href);
 
@@ -31,10 +31,10 @@ export function NavBar() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex items-center gap-2 border-b-2 py-3 text-[16px] transition-colors hover:opacity-80",
+                  "flex items-center gap-2 border-b-2 py-3 text-base transition-colors hover:opacity-80",
                   active
-                    ? "text-soft-pink-200 dark:text-text-inverse"
-                    : "dark:text-text-inverse border-transparent text-zinc-50",
+                    ? "text-soft-pink-200 dark:text-maroon-800 border-soft-pink-200 dark:border-maroon-800"
+                    : "text-text-inverse border-transparent",
                 )}
               >
                 {NAV_ICONS[key]}

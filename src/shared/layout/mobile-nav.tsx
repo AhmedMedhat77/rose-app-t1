@@ -45,7 +45,7 @@ export function MobileNav({ children }: { children?: ReactNode }) {
             variant="ghost"
             size="icon-lg"
             aria-label={t("openMenu")}
-            className="lg:hidden"
+            className="bg-transparent lg:hidden"
           />
         }
       >
@@ -63,37 +63,39 @@ export function MobileNav({ children }: { children?: ReactNode }) {
           </SheetDescription>
         </SheetHeader>
 
-        <nav aria-label={t("mainNavigation")}>
-          <ul className="flex flex-col gap-1 p-3">
-            {MAIN_LINKS.map(({ key, href }) => {
-              const active = isActiveNavLink(pathname, href);
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <nav aria-label={t("mainNavigation")}>
+            <ul className="flex flex-col gap-1 p-3">
+              {MAIN_LINKS.map(({ key, href }) => {
+                const active = isActiveNavLink(pathname, href);
 
-              return (
-                <li key={key}>
-                  <Link
-                    href={href}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setOpenAt(null)}
-                    className={cn(
-                      "flex items-center gap-3 rounded-lg px-3 py-3 text-base font-medium transition-colors",
-                      active
-                        ? "bg-bg-primary-saturated dark:text-text-inverse text-zinc-50"
-                        : "text-text-plain hover:bg-bg-muted",
-                    )}
-                  >
-                    {NAV_ICONS[key]}
-                    {tNav(key)}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-        {children && (
-          <div className="border-border-muted mt-auto flex flex-col gap-4 border-t p-4">
-            {children}
-          </div>
-        )}
+                return (
+                  <li key={key}>
+                    <Link
+                      href={href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setOpenAt(null)}
+                      className={cn(
+                        "flex items-center gap-3 rounded-lg px-3 py-3 text-base font-medium transition-colors",
+                        active
+                          ? "bg-bg-primary-saturated dark:text-text-inverse text-zinc-50"
+                          : "text-text-plain hover:bg-bg-muted",
+                      )}
+                    >
+                      {NAV_ICONS[key]}
+                      {tNav(key)}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+          {children && (
+            <div className="border-border-muted flex flex-col gap-4 border-t p-3 text-base font-medium">
+              {children}
+            </div>
+          )}
+        </div>
       </SheetContent>
     </Sheet>
   );

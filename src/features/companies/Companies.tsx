@@ -4,9 +4,9 @@ import CompaniesImages from "./CompaniesImages";
 
 export default function Companies() {
   return (
-    <div className="bg-bg-primary-fade dark:bg-bg-plain container my-20 rounded-[1.25rem] py-10">
+    <section className="bg-bg-primary-fade dark:bg-bg-plain container my-10 rounded-[1.25rem] px-4 py-8 md:my-20 md:py-10">
       <CompaniesTitle />
       <CompaniesImages />
-    </div>
+    </section>
   );
 }
