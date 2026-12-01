@@ -5,7 +5,6 @@ import { Button } from "@/shared/ui/button";
 import { Pagination } from "@/shared/ui/pagination";
 
 import { getOrders } from "../lib/apis/orders.api";
-import type { IOrder } from "../lib/types/order.types";
 import { OrderCard } from "./order-card";
 
 interface OrdersListProps {
@@ -45,15 +44,12 @@ export async function OrdersList({ locale, page, limit }: OrdersListProps) {
   }
 
   // Out-of-range page: the API returns no orders and Pagination is not mounted.
-  if (page > metadata.totalPages) {
-    redirect({ href: "/orders", locale });
-    return null;
-  }
+  if (page > metadata.totalPages) redirect({ href: "/orders", locale });
 
   return (
     <div className="flex flex-col gap-8">
       <ul className="flex flex-col gap-4">
-        {orders.map((order: IOrder) => (
+        {orders.map((order) => (
           <li key={order.id}>
             <OrderCard order={order} />
           </li>

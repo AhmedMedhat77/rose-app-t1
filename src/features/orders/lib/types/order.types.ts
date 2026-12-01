@@ -12,14 +12,12 @@ export type TPaymentStatus =
 
 export type TPaymentMethod = "CASH_ON_DELIVERY" | "CREDIT_CARD";
 
-// GET /orders returns only id, title, and cover. GET /orders/{id} also
-// returns rating and ratings.
+// TODO: GET /orders returns only id, title, and cover. Add rating and ratings
+// (and show ProductRow.Rating) once the backend includes them in the list.
 export interface IOrderProduct {
   id: string;
   title: string;
   cover: string;
-  rating?: number;
-  ratings?: number;
 }
 
 // Swagger does not document order items. Shape checked against real
