@@ -3,6 +3,8 @@ import { useSession } from "next-auth/react";
 import { MapPinPen } from "lucide-react";
 import Link from "next/link";
 
+const DELIVER_CITY = "Cairo";
+
 export default function Deliver({ label }: { label: string }) {
   const { data: session, status } = useSession();
   if (status === "loading") {
@@ -19,20 +21,33 @@ export default function Deliver({ label }: { label: string }) {
       <Link
         href="/addresses"
         aria-label={label}
-        className="flex flex-row items-center"
+        className="flex w-full items-center sm:w-auto"
       >
-        <div className="hidden shrink-0 flex-col px-2.5 sm:block">
+        {/* Mobile: slim delivery strip. */}
+        <div className="bg-bg-primary-fade dark:bg-bg-plain flex w-full items-center gap-1.5 px-4 py-2 sm:hidden">
+          <MapPinPen className="text-text-maroon-700 size-5 shrink-0" />
+          <span className="text-text-soft truncate text-sm">
+            {label} {DELIVER_CITY}
+          </span>
+        </div>
+        {/* Tablet and below lg: pin + city only. */}
+        <div className="hidden items-center gap-1.5 py-2 sm:inline-flex lg:hidden">
+          <MapPinPen className="text-text-maroon-700 size-6 shrink-0" />
+          <span className="text-text-maroon-700 text-sm font-medium">
+            {DELIVER_CITY}
+          </span>
+        </div>
+        {/* Desktop: labeled, label above the city. */}
+        <div className="hidden flex-col px-2.5 lg:flex">
           <span className="text-text-soft text-sm">{label}:</span>
           <span className="text-text-maroon-700 flex gap-1.5 font-medium">
             <MapPinPen className="size-5" />
-            {/* fetch real user current address after merging with AbdelHamed's work*/}
-            Cairo
+            {DELIVER_CITY}
           </span>
-        </div>
-        <div className="shrink-0 px-2.5 sm:hidden">
-          <MapPinPen className="text-text-maroon-700 size-5" />
         </div>
       </Link>
     );
-  } else return null;
+  }
+
+  return null;
 }

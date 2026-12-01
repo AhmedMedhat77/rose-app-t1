@@ -7,6 +7,14 @@ import {
   useTheme,
 } from "@/shared/providers/theme.context";
 import { ToggleGroup, ToggleGroupItem } from "@/shared/ui/toggle-group";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/shared/ui/dropdown-menu";
+import { Button } from "@/shared/ui/button";
 import { cn } from "cn";
 
 const icons = {
@@ -19,44 +27,94 @@ export function ThemeMode() {
   const t = useTranslations("theme");
   const { theme, setTheme } = useTheme();
 
-  return (
-    <ToggleGroup
-      aria-label={t("label")}
-      value={[theme]}
-      onValueChange={(value) => {
-        const next = value[0];
-        if (next) setTheme(parseTheme(next));
-      }}
-      className={cn(
-        "inline-flex h-9 w-24 items-center gap-0 sm:h-10 sm:w-27",
-        "border-border-soft bg-bg-plain rounded-full border p-0.75",
-      )}
-    >
-      {themeModes.map((mode) => {
-        const Icon = icons[mode];
+  const icon =
+    theme === "light" ? (
+      <Sun aria-hidden="true" className="size-6" />
+    ) : theme === "dark" ? (
+      <Moon aria-hidden="true" className="size-6" />
+    ) : (
+      <Monitor aria-hidden="true" className="size-6" />
+    );
 
-        return (
-          <ToggleGroupItem
-            key={mode}
-            value={mode}
-            aria-label={t(mode)}
-            title={t(mode)}
-            className={cn(
-              "text-text-plain size-7 min-w-0 flex-1 rounded-full px-0 sm:size-8.5",
-              "hover:bg-transparent",
-              "focus-visible:ring-ring focus-visible:ring-2",
-              "focus-visible:ring-offset-background focus-visible:ring-offset-1",
-              "data-pressed:bg-bg-soft dark:data-pressed:bg-bg-muted data-pressed:shadow-sm",
-            )}
+  return (
+    <>
+      {/* mobile nav bar drop down menu below sm*/}
+
+      {/* Single icon menu below lg and above md*/}
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              aria-label={t("label")}
+              className="dark:text-text-plain ms-1 hidden shrink-0 items-center justify-center rounded-md bg-transparent text-zinc-700 transition-colors sm:inline-flex lg:hidden"
+            >
+              {icon}
+            </Button>
+          }
+        />
+        <DropdownMenuContent align="end">
+          <DropdownMenuRadioGroup
+            value={theme}
+            onValueChange={(value) => setTheme(parseTheme(String(value)))}
           >
-            <Icon
-              aria-hidden="true"
-              className="size-4.5 shrink-0"
-              strokeWidth={2}
-            />
-          </ToggleGroupItem>
-        );
-      })}
-    </ToggleGroup>
+            {themeModes.map((mode) => {
+              const Icon = icons[mode];
+
+              return (
+                <DropdownMenuRadioItem
+                  key={mode}
+                  value={mode}
+                  className="text-text-plain data-checked:bg-bg-muted data-checked:text-text-primary"
+                >
+                  <Icon aria-hidden="true" className="size-4 shrink-0" />
+                  <span className="flex-1">{t(mode)}</span>
+                </DropdownMenuRadioItem>
+              );
+            })}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* Segmented control from lg up. */}
+      <ToggleGroup
+        aria-label={t("label")}
+        value={[theme]}
+        onValueChange={(value) => {
+          const next = value[0];
+          if (next) setTheme(parseTheme(next));
+        }}
+        className={cn(
+          "border-border-soft bg-bg-plain ms-4 hidden h-9 w-24 items-center gap-0 rounded-full border p-0.75 lg:inline-flex lg:h-10 lg:w-27",
+        )}
+      >
+        {themeModes.map((mode) => {
+          const Icon = icons[mode];
+
+          return (
+            <ToggleGroupItem
+              key={mode}
+              value={mode}
+              aria-label={t(mode)}
+              title={t(mode)}
+              className={cn(
+                "text-text-plain size-7 min-w-0 flex-1 rounded-full px-0 sm:size-8.5",
+                "hover:bg-transparent",
+                "focus-visible:ring-ring focus-visible:ring-2",
+                "focus-visible:ring-offset-background focus-visible:ring-offset-1",
+                "data-pressed:bg-bg-soft dark:data-pressed:bg-bg-muted data-pressed:shadow-sm",
+              )}
+            >
+              <Icon
+                aria-hidden="true"
+                className="size-4.5 shrink-0"
+                strokeWidth={2}
+              />
+            </ToggleGroupItem>
+          );
+        })}
+      </ToggleGroup>
+    </>
   );
 }

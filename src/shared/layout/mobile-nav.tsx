@@ -90,7 +90,7 @@ export function MobileNav({ children }: { children?: ReactNode }) {
           </ul>
         </nav>
         {children && (
-          <div className="border-border-muted mt-auto flex flex-col gap-4 border-t p-4">
+          <div className="border-border-muted flex flex-col gap-4 border-t p-4 text-base font-medium">
             {children}
           </div>
         )}

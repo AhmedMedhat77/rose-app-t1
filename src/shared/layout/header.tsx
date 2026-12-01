@@ -17,83 +17,156 @@ import { ThemeMode } from "../components/theme-mode";
 import Deliver from "./deliver";
 
 const ICON_BUTTON =
-  "text-zinc-700 relative flex size-9 shrink-0 items-center justify-center rounded-md transition-colors dark:text-text-plain";
+  "text-zinc-700 dark:text-text-plain relative flex size-9 shrink-0 items-center justify-center rounded-md transition-colors";
 
 export function Header() {
   const t = useTranslations("Header");
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      {/* Top bar */}
-      <div className="bg-background dark:bg-bg-subtle px-4 sm:px-9">
-        <div className="mx-auto flex w-full flex-wrap items-center gap-x-1 gap-y-0 lg:flex-nowrap lg:gap-y-3">
-          {/* Menu + Logo */}
-          <div className="flex shrink-0 items-center gap-1">
-            <MobileNav />
-
-            <Link href="/" className="shrink-0">
-              <Image
-                src="/images/logo.png"
-                alt="Rose"
-                width={85}
-                height={80}
-                priority
-              />
-            </Link>
-          </div>
-          <div className="flex w-full flex-wrap gap-4 py-2.5 lg:flex-nowrap lg:py-4.5">
-            {/* Deliver to */}
-            <div className="min-w-0 flex-none">
-              <Deliver label={t("deliver")} />
+      {/* Sticky rows 1-2 on mobile and tablet; from lg up the header element itself is sticky. */}
+      <div className="bg-background dark:bg-bg-subtle sticky top-0 z-40 lg:static">
+        <div className="px-4 pt-[env(safe-area-inset-top)] sm:px-9">
+          <div className="mx-auto flex w-full flex-col lg:flex-row">
+            {/* Row 1 - mobile: menu trigger, logo, cart. Account, wishlist, notifications, language and theme live in the menu drawer. */}
+            <div className="sm:hidden">
+              <div className="flex items-center justify-between gap-2 py-2.5">
+                <div className="flex shrink-0 items-center gap-1">
+                  <MobileNav>
+                    {/* <LocaleSwitcher />
+                    <ThemeMode /> */}
+                  </MobileNav>
+                  <Link href="/" className="shrink-0">
+                    <Image
+                      src="/images/logo.png"
+                      alt="Rose"
+                      width={85}
+                      height={80}
+                      priority
+                    />
+                  </Link>
+                </div>
+                <div className="flex gap-2.5">
+                  <AuthMenu loginLabel={t("login")} />
+                  <div className="border-border-muted dark:border-border-subtle flex items-center gap-2.5 border-s ps-2">
+                    <WishlistLink className={ICON_BUTTON} />
+                    <Link
+                      href="/cart"
+                      aria-label={t("cart")}
+                      className={ICON_BUTTON}
+                    >
+                      <ShoppingCartIcon className="size-6" />
+                      <CartCount />
+                    </Link>
+                    <NotificationsMenu label={t("notifications")} />
+                    <NotificationToggle />
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {/* Search */}
-            <div className="order-last mx-4 min-w-0 grow basis-full lg:order-0 lg:flex-1 lg:basis-auto">
-              <Suspense
-                fallback={
-                  <Input
-                    variant="search"
-                    placeholder={t("searchPlaceholder")}
-                    aria-label={t("searchLabel")}
-                    autoComplete="off"
-                    className="h-11 w-full rounded-lg text-sm"
+            {/* Row 1 - tablet: menu, logo, deliver, account, wishlist, cart, notifications, language, theme. */}
+            <div className="hidden w-full flex-wrap items-center gap-x-4 gap-y-2 py-2.5 sm:inline-flex lg:hidden">
+              <div className="flex shrink-0 items-center gap-1">
+                <MobileNav />
+                <Link href="/" className="shrink-0">
+                  <Image
+                    src="/images/logo.png"
+                    alt="Rose"
+                    width={85}
+                    height={80}
+                    priority
                   />
-                }
-              >
-                <SearchBar />
-              </Suspense>
+                </Link>
+              </div>
+              <div className="ms-auto flex">
+                <div className="flex pe-3">
+                  <Deliver label={t("deliver")} />
+                  <div className="border-border-muted dark:border-border-subtle mx-3 shrink-0 border-e"></div>
+                  <AuthMenu loginLabel={t("login")} />
+                </div>
+                <div className="border-border-muted dark:border-border-subtle flex items-center gap-1 border-s px-3 lg:px-4">
+                  <WishlistLink className={ICON_BUTTON} />
+                  <Link
+                    href="/cart"
+                    aria-label={t("cart")}
+                    className={ICON_BUTTON}
+                  >
+                    <ShoppingCartIcon className="size-6" />
+                    <CartCount />
+                  </Link>
+                  <NotificationsMenu label={t("notifications")} />
+                  <NotificationToggle />
+                </div>
+                <div className="border-border-muted flex items-center gap-2 border-s">
+                  <LocaleSwitcher />
+                  <ThemeMode />
+                </div>
+              </div>
             </div>
 
-            <AuthMenu loginLabel={t("login")} />
-            {/* Actions */}
-            <div className="flex min-w-0 flex-none items-center gap-x-1 gap-y-2 sm:gap-x-2 lg:shrink-0 lg:flex-nowrap lg:gap-4">
-              <div className="flex items-center">
-                <WishlistLink className={ICON_BUTTON} />
+            {/* Row 2 - mobile and tablet: full-width search, always visible. */}
+            <div className="mx-auto w-full max-w-3xl pb-2.5 lg:hidden">
+              <SearchBar />
+            </div>
 
-                <Link
-                  href="/cart"
-                  aria-label={t("cart")}
-                  className={ICON_BUTTON}
-                >
-                  <ShoppingCartIcon className="size-5" />
-                  <CartCount />
+            {/* Row 1 - desktop: logo, deliver, search, account, wishlist, cart, notifications, language, theme. */}
+            <div className="hidden w-full flex-wrap items-center gap-4 py-2.5 lg:flex lg:flex-nowrap lg:py-4.5">
+              <div className="flex shrink-0 items-center gap-1">
+                <MobileNav />
+                <Link href="/" className="shrink-0">
+                  <Image
+                    src="/images/logo.png"
+                    alt="Rose"
+                    width={85}
+                    height={80}
+                    priority
+                  />
                 </Link>
-
-                <NotificationsMenu label={t("notifications")} />
               </div>
-              <div className="flex items-center">
+              <Deliver label={t("deliver")} />
+              <div className="min-w-0 grow lg:flex-1">
+                <Suspense
+                  fallback={
+                    <Input
+                      variant="search"
+                      placeholder={t("searchPlaceholder")}
+                      aria-label={t("searchLabel")}
+                      autoComplete="off"
+                      className="h-11 w-full rounded-lg text-sm"
+                    />
+                  }
+                >
+                  <SearchBar />
+                </Suspense>
+              </div>
+              <AuthMenu loginLabel={t("login")} />
+              <div className="flex min-w-0 flex-none items-center gap-y-2 lg:shrink-0 lg:flex-nowrap">
+                <div className="border-border-muted dark:border-border-subtle flex gap-1 border-s px-4">
+                  <WishlistLink className={ICON_BUTTON} />
+                  <Link
+                    href="/cart"
+                    aria-label={t("cart")}
+                    className={ICON_BUTTON}
+                  >
+                    <ShoppingCartIcon className="size-6" />
+                    <CartCount />
+                  </Link>
+                  <NotificationsMenu label={t("notifications")} />
+                </div>
                 <LocaleSwitcher />
-              </div>
-              <div className="flex items-center">
                 <ThemeMode />
+                <NotificationToggle />
               </div>
-
-              <NotificationToggle />
             </div>
           </div>
         </div>
+        {/* Mobile delivery strip - scrolls away; from sm up it lives inline in the row above. */}
+        <div className="pb-2.5 sm:hidden">
+          <Deliver label={t("deliver")} />
+        </div>
       </div>
-      {/* Navigation (desktop strip, hidden below lg) */}
+      {/* Secondary navigation (desktop) */}
       <NavBar />
     </header>
   );

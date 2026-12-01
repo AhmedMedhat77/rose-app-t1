@@ -27,7 +27,7 @@ function LocaleSwitcherLinks({ query }: { query: string }) {
           locale={nextLocale}
           lang={nextLocale}
           dir={nextLocale === "ar" ? "rtl" : "ltr"}
-          className={`dark:text-text-plain focus-visible:outline-ring rounded-sm text-sm font-bold whitespace-nowrap text-zinc-700 underline-offset-4 hover:underline focus-visible:outline-2 sm:text-xl ${nextLocale === "ar" ? "font-arabic" : "font-english"}`}
+          className={`dark:text-text-plain border-border-muted dark:border-border-subtle focus-visible:outline-ring rounded-sm border-x px-3 py-3 text-sm font-bold whitespace-nowrap text-zinc-700 underline-offset-4 hover:underline focus-visible:outline-2 sm:text-xl lg:px-4 ${nextLocale === "ar" ? "font-arabic" : "font-english"}`}
         >
           {localeNames[nextLocale]}
         </Link>
