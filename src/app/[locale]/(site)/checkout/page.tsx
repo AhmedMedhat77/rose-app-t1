@@ -1,6 +1,6 @@
 import Summary from "@/features/summary/components/summary";
 import ProductsYouMayLike from "@/features/products/components/products-you-may-like";
-import Payment from "@/features/payment/components/payment";
+import CheckoutFlow from "@/features/checkout/components/checkout-flow";
 
 export default async function CheckoutPage() {
   return (
@@ -8,9 +8,7 @@ export default async function CheckoutPage() {
       <div className="flex gap-10">
         <div className="flex-5">
           {/* Checkout Stepper */}
-          <h1 className="text-text-plain text-2xl font-semibold">
-            <Payment />
-          </h1>
+          <CheckoutFlow />
         </div>
         <div className="flex-3">
           <Summary variant="readonly" />
