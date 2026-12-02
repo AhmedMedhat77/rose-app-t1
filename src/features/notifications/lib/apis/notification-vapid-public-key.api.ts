@@ -1,13 +1,12 @@
-import type { IVapidKeyPayload } from "../types/notification";
+// import { apiFetch } from "@/shared/lib/apis/fetch.api";
 
-export async function getVapidPublicKey(): Promise<string | null> {
-  try {
-    const response = await fetch("/api/notifications/vapid-public-key");
-    if (!response.ok) return null;
+// import type { IVapidKeyPayload } from "../types/notification";
 
-    const result: IVapidKeyPayload = await response.json();
-    return result.publicKey ?? null;
-  } catch {
-    return null;
-  }
-}
+// export async function getVapidPublicKeyApi() {
+//   const result = await apiFetch<IVapidKeyPayload>(
+//     "/notifications/vapid-public-key",
+//     { cache: "no-store" },
+//   );
+
+//   return result.payload;
+// }

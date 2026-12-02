@@ -1,7 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-
-import { getNotifications, getUnreadCount } from "../apis/notifications.api";
 import type { INotificationsParams } from "../types/notification";
+import {
+  getNotifications,
+  getUnreadCount,
+} from "../apis/client/notifications.client";
 
 export const NOTIFICATIONS_KEY = ["notifications"] as const;
 

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { addToast } from "@/shared/ui/toast";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
-import { getVapidPublicKey } from "../lib/apis/notification-vapid-public-key.api";
 import { useTranslations } from "next-intl";
 import {
   disablePush,
@@ -12,6 +11,7 @@ import {
   isPushSupported,
 } from "../lib/utils/push.util";
 import { Button } from "@/shared/ui/button";
+import { getVapidPublicKey } from "../lib/apis/client/notifications.client";
 type State =
   | "loading"
   | "hidden"

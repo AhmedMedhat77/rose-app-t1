@@ -20,7 +20,6 @@ export interface INotificationItem {
   updatedAt: string;
 }
 
-// كل الحقول اختيارية: من غير أي فلتر بيرجع كل الإشعارات
 export interface INotificationsParams {
   page?: number;
   limit?: number;
@@ -45,6 +44,11 @@ export interface IUnreadCountPayload {
 
 export interface IVapidKeyPayload {
   publicKey: string;
+}
+
+export interface IPushSubscriptionBody {
+  endpoint: string;
+  keys: { p256dh: string; auth: string };
 }
 
 export type TActionResult = { ok: true } | { ok: false; message: string };

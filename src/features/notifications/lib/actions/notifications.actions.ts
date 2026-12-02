@@ -1,49 +1,48 @@
 "use server";
 
-import type { TActionResult } from "../types/notification";
-import { notificationsRequest } from "../server/notifications-request";
+import { clearAllNotificationsApi } from "../apis/clear-all-notifications.api";
+import { deleteNotificationApi } from "../apis/delete-notification.api";
+import { markAllNotificationsReadApi } from "../apis/mark-all-notifications-read.api";
+import { markNotificationReadApi } from "../apis/mark-notification-read.api";
+import { subscribePushApi } from "../apis/subscribe-push.api";
+import { unsubscribePushApi } from "../apis/unsubscribe-push.api";
+import type {
+  IPushSubscriptionBody,
+  TActionResult,
+} from "../types/notification";
 
-async function run(
-  path: string,
-  method: "PATCH" | "POST" | "DELETE",
-  body?: unknown,
-): Promise<TActionResult> {
+async function run(request: () => Promise<unknown>): Promise<TActionResult> {
   try {
-    const { status, body: result } = await notificationsRequest(path, {
-      method,
-      body: body ? JSON.stringify(body) : undefined,
-    });
-
-    if (status < 200 || status >= 300 || !result.status) {
-      return { ok: false, message: result.message || "Something went wrong" };
-    }
-
+    await request();
     return { ok: true };
-  } catch {
-    return { ok: false, message: "Something went wrong" };
+  } catch (error) {
+    return {
+      ok: false,
+      message: error instanceof Error ? error.message : "Something went wrong",
+    };
   }
 }
 
 export async function markNotificationReadAction(id: string) {
-  return run(`/${encodeURIComponent(id)}`, "PATCH", { isRead: true });
+  return run(() => markNotificationReadApi(id));
 }
 
 export async function markAllNotificationsReadAction() {
-  return run("/mark-all-read", "PATCH");
+  return run(() => markAllNotificationsReadApi());
 }
 
 export async function deleteNotificationAction(id: string) {
-  return run(`/${encodeURIComponent(id)}`, "DELETE");
+  return run(() => deleteNotificationApi(id));
 }
 
 export async function clearAllNotificationsAction() {
-  return run("/clear-all", "DELETE");
+  return run(() => clearAllNotificationsApi());
 }
 
-export async function subscribePushAction(subscription: PushSubscriptionJSON) {
-  return run("/subscriptions", "POST", subscription);
+export async function subscribePushAction(subscription: IPushSubscriptionBody) {
+  return run(() => subscribePushApi(subscription));
 }
 
 export async function unsubscribePushAction(endpoint: string) {
-  return run("/subscriptions", "DELETE", { endpoint });
+  return run(() => unsubscribePushApi(endpoint));
 }

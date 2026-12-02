@@ -4,13 +4,27 @@ import {
   subscribePushAction,
   unsubscribePushAction,
 } from "../actions/notifications.actions";
-import { getVapidPublicKey } from "../apis/notification-vapid-public-key.api";
+import { getVapidPublicKey } from "../apis/client/notifications.client";
+
+import type { IPushSubscriptionBody } from "../types/notification";
 
 function urlBase64ToUint8Array(base64String: string) {
   const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
   const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
   const rawData = atob(base64);
   return Uint8Array.from(rawData, (c) => c.charCodeAt(0));
+}
+
+function toSubscriptionBody(
+  subscription: PushSubscription,
+): IPushSubscriptionBody {
+  const { endpoint, keys } = subscription.toJSON();
+
+  if (!endpoint || !keys?.p256dh || !keys?.auth) {
+    throw new Error("Invalid push subscription");
+  }
+
+  return { endpoint, keys: { p256dh: keys.p256dh, auth: keys.auth } };
 }
 
 export function isPushSupported() {
@@ -39,7 +53,7 @@ export async function enablePush(): Promise<"subscribed" | "denied"> {
       applicationServerKey: urlBase64ToUint8Array(publicKey),
     }));
 
-  const result = await subscribePushAction(subscription.toJSON());
+  const result = await subscribePushAction(toSubscriptionBody(subscription));
   if (!result.ok) throw new Error(result.message);
 
   return "subscribed";
@@ -68,5 +82,5 @@ export async function syncPushSubscription() {
   const subscription = await registration?.pushManager.getSubscription();
   if (!subscription) return;
 
-  await subscribePushAction(subscription.toJSON());
+  await subscribePushAction(toSubscriptionBody(subscription));
 }
