@@ -10,13 +10,13 @@ export default async function Products({ searchParams }: PropsFilters) {
   const filters = await searchParams;
 
   return (
-    <div className="container mx-auto min-h-screen">
-      <div className="flex min-h-screen justify-between gap-6.25">
-        <div className="w-75.25">
+    <div className="container mt-18">
+      <div className="flex flex-col gap-6 lg:flex-row">
+        <div className="">
           <ProductsFilters />
         </div>
 
-        <div className="w-238.5">
+        <div className="grow">
           <ProductList filters={filters} />
         </div>
       </div>

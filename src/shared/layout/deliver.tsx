@@ -11,7 +11,7 @@ export default function Deliver({ label }: { label: string }) {
     return (
       <div
         aria-hidden="true"
-        className="bg-muted h-9 w-18 animate-pulse rounded-md sm:h-12"
+        className="bg-muted h-9 w-full animate-pulse rounded-md sm:h-12 sm:w-18 md:h-10 md:w-15.5 lg:w-20.5"
       />
     );
   }
@@ -47,7 +47,7 @@ export default function Deliver({ label }: { label: string }) {
             </span>
           </div>
         </Link>
-        <div className="border-border-muted dark:border-border-subtle mx-3 shrink-0 border-e"></div>
+        <div className="border-border-muted dark:border-border-subtle mx-3 block shrink-0 border-e lg:hidden"></div>
       </>
     );
   }

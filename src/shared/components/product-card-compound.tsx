@@ -35,7 +35,7 @@ function Media({
   priority?: boolean;
 }) {
   return (
-    <div className="relative aspect-[7/6] w-full overflow-hidden rounded-xl">
+    <div className="relative aspect-7/6 w-full overflow-hidden rounded-xl">
       {product.cover && (
         <Image
           src={product.cover}

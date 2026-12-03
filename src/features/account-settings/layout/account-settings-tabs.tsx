@@ -79,18 +79,6 @@ function SidebarContent() {
             );
           })}
         </nav>
-
-        {/* Bottom Logout Action */}
-        {/* <div className="mt-auto">
-        <Button
-          variant="ghost"
-          onClick={handleLogout}
-          className="bg-bg-muted h-11 w-full justify-start gap-2.5 rounded-sm px-4 py-3 text-red-600 dark:text-red-400"
-        >
-          <LogOut className="h-5 w-5 shrink-0 text-red-600 ltr:rotate-180 dark:text-red-400" />
-          <span className="font-medium">{t("sidebar.logout")}</span>
-        </Button>
-      </div> */}
       </div>
       <div className="mt-auto">
         <Button

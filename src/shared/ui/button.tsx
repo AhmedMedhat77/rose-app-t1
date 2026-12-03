@@ -10,7 +10,7 @@ const buttonVariants = cva(
     // border
     "gap-2.5 whitespace-nowrap rounded-lg border border-transparent",
     // text
-    "bg-clip-padding text-base font-medium dark:font-semibold dark:text-sm",
+    "bg-clip-padding text-base font-medium",
     "transition-colors duration-200 outline-none select-none",
     "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
     "active:not-aria-[haspopup]:translate-y-px",
