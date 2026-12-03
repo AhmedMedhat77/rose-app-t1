@@ -1,9 +1,13 @@
-import { IApiResponse } from "@/shared/lib/types/api";
-import { ICreateOrderPayload, ICreateOrderResponse } from "../types/type";
+import type { ISuccessResponse } from "@/shared/lib/types/api";
+import type { ICreateOrderResponse } from "../types/type";
+import type { ICheckoutFormValues } from "@/features/checkout/types/checkout.types";
 
-export async function createOrder(
-  payload: ICreateOrderPayload,
-): Promise<ICreateOrderResponse> {
+type ICreateOrderPayload = Pick<
+  ICheckoutFormValues,
+  "addressId" | "paymentMethod"
+>;
+
+export async function createOrder(payload: ICreateOrderPayload) {
   const response = await fetch("/api/orders", {
     method: "POST",
     headers: {
@@ -12,11 +16,11 @@ export async function createOrder(
     body: JSON.stringify(payload),
   });
 
-  const result: IApiResponse<ICreateOrderResponse> = await response.json();
+  const data: ISuccessResponse<ICreateOrderResponse> = await response.json();
 
-  if (!response.ok || !result.status) {
-    throw new Error(result.message || "Unable to create order");
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to create order");
   }
 
-  return result.payload;
+  return data;
 }

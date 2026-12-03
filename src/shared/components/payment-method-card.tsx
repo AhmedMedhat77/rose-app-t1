@@ -1,6 +1,14 @@
-import { PaymentMethodCardProps } from "@/features/payment/lib/types/types";
-import { cn } from "cn";
-import Image from "next/image";
+"use client";
+
+import Image, { type StaticImageData } from "next/image";
+
+interface PaymentMethodCardProps {
+  title: string;
+  description: string;
+  image: StaticImageData;
+  selected: boolean;
+  onClick: () => void;
+}
 
 export default function PaymentMethodCard({
   title,
@@ -14,29 +22,19 @@ export default function PaymentMethodCard({
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`group hover:bg-bg-soft mt-5 flex w-full cursor-pointer flex-col items-center justify-center rounded-lg border transition ${
-        selected ? "border-border-muted bg-bg-soft" : "border-border"
+      className={`group flex w-full cursor-pointer flex-col items-center gap-4 rounded-xl border p-4 text-start transition ${
+        selected ? "border-bg-maroon-secondary" : "border-gray-200"
       }`}
     >
-      <div className="flex w-full justify-center">
-        <Image src={image} alt={title} className="h-auto w-[52%]" />
+      <div className="h-[195px] w-[196px]">
+        <Image src={image} alt={title} className="w-full" />
       </div>
 
       <div className="text-center">
-        <p
-          className={cn(
-            `font-primary text-text-plain group-hover:text-text-maroon text-2xl leading-none font-semibold`,
-            `${selected && "text-text-maroon"}`,
-          )}
-        >
+        <h3 className="font-primary group-hover:text-text-maroon hover:text-text-maroon pb-5 text-2xl leading-none font-semibold tracking-normal">
           {title}
-        </p>
-
-        <p
-          className={`font-mulish text-text-soft py-5 text-sm leading-[150%] font-semibold`}
-        >
-          {description}
-        </p>
+        </h3>
+        <p className="text-text-subtle text-sm">{description}</p>
       </div>
     </button>
   );

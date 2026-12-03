@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Banknote,
   ChevronDown,
   ClipboardList,
   LayoutDashboard,
@@ -110,14 +109,6 @@ export default function UserDropdown({
             >
               <ClipboardList aria-hidden="true" className="size-4" />
               <span>{t("orders")}</span>
-            </DropdownMenuItem>
-
-            <DropdownMenuItem
-              render={<Link href="/paymentpage" />}
-              className="text-text-plain gap-2 px-2 py-1.5 text-sm font-medium"
-            >
-              <Banknote aria-hidden="true" className="size-4" />
-              <span>Pay Now</span>
             </DropdownMenuItem>
           </DropdownMenuGroup>
 

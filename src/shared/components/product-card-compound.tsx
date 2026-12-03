@@ -11,6 +11,7 @@ import AddToCartButton from "./add-to-cart-button";
 import { useTranslations } from "next-intl";
 import { NewBadge } from "./new-badge";
 import { getDiscountedPrice } from "../lib/utils/price";
+import { mapToGuestCartProduct } from "@/features/cart/utils/cart-mapper";
 
 function Root({ className, ...props }: ComponentProps<"div">) {
   return (
@@ -129,9 +130,8 @@ function Details({ product }: { product: IProduct }) {
 
         <div className="relative z-20">
           <AddToCartButton
-            productId={String(product.id)}
+            product={mapToGuestCartProduct(product)}
             variant="icon"
-            stock={product.stock}
           />
         </div>
       </div>

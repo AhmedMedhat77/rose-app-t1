@@ -21,10 +21,6 @@ export interface IOrderCheckout {
 }
 
 export interface ICreateOrderResponse {
-  status: boolean;
-  code: number;
-  payload: {
-    order: IOrder;
-    checkout: IOrderCheckout | null;
-  };
+  order: IOrder;
+  checkout: IOrderCheckout | null;
 }

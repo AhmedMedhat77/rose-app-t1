@@ -8,7 +8,7 @@ export function createCheckoutSchema(t: Translate) {
 
     paymentMethod: z
       .enum(["CASH_ON_DELIVERY", "CREDIT_CARD"])
-      .optional()
+      .nullable()
       .refine((value) => value !== undefined),
   });
 }

@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { useFormContext } from "react-hook-form";
+import { useFormContext, useWatch } from "react-hook-form";
 import { useLocale, useTranslations } from "next-intl";
 
 import PaymentTitle from "./payment-title";
 import PaymentMethodCard from "@/shared/components/payment-method-card";
+
 import { ArrowRight, ArrowLeft } from "lucide-react";
 
 import cash from "@/assets/cash.png";
@@ -22,17 +23,20 @@ export default function Payment() {
   const locale = useLocale();
 
   const {
+    control,
     setValue,
-    watch,
     handleSubmit,
     formState: { errors },
   } = useFormContext<ICheckoutFormValues>();
 
+  const paymentMethod = useWatch({
+    control,
+    name: "paymentMethod",
+  });
+
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
-
-  const paymentMethod = watch("paymentMethod");
 
   const handlePayment = handleSubmit(async (values) => {
     if (!values.addressId || !values.paymentMethod) return;
@@ -41,32 +45,27 @@ export default function Payment() {
       setIsLoading(true);
       setError("");
 
-      // 1. Create Order
-      const order = await createOrder({
+      const response = await createOrder({
         addressId: values.addressId,
         paymentMethod: values.paymentMethod,
       });
 
-      const { order: createdOrder, checkout } = order.payload;
+      const { order: createdOrder, checkout } = response.payload;
 
-      // 2. Cash on Delivery
       if (values.paymentMethod === "CASH_ON_DELIVERY") {
         setIsSuccess(true);
         return;
       }
 
-      // 3. Use existing checkout if available
       if (checkout?.checkoutUrl) {
         window.location.assign(checkout.checkoutUrl);
         return;
       }
 
-      // 4. Create Stripe Checkout Session
       const session = await createCheckoutSession({
         orderId: createdOrder.id,
       });
 
-      // 5. Redirect to Stripe
       window.location.assign(session.payload.checkoutUrl);
     } catch (err) {
       setError(
@@ -79,7 +78,6 @@ export default function Payment() {
     }
   });
 
-  // Cash on Delivery success
   if (isSuccess) {
     return (
       <div className="flex flex-col items-center gap-4 py-10">
@@ -88,6 +86,18 @@ export default function Payment() {
       </div>
     );
   }
+
+  const selectPaymentMethod = (
+    method: ICheckoutFormValues["paymentMethod"],
+  ) => {
+    setError("");
+
+    setValue("paymentMethod", method, {
+      shouldDirty: true,
+      shouldTouch: true,
+      shouldValidate: true,
+    });
+  };
 
   return (
     <div>
@@ -99,13 +109,7 @@ export default function Payment() {
           description={t("cashTitle")}
           image={cash}
           selected={paymentMethod === "CASH_ON_DELIVERY"}
-          onClick={() => {
-            setError("");
-            setValue("paymentMethod", "CASH_ON_DELIVERY", {
-              shouldDirty: true,
-              shouldValidate: true,
-            });
-          }}
+          onClick={() => selectPaymentMethod("CASH_ON_DELIVERY")}
         />
 
         <PaymentMethodCard
@@ -113,13 +117,7 @@ export default function Payment() {
           description={t("creditCardTitle")}
           image={creditCard}
           selected={paymentMethod === "CREDIT_CARD"}
-          onClick={() => {
-            setError("");
-            setValue("paymentMethod", "CREDIT_CARD", {
-              shouldDirty: true,
-              shouldValidate: true,
-            });
-          }}
+          onClick={() => selectPaymentMethod("CREDIT_CARD")}
         />
       </div>
 
@@ -131,17 +129,26 @@ export default function Payment() {
 
       {error && <p className="mt-4 text-sm text-red-500">{error}</p>}
 
-      <div className="text-text-inverse mt-6 flex cursor-pointer items-center justify-end gap-4">
+      <div className="mt-6 flex justify-end">
         <button
           type="button"
-          className="bg-bg-maroon-secondary text-text-inverse flex h-[41px] w-[152px] cursor-pointer items-center justify-center rounded-[10px] p-3"
+          className="bg-bg-maroon-secondary text-text-inverse flex h-[41px] w-[152px] cursor-pointer items-center justify-center gap-2 rounded-[10px] p-3 disabled:cursor-not-allowed disabled:opacity-50"
           disabled={!paymentMethod || isLoading}
           onClick={handlePayment}
         >
-          {isLoading ? "Processing..." : tCheck("checkout")}
+          {isLoading ? (
+            "Processing..."
+          ) : (
+            <>
+              {tCheck("checkout")}
+              {locale === "ar" ? (
+                <ArrowLeft size={18} />
+              ) : (
+                <ArrowRight size={18} />
+              )}
+            </>
+          )}
         </button>
-
-        {locale === "ar" ? <ArrowLeft /> : <ArrowRight />}
       </div>
     </div>
   );

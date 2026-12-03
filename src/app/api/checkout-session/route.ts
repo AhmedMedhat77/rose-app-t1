@@ -1,46 +1,107 @@
 import { NextRequest, NextResponse } from "next/server";
-
 import { ApiError, apiFetch } from "@/shared/lib/apis/fetch.api";
-import {
+import type {
   ICreateCheckoutSessionPayload,
-  ICreateCheckoutSessionResponse,
-} from "@/features/payment/types/type";
+  ICheckoutSessionResponse,
+  IVerifyCheckoutSessionResponse,
+} from "@/features/checkout/types/checkout.types";
 
+// POST: Create a new checkout session
 export async function POST(request: NextRequest) {
   try {
-    const body: ICreateCheckoutSessionPayload = await request.json();
+    const body = (await request.json()) as ICreateCheckoutSessionPayload;
 
-    const response = await apiFetch<ICreateCheckoutSessionResponse>(
+    const response = await apiFetch<ICheckoutSessionResponse>(
       "/payments/checkout-session",
       {
         method: "POST",
         auth: true,
         body,
+        cache: "no-store",
       },
     );
 
-    return NextResponse.json(response, { status: 201 });
+    return NextResponse.json(response, {
+      status: response.code,
+    });
   } catch (error) {
-    if (error instanceof ApiError) {
-      const status =
-        typeof error.code === "number" && error.code >= 400 && error.code <= 599
-          ? error.code
-          : 500;
+    console.error("Create checkout session error:", error);
 
+    if (error instanceof ApiError) {
       return NextResponse.json(
         {
           status: false,
           code: error.code,
           message: error.message,
         },
-        { status },
+        {
+          status: error.code ?? 500,
+        },
       );
     }
 
     return NextResponse.json(
       {
         status: false,
-        message: "Failed to create Stripe checkout session",
+        code: 500,
+        message: "Something went wrong",
+      },
+      { status: 500 },
+    );
+  }
+}
+
+// GET: Verify checkout session after Stripe redirect
+export async function GET(request: NextRequest) {
+  try {
+    const sessionId = request.nextUrl.searchParams.get("session_id");
+
+    if (!sessionId) {
+      return NextResponse.json(
+        {
+          status: false,
+          code: 400,
+          message: "session_id is required",
+        },
+        { status: 400 },
+      );
+    }
+
+    const response = await apiFetch<IVerifyCheckoutSessionResponse>(
+      "/payments/checkout-session",
+      {
+        method: "GET",
+        query: {
+          session_id: sessionId,
+        },
+        cache: "no-store",
+      },
+    );
+
+    return NextResponse.json(response, {
+      status: response.code,
+    });
+  } catch (error) {
+    console.error("Verify checkout session error:", error);
+
+    if (error instanceof ApiError) {
+      return NextResponse.json(
+        {
+          status: false,
+          code: error.code,
+          message: error.message,
+        },
+        {
+          status: error.code ?? 500,
+        },
+      );
+    }
+
+    return NextResponse.json(
+      {
+        status: false,
+        code: 500,
+        message: "Something went wrong",
       },
       { status: 500 },
     );

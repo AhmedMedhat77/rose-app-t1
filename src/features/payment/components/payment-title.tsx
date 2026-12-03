@@ -1,19 +1,29 @@
-import { ArrowLeft } from "lucide-react";
-import { useTranslations } from "next-intl";
+"use client";
+
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 
 export default function PaymentTitle() {
   const t = useTranslations("paymentMethod");
+  const tBack = useTranslations("back");
+  const locale = useLocale();
+
   return (
-    <div className="align-center flex gap-5">
+    <div className="flex items-center gap-5 pb-5">
       <Link
-        href="/addresses"
-        className="text-text-plain bg-bg-muted align-center font-mulish flex w-fit rounded-[10px] p-2 text-sm leading-[150%] font-semibold tracking-normal"
+        href="/cart"
+        className="bg-bg-muted font-mulish text-text-plain flex w-fit items-center gap-2 rounded-xl p-2 text-sm leading-[150%] font-semibold tracking-normal"
       >
-        {" "}
-        <ArrowLeft className="text-text-plain self-center" size="20" />
-        Back{" "}
+        {locale === "ar" ? (
+          <ArrowRight className="self-center" size={20} />
+        ) : (
+          <ArrowLeft className="self-center" size={20} />
+        )}
+
+        {tBack("back")}
       </Link>
+
       <h2 className="font-primary text-[30px] leading-none font-semibold tracking-normal">
         {t("paymentMethod")}
       </h2>
