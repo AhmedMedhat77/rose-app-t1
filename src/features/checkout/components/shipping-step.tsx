@@ -52,14 +52,16 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
     <section className="flex flex-col gap-6">
       <h2
         id="shipping-title"
-        className="dark:text-secondary-foreground text-3xl font-semibold text-black"
+        className="dark:text-secondary-foreground text-text-plain text-3xl font-semibold"
       >
         {t("shippingTitle")}
       </h2>
       {isLoading && <AddressListSkeleton label={t("addressesLoading")} />}
       {isError && (
         <div role="alert" className="flex flex-col items-start gap-3">
-          <p className="text-text-danger">{t("addressesError")}</p>
+          <p className="text-text-danger" id="address-error" role="alert">
+            {errors.addressId?.message}
+          </p>
           <Button type="button" variant="outline" onClick={() => refetch()}>
             {t("retry")}
           </Button>
@@ -68,7 +70,7 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
 
       {isSuccess && hasAddresses && (
         <div role="radiogroup" aria-labelledby="shipping-title">
-          <ul className="-m-1 flex max-h-66 flex-col gap-3 overflow-y-auto p-1">
+          <ul className="-m-1 flex max-h-76.25 flex-col gap-3 overflow-y-auto p-1">
             {addresses.map((address) => (
               <li key={address.id}>
                 <AddressCard address={address} />

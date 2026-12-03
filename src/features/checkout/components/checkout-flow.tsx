@@ -16,7 +16,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 type CheckoutStep = {
   id: string;
-  fields: (keyof ICheckoutFormValues)[]; //"addressId" | "paymentMethod";
+  fields: (keyof ICheckoutFormValues)[];
   Component: ComponentType<ICheckoutStepProps>;
 };
 
@@ -36,6 +36,7 @@ export default function CheckoutFlow() {
   const methods = useForm<ICheckoutFormValues>({
     resolver: zodResolver(schema),
     defaultValues: { addressId: "", paymentMethod: null },
+    mode: "onChange",
   });
   // Variables
   const { Component, fields } = STEPS[stepIndex];
@@ -43,14 +44,6 @@ export default function CheckoutFlow() {
   // Handlers
   const handleNext = async () => {
     const isValid = await methods.trigger(fields);
-    console.log(
-      "isValid:",
-      isValid,
-      "value:",
-      methods.getValues("addressId"),
-      "error:",
-      methods.getFieldState("addressId").error,
-    );
     if (!isValid) return;
 
     setStepIndex((index) => Math.min(index + 1, STEPS.length - 1));
@@ -64,7 +57,12 @@ export default function CheckoutFlow() {
         <p className="sr-only">
           {t("stepOf", { current: stepIndex + 1, total: STEPS.length })}
         </p>
-        <Stepper step={stepIndex + 1} totalSteps={STEPS.length} fullWidth />
+        <Stepper
+          step={stepIndex + 1}
+          totalSteps={STEPS.length}
+          fullWidth
+          className="bg-bg-maroon-secondary"
+        />
         <Component onNext={handleNext} onBack={handleBack} />
       </div>
     </FormProvider>

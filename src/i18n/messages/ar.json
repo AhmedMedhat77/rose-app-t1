@@ -151,7 +151,7 @@
     "next": "التالي",
     "back": "رجوع",
     "stepOf": "الخطوة {current} من {total}",
-    "addressRequired": "من فضلك اختاري عنوان الشحن",
+    "addressRequired": "يرجى اختيار عنوان الشحن",
     "addressesLoading": "جارٍ تحميل العناوين...",
     "addressesError": "تعذر تحميل عناوينك",
     "retry": "إعادة المحاولة"

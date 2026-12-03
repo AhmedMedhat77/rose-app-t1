@@ -11,11 +11,12 @@ export default function AddressCard({ address }: { address: IAddress }) {
   const { register } = useFormContext<ICheckoutFormValues>();
 
   return (
-    <Label className="group border-border-muted bg-bg-plain text-text-plain has-checked:bg-bg-primary has-checked:text-text-inverse has-focus-visible:ring-ring flex cursor-pointer items-center justify-between gap-4 rounded-lg border p-4 transition-colors has-checked:border-transparent has-focus-visible:ring-2">
+    <Label className="group border-border-muted bg-bg-plain text-text-plain has-checked:bg-bg-maroon-secondary has-checked:text-text-inverse has-focus-visible:ring-ring flex h-22.75 cursor-pointer items-center justify-between gap-4 rounded-lg border p-4 transition-colors has-checked:border-transparent has-focus-visible:ring-2">
       <input
         type="radio"
         value={address.id}
         className="sr-only"
+        aria-live="polite"
         {...register("addressId")}
       />
 
@@ -27,7 +28,7 @@ export default function AddressCard({ address }: { address: IAddress }) {
       </span>
 
       <span className="flex shrink-0 items-center gap-2">
-        <span className="bg-bg-primary text-text-inverse group-has-checked:bg-bg-plain group-has-checked:text-text-primary flex size-7 items-center justify-center rounded-full">
+        <span className="bg-bg-maroon-secondary text-text-inverse group-has-checked:bg-bg-plain group-has-checked:text-text-primary flex size-7 items-center justify-center rounded-full">
           <Phone aria-hidden="true" className="size-4" />
         </span>
         <span
