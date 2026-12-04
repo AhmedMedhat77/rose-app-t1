@@ -154,7 +154,9 @@
     "addressRequired": "Please select a shipping address",
     "addressesLoading": "Loading addresses...",
     "addressesError": "We couldn't load your addresses",
-    "retry": "Try again"
+    "retry": "Try again",
+    "noAddresses": "You have no saved addresses",
+    "noAddressesHint": "Add an address to continue"
   },
   "Footer": {
     "discover": "Discover our website",

@@ -6,22 +6,23 @@ import { useFormContext, useFormState, useWatch } from "react-hook-form";
 
 import { Button } from "@/shared/ui/button";
 
-import type {
-  ICheckoutFormValues,
-  ICheckoutStepProps,
-} from "../types/checkout.types";
 import { useAddresses } from "@/features/addresses/hooks/use-addresses";
 import { useEffect, useState } from "react";
 import AddressListSkeleton from "../skeletons/address-list-skeleton";
 import AddressCard from "./address-card";
 import FetchFeedback from "@/shared/components/fetch-feedback";
 import AddressesDialog from "@/features/addresses/components/addresses-dialog";
+import AddressListEmpty from "./address-list-empty";
+import {
+  ICheckoutFormValues,
+  ICheckoutStepProps,
+} from "../lib/types/checkout.types";
 
 export default function ShippingStep({ onNext }: ICheckoutStepProps) {
   // Translation
   const t = useTranslations("Checkout");
   //State
-  const [open, setOpen] = useState(false);
+  const [isAddressesOpen, setIsAddressesOpen] = useState(false);
 
   // Form
   const { setValue, control } = useFormContext<ICheckoutFormValues>();
@@ -47,6 +48,21 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
     const nextId = addresses.length === 1 ? addresses[0].id : "";
     if (selectedId !== nextId) setValue("addressId", nextId);
   }, [isSuccess, addresses, selectedId, setValue]);
+
+  const addAddressButton = (
+    <Button
+      type="button"
+      variant="secondary"
+      className="radius-md text-maroon-600 w-full"
+      onClick={() => setIsAddressesOpen(true)}
+    >
+      <AddressesDialog
+        open={isAddressesOpen}
+        onOpenChange={setIsAddressesOpen}
+      />
+      {t("addNewAddress")}
+    </Button>
+  );
 
   return (
     <section className="flex flex-col gap-6">
@@ -85,23 +101,25 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
       )}
 
       {isSuccess && hasAddresses && (
-        <div className="flex items-center gap-4">
-          <hr className="border-border-muted flex-1" />
-          <span className="text-text-muted text-sm font-medium">{t("or")}</span>
-          <hr className="border-border-muted flex-1" />
-        </div>
+        <>
+          <div className="flex items-center gap-4">
+            <hr className="border-border-muted flex-1" />
+            <span className="text-text-muted text-lg font-semibold">
+              {t("or")}
+            </span>
+            <hr className="border-border-muted flex-1" />
+          </div>
+          {addAddressButton}
+        </>
       )}
 
-      {isSuccess && (
-        <Button
-          type="button"
-          variant="secondary"
-          className="w-full"
-          onClick={() => setOpen(true)}
+      {isSuccess && !hasAddresses && (
+        <AddressListEmpty
+          title={t("noAddresses")}
+          description={t("noAddressesHint")}
         >
-          <AddressesDialog open={open} onOpenChange={setOpen} />
-          {t("addNewAddress")}
-        </Button>
+          {addAddressButton}
+        </AddressListEmpty>
       )}
 
       <div className="border-border-muted flex justify-end border-t pt-6">
@@ -109,6 +127,7 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
           type="button"
           onClick={onNext}
           disabled={!isSuccess || !hasAddresses}
+          className="bg-bg-maroon-secondary radius-xl"
         >
           {t("next")}
           <MoveRight aria-hidden="true" className="rtl:rotate-180" />

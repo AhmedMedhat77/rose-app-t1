@@ -3,10 +3,8 @@
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/shared/ui/button";
+import { ICheckoutStepProps } from "../lib/types/checkout.types";
 
-import type { ICheckoutStepProps } from "../types/checkout.types";
-
-// TODO: owned by the Payment ticket, replace the whole file
 export default function PaymentStep({ onBack }: ICheckoutStepProps) {
   const t = useTranslations("Checkout");
 

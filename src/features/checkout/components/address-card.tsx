@@ -2,16 +2,15 @@
 
 import { Phone } from "lucide-react";
 import { useFormContext } from "react-hook-form";
-
-import type { ICheckoutFormValues } from "../types/checkout.types";
 import { IAddress } from "@/features/addresses/types/addresses.types";
 import { Label } from "@/shared/ui/label";
+import { ICheckoutFormValues } from "../lib/types/checkout.types";
 
 export default function AddressCard({ address }: { address: IAddress }) {
   const { register } = useFormContext<ICheckoutFormValues>();
 
   return (
-    <Label className="group border-border-muted bg-bg-plain text-text-plain has-checked:bg-bg-maroon-secondary has-checked:text-text-inverse has-focus-visible:ring-ring flex h-22.75 cursor-pointer items-center justify-between gap-4 rounded-lg border p-4 transition-colors has-checked:border-transparent has-focus-visible:ring-2">
+    <Label className="group border-border-soft bg-bg-plain text-text-plain has-checked:bg-bg-maroon-secondary has-checked:text-text-inverse has-focus-visible:ring-ring flex h-22.75 cursor-pointer items-center justify-between gap-4 rounded-lg border p-4 transition-colors has-checked:border-transparent has-focus-visible:ring-2">
       <input
         type="radio"
         value={address.id}
@@ -29,7 +28,7 @@ export default function AddressCard({ address }: { address: IAddress }) {
 
       <span className="flex shrink-0 items-center gap-2">
         <span className="bg-bg-maroon-secondary text-text-inverse group-has-checked:bg-bg-plain group-has-checked:text-text-primary flex size-7 items-center justify-center rounded-full">
-          <Phone aria-hidden="true" className="size-4" />
+          <Phone aria-hidden="true" className="text-maroon-600 size-4" />
         </span>
         <span
           dir="ltr"
