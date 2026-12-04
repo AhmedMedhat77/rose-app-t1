@@ -9,8 +9,8 @@ import { Field, FieldError, FieldLabel } from "@/shared/ui/field";
 import { Input, PhoneNumberInput } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
 
-import { createAddressSchema } from "../schemas/addresses.schema";
-import type { TAddressFormValues } from "../types/addresses.types";
+import { createAddressSchema } from "../lib/schemas/addresses.schema";
+import type { TAddressFormValues } from "../lib/types/addresses.types";
 
 interface IAddressDetailsStepProps {
   defaultValues: TAddressFormValues | null;

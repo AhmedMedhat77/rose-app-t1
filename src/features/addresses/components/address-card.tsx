@@ -4,7 +4,7 @@ import { MapPin, PenLine, Phone, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/shared/ui/button";
-import { IAddress } from "../types/addresses.types";
+import { IAddress } from "../lib/types/addresses.types";
 
 interface IAddressCardProps {
   address: IAddress;
@@ -22,7 +22,7 @@ export default function AddressCard({
 
   return (
     <li>
-      <fieldset className="border-border-soft hover:border-border-primary relative flex flex-col gap-4 rounded-[12px] border pt-2 pr-9 pb-5 pl-4 transition-colors">
+      <fieldset className="border-border-soft hover:border-border-primary relative flex flex-col gap-4 rounded-[12px] border pt-2 pr-9 pb-5 pl-4 transition-colors rtl:pr-4 rtl:pl-9">
         {address.title && (
           <legend className="text-text-maroon p-1.5 text-2xl font-semibold">
             {address.title}
@@ -50,7 +50,6 @@ export default function AddressCard({
           {address.street}
         </p>
 
-        {/* الأزرار فوق الحد، نص الدايرة جوه الكارت ونصها برا */}
         <div className="absolute inset-e-0 top-2 -me-4.5 flex flex-col gap-1.5">
           <Button
             type="button"

@@ -24,7 +24,7 @@ import type {
   IAddress,
   TCreateAddressPayload,
   TUpdateAddressPayload,
-} from "../types/addresses.types";
+} from "../lib/types/addresses.types";
 
 import AddressCard from "./address-card";
 import AddressForm from "./address-form";
@@ -35,7 +35,6 @@ interface IAddressesDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
-// List or form (address = null means create)
 type TView = { name: "list" } | { name: "form"; address: IAddress | null };
 
 function AddressesSkeleton({ label }: { label: string }) {
@@ -54,27 +53,22 @@ export default function AddressesDialog({
   open,
   onOpenChange,
 }: IAddressesDialogProps) {
-  // Translation
   const t = useTranslations("Addresses");
 
-  // State
   const [view, setView] = useState<TView>({ name: "list" });
   const [addressToDelete, setAddressToDelete] = useState<IAddress | null>(null);
 
-  // Queries
   const {
     data: addresses = [],
     isPending: isLoading,
     isError,
     refetch,
-  } = useAddresses();
+  } = useAddresses({ enabled: open });
 
-  // Mutations
   const createAddress = useCreateAddress();
   const updateAddress = useUpdateAddress();
   const deleteAddress = useDeleteAddress();
 
-  // Variables
   const editing = view.name === "form" ? view.address : null;
 
   const isSaving = createAddress.isPending || updateAddress.isPending;
@@ -86,7 +80,6 @@ export default function AddressesDialog({
         ? t("editTitle")
         : t("addTitle");
 
-  // Functions
   function handleOpenChange(next: boolean) {
     if (!next) {
       setView({ name: "list" });
@@ -106,12 +99,11 @@ export default function AddressesDialog({
           payload,
         },
         {
-          onSuccess: () => {
+          onSuccess: (result) => {
+            if (!result.success) return;
+
             addToast(TOAST_STATE.Successful, t("updated"));
             setView({ name: "list" });
-          },
-          onError: (error) => {
-            addToast(TOAST_STATE.Unsuccessful, error.message);
           },
         },
       );
@@ -120,12 +112,11 @@ export default function AddressesDialog({
     }
 
     createAddress.mutate(values, {
-      onSuccess: () => {
+      onSuccess: (result) => {
+        if (!result.success) return;
+
         addToast(TOAST_STATE.Successful, t("created"));
         setView({ name: "list" });
-      },
-      onError: (error) => {
-        addToast(TOAST_STATE.Unsuccessful, error.message);
       },
     });
   }
@@ -134,12 +125,11 @@ export default function AddressesDialog({
     if (!addressToDelete) return;
 
     deleteAddress.mutate(addressToDelete.id, {
-      onSuccess: () => {
+      onSuccess: (result) => {
+        if (!result.success) return;
+
         addToast(TOAST_STATE.Successful, t("deleted"));
         setAddressToDelete(null);
-      },
-      onError: (error) => {
-        addToast(TOAST_STATE.Unsuccessful, error.message);
       },
     });
   }
@@ -158,11 +148,12 @@ export default function AddressesDialog({
                 : "pb-2"
             }`}
           >
-            {" "}
             <DialogTitle className="text-3xl font-bold">{title}</DialogTitle>
+
             <DialogDescription className="sr-only">
               {view.name === "list" ? t("description") : t("formDescription")}
             </DialogDescription>
+
             {view.name === "list" && (
               <Button
                 type="button"
