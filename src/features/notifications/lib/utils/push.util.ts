@@ -4,9 +4,22 @@ import {
   subscribePushAction,
   unsubscribePushAction,
 } from "../actions/notifications.actions";
-import { getVapidPublicKey } from "../apis/client/notifications.client";
+import type {
+  IPushSubscriptionBody,
+  IVapidKeyPayload,
+} from "../types/notification";
 
-import type { IPushSubscriptionBody } from "../types/notification";
+export async function getVapidPublicKey(): Promise<string | null> {
+  try {
+    const response = await fetch("/api/notifications/vapid-public-key");
+    if (!response.ok) return null;
+
+    const result: IVapidKeyPayload = await response.json();
+    return result.publicKey ?? null;
+  } catch {
+    return null;
+  }
+}
 
 function urlBase64ToUint8Array(base64String: string) {
   const padding = "=".repeat((4 - (base64String.length % 4)) % 4);

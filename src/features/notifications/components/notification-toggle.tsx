@@ -7,11 +7,11 @@ import { useTranslations } from "next-intl";
 import {
   disablePush,
   enablePush,
+  getVapidPublicKey,
   hasActiveSubscription,
   isPushSupported,
 } from "../lib/utils/push.util";
 import { Button } from "@/shared/ui/button";
-import { getVapidPublicKey } from "../lib/apis/client/notifications.client";
 type State =
   | "loading"
   | "hidden"
