@@ -38,15 +38,16 @@ export function HeroSlider() {
       className="relative"
     >
       <CarouselContent>
-        {SLIDES.map((slide, i) => (
+        {SLIDES.map((slide, index) => (
           <CarouselItem key={slide.id}>
             <div className="text-text-inverse dark:text-secondary-foreground relative h-110 overflow-hidden rounded-2xl">
               <Image
                 src={slide.image}
                 alt={t(`slides.${slide.id}.title`)}
                 fill
-                priority={i === 0}
-                sizes="(max-width: 1024px) 100vw, 75vw"
+                loading={index === 0 ? "eager" : "lazy"}
+                quality={65}
+                sizes="(max-width: 63.99rem) 90vw, calc(67.5vw - 18px)"
                 className="h-[27.4rem] object-cover object-center"
               />
               <div className="absolute inset-0 bg-linear-to-r from-black/60 to-transparent rtl:bg-linear-to-l" />

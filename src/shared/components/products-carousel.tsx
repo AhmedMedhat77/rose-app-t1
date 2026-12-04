@@ -60,7 +60,7 @@ async function ProductsCarouselSlides({
       <CarouselContent>
         {products.map((product) => (
           <CarouselItem key={product.id} className="basis-79.5">
-            <ProductCard product={product} />
+            <ProductCard product={product} imageSizes="302px" />
           </CarouselItem>
         ))}
       </CarouselContent>

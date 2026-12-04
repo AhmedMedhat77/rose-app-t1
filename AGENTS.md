@@ -190,6 +190,7 @@ import type { ProductCardProps } from "./types";
 
 Read the matching file before working on that topic.
 
+- [Code review](.agents/rules/10-review.md) — read before reviewing code changes
 - [Clean code](.agents/rules/clean-code.md) — read before writing any component, hook, or function; component internal order lives here
 - [Next.js](.agents/rules/nextjs.md) — read before writing pages, layouts, route handlers, metadata, or any data fetching; Server vs Client components
 - [Mutations](.agents/rules/mutations.md) — read before writing Server Actions, React Query mutation hooks, or cache invalidation

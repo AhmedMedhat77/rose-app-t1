@@ -20,10 +20,12 @@ export function Hero() {
       <div className="grid gap-6 lg:grid-cols-[1fr_3fr]">
         <div className="text-text-inverse dark:text-secondary-foreground relative h-110 overflow-hidden rounded-2xl">
           <Image
-            src="/images/red-gifts.png"
+            src="/images/red-gifts.webp"
             alt=""
             fill
-            sizes="(max-width: 1024px) 100vw, 25vw"
+            fetchPriority="high"
+            preload
+            unoptimized
             className="h-110 object-cover"
           />
           <div className={OVERLAY} />

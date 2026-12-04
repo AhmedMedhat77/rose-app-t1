@@ -28,9 +28,11 @@ function Root({ className, ...props }: ComponentProps<"div">) {
 function Media({
   product,
   children,
+  sizes,
 }: {
   product: IProduct;
   children?: ReactNode;
+  sizes: string;
 }) {
   return (
     <div className="relative h-68 w-full overflow-hidden rounded-xl">
@@ -39,7 +41,8 @@ function Media({
           src={product.cover}
           alt={product.title}
           fill
-          sizes="320px"
+          quality={65}
+          sizes={sizes}
           className="object-cover transition-transform duration-300 group-hover:scale-105"
         />
       )}

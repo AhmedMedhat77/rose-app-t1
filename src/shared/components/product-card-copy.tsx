@@ -1,10 +1,18 @@
 import { IProduct } from "@/features/products/types/product";
 import { ProductCardCompound } from "./product-card-compound";
 
-export default async function ProductCard({ product }: { product: IProduct }) {
+interface ProductCardProps {
+  product: IProduct;
+  imageSizes?: string;
+}
+
+export default async function ProductCard({
+  product,
+  imageSizes = "308px",
+}: ProductCardProps) {
   return (
     <ProductCardCompound>
-      <ProductCardCompound.Media product={product}>
+      <ProductCardCompound.Media product={product} sizes={imageSizes}>
         <ProductCardCompound.WishlistCorner productId={product.id} />
         <ProductCardCompound.Badges product={product} />
       </ProductCardCompound.Media>
