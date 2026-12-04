@@ -1,18 +1,12 @@
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "https://rose-app.elevate-bootcamp.cloud";
+// import { apiFetch } from "@/shared/lib/apis/fetch.api";
 
-export async function getVapidPublicKey(): Promise<string | null> {
-  try {
-    const res = await fetch(`${API_URL}/api/notifications/vapid-public-key`);
+// import type { IVapidKeyPayload } from "../types/notification";
 
-    if (res.status === 404 || !res.ok) return null;
+// export async function getVapidPublicKeyApi() {
+//   const result = await apiFetch<IVapidKeyPayload>(
+//     "/notifications/vapid-public-key",
+//     { cache: "no-store" },
+//   );
 
-    const data = await res.json();
-
-    if (!data.pushConfigured) return null;
-
-    return data.publicKey;
-  } catch {
-    return null;
-  }
-}
+//   return result.payload;
+// }

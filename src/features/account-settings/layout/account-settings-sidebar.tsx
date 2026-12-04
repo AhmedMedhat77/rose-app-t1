@@ -12,6 +12,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";
 import { addToast } from "@/shared/ui/toast";
+import { disablePush } from "@/features/notifications/lib/utils/push.util";
 
 function SidebarContent() {
   // Translation
@@ -46,12 +47,14 @@ function SidebarContent() {
   // Functions
   async function handleLogout() {
     try {
+      await disablePush();
       await signOut({ redirect: false });
       addToast(TOAST_STATE.Successful, t("toasts.logoutSuccess"));
       router.replace("/");
     } catch {
       addToast(TOAST_STATE.Unsuccessful, t("toasts.logoutError"));
     }
+    await signOut();
   }
 
   return (
