@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-// لو الـ Stepper اتنقل لـ shared، عدّل المسار
-import Stepper from "@/features/auth/components/shared/stepper";
+import Stepper from "@/shared/components/stepper";
 
 import AddressDetailsStep from "./address-details-step";
 import AddressLocationStep from "./address-location-step";
@@ -16,7 +15,6 @@ import type {
 } from "../lib/types/addresses.types";
 
 interface IAddressFormProps {
-  /** null = إضافة، وغير كده = تعديل */
   address: IAddress | null;
   onSubmit: (values: TCreateAddressPayload) => void;
   isPending?: boolean;
@@ -59,7 +57,6 @@ export default function AddressForm({
   }) {
     if (!values) return;
 
-    // Combine address details with location coordinates.
     onSubmit({
       ...values,
       title: address?.title ?? "Home",
@@ -71,7 +68,13 @@ export default function AddressForm({
 
   return (
     <div className="flex flex-col gap-4">
-      <Stepper step={step} totalSteps={2} fullWidth className="h-2" />
+      <Stepper
+        step={step}
+        totalSteps={2}
+        fullWidth
+        height="h-2"
+        className="bg-bg-maroon-secondary"
+      />
 
       {step === 1 ? (
         <AddressDetailsStep

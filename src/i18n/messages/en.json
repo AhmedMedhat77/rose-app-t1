@@ -144,6 +144,18 @@
       "delivery": "Fast & Reliable Delivery"
     }
   },
+  "Checkout": {
+    "shippingTitle": "Shipping Address",
+    "or": "OR",
+    "addNewAddress": "Add a New Address",
+    "next": "Next",
+    "back": "Back",
+    "stepOf": "Step {current} of {total}",
+    "addressRequired": "Please select a shipping address",
+    "addressesLoading": "Loading addresses...",
+    "addressesError": "We couldn't load your addresses",
+    "retry": "Try again"
+  },
   "Footer": {
     "discover": "Discover our website",
     "brand": "Rose E-Commerce App",

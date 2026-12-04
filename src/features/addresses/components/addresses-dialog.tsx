@@ -26,13 +26,16 @@ import type {
   TUpdateAddressPayload,
 } from "../lib/types/addresses.types";
 
-import AddressCard from "./address-card";
 import AddressForm from "./address-form";
 import DeleteAddressDialog from "./delete-address-dialoge";
+
+import AddressCard from "@/shared/components/address-card";
 
 interface IAddressesDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  selectedAddressId?: string;
+  onSelectAddress?: (addressId: string) => void;
 }
 
 type TView = { name: "list" } | { name: "form"; address: IAddress | null };
@@ -52,12 +55,16 @@ function AddressesSkeleton({ label }: { label: string }) {
 export default function AddressesDialog({
   open,
   onOpenChange,
+  selectedAddressId = "",
+  onSelectAddress,
 }: IAddressesDialogProps) {
   const t = useTranslations("Addresses");
 
+  // State
   const [view, setView] = useState<TView>({ name: "list" });
   const [addressToDelete, setAddressToDelete] = useState<IAddress | null>(null);
 
+  // Data
   const {
     data: addresses = [],
     isPending: isLoading,
@@ -65,10 +72,12 @@ export default function AddressesDialog({
     refetch,
   } = useAddresses({ enabled: open });
 
+  // Mutations
   const createAddress = useCreateAddress();
   const updateAddress = useUpdateAddress();
   const deleteAddress = useDeleteAddress();
 
+  // Variables
   const editing = view.name === "form" ? view.address : null;
 
   const isSaving = createAddress.isPending || updateAddress.isPending;
@@ -80,6 +89,7 @@ export default function AddressesDialog({
         ? t("editTitle")
         : t("addTitle");
 
+  // Handlers
   function handleOpenChange(next: boolean) {
     if (!next) {
       setView({ name: "list" });
@@ -87,6 +97,14 @@ export default function AddressesDialog({
     }
 
     onOpenChange(next);
+  }
+
+  function handleSelectAddress(addressId: string) {
+    onSelectAddress?.(addressId);
+
+    if (onSelectAddress) {
+      handleOpenChange(false);
+    }
   }
 
   function handleSubmitForm(values: TCreateAddressPayload) {
@@ -202,17 +220,26 @@ export default function AddressesDialog({
           ) : (
             <ul className="flex flex-col gap-3 pr-3">
               {addresses.map((address) => (
-                <AddressCard
-                  key={address.id}
-                  address={address}
-                  onEdit={() =>
-                    setView({
-                      name: "form",
-                      address,
-                    })
-                  }
-                  onDelete={() => setAddressToDelete(address)}
-                />
+                <AddressCard key={address.id} address={address}>
+                  <AddressCard.Selectable
+                    selected={selectedAddressId === address.id}
+                    onSelect={() => handleSelectAddress(address.id)}
+                  >
+                    <AddressCard.Display>
+                      <AddressCard.Details />
+
+                      <AddressCard.Actions
+                        onEdit={() =>
+                          setView({
+                            name: "form",
+                            address,
+                          })
+                        }
+                        onDelete={() => setAddressToDelete(address)}
+                      />
+                    </AddressCard.Display>
+                  </AddressCard.Selectable>
+                </AddressCard>
               ))}
             </ul>
           )}
