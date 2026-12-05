@@ -8,8 +8,6 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   experimental: {
     agentUpgrade: "security",
-    // Inline the Tailwind stylesheet in <head> so first paint does not wait on a render-blocking CSS request.
-    inlineCss: false,
   },
   turbopack: {
     rules: {
