@@ -2,7 +2,37 @@ import type {
   ICartItem,
   ICartViewItem,
   IGuestCartItem,
+  IGuestCartProduct,
 } from "../types/cart.types";
+
+// Map product data to the guest cart product shape
+export function mapToGuestCartProduct(product: {
+  id: string | number;
+  title: string;
+  cover?: string | null;
+  stock: number;
+  rating?: number | null;
+  ratings?: number | null;
+  price: string | number;
+  discountType?: string | null;
+  discountValue?: string | number | null;
+}): IGuestCartProduct {
+  return {
+    id: String(product.id),
+    title: product.title,
+    cover: product.cover ?? "",
+    stock: product.stock,
+    rating: product.rating ?? 0,
+    ratings: product.ratings ?? 0,
+    price: String(product.price),
+    discountType:
+      product.discountType === "PERCENT" || product.discountType === "FIXED"
+        ? product.discountType
+        : null,
+    discountValue:
+      product.discountValue == null ? null : String(product.discountValue),
+  };
+}
 
 // Map authenticated cart
 export function mapCartItems(cartItems: ICartItem[]): ICartViewItem[] {
