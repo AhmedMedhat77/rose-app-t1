@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type ComponentType } from "react";
 import { FormProvider, useForm } from "react-hook-form";
-import Stepper from "@/features/auth/components/shared/stepper";
+import Stepper from "@/shared/components/stepper";
 import { useTranslations } from "next-intl";
 import ShippingStep from "./shipping-step";
 import PaymentStep from "./payment-step";

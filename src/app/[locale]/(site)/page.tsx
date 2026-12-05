@@ -13,9 +13,7 @@ type Props = {
   }>;
 };
 
-export default async function HomePage({ searchParams }: Props) {
-  const { occasionId } = await searchParams;
-
+export default function HomePage({ searchParams }: Props) {
   return (
     <div>
       <Hero />
@@ -25,7 +23,7 @@ export default async function HomePage({ searchParams }: Props) {
       <div className="mx-auto w-full max-w-[80rem]">
         <BestSelling />
 
-        <MostPopular occasionId={occasionId} />
+        <MostPopular searchParams={searchParams} />
 
         <AboutSection />
 

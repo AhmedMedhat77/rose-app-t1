@@ -24,18 +24,20 @@ import type {
   IAddress,
   TCreateAddressPayload,
   TUpdateAddressPayload,
-} from "../types/addresses.types";
+} from "../lib/types/addresses.types";
 
-import AddressCard from "./address-card";
 import AddressForm from "./address-form";
 import DeleteAddressDialog from "./delete-address-dialoge";
+
+import AddressCard from "@/shared/components/address-card";
 
 interface IAddressesDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  selectedAddressId?: string;
+  onSelectAddress?: (addressId: string) => void;
 }
 
-// List or form (address = null means create)
 type TView = { name: "list" } | { name: "form"; address: IAddress | null };
 
 function AddressesSkeleton({ label }: { label: string }) {
@@ -53,21 +55,22 @@ function AddressesSkeleton({ label }: { label: string }) {
 export default function AddressesDialog({
   open,
   onOpenChange,
+  selectedAddressId = "",
+  onSelectAddress,
 }: IAddressesDialogProps) {
-  // Translation
   const t = useTranslations("Addresses");
 
   // State
   const [view, setView] = useState<TView>({ name: "list" });
   const [addressToDelete, setAddressToDelete] = useState<IAddress | null>(null);
 
-  // Queries
+  // Data
   const {
     data: addresses = [],
     isPending: isLoading,
     isError,
     refetch,
-  } = useAddresses();
+  } = useAddresses({ enabled: open });
 
   // Mutations
   const createAddress = useCreateAddress();
@@ -86,7 +89,7 @@ export default function AddressesDialog({
         ? t("editTitle")
         : t("addTitle");
 
-  // Functions
+  // Handlers
   function handleOpenChange(next: boolean) {
     if (!next) {
       setView({ name: "list" });
@@ -94,6 +97,14 @@ export default function AddressesDialog({
     }
 
     onOpenChange(next);
+  }
+
+  function handleSelectAddress(addressId: string) {
+    onSelectAddress?.(addressId);
+
+    if (onSelectAddress) {
+      handleOpenChange(false);
+    }
   }
 
   function handleSubmitForm(values: TCreateAddressPayload) {
@@ -106,12 +117,11 @@ export default function AddressesDialog({
           payload,
         },
         {
-          onSuccess: () => {
+          onSuccess: (result) => {
+            if (!result.success) return;
+
             addToast(TOAST_STATE.Successful, t("updated"));
             setView({ name: "list" });
-          },
-          onError: (error) => {
-            addToast(TOAST_STATE.Unsuccessful, error.message);
           },
         },
       );
@@ -120,12 +130,11 @@ export default function AddressesDialog({
     }
 
     createAddress.mutate(values, {
-      onSuccess: () => {
+      onSuccess: (result) => {
+        if (!result.success) return;
+
         addToast(TOAST_STATE.Successful, t("created"));
         setView({ name: "list" });
-      },
-      onError: (error) => {
-        addToast(TOAST_STATE.Unsuccessful, error.message);
       },
     });
   }
@@ -134,12 +143,11 @@ export default function AddressesDialog({
     if (!addressToDelete) return;
 
     deleteAddress.mutate(addressToDelete.id, {
-      onSuccess: () => {
+      onSuccess: (result) => {
+        if (!result.success) return;
+
         addToast(TOAST_STATE.Successful, t("deleted"));
         setAddressToDelete(null);
-      },
-      onError: (error) => {
-        addToast(TOAST_STATE.Unsuccessful, error.message);
       },
     });
   }
@@ -158,11 +166,12 @@ export default function AddressesDialog({
                 : "pb-2"
             }`}
           >
-            {" "}
             <DialogTitle className="text-3xl font-bold">{title}</DialogTitle>
+
             <DialogDescription className="sr-only">
               {view.name === "list" ? t("description") : t("formDescription")}
             </DialogDescription>
+
             {view.name === "list" && (
               <Button
                 type="button"
@@ -211,17 +220,26 @@ export default function AddressesDialog({
           ) : (
             <ul className="flex flex-col gap-3 pr-3">
               {addresses.map((address) => (
-                <AddressCard
-                  key={address.id}
-                  address={address}
-                  onEdit={() =>
-                    setView({
-                      name: "form",
-                      address,
-                    })
-                  }
-                  onDelete={() => setAddressToDelete(address)}
-                />
+                <AddressCard key={address.id} address={address}>
+                  <AddressCard.Selectable
+                    selected={selectedAddressId === address.id}
+                    onSelect={() => handleSelectAddress(address.id)}
+                  >
+                    <AddressCard.Display>
+                      <AddressCard.Details />
+
+                      <AddressCard.Actions
+                        onEdit={() =>
+                          setView({
+                            name: "form",
+                            address,
+                          })
+                        }
+                        onDelete={() => setAddressToDelete(address)}
+                      />
+                    </AddressCard.Display>
+                  </AddressCard.Selectable>
+                </AddressCard>
               ))}
             </ul>
           )}

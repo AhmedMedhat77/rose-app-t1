@@ -2,6 +2,7 @@ import { cn } from "cn";
 
 interface StepperProps {
   className?: string;
+  height?: string;
   step: number;
   totalSteps: number;
   fullWidth?: boolean;
@@ -9,6 +10,7 @@ interface StepperProps {
 
 export default function Stepper({
   className,
+  height,
   step,
   totalSteps,
   fullWidth = false,
@@ -46,7 +48,7 @@ export default function Stepper({
               <span
                 className={cn(
                   "mx-1 h-px",
-                  className,
+                  height,
                   fullWidth ? "flex-1" : "w-14",
                   isDone ? "bg-bg-primary" : "bg-bg-primary-fade",
                 )}

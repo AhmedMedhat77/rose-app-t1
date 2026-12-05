@@ -1,0 +1,64 @@
+import { getTranslations } from "next-intl/server";
+
+import { Link, redirect } from "@/i18n/navigation";
+import { Button } from "@/shared/ui/button";
+import { Pagination } from "@/shared/ui/pagination";
+
+import { getOrders } from "../lib/apis/orders.api";
+import { OrderCard } from "./order-card";
+
+interface OrdersListProps {
+  locale: string;
+  page: number;
+  limit: number;
+}
+
+export async function OrdersList({ locale, page, limit }: OrdersListProps) {
+  // Translation
+  const t = await getTranslations("Orders");
+
+  // Query (proxy.ts sends signed-out users to /login before this renders)
+  const result = await getOrders({ page, limit }).catch(() => null);
+
+  // Error state
+  if (!result) {
+    return (
+      <p role="alert" className="text-text-danger py-10 text-center">
+        {t("error")}
+      </p>
+    );
+  }
+
+  const { data: orders, metadata } = result;
+
+  // Empty state
+  if (!metadata.total) {
+    return (
+      <div className="flex flex-col items-center gap-4 py-10">
+        <p className="text-text-soft">{t("empty")}</p>
+        <Button nativeButton={false} render={<Link href="/products" />}>
+          {t("startShopping")}
+        </Button>
+      </div>
+    );
+  }
+
+  // Out-of-range page: the API returns no orders and Pagination is not mounted.
+  if (page > metadata.totalPages) redirect({ href: "/orders", locale });
+
+  return (
+    <div className="flex flex-col gap-8">
+      <ul className="flex flex-col gap-4">
+        {orders.map((order) => (
+          <li key={order.id}>
+            <OrderCard order={order} />
+          </li>
+        ))}
+      </ul>
+
+      {metadata.totalPages > 1 && (
+        <Pagination totalItems={metadata.total} pageSize={limit} />
+      )}
+    </div>
+  );
+}

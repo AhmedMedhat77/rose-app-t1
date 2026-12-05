@@ -2,9 +2,9 @@
 
 import { Phone } from "lucide-react";
 import { useFormContext } from "react-hook-form";
-import { IAddress } from "@/features/addresses/types/addresses.types";
 import { Label } from "@/shared/ui/label";
 import { ICheckoutFormValues } from "../lib/types/checkout.types";
+import { IAddress } from "@/features/addresses/lib/types/addresses.types";
 
 export default function AddressCard({ address }: { address: IAddress }) {
   const { register } = useFormContext<ICheckoutFormValues>();

@@ -8,7 +8,9 @@ import {
   TileLayer,
   useMap,
   useMapEvents,
+  ZoomControl,
 } from "react-leaflet";
+import { useLocale } from "next-intl";
 
 export interface IAddressLocation {
   latitude: number;
@@ -36,15 +38,15 @@ const locationIcon = L.divIcon({
     >
       <path
         d="M18 1C8.6 1 1 8.6 1 18C1 30 18 45 18 45C18 45 35 30 35 18C35 8.6 27.4 1 18 1Z"
-        fill="#B3262E"
-        stroke="white"
+        fill="var(--bg-primary)"
+        stroke="var(--bg-plain)"
         stroke-width="2"
       />
       <circle
         cx="18"
         cy="18"
         r="6"
-        fill="white"
+        fill="var(--bg-plain)"
       />
     </svg>
   `,
@@ -90,14 +92,18 @@ export default function AddressMap({
   const markerPosition: [number, number] | null = location
     ? [location.latitude, location.longitude]
     : null;
+  // direction
+  const locale = useLocale();
 
   return (
     <MapContainer
       center={DEFAULT_CENTER}
       zoom={13}
+      zoomControl={false}
       scrollWheelZoom
       className="h-full w-full"
     >
+      <ZoomControl position={locale === "ar" ? "topright" : "topleft"} />
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

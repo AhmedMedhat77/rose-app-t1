@@ -1,34 +1,45 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { MoveRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useFormContext, useFormState, useWatch } from "react-hook-form";
 
 import { Button } from "@/shared/ui/button";
+import FetchFeedback from "@/shared/components/fetch-feedback";
 
 import { useAddresses } from "@/features/addresses/hooks/use-addresses";
-import { useEffect, useState } from "react";
-import AddressListSkeleton from "../skeletons/address-list-skeleton";
-import AddressCard from "./address-card";
-import FetchFeedback from "@/shared/components/fetch-feedback";
+import { useDeliveryLocation } from "@/features/addresses/context/delivery-location-context";
 import AddressesDialog from "@/features/addresses/components/addresses-dialog";
+
+import AddressListSkeleton from "../skeletons/address-list-skeleton";
 import AddressListEmpty from "./address-list-empty";
 import {
   ICheckoutFormValues,
   ICheckoutStepProps,
 } from "../lib/types/checkout.types";
 
+import AddressCard from "@/shared/components/address-card";
+
 export default function ShippingStep({ onNext }: ICheckoutStepProps) {
-  // Translation
   const t = useTranslations("Checkout");
   //State
   const [isAddressesOpen, setIsAddressesOpen] = useState(false);
 
-  // Form
+  const { setCity } = useDeliveryLocation();
+
   const { setValue, control } = useFormContext<ICheckoutFormValues>();
-  const selectedId = useWatch({ control, name: "addressId" });
-  const { errors } = useFormState({ control, name: "addressId" });
-  // Data
+
+  const selectedId = useWatch({
+    control,
+    name: "addressId",
+  });
+
+  const { errors } = useFormState({
+    control,
+    name: "addressId",
+  });
+
   const {
     data: addresses,
     isLoading,
@@ -36,18 +47,42 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
     isSuccess,
     refetch,
   } = useAddresses();
-  // Variables
+
   const hasAddresses = isSuccess && addresses.length > 0;
-  //Effects
+
+  // Select address from dialog
+  const handleSelectAddress = (addressId: string) => {
+    setValue("addressId", addressId, {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
+    });
+
+    setIsAddressesOpen(false);
+  };
+
+  // Update delivery city when selected address changes
   useEffect(() => {
     if (!isSuccess) return;
 
-    const isSelectionValid = addresses.some((a) => a.id === selectedId);
-    if (isSelectionValid) return;
+    const selectedAddress = addresses.find(
+      (address) => address.id === selectedId,
+    );
 
-    const nextId = addresses.length === 1 ? addresses[0].id : "";
-    if (selectedId !== nextId) setValue("addressId", nextId);
-  }, [isSuccess, addresses, selectedId, setValue]);
+    if (selectedAddress) {
+      setCity(selectedAddress.city);
+      return;
+    }
+
+    const nextAddress = addresses.length === 1 ? addresses[0] : null;
+    const nextId = nextAddress?.id ?? "";
+
+    if (selectedId !== nextId) {
+      setValue("addressId", nextId);
+    }
+
+    setCity(nextAddress?.city ?? "");
+  }, [isSuccess, addresses, selectedId, setValue, setCity]);
 
   const addAddressButton = (
     <Button
@@ -72,12 +107,15 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
       >
         {t("shippingTitle")}
       </h2>
+
       {isLoading && <AddressListSkeleton label={t("addressesLoading")} />}
+
       {isError && (
         <div role="alert" className="flex flex-col items-start gap-3">
           <p className="text-text-danger" id="address-error" role="alert">
             {errors.addressId?.message}
           </p>
+
           <Button type="button" variant="outline" onClick={() => refetch()}>
             {t("retry")}
           </Button>
@@ -88,9 +126,9 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
         <div role="radiogroup" aria-labelledby="shipping-title">
           <ul className="-m-1 flex max-h-76.25 flex-col gap-3 overflow-y-auto p-1">
             {addresses.map((address) => (
-              <li key={address.id}>
-                <AddressCard address={address} />
-              </li>
+              <AddressCard key={address.id} address={address}>
+                <AddressCard.Selectable />
+              </AddressCard>
             ))}
           </ul>
         </div>
@@ -125,14 +163,21 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
       <div className="border-border-muted flex justify-end border-t pt-6">
         <Button
           type="button"
+          className="bg-bg-maroon-secondary"
           onClick={onNext}
           disabled={!isSuccess || !hasAddresses}
-          className="bg-bg-maroon-secondary radius-xl"
         >
           {t("next")}
           <MoveRight aria-hidden="true" className="rtl:rotate-180" />
         </Button>
       </div>
+
+      <AddressesDialog
+        open={isAddressesOpen}
+        onOpenChange={setIsAddressesOpen}
+        selectedAddressId={selectedId ?? ""}
+        onSelectAddress={handleSelectAddress}
+      />
     </section>
   );
 }
