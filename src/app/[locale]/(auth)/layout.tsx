@@ -52,7 +52,7 @@ export default async function AuthLayout({
           src="/images/red-gifts.png"
           alt={t("heroImageAlt")}
           fill
-          priority
+          preload
           sizes="50vw"
           className="object-cover object-center"
         />

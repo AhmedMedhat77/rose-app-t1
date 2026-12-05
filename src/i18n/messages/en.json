@@ -70,7 +70,10 @@
         "title": "24/7 Support",
         "text": "Contact us at any time"
       }
-    }
+    },
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "goToSlide": "Go to slide {number}"
   },
   "Header": {
     "searchPlaceholder": "What awesome gift are you looking for?",
@@ -533,7 +536,9 @@
     "imageUnavailable": "No image available",
     "viewImage": "View product image {number}",
     "previousImages": "Previous product images",
-    "nextImages": "Next product images"
+    "nextImages": "Next product images",
+    "quickView": "Quick view",
+    "rateValue": "Rate {rating} out of 5"
   },
   "Cart": {
     "title": "Cart",

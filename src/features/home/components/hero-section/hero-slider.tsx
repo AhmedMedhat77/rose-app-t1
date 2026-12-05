@@ -45,7 +45,8 @@ export function HeroSlider() {
                 src={slide.image}
                 alt={t(`slides.${slide.id}.title`)}
                 fill
-                priority={i === 0}
+                preload={i === 0}
+                sizes="(min-width: 1024px) 70vw, 90vw"
                 className="h-[27.4rem] object-cover object-center"
               />
               <div className="absolute inset-0 bg-linear-to-r from-black/60 to-transparent rtl:bg-linear-to-l" />
@@ -73,8 +74,10 @@ export function HeroSlider() {
         {SLIDES.map((s, i) => (
           <button
             key={s.id}
+            type="button"
             onClick={() => api?.scrollTo(i)}
-            aria-label={`${i + 1}`}
+            aria-label={t("goToSlide", { number: i + 1 })}
+            aria-current={i === current ? "true" : undefined}
             className={`h-2.5 cursor-pointer rounded-full ${i === current ? "bg-bg-danger-saturated w-9" : "bg-bg-plain w-2.5"}`}
           />
         ))}
@@ -85,20 +88,26 @@ export function HeroSlider() {
           variant="ghost"
           size="icon"
           onClick={() => api?.scrollPrev()}
-          aria-label="prev"
+          aria-label={t("previousSlide")}
           className="size-auto bg-transparent p-0 hover:bg-transparent"
         >
-          <ChevronLeft className="text-maroon-700 size-7.5 rtl:rotate-180" />
+          <ChevronLeft
+            aria-hidden="true"
+            className="text-maroon-700 size-7.5 rtl:rotate-180"
+          />
         </Button>
 
         <Button
           variant="ghost"
           size="icon"
           onClick={() => api?.scrollNext()}
-          aria-label="next"
+          aria-label={t("nextSlide")}
           className="size-auto bg-transparent p-0 hover:bg-transparent"
         >
-          <ChevronRight className="text-maroon-700 size-7.5 rtl:rotate-180" />
+          <ChevronRight
+            aria-hidden="true"
+            className="text-maroon-700 size-7.5 rtl:rotate-180"
+          />
         </Button>
       </div>
     </Carousel>

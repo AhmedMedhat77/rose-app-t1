@@ -70,7 +70,10 @@
         "title": "دعم على مدار الساعة",
         "text": "تواصل معنا في أي وقت"
       }
-    }
+    },
+    "previousSlide": "الشريحة السابقة",
+    "nextSlide": "الشريحة التالية",
+    "goToSlide": "انتقل إلى الشريحة {number}"
   },
   "Header": {
     "searchPlaceholder": "ما هي الهدية الرائعة التي تبحث عنها؟",
@@ -533,7 +536,9 @@
     "imageUnavailable": "لا توجد صورة متاحة",
     "viewImage": "عرض صورة المنتج رقم {number}",
     "previousImages": "صور المنتج السابقة",
-    "nextImages": "صور المنتج التالية"
+    "nextImages": "صور المنتج التالية",
+    "quickView": "عرض سريع",
+    "rateValue": "قيّم {rating} من 5"
   },
   "Cart": {
     "title": "السلة",

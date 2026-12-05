@@ -61,15 +61,17 @@ function WishlistCorner({ productId }: { productId: string }) {
 
 // version WITH hover: eye + heart appear when the card is hovered
 function HoverActions({ productId }: { productId: string }) {
+  const t = useTranslations("Product");
+
   return (
     <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 bg-[#E7969F]/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-within:opacity-100">
-      <button
-        type="button"
-        aria-label="Quick view"
+      <Link
+        href={`/products/${productId}`}
+        aria-label={t("quickView")}
         className="bg-bg-plain text-text-primary pointer-events-auto flex size-7.5 items-center justify-center rounded-full"
       >
-        <Eye className="size-5" />
-      </button>
+        <Eye aria-hidden="true" className="size-5" />
+      </Link>
 
       <WishlistButton productId={productId} className="pointer-events-auto" />
     </div>

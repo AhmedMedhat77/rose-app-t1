@@ -23,6 +23,7 @@ export function Hero() {
             src="/images/red-gifts.png"
             alt=""
             fill
+            sizes="(min-width: 1024px) 23vw, 90vw"
             className="h-110 object-cover"
           />
           <div className={OVERLAY} />
@@ -32,11 +33,10 @@ export function Hero() {
             <Button
               size="sm"
               type="button"
-
               className={cn(LIGHT_BUTTON, "h-9 w-[8.12rem]")}
             >
               {t("side.button")}
-              <ArrowRight className="rtl:rotate-180" />
+              <ArrowRight aria-hidden="true" className="rtl:rotate-180" />
             </Button>
           </div>
         </div>
@@ -49,7 +49,13 @@ export function Hero() {
             key={card.id}
             className="text-text-inverse dark:text-secondary-foreground relative h-[16.9rem] overflow-hidden rounded-2xl"
           >
-            <Image src={card.image} alt="" fill className="object-cover" />
+            <Image
+              src={card.image}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw"
+              className="object-cover"
+            />
             <div className={OVERLAY} />
             <div className="absolute inset-0 flex flex-col justify-end gap-2 p-4">
               <HeroBadge>{t(`cards.${card.id}.badge`)}</HeroBadge>
