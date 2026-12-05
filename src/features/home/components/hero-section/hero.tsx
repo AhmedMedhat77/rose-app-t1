@@ -23,6 +23,8 @@ export function Hero() {
             src="/images/red-gifts.png"
             alt=""
             fill
+            loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 1024px) 23vw, 90vw"
             className="h-110 object-cover"
           />

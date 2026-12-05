@@ -37,7 +37,7 @@ export function Header() {
                 alt="Rose"
                 width={64}
                 height={64}
-                preload
+                loading="eager"
                 style={{ width: "auto", height: "auto" }}
               />
             </Link>

@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 import {
   ChevronDown,
   ClipboardList,
@@ -23,7 +25,11 @@ import {
 } from "@/shared/ui/dropdown-menu";
 import FormDivider from "@/features/auth/components/shared/form-divider";
 import { useState } from "react";
-import AddressesDialog from "@/features/addresses/components/addresses-dialog";
+
+const AddressesDialog = dynamic(
+  () => import("@/features/addresses/components/addresses-dialog"),
+  { ssr: false },
+);
 
 interface UserDropdownProps {
   showDashboard?: boolean;
@@ -35,6 +41,8 @@ export default function UserDropdown({
   const t = useTranslations("UserDropdown");
   const { data: session } = useSession();
   const [addressesOpen, setAddressesOpen] = useState(false);
+  // Mount the dialog on first open, then keep it so the close animation plays.
+  const [addressesMounted, setAddressesMounted] = useState(false);
   const firstName = session?.user?.firstName ?? t("myAccount");
   const fullName =
     `${firstName ?? ""} ${session?.user?.lastName ?? ""}`.trim() ||
@@ -96,7 +104,10 @@ export default function UserDropdown({
             </DropdownMenuItem>
 
             <DropdownMenuItem
-              onClick={() => setAddressesOpen(true)}
+              onClick={() => {
+                setAddressesMounted(true);
+                setAddressesOpen(true);
+              }}
               className="text-text-plain gap-2 px-2 py-1.5 text-sm font-medium"
             >
               <MapPin aria-hidden="true" className="size-4" />
@@ -139,7 +150,9 @@ export default function UserDropdown({
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
-      <AddressesDialog open={addressesOpen} onOpenChange={setAddressesOpen} />
+      {addressesMounted && (
+        <AddressesDialog open={addressesOpen} onOpenChange={setAddressesOpen} />
+      )}
     </>
   );
 }
