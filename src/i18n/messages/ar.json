@@ -154,7 +154,9 @@
     "addressRequired": "يرجى اختيار عنوان الشحن",
     "addressesLoading": "جارٍ تحميل العناوين...",
     "addressesError": "تعذر تحميل عناوينك",
-    "retry": "إعادة المحاولة"
+    "retry": "إعادة المحاولة",
+    "noAddresses": "لا توجد عناوين محفوظة",
+    "noAddressesHint": "يرجى إضافة عنوان للمتابعة"
   },
   "Footer": {
     "discover": "اكتشف موقعنا",
