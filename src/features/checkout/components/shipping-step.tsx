@@ -1,33 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { MoveRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useFormContext, useFormState, useWatch } from "react-hook-form";
-
-import { Button } from "@/shared/ui/button";
-import FetchFeedback from "@/shared/components/fetch-feedback";
+import { useSession } from "next-auth/react";
 
 import { useAddresses } from "@/features/addresses/hooks/use-addresses";
 import { useDeliveryLocation } from "@/features/addresses/context/delivery-location-context";
 import AddressesDialog from "@/features/addresses/components/addresses-dialog";
 
-import AddressListSkeleton from "../skeletons/address-list-skeleton";
-import AddressListEmpty from "./address-list-empty";
-import {
+import AddressCard from "@/shared/components/address-card";
+import { Button } from "@/shared/ui/button";
+
+import type {
   ICheckoutFormValues,
   ICheckoutStepProps,
 } from "../lib/types/checkout.types";
 
-import AddressCard from "@/shared/components/address-card";
+import AddressListSkeleton from "../skeletons/address-list-skeleton";
+import AddressListEmpty from "./address-list-empty";
 
 export default function ShippingStep({ onNext }: ICheckoutStepProps) {
   const t = useTranslations("Checkout");
-  //State
+
+  // Session
+  const { data: session, status } = useSession();
+  const userId = session?.user?.id;
+
+  const storageKey = userId ? `checkout-address-id:${userId}` : null;
+  const restoredKey = useRef<string | null>(null);
+
+  // State
   const [isAddressesOpen, setIsAddressesOpen] = useState(false);
 
+  // Context
   const { setCity } = useDeliveryLocation();
 
+  // Form
   const { setValue, control } = useFormContext<ICheckoutFormValues>();
 
   const selectedId = useWatch({
@@ -40,6 +50,7 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
     name: "addressId",
   });
 
+  // Addresses
   const {
     data: addresses,
     isLoading,
@@ -50,7 +61,12 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
 
   const hasAddresses = isSuccess && addresses.length > 0;
 
-  // Select address from dialog
+  const selectedAddress = useMemo(
+    () => addresses?.find((address) => address.id === selectedId),
+    [addresses, selectedId],
+  );
+
+  // Handlers
   const handleSelectAddress = (addressId: string) => {
     setValue("addressId", addressId, {
       shouldValidate: true,
@@ -61,40 +77,56 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
     setIsAddressesOpen(false);
   };
 
-  // Update delivery city when selected address changes
-  useEffect(() => {
-    if (!isSuccess) return;
+  const handleOpenAddresses = () => {
+    setIsAddressesOpen(true);
+  };
 
-    const selectedAddress = addresses.find(
-      (address) => address.id === selectedId,
+  // Restore selected address
+  useEffect(() => {
+    if (!isSuccess || status !== "authenticated" || !storageKey) return;
+
+    if (restoredKey.current === storageKey) return;
+
+    const savedAddressId = localStorage.getItem(storageKey);
+
+    const savedAddress = addresses.find(
+      (address) => address.id === savedAddressId,
     );
 
+    const nextAddress =
+      savedAddress ?? (addresses.length === 1 ? addresses[0] : null);
+
+    restoredKey.current = storageKey;
+
+    setValue("addressId", nextAddress?.id ?? "", {
+      shouldValidate: true,
+    });
+  }, [isSuccess, addresses, status, storageKey, setValue]);
+
+  // Persist selected address and update delivery city
+  useEffect(() => {
+    if (!isSuccess || !storageKey) return;
+
+    if (restoredKey.current !== storageKey) return;
+
     if (selectedAddress) {
+      localStorage.setItem(storageKey, selectedAddress.id);
       setCity(selectedAddress.city);
       return;
     }
 
-    const nextAddress = addresses.length === 1 ? addresses[0] : null;
-    const nextId = nextAddress?.id ?? "";
+    localStorage.removeItem(storageKey);
+    setCity("");
+  }, [isSuccess, storageKey, selectedAddress, setCity]);
 
-    if (selectedId !== nextId) {
-      setValue("addressId", nextId);
-    }
-
-    setCity(nextAddress?.city ?? "");
-  }, [isSuccess, addresses, selectedId, setValue, setCity]);
-
+  // UI
   const addAddressButton = (
     <Button
       type="button"
       variant="secondary"
       className="radius-md text-maroon-600 w-full"
-      onClick={() => setIsAddressesOpen(true)}
+      onClick={handleOpenAddresses}
     >
-      <AddressesDialog
-        open={isAddressesOpen}
-        onOpenChange={setIsAddressesOpen}
-      />
       {t("addNewAddress")}
     </Button>
   );
@@ -112,9 +144,7 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
 
       {isError && (
         <div role="alert" className="flex flex-col items-start gap-3">
-          <p className="text-text-danger" id="address-error" role="alert">
-            {errors.addressId?.message}
-          </p>
+          <p className="text-text-danger">{errors.addressId?.message}</p>
 
           <Button type="button" variant="outline" onClick={() => refetch()}>
             {t("retry")}
@@ -122,12 +152,12 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
         </div>
       )}
 
-      {isSuccess && hasAddresses && (
+      {hasAddresses && (
         <div role="radiogroup" aria-labelledby="shipping-title">
           <ul className="-m-1 flex max-h-76.25 flex-col gap-3 overflow-y-auto p-1">
             {addresses.map((address) => (
               <li key={address.id}>
-                <AddressCard key={address.id} address={address}>
+                <AddressCard address={address}>
                   <AddressCard.Selectable />
                 </AddressCard>
               </li>
@@ -136,19 +166,18 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
         </div>
       )}
 
-      {errors.addressId && (
-        <FetchFeedback>{t("addressRequired")}</FetchFeedback>
-      )}
-
-      {isSuccess && hasAddresses && (
+      {hasAddresses && (
         <>
           <div className="flex items-center gap-4">
-            <hr className="border-border-muted flex-1" />
+            <hr className="border-border-muted flex-1 dark:border-zinc-600" />
+
             <span className="text-text-muted text-lg font-semibold">
               {t("or")}
             </span>
-            <hr className="border-border-muted flex-1" />
+
+            <hr className="border-border-muted flex-1 dark:border-zinc-600" />
           </div>
+
           {addAddressButton}
         </>
       )}
@@ -167,7 +196,7 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
           type="button"
           className="bg-bg-maroon-secondary"
           onClick={onNext}
-          disabled={!isSuccess || !hasAddresses}
+          disabled={!hasAddresses || !selectedId}
         >
           {t("next")}
           <MoveRight aria-hidden="true" className="rtl:rotate-180" />
