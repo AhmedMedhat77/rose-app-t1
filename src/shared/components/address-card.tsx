@@ -6,10 +6,10 @@ import { useTranslations } from "next-intl";
 import { useFormContext } from "react-hook-form";
 
 import type { IAddress } from "@/features/addresses/lib/types/addresses.types";
-import type { ICheckoutFormValues } from "@/features/checkout/types/checkout.types";
 
 import { Button } from "@/shared/ui/button";
 import { Label } from "@/shared/ui/label";
+import { ICheckoutFormValues } from "@/features/checkout/lib/types/checkout.types";
 
 interface IAddressCardContext {
   address: IAddress;

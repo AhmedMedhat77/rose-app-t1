@@ -126,9 +126,11 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
         <div role="radiogroup" aria-labelledby="shipping-title">
           <ul className="-m-1 flex max-h-76.25 flex-col gap-3 overflow-y-auto p-1">
             {addresses.map((address) => (
-              <AddressCard key={address.id} address={address}>
-                <AddressCard.Selectable />
-              </AddressCard>
+              <li key={address.id}>
+                <AddressCard key={address.id} address={address}>
+                  <AddressCard.Selectable />
+                </AddressCard>
+              </li>
             ))}
           </ul>
         </div>
