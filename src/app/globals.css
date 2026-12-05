@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -105,7 +106,7 @@
   color-scheme: light;
   --bg-maroon: var(--color-maroon-500);
   --bg-maroon-secondary: var(--color-maroon-600);
-  --text-maroon: var(--color-maroon-600);
+  --bg-maroon-secondary: var(--color-maroon-600);
   --text-maroon-700: var(--color-maroon-700);
   --text-soft-pink-500: #ff668b;
   --text-zinc-700: var(--color-zinc-700);

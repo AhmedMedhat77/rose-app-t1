@@ -8,7 +8,9 @@ import { Button } from "@/shared/ui/button";
 import { WishlistViewItem } from "../lib/types/wishlist.types";
 import { FILTER_KEYS } from "@/features/products/lib/constants/filters.constant";
 import AddToCartButton from "@/shared/components/add-to-cart-button";
+import { mapToGuestCartProduct } from "@/features/cart/utils/cart-mapper";
 
+// types
 type WishlistRowProps = {
   item: WishlistViewItem;
   onRemove: () => void;
@@ -20,6 +22,18 @@ export default function WishlistItem({ item, onRemove }: WishlistRowProps) {
 
   // Variables
   const inStock = item.stock > 0;
+
+  const cartProduct = mapToGuestCartProduct({
+    id: item.productId,
+    title: item.title,
+    cover: item.cover,
+    stock: item.stock,
+    rating: item.rating,
+    ratings: item.ratings,
+    price: item.price,
+    discountType: item.discountType,
+    discountValue: item.discountValue,
+  });
 
   return (
     <ProductRow className="px-0">
@@ -56,11 +70,7 @@ export default function WishlistItem({ item, onRemove }: WishlistRowProps) {
           />
 
           {inStock ? (
-            <AddToCartButton
-              productId={String(item.productId)}
-              variant="full"
-              stock={item.stock}
-            />
+            <AddToCartButton product={cartProduct} variant="full" />
           ) : (
             <Button
               variant="secondary"

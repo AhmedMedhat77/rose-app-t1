@@ -5,7 +5,7 @@ import { ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { useCartContext } from "@/features/cart/context/cart-provider";
-import { fetchProduct } from "@/shared/lib/apis/fetch-product";
+import type { IGuestCartProduct } from "@/features/cart/types/cart.types";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";
 import { addToast } from "@/shared/ui/toast";
@@ -13,8 +13,7 @@ import { cn } from "cn";
 
 // types
 interface IAddToCartButtonProps {
-  productId: string;
-  stock: number;
+  product: IGuestCartProduct;
   quantity?: number;
   variant?: "icon" | "full";
   isPopular?: boolean;
@@ -24,24 +23,26 @@ interface IAddToCartButtonProps {
 }
 
 export default function AddToCartButton({
-  productId,
+  product,
   quantity = 1,
   variant = "icon",
   isPopular = false,
   className,
-  stock,
   disabled = false,
   onError,
 }: IAddToCartButtonProps) {
-  // transilation
+  // Translation
   const t = useTranslations("Cart");
-  // state
+
+  // State
   const [isAdding, setIsAdding] = useState(false);
-  // context
+
+  // Context
   const { addToCart, getProductQuantity } = useCartContext();
-  // apis hook
-  const productQuantity = getProductQuantity(productId);
-  const isOutOfStock = stock <= 0;
+
+  // Variables
+  const productQuantity = getProductQuantity(product.id);
+  const isOutOfStock = product.stock <= 0;
   const isDisabled = disabled || isOutOfStock || isAdding;
 
   async function handleAddToCart() {
@@ -50,13 +51,6 @@ export default function AddToCartButton({
     setIsAdding(true);
 
     try {
-      const product = await fetchProduct(productId);
-      if (!product) throw new Error("Product not found");
-
-      if (product.stock <= 0) {
-        throw new Error("Product is out of stock");
-      }
-
       await addToCart({
         product,
         quantity,
