@@ -23,7 +23,7 @@ export default function WishlistItem({ item, onRemove }: WishlistRowProps) {
 
   return (
     <ProductRow className="flex-col gap-4 px-0 md:flex-row md:items-stretch">
-      <div className="flex min-w-0 flex-1 items-stretch gap-4">
+      <div className="flex min-w-0 flex-1 flex-wrap items-stretch gap-4">
         <ProductRow.Image
           className="h-33.75 w-33.75"
           width={135}
@@ -33,7 +33,7 @@ export default function WishlistItem({ item, onRemove }: WishlistRowProps) {
           dimmed={!inStock}
         />
 
-        <div className="flex min-w-0 flex-1 flex-col gap-1 md:gap-2.5">
+        <div className="flex min-w-0 flex-col gap-1 md:gap-2.5">
           <ProductRow.StockStatus inStock={inStock} />
 
           <ProductRow.Title className="text-xl text-zinc-800 md:line-clamp-1 dark:text-zinc-100">
@@ -59,7 +59,7 @@ export default function WishlistItem({ item, onRemove }: WishlistRowProps) {
       </div>
 
       {/* Actions — horizontal row on mobile, right-aligned column on desktop */}
-      <div className="flex items-center gap-4 md:flex-col md:items-end md:justify-between md:gap-4">
+      <div className="flex items-center gap-4 md:flex-col md:items-end md:justify-between">
         {/* Primary action — flex-grow + full-width on mobile */}
         <div className="min-w-0 flex-1 md:w-auto md:flex-none">
           {inStock ? (

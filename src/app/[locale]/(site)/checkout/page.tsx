@@ -3,8 +3,8 @@ import ProductsYouMayLike from "@/features/products/components/products-you-may-
 
 export default async function CheckoutPage() {
   return (
-    <section className="mx-auto flex w-full flex-col gap-12.5 px-20 py-30">
-      <div className="flex gap-10">
+    <section className="mx-auto flex w-full flex-col gap-12.5 px-4 py-8 sm:px-8 lg:px-20 lg:py-30">
+      <div className="flex flex-col gap-10 lg:flex-row">
         <div className="flex-5">
           {/* Checkout Stepper */}
           <h1 className="text-text-plain text-2xl font-semibold">

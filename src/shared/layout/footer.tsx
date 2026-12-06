@@ -31,7 +31,7 @@ export default async function Footer() {
               alt="Rose"
               width={240}
               height={225}
-              className="h-auto w-60"
+              className="h-auto w-36 sm:w-44 lg:w-60"
             />
             <p className="text-soft-pink-300 text-lg font-semibold">
               {t("brand")}

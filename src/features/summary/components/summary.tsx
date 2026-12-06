@@ -140,7 +140,7 @@ export default function Summary({ className, variant }: SummaryProps) {
     <div
       className={cn(
         summaryVariants({ variant }),
-        "flex h-151.25 w-full min-w-0 flex-col items-center gap-6 rounded-md",
+        "flex w-full min-w-0 grow flex-col items-center gap-6 rounded-md",
         className,
       )}
     >

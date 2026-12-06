@@ -44,6 +44,7 @@ export function Header() {
                         width={85}
                         height={80}
                         priority
+                        className="w-17"
                       />
                     </Link>
                   </div>

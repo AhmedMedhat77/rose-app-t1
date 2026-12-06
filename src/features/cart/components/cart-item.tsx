@@ -27,7 +27,7 @@ export default function CartItem({
 
   return (
     <ProductRow className="flex-col gap-4 sm:flex-row sm:items-stretch">
-      <div className="flex min-w-0 flex-1 items-stretch gap-4">
+      <div className="flex min-w-0 flex-1 flex-wrap items-stretch gap-4">
         <ProductRow.Image
           className="h-33.75 w-33.75"
           width={135}
@@ -37,7 +37,7 @@ export default function CartItem({
           dimmed={isOutOfStock}
         />
 
-        <div className="flex min-w-0 flex-1 flex-col gap-1 text-wrap sm:gap-2.5">
+        <div className="flex min-w-0 flex-col gap-1 text-wrap sm:gap-2.5">
           <ProductRow.Title>{item.title}</ProductRow.Title>
 
           <ProductRow.Rating
@@ -60,7 +60,7 @@ export default function CartItem({
       </div>
 
       {/* Actions — horizontal row on mobile, right-aligned column on desktop */}
-      <div className="flex items-center gap-4 sm:flex-col sm:items-end sm:justify-between sm:gap-4">
+      <div className="flex items-center gap-4 sm:flex-col sm:items-end sm:justify-between">
         {/* Mobile: Icon only — pinned to the right of the action row */}
         <div className="order-last sm:hidden">
           <ProductRow.RemoveButton

@@ -66,7 +66,10 @@ export function NotificationsMenu({ label }: { label: string }) {
         )}
       </PopoverTrigger>
 
-      <PopoverContent align="end" className="w-96 gap-0 overflow-hidden p-0">
+      <PopoverContent
+        align="end"
+        className="w-[calc(100vw-2rem)] gap-0 overflow-hidden p-0 sm:w-96"
+      >
         <NotificationsPanel
           notifications={notifications}
           onClearAll={() => setNotifications([])}

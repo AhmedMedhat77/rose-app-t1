@@ -36,7 +36,7 @@ export default async function ContactPage() {
   ];
 
   return (
-    <section className="px-20 py-10 md:py-14">
+    <section className="px-4 py-10 sm:px-8 md:px-12 md:py-14 lg:px-20">
       <header className="mb-8 space-y-3">
         <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-muted-foreground">
