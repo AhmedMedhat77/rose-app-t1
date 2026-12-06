@@ -3,7 +3,7 @@
 import { cn } from "cn";
 import { HeartMinus, HeartPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { MouseEvent } from "react";
+import { ReactNode, type MouseEvent } from "react";
 
 import { Button } from "@/shared/ui/button";
 
@@ -13,12 +13,14 @@ type WishlistButtonProps = {
   productId: string;
   className?: string;
   showLabel?: boolean;
+  children?: ReactNode;
 };
 
 export function WishlistButton({
   productId,
   className,
   showLabel = true,
+  children,
 }: WishlistButtonProps) {
   const t = useTranslations("Wishlist");
   const { isActive, isDisabled, toggle } = useWishlistToggle(productId);
@@ -40,13 +42,13 @@ export function WishlistButton({
       title={showLabel ? undefined : label}
       onClick={handleClick}
       className={cn(
-        "gap-0 rounded-full shadow-sm transition-all duration-200",
+        "gap-0 rounded-full transition-all duration-200",
         showLabel
           ? "min-h-11 px-2.5 hover:pe-4 focus-visible:pe-4"
           : "size-11 shrink-0 p-0",
         isActive
-          ? "text-text-inverse hover:text-text-inverse dark:text-secondary-foreground dark:hover:text-secondary-foreground bg-neutral-800 hover:bg-neutral-800"
-          : "bg-bg-plain text-text-maroon hover:bg-bg-plain hover:text-text-maroon dark:bg-secondary-foreground dark:text-maroon-700 dark:hover:bg-secondary-foreground dark:hover:text-maroon-700",
+          ? "text-text-inverse dark:text-text-plain bg-bg-zinc-900"
+          : "bg-bg-plain text-text-maroon hover:text-text-maroon dark:bg-secondary-foreground dark:text-maroon-700 dark:hover:bg-bg-inverse dark:hover:text-maroon-700",
         className,
       )}
     >
@@ -62,6 +64,7 @@ export function WishlistButton({
           {label}
         </span>
       )}
+      {children}
     </Button>
   );
 }

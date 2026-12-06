@@ -12,7 +12,7 @@ export default function ProductReview({
 }: ProductReviewProps) {
   return (
     <div className="pt-12.5">
-      <div className="grid grid-cols-[1fr_auto_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_auto_1fr]">
         {/* Review List && Title component*/}
         {reviewsSlot}
 

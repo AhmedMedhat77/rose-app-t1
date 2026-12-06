@@ -44,7 +44,7 @@ export default async function ProductOverviewContent({
         isAuthenticated={isAuthenticated}
         reviewsSlot={reviewsSlot}
       />
-      <section className="mt-42 mb-72 flex flex-col">
+      <section className="mt-16 mb-24 flex flex-col">
         <ProductsCarousel
           productsList={Promise.resolve(relatedProducts)}
           title={t("relatedProducts")}

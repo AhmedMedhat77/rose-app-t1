@@ -578,7 +578,8 @@
   },
   "ProductsCarousel": {
     "empty": "No products to show",
-    "error": "Something went wrong. Please try again."
+    "error": "Something went wrong. Please try again.",
+    "exploreMore": "Explore more"
   },
   "NoItemsFound": {
     "title": "No Items Found",

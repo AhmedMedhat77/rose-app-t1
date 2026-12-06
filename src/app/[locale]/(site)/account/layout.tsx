@@ -13,7 +13,7 @@ export default async function AccountSettingsLayout({
   const t = await getTranslations("accountSettings");
 
   return (
-    <div className="container py-15.5">
+    <div className="container px-4 py-8 sm:px-6 lg:px-0 lg:py-15.5">
       <div className="mb-8">
         <h1 className="text-text-plain text-2xl font-bold tracking-tight sm:text-3xl">
           {t("title")}
@@ -23,12 +23,12 @@ export default async function AccountSettingsLayout({
       <div className="hidden flex-row gap-6 lg:flex">
         <AccountSettingsSidebar />
 
-        <section className="grow p-6">{children}</section>
+        <section className="grow p-0 sm:p-4 lg:p-6">{children}</section>
       </div>
       <div className="flex flex-col gap-6 lg:hidden">
         <AccountSettingsTabs />
 
-        <section className="grow p-6">{children}</section>
+        <section className="grow p-0 sm:p-4 lg:p-6">{children}</section>
       </div>
     </div>
   );

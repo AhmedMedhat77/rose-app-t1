@@ -99,9 +99,9 @@ export default function AddToCartButton({
         disabled={isDisabled}
         loading={isAdding}
         onClick={handleAddToCart}
-        className={cn("relative", className)}
+        className={cn("relative max-w-full min-w-0", className)}
       >
-        <span className="relative flex items-center justify-center">
+        <span className="relative flex shrink-0 items-center justify-center">
           <ShoppingCart size={20} />
 
           {productQuantity > 0 && (
@@ -111,7 +111,9 @@ export default function AddToCartButton({
           )}
         </span>
 
-        {isAdding ? t("adding") : t("addToCart")}
+        <span className="min-w-0 truncate">
+          {isAdding ? t("adding") : t("addToCart")}
+        </span>
       </Button>
     );
   }

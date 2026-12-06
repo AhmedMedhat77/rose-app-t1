@@ -54,7 +54,7 @@ export function MobileNav({ children }: { children?: ReactNode }) {
 
       <SheetContent
         side={isArabic ? "right" : "left"}
-        className="w-72 gap-0 p-0 lg:hidden"
+        className="max-w-[85vw]w-72 w-80 gap-0 p-0 lg:hidden"
       >
         <SheetHeader className="border-border-muted border-b p-4">
           <SheetTitle>{t("menu")}</SheetTitle>

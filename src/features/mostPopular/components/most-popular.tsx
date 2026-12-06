@@ -45,7 +45,7 @@ async function MostPopularContent({ searchParams }: Props) {
     : initialOccasionId;
 
   return (
-    <section className="container my-10 lg:my-20">
+    <section className="container my-4 lg:my-20">
       <MostPopularTabs
         occasions={occasions}
         selectedOccasionId={selectedOccasionId}

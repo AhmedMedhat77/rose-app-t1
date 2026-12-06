@@ -16,7 +16,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
   const hasDiscount = price < basePrice;
 
   return (
-    <div className="flex min-h-0 flex-col">
+    <div className="flex min-h-0 min-w-0 flex-col">
       <div className="border-border-soft border-b pb-5">
         <h1 className="text-text-plain text-3xl font-semibold lg:text-4xl">
           {product.title}

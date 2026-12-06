@@ -12,6 +12,9 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/shared/ui/carousel";
+import { Button } from "@/shared/ui/button";
+import { Link } from "@/i18n/navigation";
+import { ArrowRightIcon } from "lucide-react";
 
 const CAROUSEL_NAV_BUTTONS_CLASS =
   "bg-bg-maroon-secondary text-text-inverse hover:bg-bg-primary-saturated dark:bg-bg-maroon dark:text-white dark:hover:text-text-inverse absolute z-20 border-0";
@@ -46,7 +49,19 @@ async function ProductsCarouselSlides({
 
   const t = await getTranslations("ProductsCarousel");
   if (products.length === 0) {
-    return <p>{t("empty")}</p>;
+    return (
+      <div className="flex w-full flex-col items-center gap-2.5">
+        <p className="text-lg">{t("empty")}</p>
+        <Button
+          render={<Link href="/products" />}
+          nativeButton={false}
+          className="bg-bg-maroon-secondary text-text-inverse min-h-11 w-fit font-normal"
+        >
+          {t("exploreMore")}
+          <ArrowRightIcon className="rtl:rotate-180" />
+        </Button>
+      </div>
+    );
   }
 
   return (
