@@ -6,9 +6,9 @@ import { cn } from "cn";
 import { Eye, Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 import AddToCartButton from "./add-to-cart-button";
-import { WishlistButton } from "@/features/wishlist/components/wishlist-button";
+import { WishlistButton } from "@/features/site/wishlist/components/wishlist-button";
 import Image from "next/image";
-import { mapToGuestCartProduct } from "@/features/cart/utils/cart-mapper";
+import { mapToGuestCartProduct } from "@/features/site/cart/utils/cart-mapper";
 
 export interface ProductCardProduct {
   id: string | number;

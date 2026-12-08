@@ -2,7 +2,7 @@
 
 import { useSession } from "next-auth/react";
 import UserDropdown from "./userdropdown";
-import LoginPopover from "@/features/auth/components/login-popover";
+import LoginPopover from "@/features/site/auth/components/login-popover";
 
 export default function AuthMenu({ loginLabel }: { loginLabel: string }) {
   const { data: session, status } = useSession();

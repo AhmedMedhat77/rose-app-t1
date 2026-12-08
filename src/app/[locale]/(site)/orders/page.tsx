@@ -1,1 +1,1 @@
-export { default } from "@/features/orders/screens/orders.screen";
+export { default } from "@/features/site/orders/screens/orders.screen";

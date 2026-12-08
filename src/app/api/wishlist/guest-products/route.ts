@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import type { IProduct } from "@/features/products/types/product";
+import type { IProduct } from "@/features/site/products/types/product";
 import { getProductById } from "@/shared/lib/apis/products.api";
 
 const MAX_IDS = 100;
