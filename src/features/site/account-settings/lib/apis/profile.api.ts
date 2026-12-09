@@ -2,25 +2,7 @@ import "server-only";
 
 import { ApiError, apiFetch } from "@/shared/lib/apis/fetch.api";
 
-import { PROFILE_TAG_PREFIX } from "../constants/account-settings.constant";
 import type { UpdateProfilePayload, UserProfile } from "../types/profile.types";
-
-export function profileCacheTag(userId: string) {
-  return `${PROFILE_TAG_PREFIX}:${userId}`;
-}
-
-export async function getProfile(userId: string): Promise<UserProfile> {
-  const result = await apiFetch<{ user: UserProfile }>("/users/profile", {
-    auth: true,
-    next: { tags: [profileCacheTag(userId)] },
-  });
-
-  if (!result.payload?.user) {
-    throw new ApiError(500, "Failed to load profile");
-  }
-
-  return result.payload.user;
-}
 
 export async function updateProfile(
   accessToken: string,

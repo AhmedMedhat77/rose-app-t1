@@ -5,10 +5,10 @@ import { updateTag } from "next/cache";
 
 import { authOptions } from "@/auth";
 import { ApiError } from "@/shared/lib/apis/fetch.api";
+import { profileCacheTag } from "@/shared/lib/apis/profile.api";
 
 import {
   deleteAccount,
-  profileCacheTag,
   updateProfile,
   uploadProfilePhoto,
 } from "../apis/profile.api";
