@@ -677,5 +677,20 @@
     "selectLocation": "من فضلك حدد موقعك على الخريطة",
     "locationError": "تعذر تحديد موقعك الحالي. اسمح بالوصول إلى الموقع وحاول مرة أخرى.",
     "locationNotSupported": "المتصفح لا يدعم خدمة تحديد الموقع."
+  },
+  "Overview": {
+    "totalProducts": "إجمالي المنتجات",
+    "totalOrders": "إجمالي الطلبات",
+    "totalCategories": "إجمالي الأقسام",
+    "totalRevenue": "إجمالي الإيرادات",
+    "allCategories": "كل الأقسام",
+    "topSellingProducts": "المنتجات الأكثر مبيعًا",
+    "lowStockProducts": "المنتجات منخفضة المخزون",
+    "sales": "مبيعات",
+    "products": "منتجات",
+    "noData": "لا توجد بيانات",
+    "loading": "جاري تحميل الإحصائيات...",
+    "loadingMore": "جاري تحميل المزيد...",
+    "fetchError": "تعذر تحميل الإحصائيات"
   }
 }

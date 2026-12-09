@@ -677,5 +677,20 @@
     "selectLocation": "Please select a location on the map",
     "locationError": "Unable to get your current location. Please allow location access and try again.",
     "locationNotSupported": "Your browser does not support location services."
+  },
+  "Overview": {
+    "totalProducts": "Total Products",
+    "totalOrders": "Total Orders",
+    "totalCategories": "Total Categories",
+    "totalRevenue": "Total Revenue",
+    "allCategories": "All Categories",
+    "topSellingProducts": "Top Selling Products",
+    "lowStockProducts": "Low Stock Products",
+    "sales": "Sales",
+    "products": "Products",
+    "noData": "No data available",
+    "loading": "Loading overview...",
+    "loadingMore": "Loading more...",
+    "fetchError": "Unable to fetch statistics"
   }
 }
