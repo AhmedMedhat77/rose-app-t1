@@ -2,7 +2,7 @@ import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 
 import { authOptions } from "@/auth";
-import { getWishlist } from "@/features/wishlist/lib/apis/get-wishlist";
+import { getWishlist } from "@/features/site/wishlist/lib/apis/get-wishlist";
 
 export async function GET() {
   const session = await getServerSession(authOptions);

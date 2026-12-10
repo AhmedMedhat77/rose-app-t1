@@ -1,1 +1,1 @@
-export { ProductOverviewLoading as default } from "@/features/products";
+export { ProductOverviewLoading as default } from "@/features/site/products";

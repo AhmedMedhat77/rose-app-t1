@@ -2,9 +2,9 @@ import { getServerSession } from "next-auth";
 import { Suspense } from "react";
 
 import { authOptions } from "@/auth";
-import WishlistSide from "@/features/wishlist/components/wishlist-side";
-import { WishlistItem } from "@/features/wishlist/lib/types/wishlist.types";
-import { getWishlist } from "@/features/wishlist/lib/apis/get-wishlist";
+import WishlistSide from "@/features/site/wishlist/components/wishlist-side";
+import { WishlistItem } from "@/features/site/wishlist/lib/types/wishlist.types";
+import { getWishlist } from "@/features/site/wishlist/lib/apis/get-wishlist";
 
 async function WishlistContent() {
   const session = await getServerSession(authOptions);

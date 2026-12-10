@@ -22,11 +22,11 @@ import "../globals.css";
 import NextAuthProvider from "@/shared/providers/next-auth.provider";
 import { ThemeProvider } from "@/shared/providers/theme.context";
 import { QueryProvider } from "@/shared/providers/query-provider";
-import { CartProvider } from "@/features/cart/context/cart-provider";
-import { CouponProvider } from "@/features/summary/context/coupon-provider";
+import { CartProvider } from "@/features/site/cart/context/cart-provider";
+import { CouponProvider } from "@/features/site/summary/context/coupon-provider";
 import { Toaster } from "@/shared/ui/toast";
-import { GuestWishlistMerger } from "@/features/wishlist/components/guest-wishlist-merger";
-import { DeliveryLocationProvider } from "@/features/addresses/context/delivery-location-context";
+import { GuestWishlistMerger } from "@/features/site/wishlist/components/guest-wishlist-merger";
+import { DeliveryLocationProvider } from "@/features/site/addresses/context/delivery-location-context";
 export const metadata: Metadata = {
   title: "Rose App",
   description: "Rose Application",

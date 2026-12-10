@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
-import { AccountSettingsSidebar } from "@/features/account-settings/layout/account-settings-sidebar";
+import { AccountSettingsSidebar } from "@/features/site/account-settings/layout/account-settings-sidebar";
 
 interface AccountSettingsLayoutProps {
   children: ReactNode;
