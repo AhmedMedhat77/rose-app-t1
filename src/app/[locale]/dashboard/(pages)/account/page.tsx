@@ -1,0 +1,59 @@
+import { Suspense } from "react";
+import { getServerSession } from "next-auth";
+
+import { authOptions } from "@/auth";
+import { ChangePasswordForm } from "@/features/site/account-settings/components/change-password-form";
+import { ProfileForm } from "@/features/site/account-settings/components/profile-form";
+import { ProfileLoadError } from "@/features/site/account-settings/components/profile-load-error";
+import { ProfileFormSkeleton } from "@/features/site/account-settings/skeletons/profile-form-skeleton";
+import { ChangePasswordSkeleton } from "@/features/site/account-settings/skeletons/change-password-skeleton";
+import { redirect } from "@/i18n/navigation";
+import { getProfile } from "@/shared/lib/apis/profile.api";
+
+interface AdminAccount {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ tab?: string }>;
+}
+
+export default async function AdminAccount({
+  params,
+  searchParams,
+}: AdminAccount) {
+  return (
+    <section>
+      <Suspense fallback={<ProfileFormSkeleton />}>
+        <AccountSettingsContent params={params} searchParams={searchParams} />
+      </Suspense>
+    </section>
+  );
+}
+
+async function AccountSettingsContent({ params, searchParams }: AdminAccount) {
+  const { locale } = await params;
+  const { tab } = await searchParams;
+  const isPasswordTab = tab === "change-password";
+  const session = await getServerSession(authOptions);
+  const userId = session?.user?.id;
+
+  if (!userId) {
+    redirect({ href: "/login", locale });
+    return null;
+  }
+
+  const profile = await getProfile(userId).catch(() => null);
+  if (!profile) return <ProfileLoadError />;
+
+  return (
+    <Suspense
+      fallback={
+        isPasswordTab ? <ChangePasswordSkeleton /> : <ProfileFormSkeleton />
+      }
+    >
+      {isPasswordTab ? (
+        <ChangePasswordForm />
+      ) : (
+        <ProfileForm profile={profile} />
+      )}
+    </Suspense>
+  );
+}
