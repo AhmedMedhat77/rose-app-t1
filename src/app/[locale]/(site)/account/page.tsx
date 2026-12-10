@@ -43,7 +43,7 @@ async function AccountSettingsContent({
     return null;
   }
 
-  const profile = await getProfile(userId).catch(() => null);
+  const profile = await getProfile().catch(() => null);
   if (!profile) return <ProfileLoadError />;
 
   return (

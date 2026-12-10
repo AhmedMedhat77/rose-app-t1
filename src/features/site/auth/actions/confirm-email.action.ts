@@ -1,6 +1,6 @@
 "use server";
 
-import { confirmEmailMutation } from "./mutations";
+import { confirmEmailMutation } from "../lib/apis/auth.api";
 import { toActionError, TAuthActionResult } from "./action-result";
 import { TConfirmEmailFormValues } from "../types/confirm-email.types";
 

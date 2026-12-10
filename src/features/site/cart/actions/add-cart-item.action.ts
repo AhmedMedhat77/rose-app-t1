@@ -1,6 +1,6 @@
 "use server";
 
-import { addCartItemMutation } from "../server/add-cart-item.api";
+import { addCartItemMutation } from "../lib/apis/cart.api";
 
 import type { IAddToCartPayload } from "../types/cart.types";
 

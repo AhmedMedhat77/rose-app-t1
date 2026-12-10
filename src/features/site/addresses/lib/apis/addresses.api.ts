@@ -4,9 +4,17 @@ import { ApiError, apiFetch } from "@/shared/lib/apis/fetch.api";
 
 import type {
   IAddressPayload,
+  IAddressesPayload,
   TCreateAddressPayload,
   TUpdateAddressPayload,
 } from "../types/addresses.types";
+
+export async function getAddresses() {
+  return apiFetch<IAddressesPayload>("/addresses", {
+    auth: true,
+    cache: "no-store",
+  });
+}
 
 export async function createAddress(
   accessToken: string,

@@ -1,39 +1,32 @@
 "use server";
 
-import { getServerSession } from "next-auth";
+import { ApiError } from "@/shared/lib/apis/fetch.api";
+import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
-import { authOptions } from "@/auth";
+import { addToWishlist } from "../apis/add-to-wishlist.api";
+import { clearWishlist } from "../apis/clear-wishlist.api";
+import { removeWishlistItem } from "../apis/remove-wishlist-item.api";
 import type {
   WishlistActionResult,
   WishlistItem,
 } from "../types/wishlist.types";
-import { WishlistRequestError } from "../apis/wishlist-request-error";
-import { addToWishlist } from "../apis/add-to-wishlist";
-import { removeWishlistItem } from "../apis/remove-wishlist-item";
-import { clearWishlist } from "../apis/clear-wishlist";
 
 async function runAuthenticated<T>(
   operation: (accessToken: string) => Promise<T>,
 ): Promise<WishlistActionResult<T>> {
-  const session = await getServerSession(authOptions);
+  const session = await getSessionToken();
   if (!session?.accessToken) {
-    //return { ok: false, status: 401 };
-    throw new WishlistRequestError(401, "Unauthorized");
+    return { ok: false, status: 401 };
   }
 
   try {
     return { ok: true, data: await operation(session.accessToken) };
   } catch (error) {
-    const status = error instanceof WishlistRequestError ? error.status : 500;
+    const status =
+      error instanceof ApiError && error.code >= 400 ? error.code : 500;
     return { ok: false, status };
   }
 }
-
-// export async function getWishlistAction(): Promise<
-//   WishlistActionResult<WishlistItem[]>
-// > {
-//   return runAuthenticated(getWishlist);
-// }
 
 export async function addToWishlistAction(
   productId: string,

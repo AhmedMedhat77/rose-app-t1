@@ -1,11 +1,7 @@
 "use server";
 
-import { getServerSession } from "next-auth";
-import { updateTag } from "next/cache";
-
-import { authOptions } from "@/auth";
+import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 import { ApiError } from "@/shared/lib/apis/fetch.api";
-import { profileCacheTag } from "@/shared/lib/apis/profile.api";
 
 import {
   deleteAccount,
@@ -47,11 +43,7 @@ function failed(error: unknown): {
 }
 
 async function readAccessToken() {
-  const session = await getServerSession(authOptions);
-  return {
-    accessToken: session?.accessToken,
-    userId: session?.user?.id,
-  };
+  return (await getSessionToken())?.accessToken;
 }
 
 export async function updateProfileAction(
@@ -62,8 +54,8 @@ export async function updateProfileAction(
     return { success: false, message: "Invalid data" };
   }
 
-  const { accessToken, userId } = await readAccessToken();
-  if (!accessToken || !userId) {
+  const accessToken = await readAccessToken();
+  if (!accessToken) {
     return { success: false, message: "Unauthorized", code: 401 };
   }
 
@@ -79,7 +71,6 @@ export async function updateProfileAction(
       ...(photo ? { photo } : {}),
     });
 
-    updateTag(profileCacheTag(userId));
     return { success: true, user };
   } catch (error) {
     return failed(error);
@@ -87,7 +78,7 @@ export async function updateProfileAction(
 }
 
 export async function deleteAccountAction(): Promise<DeleteAccountActionResult> {
-  const { accessToken } = await readAccessToken();
+  const accessToken = await readAccessToken();
   if (!accessToken) {
     return { success: false, message: "Unauthorized", code: 401 };
   }

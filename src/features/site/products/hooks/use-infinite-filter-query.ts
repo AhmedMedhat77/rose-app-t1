@@ -2,7 +2,7 @@
 
 import { useInfiniteQuery } from "@tanstack/react-query";
 
-import { fetchPaginatedListApi } from "../lib/apis/filter.api";
+import { fetchPaginatedListApi } from "../lib/apis/filter-query";
 
 interface UseInfiniteFilterQueryParams {
   queryKey: readonly unknown[];

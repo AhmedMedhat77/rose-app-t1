@@ -1,13 +1,12 @@
 "use server";
 
 import { updateTag } from "next/cache";
-import { getServerSession } from "next-auth";
 import z from "zod";
-import { authOptions } from "@/auth";
+import { ApiError } from "@/shared/lib/apis/fetch.api";
+import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 import { reviewSchema } from "../../schemas/review.schema";
 import { createReviewApi } from "../apis/reviews.api";
 import { REVIEWS_TAG } from "../constants/product.constants";
-import { ApiError } from "next/dist/server/api-utils";
 
 const serverSchema = reviewSchema({
   titleRequired: "titleRequired",
@@ -21,7 +20,7 @@ const serverSchema = reviewSchema({
 
 export async function createReviewAction(values: unknown) {
   // Session
-  const session = await getServerSession(authOptions);
+  const session = await getSessionToken();
   const accessToken = session?.accessToken;
 
   if (!accessToken) {
@@ -56,7 +55,7 @@ export async function createReviewAction(values: unknown) {
     // Only when the backend explicitly rejects a duplicate review
     if (
       error instanceof ApiError &&
-      error.statusCode === 409 &&
+      error.code === 409 &&
       error.message === "You have already reviewed this product."
     ) {
       return { success: false, message: "ALREADY_REVIEWED" };

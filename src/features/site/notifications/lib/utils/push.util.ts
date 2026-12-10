@@ -1,10 +1,10 @@
 "use client";
 
 import {
-  deleteSubscriptionFromServer,
-  sendSubscriptionToServer,
-} from "../apis/notification-subscriptions.api";
-import { getVapidPublicKey } from "../apis/notification-vapid-public-key.api";
+  deleteSubscriptionAction,
+  saveSubscriptionAction,
+} from "../actions/notifications.action";
+import { getVapidPublicKey } from "../apis/vapid-public-key-query";
 
 function urlBase64ToUint8Array(base64String: string) {
   const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
@@ -39,7 +39,7 @@ export async function enablePush(): Promise<"subscribed" | "denied"> {
       applicationServerKey: urlBase64ToUint8Array(publicKey),
     }));
 
-  await sendSubscriptionToServer(subscription);
+  await saveSubscriptionAction(subscription.toJSON());
   return "subscribed";
 }
 
@@ -50,7 +50,7 @@ export async function disablePush() {
 
   const endpoint = subscription.endpoint;
   await subscription.unsubscribe();
-  await deleteSubscriptionFromServer(endpoint);
+  await deleteSubscriptionAction(endpoint);
 }
 
 export async function hasActiveSubscription() {

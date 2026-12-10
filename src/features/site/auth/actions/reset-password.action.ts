@@ -1,6 +1,6 @@
 "use server";
 
-import { resetPasswordMutation } from "./mutations";
+import { resetPasswordMutation } from "../lib/apis/auth.api";
 import { toActionError, TAuthActionResult } from "./action-result";
 import { TResetPasswordFormValues } from "../types/reset-password.types";
 

@@ -1,18 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { API_URL } from "@/shared/lib/constants/config";
+import { ApiError } from "@/shared/lib/apis/fetch.api";
+import { getProducts } from "@/shared/lib/apis/products.api";
 const DEFAULT_LIMIT = 6;
 const MAX_LIMIT = 20;
 const MAX_SEARCH_LENGTH = 200;
 
 export async function GET(request: NextRequest) {
-  if (!API_URL) {
-    return NextResponse.json(
-      { message: "API_URL is not configured" },
-      { status: 500 },
-    );
-  }
-
   const { searchParams } = request.nextUrl;
   const search = (searchParams.get("search") ?? "")
     .trim()
@@ -23,21 +17,22 @@ export async function GET(request: NextRequest) {
     ? Math.min(Math.max(requestedLimit, 1), MAX_LIMIT)
     : DEFAULT_LIMIT;
 
-  const url = new URL("/api/products", API_URL);
-  url.searchParams.set("limit", String(limit));
-  if (search) url.searchParams.set("search", search);
-  if (categoryId) url.searchParams.set("categoryId", categoryId);
+  const query = {
+    limit,
+    search: search || undefined,
+    categoryId: categoryId || undefined,
+  };
 
   try {
-    const response = await fetch(url, { cache: "no-store" });
-    if (!response.ok) {
+    const result = await getProducts(query, { cache: "no-store" });
+    return NextResponse.json(result);
+  } catch (error) {
+    if (error instanceof ApiError && error.code >= 400) {
       return NextResponse.json(
         { message: "Failed to fetch products" },
-        { status: response.status },
+        { status: error.code },
       );
     }
-    return NextResponse.json(await response.json());
-  } catch {
     return NextResponse.json(
       { message: "Products service is unreachable" },
       { status: 502 },
