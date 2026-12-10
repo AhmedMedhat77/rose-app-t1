@@ -1,17 +1,17 @@
 import { NextResponse } from "next/server";
-import type { IAddressesPayload } from "@/features/addresses/lib/types/addresses.types";
-import { ApiError, apiFetch } from "@/shared/lib/apis/fetch.api";
+import { getAddresses } from "@/features/site/addresses/lib/apis/addresses.api";
+import { ApiError } from "@/shared/lib/apis/fetch.api";
 
-// helper function
 function handleApiError(error: unknown) {
   if (error instanceof ApiError) {
+    const status = error.code >= 400 ? error.code : 502;
     return NextResponse.json(
       {
         status: false,
-        code: error.code,
+        code: status,
         message: error.message,
       },
-      { status: error.code ?? 500 },
+      { status },
     );
   }
 
@@ -25,13 +25,9 @@ function handleApiError(error: unknown) {
   );
 }
 
-// GET addresses function
 export async function GET() {
   try {
-    const response = await apiFetch<IAddressesPayload>("/addresses", {
-      method: "GET",
-      auth: true,
-    });
+    const response = await getAddresses();
 
     return NextResponse.json(response);
   } catch (error) {

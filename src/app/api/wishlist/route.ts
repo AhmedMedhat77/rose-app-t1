@@ -1,11 +1,10 @@
-import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 
-import { authOptions } from "@/auth";
-import { getWishlist } from "@/features/wishlist/lib/apis/get-wishlist";
+import { getSessionToken } from "@/shared/lib/utils/session-token.util";
+import { getWishlist } from "@/features/site/wishlist/lib/apis/get-wishlist.api";
 
 export async function GET() {
-  const session = await getServerSession(authOptions);
+  const session = await getSessionToken();
   if (!session?.accessToken) {
     return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
   }

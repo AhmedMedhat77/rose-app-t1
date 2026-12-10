@@ -1,8 +1,15 @@
 import { AuthOptions } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { loginMutation } from "./features/auth/server";
+import {
+  SESSION_COOKIE,
+  SESSION_MAX_AGE,
+  SESSION_SECRET,
+} from "@/shared/lib/constants/session-token.constant";
+import { loginMutation } from "./features/site/auth/server";
 
 export const authOptions: AuthOptions = {
+  cookies: { sessionToken: SESSION_COOKIE },
+  session: { strategy: "jwt", maxAge: SESSION_MAX_AGE },
   pages: {
     signIn: "/login",
     error: "/login",
@@ -32,30 +39,18 @@ export const authOptions: AuthOptions = {
     }),
   ],
   callbacks: {
-    jwt: ({ token, user, trigger, session }) => {
+    jwt: ({ token, user }) => {
       if (user) {
         token.accessToken = user.accessToken;
         token.user = user.user;
-      }
-
-      // `update({ accessToken })` is the only path that replaces the login token.
-      if (
-        trigger === "update" &&
-        session &&
-        typeof session.accessToken === "string"
-      ) {
-        token.accessToken = session.accessToken;
       }
 
       return token;
     },
     session: ({ token, session }) => {
       session.user = token.user;
-      if (typeof token.accessToken === "string") {
-        session.accessToken = token.accessToken;
-      }
       return session;
     },
   },
-  secret: process.env.NEXT_AUTH_SECRET,
+  secret: SESSION_SECRET,
 };

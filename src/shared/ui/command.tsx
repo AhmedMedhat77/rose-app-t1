@@ -68,7 +68,7 @@ function CommandInput({
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
     <div data-slot="command-input-wrapper" className="p-2.5">
-      <InputGroup className="border-border-soft bg-bg-plain h-12.25 gap-2 rounded-[6px] border px-4 text-sm whitespace-nowrap shadow-none! transition-colors outline-none *:data-[slot=input-group-addon]:ps-2!">
+      <InputGroup className="border-border-soft bg-bg-plain h-12.25 gap-2 rounded-md border px-4 text-sm whitespace-nowrap shadow-none! transition-colors outline-none *:data-[slot=input-group-addon]:ps-2!">
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(

@@ -3,6 +3,10 @@ import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 
 import { routing } from "./i18n/routing";
+import {
+  SESSION_COOKIE,
+  SESSION_SECRET,
+} from "@/shared/lib/constants/session-token.constant";
 
 // Handles locale detection, cookie syncing and locale-prefixed rewrites.
 const intlMiddleware = createMiddleware(routing);
@@ -33,7 +37,8 @@ export default async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const token = await getToken({
     req: request,
-    secret: process.env.NEXT_AUTH_SECRET,
+    secret: SESSION_SECRET,
+    cookieName: SESSION_COOKIE.name,
   });
 
   // Strip the locale (e.g. `/en/dashboard`) so auth checks are locale-agnostic,
