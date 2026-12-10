@@ -55,11 +55,12 @@ export default function Overview() {
   if (!data) return null;
 
   return (
-    <section className="bg-bg-muted flex flex-col gap-6 p-4">
+    <section className="flex flex-col gap-6">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Summary summary={data.summary} />
         <AllCategories categories={data.categories} />
       </div>
+      {/*  */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <TopSellingProducts
           products={data.topSellingProducts}
