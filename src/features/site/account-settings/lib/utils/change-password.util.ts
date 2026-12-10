@@ -5,12 +5,6 @@ import {
   type ChangePasswordPayload,
 } from "../types/change-password.types";
 
-interface ChangePasswordErrorBody {
-  status?: boolean;
-  code?: number;
-  errors?: { path?: string }[];
-}
-
 const API_PATH_TO_FIELD: Record<string, ChangePasswordField> = {
   currentPassword: "oldPassword",
   newPassword: "newPassword",
@@ -28,18 +22,18 @@ export function toChangePasswordPayload(
 }
 
 export function toChangePasswordError(
-  status: number,
-  body: ChangePasswordErrorBody | undefined,
+  code: number,
+  fieldPaths: string[],
 ): ChangePasswordRequestError {
-  const code = body?.code ?? status;
-
   if (code === 401) {
     return new ChangePasswordRequestError(code, ["oldPassword"]);
   }
 
-  if (code === 400 && body?.errors?.length) {
-    const fields = body.errors.flatMap((issue) => {
-      const field = issue.path ? API_PATH_TO_FIELD[issue.path] : undefined;
+  if (code === 400 || (code >= 200 && code < 300)) {
+    const fields = fieldPaths.flatMap((path) => {
+      const field = Object.hasOwn(API_PATH_TO_FIELD, path)
+        ? API_PATH_TO_FIELD[path]
+        : undefined;
       return field ? [field] : [];
     });
 

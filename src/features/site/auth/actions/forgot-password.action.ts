@@ -1,6 +1,6 @@
 "use server";
 
-import { forgotPasswordMutation } from "./mutations";
+import { forgotPasswordMutation } from "../lib/apis/auth.api";
 import { toActionError, TAuthActionResult } from "./action-result";
 import { TForgotPasswordFormValues } from "../types/forgot-password.types";
 

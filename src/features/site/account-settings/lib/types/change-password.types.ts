@@ -16,7 +16,7 @@ export interface ChangePasswordPayload {
 export type ChangePasswordField = keyof ChangePasswordFormValues;
 
 export type ChangePasswordActionResult =
-  | { success: true; accessToken?: string }
+  | { success: true }
   | { success: false; code?: number; fields: ChangePasswordField[] };
 
 export class ChangePasswordRequestError extends Error {

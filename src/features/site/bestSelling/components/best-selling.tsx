@@ -8,7 +8,11 @@ export default async function BestSelling() {
       <BestSellingExploreGift />
 
       <div className="relative w-full min-w-0">
-        <ProductsCarousel productsList={getProducts("sortBy=bestSelling")} />
+        <ProductsCarousel
+          productsList={getProducts({ sortBy: "bestSelling" }).then(
+            ({ payload }) => payload.data,
+          )}
+        />
       </div>
     </div>
   );

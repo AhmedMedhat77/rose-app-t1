@@ -1,6 +1,6 @@
 "use server";
 
-import { registerMutation } from "./mutations";
+import { registerMutation } from "../lib/apis/auth.api";
 import { toActionError, TAuthActionResult } from "./action-result";
 import { TRegisterFormValues } from "../types/register.types";
 

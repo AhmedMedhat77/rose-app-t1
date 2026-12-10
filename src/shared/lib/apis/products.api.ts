@@ -24,14 +24,11 @@ export async function getProductById<T extends IProduct = IProduct>(
 }
 
 export async function getProducts(
-  query: string,
+  query: NonNullable<ApiFetchOptions["query"]>,
   options?: ApiFetchOptions,
-): Promise<IProduct[]> {
-  const response = await apiFetch<IPaginatedPayload<IProduct>>(
-    `/products?${query}`,
-    {
-      ...options,
-    },
-  );
-  return response.payload.data;
+) {
+  return apiFetch<IPaginatedPayload<IProduct>>("/products", {
+    ...options,
+    query,
+  });
 }

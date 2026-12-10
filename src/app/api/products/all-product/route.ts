@@ -1,37 +1,23 @@
-import { API_URL } from "@/shared/lib/constants/config";
+import { ApiError } from "@/shared/lib/apis/fetch.api";
+import { getProducts } from "@/shared/lib/apis/products.api";
 import { NextRequest, NextResponse } from "next/server";
-
-const BASE_URL = API_URL;
 
 export async function GET(request: NextRequest) {
   try {
-    const searchParams = request.nextUrl.searchParams;
-
-    const apiUrl = new URL(`${BASE_URL}/products`);
-
-    searchParams.forEach((value, key) => {
-      apiUrl.searchParams.set(key, value);
-    });
-
-    const response = await fetch(apiUrl.toString(), {
-      method: "GET",
-      next: { revalidate: 300 },
-    });
-
-    if (!response.ok) {
+    const query = Object.fromEntries(request.nextUrl.searchParams);
+    const result = await getProducts(query, { next: { revalidate: 300 } });
+    return NextResponse.json(result);
+  } catch (error) {
+    if (error instanceof ApiError && error.code >= 400) {
       return NextResponse.json(
         {
           status: false,
           message: "Failed to fetch products",
         },
-        { status: response.status },
+        { status: error.code },
       );
     }
 
-    const data = await response.json();
-
-    return NextResponse.json(data);
-  } catch (error) {
     console.error("Products API Error:", error);
 
     return NextResponse.json(

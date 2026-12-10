@@ -1,17 +1,21 @@
 "use server";
 
-import { getServerSession } from "next-auth";
-
-import { authOptions } from "@/auth";
+import { ApiError } from "@/shared/lib/apis/fetch.api";
+import {
+  getSessionToken,
+  replaceSessionAccessToken,
+} from "@/shared/lib/utils/session-token.util";
 
 import { changePassword } from "../apis/change-password.api";
 import { createChangePasswordSchema } from "../schemas/change-password.schema";
 import {
-  ChangePasswordRequestError,
   type ChangePasswordActionResult,
   type ChangePasswordFormValues,
 } from "../types/change-password.types";
-import { toChangePasswordPayload } from "../utils/change-password.util";
+import {
+  toChangePasswordError,
+  toChangePasswordPayload,
+} from "../utils/change-password.util";
 
 const changePasswordActionSchema = createChangePasswordSchema({
   required: "Required",
@@ -32,7 +36,7 @@ export async function changePasswordAction(
     return { success: false, fields: [] };
   }
 
-  const session = await getServerSession(authOptions);
+  const session = await getSessionToken();
   const accessToken = session?.accessToken;
   if (!accessToken) {
     return { success: false, code: 401, fields: [] };
@@ -43,16 +47,18 @@ export async function changePasswordAction(
       accessToken,
       toChangePasswordPayload(parsed.data),
     );
-    return {
-      success: true,
-      ...(nextAccessToken ? { accessToken: nextAccessToken } : {}),
-    };
+    if (nextAccessToken) {
+      await replaceSessionAccessToken(session, nextAccessToken);
+    }
+
+    return { success: true };
   } catch (error) {
-    if (error instanceof ChangePasswordRequestError) {
+    if (error instanceof ApiError) {
+      const failure = toChangePasswordError(error.code, error.fieldPaths);
       return {
         success: false,
-        code: error.code,
-        fields: error.fields,
+        code: failure.code,
+        fields: failure.fields,
       };
     }
 
