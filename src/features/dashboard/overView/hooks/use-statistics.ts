@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { TStatisticsQuery } from "../lib/schemas/statistics.schema";
 import { overviewKeys } from "../lib/constant/overview.keys";
-import { getAdminStatistics } from "../lib/apis/statistics.api";
+import { getAdminStatistics } from "../lib/apis/statistics-query";
 
 const INITIAL_TOP_PRODUCTS_LIMIT = 10;
 const MAX_TOP_PRODUCTS_LIMIT = 50;

@@ -1,26 +1,18 @@
-import type { IApiResponse } from "@/shared/lib/types/api";
-import { TStatisticsQuery } from "../schemas/statistics.schema";
-import { IAdminStatistics } from "../types/statistics.types";
+import "server-only";
 
-export async function getAdminStatistics(
-  params: TStatisticsQuery,
-): Promise<IAdminStatistics> {
-  const searchParams = new URLSearchParams({
-    revenuePeriod: params.revenuePeriod,
-    lowStockThreshold: String(params.lowStockThreshold),
-    topProductsLimit: String(params.topProductsLimit),
-    lowStockLimit: String(params.lowStockLimit),
+import { apiFetch } from "@/shared/lib/apis/fetch.api";
+
+import type { TStatisticsQuery } from "../schemas/statistics.schema";
+import type { IAdminStatistics } from "../types/statistics.types";
+
+export async function getAdminStatistics(params: TStatisticsQuery) {
+  return apiFetch<IAdminStatistics>("/admin/statistics", {
+    query: {
+      revenuePeriod: params.revenuePeriod,
+      lowStockThreshold: params.lowStockThreshold,
+      topProductsLimit: params.topProductsLimit,
+      lowStockLimit: params.lowStockLimit,
+    },
+    auth: true,
   });
-
-  const response = await fetch(
-    `/api/admin-overview?${searchParams.toString()}`,
-  );
-
-  const result: IApiResponse<IAdminStatistics> = await response.json();
-
-  if (!response.ok || !result.status || !result.payload) {
-    throw new Error(result.message || "Unable to fetch statistics");
-  }
-
-  return result.payload;
 }
