@@ -10,6 +10,10 @@ import Summary from "./summary";
 import SummarySkeleton from "../skeletons/summary-skeleton";
 import AllCategories from "./all-categories";
 import OverviewSkeleton from "../skeletons/overview-skeleton";
+import DonutChartSkeleton from "../skeletons/donut-chart.skeleton";
+import AreaChartSkeleton from "../skeletons/area-chart.skeleton";
+import OrdersStatusChart from "./orders-status-chart";
+import RevenueChart from "./revenue-chart";
 
 export default function Overview() {
   // translations
@@ -32,6 +36,10 @@ export default function Overview() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <SummarySkeleton />
             <OverviewSkeleton />
+          </div>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <DonutChartSkeleton className="lg:col-span-1" />
+            <AreaChartSkeleton className="lg:col-span-2" />
           </div>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <OverviewSkeleton />
@@ -60,7 +68,15 @@ export default function Overview() {
         <Summary summary={data.summary} />
         <AllCategories categories={data.categories} />
       </div>
-      {/*  */}
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <OrdersStatusChart
+          className="lg:col-span-1"
+          ordersStatus={data.orderStatus}
+        />
+        <RevenueChart className="lg:col-span-2" revenue={data.revenue} />
+      </div>
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <TopSellingProducts
           products={data.topSellingProducts}

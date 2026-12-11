@@ -231,6 +231,7 @@
   --shadow-soft-sm: 0 2px 5px rgb(0 0 0 / 10%);
   --shadow-soft: 0 4px 10px rgb(0 0 0 / 10%);
   --shadow-soft-lg: 0 4px 18px rgb(0 0 0 / 10%);
+  --shadow-outline: 0 0 2px rgb(0 0 0 / 25%);
 }
 
 /* Explicit .light overrides the system preference; .dark forces dark mode. */
@@ -565,6 +566,7 @@
   --radius-md: var(--radius);
   --radius-lg: 8px;
   --radius-xl: 10px;
+  --radius-2xl: 16px;
 }
 
 /* The lang attribute updates with locale navigation. */
