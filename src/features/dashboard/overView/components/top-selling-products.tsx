@@ -2,6 +2,7 @@
 
 import type { RefObject } from "react";
 import { useLocale, useTranslations } from "next-intl";
+
 import { ITopSellingProduct } from "../lib/types/statistics.types";
 // types
 interface Props {
@@ -21,19 +22,19 @@ export default function TopSellingProducts({
   const t = useTranslations("Overview");
   // hooks
   const locale = useLocale();
-  // format price
+  // functions
   const formatPrice = (price: number) =>
     `${new Intl.NumberFormat(locale, {
       maximumFractionDigits: 0,
     }).format(price)} ${currency}`;
 
   return (
-    <section className="bg-bg-plain flex h-111 flex-col gap-6 rounded-2xl p-6">
-      <h2 className="text-text-plain text-2xl font-semibold">
+    <section className="bg-bg-plain flex h-96 min-w-0 flex-col gap-4 rounded-2xl p-4 sm:h-105 sm:gap-5 sm:p-5 lg:h-111 lg:gap-6 lg:p-6">
+      <h2 className="text-text-plain text-lg font-semibold sm:text-xl lg:text-2xl">
         {t("topSellingProducts")}
       </h2>
 
-      <div className="flex scrollbar-none flex-col gap-2.5 overflow-y-auto">
+      <div className="flex min-h-0 flex-1 scrollbar-none flex-col gap-2 overflow-y-auto">
         {products.length === 0 ? (
           <p className="text-muted-foreground py-6 text-center text-sm">
             {t("noData")}
@@ -42,7 +43,7 @@ export default function TopSellingProducts({
           products.map((product, index) => (
             <div
               key={product.productId}
-              className={`flex items-center justify-between gap-3 rounded-md px-2.5 py-1.5 font-semibold ${
+              className={`flex min-w-0 items-center justify-between gap-2 rounded-md px-2 py-2 text-sm font-semibold sm:gap-3 sm:px-2.5 ${
                 index === 0
                   ? "bg-linear-to-br from-[#DFAC1640] to-[#DFAC161A]"
                   : index === 1
@@ -52,19 +53,20 @@ export default function TopSellingProducts({
                       : "bg-bg-muted"
               }`}
             >
-              <div className="text-text-plain">
+              <div className="text-text-plain flex min-w-0 items-center gap-1">
                 <span
-                  className="inline-block max-w-70 truncate font-semibold"
+                  className="min-w-0 truncate font-semibold"
                   title={product.title}
                 >
                   {product.title}
-                </span>{" "}
-                <span className="ms-1 text-xs">
-                  ( {formatPrice(product.unitPrice)} )
+                </span>
+
+                <span className="shrink-0 text-xs font-normal">
+                  ({formatPrice(product.unitPrice)})
                 </span>
               </div>
 
-              <p className="shrink-0 whitespace-nowrap">
+              <p className="shrink-0 text-xs whitespace-nowrap sm:text-sm">
                 <span className="font-bold">{product.totalSales}</span>{" "}
                 {t("sales")}
               </p>
@@ -72,7 +74,7 @@ export default function TopSellingProducts({
           ))
         )}
 
-        {hasMore && <div ref={sentinelRef} className="h-4" />}
+        {hasMore && <div ref={sentinelRef} className="h-4 shrink-0" />}
       </div>
     </section>
   );

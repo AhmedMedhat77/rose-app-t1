@@ -2,8 +2,8 @@
 
 import type { RefObject } from "react";
 import { useTranslations } from "next-intl";
-import { ILowStockProduct } from "../lib/types/statistics.types";
 
+import { ILowStockProduct } from "../lib/types/statistics.types";
 // types
 interface Props {
   products: ILowStockProduct[];
@@ -20,12 +20,12 @@ export default function LowStockProducts({
   const t = useTranslations("Overview");
 
   return (
-    <section className="bg-bg-plain flex h-111 flex-col gap-6 rounded-2xl p-6">
-      <h2 className="text-text-plain text-2xl font-semibold">
+    <section className="bg-bg-plain flex h-96 min-w-0 flex-col gap-4 rounded-2xl p-4 sm:h-105 sm:gap-5 sm:p-5 lg:h-111 lg:gap-6 lg:p-6">
+      <h2 className="text-text-plain text-lg font-semibold sm:text-xl lg:text-2xl">
         {t("lowStockProducts")}
       </h2>
 
-      <div className="flex scrollbar-none flex-col gap-2.5 overflow-y-auto">
+      <div className="flex min-h-0 flex-1 scrollbar-none flex-col gap-2 overflow-y-auto">
         {products.length === 0 ? (
           <p className="text-text-muted py-6 text-center text-sm">
             {t("noData")}
@@ -34,17 +34,17 @@ export default function LowStockProducts({
           products.map((product) => (
             <div
               key={product.id}
-              className="flex items-center justify-between border-b pb-2.5 text-sm last:border-b-0"
+              className="flex min-w-0 items-center justify-between gap-2 border-b pb-2.5 text-xs last:border-b-0 sm:text-sm"
             >
               <p
-                className="text-text-plain max-w-72 truncate"
+                className="text-text-plain min-w-0 flex-1 truncate"
                 title={product.title}
               >
                 {product.title}
               </p>
 
               <p
-                className={`shrink-0 text-sm font-medium whitespace-nowrap ${
+                className={`shrink-0 font-medium whitespace-nowrap ${
                   product.stock <= 5 ? "text-text-danger" : "text-text-plain"
                 }`}
               >
@@ -54,7 +54,7 @@ export default function LowStockProducts({
           ))
         )}
 
-        {hasMore && <div ref={sentinelRef} className="h-4" />}
+        {hasMore && <div ref={sentinelRef} className="h-4 shrink-0" />}
       </div>
     </section>
   );

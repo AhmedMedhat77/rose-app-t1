@@ -39,65 +39,81 @@ export function useStatistics() {
   }, [isFetching]);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const isTopProductsVisible = entries.some(
-          (entry) =>
-            entry.target === topProductsRef.current && entry.isIntersecting,
-        );
+    const observerOptions = {
+      rootMargin: "100px",
+      threshold: 0,
+    };
 
-        const isLowStockVisible = entries.some(
-          (entry) =>
-            entry.target === lowStockRef.current && entry.isIntersecting,
-        );
+    const topProductsObserver = topProductsRef.current
+      ? new IntersectionObserver(
+          (entries) => {
+            if (
+              !entries.some((entry) => entry.isIntersecting) ||
+              loadingMoreRef.current ||
+              isFetching ||
+              params.topProductsLimit >= MAX_TOP_PRODUCTS_LIMIT
+            ) {
+              return;
+            }
 
-        if (loadingMoreRef.current || isFetching) return;
+            loadingMoreRef.current = true;
 
-        if (
-          isTopProductsVisible &&
-          params.topProductsLimit < MAX_TOP_PRODUCTS_LIMIT
-        ) {
-          loadingMoreRef.current = true;
+            setParams((previous) => ({
+              ...previous,
+              topProductsLimit: Math.min(
+                previous.topProductsLimit + TOP_PRODUCTS_STEP,
+                MAX_TOP_PRODUCTS_LIMIT,
+              ),
+            }));
+          },
+          {
+            ...observerOptions,
+            root: topProductsRef.current.parentElement,
+          },
+        )
+      : null;
 
-          setParams((previous) => ({
-            ...previous,
-            topProductsLimit: Math.min(
-              previous.topProductsLimit + TOP_PRODUCTS_STEP,
-              MAX_TOP_PRODUCTS_LIMIT,
-            ),
-          }));
+    const lowStockObserver = lowStockRef.current
+      ? new IntersectionObserver(
+          (entries) => {
+            if (
+              !entries.some((entry) => entry.isIntersecting) ||
+              loadingMoreRef.current ||
+              isFetching ||
+              params.lowStockLimit >= MAX_LOW_STOCK_LIMIT
+            ) {
+              return;
+            }
 
-          return;
-        }
+            loadingMoreRef.current = true;
 
-        if (isLowStockVisible && params.lowStockLimit < MAX_LOW_STOCK_LIMIT) {
-          loadingMoreRef.current = true;
+            setParams((previous) => ({
+              ...previous,
+              lowStockLimit: Math.min(
+                previous.lowStockLimit + LOW_STOCK_STEP,
+                MAX_LOW_STOCK_LIMIT,
+              ),
+            }));
+          },
+          {
+            ...observerOptions,
+            root: lowStockRef.current.parentElement,
+          },
+        )
+      : null;
 
-          setParams((previous) => ({
-            ...previous,
-            lowStockLimit: Math.min(
-              previous.lowStockLimit + LOW_STOCK_STEP,
-              MAX_LOW_STOCK_LIMIT,
-            ),
-          }));
-        }
-      },
-      {
-        root: null,
-        rootMargin: "100px",
-        threshold: 0,
-      },
-    );
-
-    if (topProductsRef.current) {
-      observer.observe(topProductsRef.current);
+    if (topProductsObserver && topProductsRef.current) {
+      topProductsObserver.observe(topProductsRef.current);
     }
 
-    if (lowStockRef.current) {
-      observer.observe(lowStockRef.current);
+    if (lowStockObserver && lowStockRef.current) {
+      lowStockObserver.observe(lowStockRef.current);
     }
 
-    return () => observer.disconnect();
+    return () => {
+      topProductsObserver?.disconnect();
+      lowStockObserver?.disconnect();
+    };
   }, [isFetching, params.topProductsLimit, params.lowStockLimit]);
 
   function setRevenuePeriod(revenuePeriod: TStatisticsQuery["revenuePeriod"]) {

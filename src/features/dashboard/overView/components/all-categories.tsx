@@ -3,22 +3,21 @@
 import { useTranslations } from "next-intl";
 
 import type { IAdminStatistics } from "../lib/types/statistics.types";
-// types
+
 interface Props {
   categories: IAdminStatistics["categories"];
 }
 
 export default function AllCategories({ categories }: Props) {
-  // translations
   const t = useTranslations("Overview");
 
   return (
-    <section className="bg-bg-plain flex h-81.5 flex-col gap-3 overflow-hidden rounded-2xl p-5">
-      <h2 className="text-text-plain shrink-0 text-2xl font-semibold">
+    <section className="bg-bg-plain flex h-72 min-w-0 flex-col gap-3 overflow-hidden rounded-2xl p-4 sm:h-76 sm:p-5 lg:h-81.5 lg:gap-3 lg:p-5">
+      <h2 className="text-text-plain shrink-0 text-lg font-semibold sm:text-xl lg:text-2xl">
         {t("allCategories")}
       </h2>
 
-      <div className="flex scrollbar-none flex-col gap-2.5 overflow-y-auto">
+      <div className="flex min-h-0 flex-1 scrollbar-none flex-col gap-2 overflow-y-auto sm:gap-2.5">
         {categories.length === 0 ? (
           <p className="text-text-muted py-6 text-center text-sm">
             {t("noData")}
@@ -27,13 +26,16 @@ export default function AllCategories({ categories }: Props) {
           categories.map((category) => (
             <div
               key={category.id}
-              className="flex items-center justify-between border-b pb-2.5 text-sm last:border-b-0"
+              className="flex min-w-0 items-center justify-between gap-2 border-b pb-2.5 text-xs last:border-b-0 sm:text-sm"
             >
-              <p className="text-text-plain max-w-72 truncate">
+              <p
+                className="text-text-plain min-w-0 flex-1 truncate"
+                title={category.title}
+              >
                 {category.title}
               </p>
 
-              <span className="bg-bg-muted text-text-plain shrink-0 rounded-[6px] px-2 py-1 text-sm font-medium">
+              <span className="bg-bg-muted text-text-plain shrink-0 rounded-[6px] px-2 py-1 text-xs font-medium whitespace-nowrap sm:text-sm">
                 {category.productCount} {t("products")}
               </span>
             </div>

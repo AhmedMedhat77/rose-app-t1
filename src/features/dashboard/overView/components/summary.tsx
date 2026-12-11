@@ -7,8 +7,8 @@ import {
   ReceiptText,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { IAdminStatistics } from "../lib/types/statistics.types";
 
+import type { IAdminStatistics } from "../lib/types/statistics.types";
 // types
 interface SummaryProps {
   summary: IAdminStatistics["summary"];
@@ -19,51 +19,73 @@ export default function Summary({ summary }: SummaryProps) {
   const t = useTranslations("Overview");
   // hooks
   const locale = useLocale();
-  // format revenue
+  // formater
   const formattedRevenue = new Intl.NumberFormat(locale, {
     maximumFractionDigits: 0,
   }).format(summary.totalRevenue);
 
   return (
-    <div className="bg-bg-plain grid h-81.5 grid-cols-2 gap-4 rounded-2xl p-6">
-      <div className="bg-bg-primary-fade flex flex-col justify-between gap-2 rounded-2xl p-4">
-        <Package className="text-text-maroon" size={35} />
-        <div className="flex flex-col">
-          <span className="text-text-maroon text-2xl font-semibold">
+    <div className="bg-bg-plain grid h-72 min-w-0 grid-cols-2 gap-3 rounded-2xl p-4 sm:h-76 sm:gap-4 sm:p-5 lg:h-81.5 lg:p-6">
+      {/* Total Products */}
+      <div className="bg-bg-primary-fade flex min-w-0 flex-col justify-between rounded-xl p-3 sm:rounded-2xl sm:p-4">
+        <Package className="text-text-maroon size-7 sm:size-8 lg:size-9" />
+
+        <div className="flex min-w-0 flex-col gap-1">
+          <span className="text-text-maroon text-xl font-semibold sm:text-2xl">
             {summary.totalProducts}
           </span>
-          <p className="text-text-plain font-medium">{t("totalProducts")}</p>
+          <p className="text-text-plain text-xs font-medium sm:text-sm lg:text-base">
+            {t("totalProducts")}
+          </p>
         </div>
       </div>
 
-      <div className="bg-bg-info-faint flex flex-col justify-between gap-2 rounded-2xl p-4">
-        <ReceiptText className="text-text-info" size={35} />
-        <div className="flex flex-col">
-          <span className="text-text-info text-2xl font-semibold">
+      {/* Total Orders */}
+      <div className="bg-bg-info-faint flex min-w-0 flex-col justify-between rounded-xl p-3 sm:rounded-2xl sm:p-4">
+        <ReceiptText className="text-text-info size-7 sm:size-8 lg:size-9" />
+
+        <div className="flex min-w-0 flex-col gap-1">
+          <span className="text-text-info text-xl font-semibold sm:text-2xl">
             {summary.totalOrders}
           </span>
-          <p className="text-text-plain font-medium">{t("totalOrders")}</p>
+          <p className="text-text-plain text-xs font-medium sm:text-sm lg:text-base">
+            {t("totalOrders")}
+          </p>
         </div>
       </div>
 
-      <div className="flex flex-col justify-between gap-2 rounded-2xl bg-[#753CBF0D] p-4">
-        <ClipboardList className="text-[#753CBF]" size={35} />
-        <div className="flex flex-col">
-          <span className="text-2xl font-semibold text-[#753CBF]">
+      {/* Total Categories */}
+      <div className="flex min-w-0 flex-col justify-between rounded-xl bg-[#753CBF0D] p-3 sm:rounded-2xl sm:p-4">
+        <ClipboardList className="size-7 text-[#753CBF] sm:size-8 lg:size-9" />
+
+        <div className="flex min-w-0 flex-col gap-1">
+          <span className="text-xl font-semibold text-[#753CBF] sm:text-2xl">
             {summary.totalCategories}
           </span>
-          <p className="text-text-plain font-medium">{t("totalCategories")}</p>
+          <p className="text-text-plain text-xs font-medium sm:text-sm lg:text-base">
+            {t("totalCategories")}
+          </p>
         </div>
       </div>
 
-      <div className="bg-bg-success-fade flex flex-col justify-between gap-2 rounded-2xl p-4">
-        <CircleDollarSign className="text-text-success" size={35} />
-        <div className="flex flex-col">
-          <p className="text-text-success text-2xl font-semibold">
+      {/* Total Revenue */}
+      <div className="bg-bg-success-fade flex min-w-0 flex-col justify-between rounded-xl p-3 sm:rounded-2xl sm:p-4">
+        <CircleDollarSign className="text-text-success size-7 sm:size-8 lg:size-9" />
+
+        <div className="flex min-w-0 flex-col gap-1">
+          <p
+            className="text-text-success truncate text-lg font-semibold sm:text-xl lg:text-2xl"
+            title={`${formattedRevenue} ${summary.currency}`}
+          >
             {formattedRevenue}{" "}
-            <span className="text-sm font-medium">{summary.currency}</span>
+            <span className="text-xs font-medium sm:text-sm">
+              {summary.currency}
+            </span>
           </p>
-          <p className="text-text-plain font-medium">{t("totalRevenue")}</p>
+
+          <p className="text-text-plain text-xs font-medium sm:text-sm lg:text-base">
+            {t("totalRevenue")}
+          </p>
         </div>
       </div>
     </div>
