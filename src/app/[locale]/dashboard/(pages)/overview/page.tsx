@@ -1,7 +1,5 @@
-import { getTranslations } from "next-intl/server";
+import Overview from "@/features/dashboard/overView/components/overview";
 
 export default async function DashboardOverviewPage() {
-  const t = await getTranslations("Dashboard");
-
-  return <h1 className="text-2xl font-semibold">{t("overview")}</h1>;
+  return <Overview />;
 }
