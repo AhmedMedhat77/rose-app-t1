@@ -682,6 +682,7 @@
     "dashboard": "لوحة التحكم",
     "overview": "نظرة عامة",
     "categories": "الفئات",
+    "All Categories": "جميع الفئات",
     "occasions": "المناسبات",
     "products": "المنتجات",
     "account": "الحساب",
@@ -702,10 +703,14 @@
     "categories/add": "إضافة فئة",
     "occasions/add": "إضافة مناسبة",
     "add-product": "إضافة منتج",
-    "add-category": "إضافة فئة",
+    "add-category": "إضافة فئة جديدة",
     "add-occasion": "إضافة مناسبة",
     "edit-product": "تعديل منتج",
-    "edit-category": "تعديل فئة",
-    "edit-occasion": "تعديل مناسبة"
+    "edit-category": "تعديل",
+    "edit-occasion": "تعديل مناسبة",
+    "delete-category": "حذف",
+    "name": "الاسم",
+    "no-categories": "لا توجد فئات",
+    "searchPlaceholder": "ابحث..."
   }
 }

@@ -682,6 +682,7 @@
     "dashboard": "Dashboard",
     "overview": "Overview",
     "categories": "Categories",
+    "AllCategories": "All Categories",
     "occasions": "Occasions",
     "products": "Products",
     "account": "Account",
@@ -702,10 +703,14 @@
     "categories/add": "Add Category",
     "occasions/add": "Add Occasion",
     "add-product": "Add Product",
-    "add-category": "Add Category",
+    "add-category": "Add a new category",
     "add-occasion": "Add Occasion",
     "edit-product": "Edit Product",
-    "edit-category": "Edit Category",
-    "edit-occasion": "Edit Occasion"
+    "edit-category": "Edit",
+    "edit-occasion": "Edit Occasion",
+    "delete-category": "Delete",
+    "name": "Name",
+    "no-categories": "No categories found",
+    "searchPlaceholder": "Search..."
   }
 }
