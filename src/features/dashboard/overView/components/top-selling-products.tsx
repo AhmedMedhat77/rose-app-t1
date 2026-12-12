@@ -45,11 +45,11 @@ export default function TopSellingProducts({
               key={product.productId}
               className={`flex min-w-0 items-center justify-between gap-2 rounded-md px-2 py-2 text-sm font-semibold sm:gap-3 sm:px-2.5 ${
                 index === 0
-                  ? "bg-linear-to-br from-[#DFAC1640] to-[#DFAC161A]"
+                  ? "from-overview-rank-gold/25 to-overview-rank-gold/10 bg-linear-to-br"
                   : index === 1
-                    ? "bg-linear-to-br from-[#757F9540] to-[#757F951A]"
+                    ? "from-overview-rank-silver/25 to-overview-rank-silver/10 bg-linear-to-br"
                     : index === 2
-                      ? "bg-linear-to-br from-[#91440040] to-[#9144001A]"
+                      ? "from-overview-rank-bronze/25 to-overview-rank-bronze/10 bg-linear-to-br"
                       : "bg-bg-muted"
               }`}
             >

@@ -97,12 +97,20 @@
   --color-zinc-900: #18181b;
   --color-zinc-950: #09090b;
   --color-amber-500: #fba707;
+  --color-overview-category: #753cbf;
+  --color-overview-rank-gold: #dfac16;
+  --color-overview-rank-silver: #757f95;
+  --color-overview-rank-bronze: #914400;
 }
 
 /* Dark faint/fade opacity follows the swatches where reference labels conflict. */
 /* Semantic roles: bg-*, text-*, and border-* remain independent. */
 :root {
   color-scheme: light;
+  --overview-category: var(--color-overview-category);
+  --overview-rank-gold: var(--color-overview-rank-gold);
+  --overview-rank-silver: var(--color-overview-rank-silver);
+  --overview-rank-bronze: var(--color-overview-rank-bronze);
   --bg-maroon: var(--color-maroon-500);
   --bg-maroon-secondary: var(--color-maroon-600);
   --text-maroon: var(--color-maroon-600);

@@ -55,11 +55,11 @@ export default function Summary({ summary }: SummaryProps) {
       </div>
 
       {/* Total Categories */}
-      <div className="flex min-w-0 flex-col justify-between rounded-xl bg-[#753CBF0D] p-3 sm:rounded-2xl sm:p-4">
-        <ClipboardList className="size-7 text-[#753CBF] sm:size-8 lg:size-9" />
+      <div className="bg-overview-category/5 flex min-w-0 flex-col justify-between rounded-xl p-3 sm:rounded-2xl sm:p-4">
+        <ClipboardList className="text-overview-category size-7 sm:size-8 lg:size-9" />
 
         <div className="flex min-w-0 flex-col gap-1">
-          <span className="text-xl font-semibold text-[#753CBF] sm:text-2xl">
+          <span className="text-overview-category text-xl font-semibold sm:text-2xl">
             {summary.totalCategories}
           </span>
           <p className="text-text-plain text-xs font-medium sm:text-sm lg:text-base">
