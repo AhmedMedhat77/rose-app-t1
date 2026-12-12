@@ -20,7 +20,7 @@ export default function AreaChartSkeleton({
 }: AreaChartSkeletonProps) {
   return (
     <div className={cn("h-full", className)}>
-      <Card className="radius-2xl bg-bg-plain flex w-full flex-col px-6 py-4 ring-0">
+      <Card className="radius-2xl bg-bg-plain flex h-full w-full flex-col px-6 py-4 ring-0">
         <CardHeader className="flex flex-row items-center justify-between gap-3 pb-0">
           <CardTitle>
             <Skeleton className="h-8 w-28" />

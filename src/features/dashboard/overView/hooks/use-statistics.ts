@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { TStatisticsQuery } from "../lib/schemas/statistics.schema";
+
+import type { IApiResponse } from "@/shared/lib/types/api";
+
+import type { TStatisticsQuery } from "../lib/schemas/statistics.schema";
 import { overviewKeys } from "../lib/constant/overview.keys";
-import { getAdminStatistics } from "../lib/apis/statistics.api";
+import type { IAdminStatistics } from "../lib/types/statistics.types";
 
 const INITIAL_TOP_PRODUCTS_LIMIT = 10;
 const MAX_TOP_PRODUCTS_LIMIT = 50;
@@ -12,6 +15,29 @@ const TOP_PRODUCTS_STEP = 10;
 const INITIAL_LOW_STOCK_LIMIT = 20;
 const MAX_LOW_STOCK_LIMIT = 100;
 const LOW_STOCK_STEP = 20;
+
+async function getAdminStatisticsQuery(
+  params: TStatisticsQuery,
+  signal: AbortSignal,
+): Promise<IAdminStatistics> {
+  const searchParams = new URLSearchParams({
+    revenuePeriod: params.revenuePeriod,
+    lowStockThreshold: String(params.lowStockThreshold),
+    topProductsLimit: String(params.topProductsLimit),
+    lowStockLimit: String(params.lowStockLimit),
+  });
+  const response = await fetch(
+    `/api/admin-overview?${searchParams.toString()}`,
+    { signal },
+  );
+  const result: IApiResponse<IAdminStatistics> = await response.json();
+
+  if (!response.ok || !result.status || !result.payload) {
+    throw new Error(result.message || "Unable to fetch statistics");
+  }
+
+  return result.payload;
+}
 
 export function useStatistics() {
   const [params, setParams] = useState<TStatisticsQuery>({
@@ -28,7 +54,7 @@ export function useStatistics() {
 
   const { data, isPending, isFetching, isError, error, refetch } = useQuery({
     queryKey: overviewKeys.statistics(params),
-    queryFn: () => getAdminStatistics(params),
+    queryFn: ({ signal }) => getAdminStatisticsQuery(params, signal),
     placeholderData: keepPreviousData,
   });
 

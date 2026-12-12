@@ -1,8 +1,8 @@
 "use client";
 
 import { cn } from "cn";
-import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
+import { LoaderCircle } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
@@ -14,11 +14,17 @@ import {
 } from "@/shared/ui/chart";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/ui/tabs";
 
+import type { TStatisticsQuery } from "../lib/schemas/statistics.schema";
 import type { IAdminStatistics } from "../lib/types/statistics.types";
+
+type TRevenuePeriod = TStatisticsQuery["revenuePeriod"];
 
 interface RevenueChartProps {
   className?: string;
   revenue: IAdminStatistics["revenue"];
+  period: TRevenuePeriod;
+  isLoading: boolean;
+  onPeriodChange: (period: TRevenuePeriod) => void;
 }
 
 interface PeriodChartProps {
@@ -39,22 +45,25 @@ const chartConfig = {
 export default function RevenueChart({
   revenue,
   className,
+  period,
+  isLoading,
+  onPeriodChange,
 }: RevenueChartProps) {
   // Translation
   const t = useTranslations("Overview");
-
-  // State
-  const [period, setPeriod] = useState<"monthly" | "week">("monthly");
 
   // Variables
   const points = revenue.period === period ? revenue.points : [];
 
   return (
     <Tabs
+      aria-busy={isLoading}
       className={cn("h-full", className)}
       value={period}
       onValueChange={(value) => {
-        if (value === "monthly" || value === "week") setPeriod(value);
+        if (value === "monthly" || value === "week") {
+          onPeriodChange(value);
+        }
       }}
     >
       <Card className="radius-2xl bg-bg-plain flex h-full w-full flex-col px-6 py-4 ring-0">
@@ -72,18 +81,28 @@ export default function RevenueChart({
           </TabsList>
         </CardHeader>
         <CardContent>
-          <TabsContent value="monthly">
-            <PeriodChart
-              points={period === "monthly" ? points : []}
-              emptyLabel={t("noMonthlyData")}
-            />
-          </TabsContent>
-          <TabsContent value="week">
-            <PeriodChart
-              points={period === "week" ? points : []}
-              emptyLabel={t("noWeeklyData")}
-            />
-          </TabsContent>
+          <div className="relative">
+            <TabsContent value="monthly">
+              <PeriodChart points={points} emptyLabel={t("noMonthlyData")} />
+            </TabsContent>
+            <TabsContent value="week">
+              <PeriodChart points={points} emptyLabel={t("noWeeklyData")} />
+            </TabsContent>
+
+            {isLoading && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="bg-bg-plain/60 absolute inset-0 flex items-center justify-center rounded-lg"
+              >
+                <LoaderCircle
+                  aria-hidden="true"
+                  className="text-text-maroon size-6 animate-spin"
+                />
+                <span className="sr-only">{t("loading")}</span>
+              </div>
+            )}
+          </div>
         </CardContent>
       </Card>
     </Tabs>
@@ -91,8 +110,6 @@ export default function RevenueChart({
 }
 
 function PeriodChart({ points, emptyLabel }: PeriodChartProps) {
-  const gradientId = useId().replace(/:/g, "");
-
   if (!points.length) {
     return (
       <p className="text-text-muted flex aspect-video w-full items-center justify-center text-sm">
@@ -124,9 +141,8 @@ function PeriodChart({ points, emptyLabel }: PeriodChartProps) {
         />
         <YAxis tickLine={false} axisLine={false} tickMargin={8} tickCount={3} />
         <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
-
         <defs>
-          <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="fillRevenue" x1="0" y1="0" x2="0" y2="1">
             <stop
               offset="0%"
               stopColor="var(--bg-maroon-secondary)"
@@ -138,7 +154,7 @@ function PeriodChart({ points, emptyLabel }: PeriodChartProps) {
         <Area
           dataKey="revenue"
           type="natural"
-          fill={`url(#${gradientId})`}
+          fill="url(#fillRevenue)"
           fillOpacity={1}
           stroke="#A6252A"
         />

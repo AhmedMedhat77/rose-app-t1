@@ -22,9 +22,11 @@ export default function Overview() {
   const {
     data,
     isPending,
+    isFetching,
     isError,
     error,
     params,
+    setRevenuePeriod,
     topProductsRef,
     lowStockRef,
   } = useStatistics();
@@ -74,7 +76,13 @@ export default function Overview() {
           className="lg:col-span-1"
           ordersStatus={data.orderStatus}
         />
-        <RevenueChart className="lg:col-span-2" revenue={data.revenue} />
+        <RevenueChart
+          className="lg:col-span-2"
+          revenue={data.revenue}
+          period={params.revenuePeriod}
+          isLoading={isFetching && data.revenue.period !== params.revenuePeriod}
+          onPeriodChange={setRevenuePeriod}
+        />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

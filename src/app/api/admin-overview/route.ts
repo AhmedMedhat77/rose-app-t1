@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { ApiError, apiFetch } from "@/shared/lib/apis/fetch.api";
 import { statisticsQuerySchema } from "@/features/dashboard/overview/lib/schemas/statistics.schema";
-import { IAdminStatistics } from "@/features/dashboard/overview/lib/types/statistics.types";
+import { ApiError } from "@/shared/lib/apis/fetch.api";
+import { getAdminStatistics } from "@/features/dashboard/overview/lib/apis/statistics.api";
 
 function handleApiError(error: unknown) {
   if (error instanceof ApiError) {
@@ -43,20 +43,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const searchParams = new URLSearchParams();
-
-    Object.entries(validation.data).forEach(([key, value]) => {
-      searchParams.set(key, String(value));
-    });
-
-    const response = await apiFetch<IAdminStatistics>(
-      `/admin/statistics?${searchParams.toString()}`,
-      {
-        method: "GET",
-        auth: true,
-      },
-    );
-
+    const response = await getAdminStatistics(validation.data);
     return NextResponse.json(response);
   } catch (error) {
     return handleApiError(error);

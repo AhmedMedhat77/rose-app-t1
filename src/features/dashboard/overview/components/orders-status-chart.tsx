@@ -10,7 +10,7 @@ import { useTranslations } from "next-intl";
 
 const STATUS_FILL = {
   completed: "var(--bg-success)",
-  inProgress: "var(--bg-info)",
+  inProgress: "var(--color-blue-500)",
   canceled: "var(--bg-danger)",
 };
 
@@ -73,8 +73,8 @@ export default function OrdersStatusChart({
               data={chartData}
               dataKey="count"
               nameKey="status"
-              innerRadius={50}
-              outerRadius={100}
+              innerRadius={"35%"}
+              outerRadius={"70%"}
               labelLine={false}
               label={(props) => {
                 const { cx, cy, midAngle, innerRadius, outerRadius, payload } =
@@ -116,7 +116,7 @@ export default function OrdersStatusChart({
                       fill="var(--foreground)"
                       fontWeight={700}
                     >
-                      {payload.count}
+                      {payload.percent}
                     </text>
                   </g>
                 );
