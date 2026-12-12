@@ -1,11 +1,5 @@
 import type { ISuccessResponse } from "@/shared/lib/types/api";
-import type { ICreateOrderResponse } from "../types/type";
-import type { ICheckoutFormValues } from "@/features/checkout/types/checkout.types";
-
-type ICreateOrderPayload = Pick<
-  ICheckoutFormValues,
-  "addressId" | "paymentMethod"
->;
+import type { ICreateOrderResponse, ICreateOrderPayload } from "../types/type";
 
 export async function createOrder(payload: ICreateOrderPayload) {
   const response = await fetch("/api/orders", {

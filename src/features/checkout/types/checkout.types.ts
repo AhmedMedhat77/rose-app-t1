@@ -10,6 +10,8 @@ export interface ICreateOrderPayload {
   paymentMethod: PaymentMethod;
   couponCode?: string;
   notes?: string;
+  successUrl?: string;
+  cancelUrl?: string;
 }
 
 export interface IOrder {
@@ -29,6 +31,14 @@ export interface ICreateOrderResponse {
   order: IOrder;
   checkout: ICheckout | null;
 }
+
+export interface IApiResponse<T> {
+  status: boolean;
+  code: number;
+  payload: T;
+}
+
+export type ICreateOrderApiResponse = IApiResponse<ICreateOrderResponse>;
 
 export interface ICreateCheckoutSessionPayload {
   orderId: string;

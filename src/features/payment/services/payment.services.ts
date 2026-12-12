@@ -9,7 +9,7 @@ import type { ISuccessResponse } from "@/shared/lib/types/api";
 export async function createCheckoutSession(
   payload: ICreateCheckoutSessionPayload,
 ) {
-  const response = await fetch(`/api/payments/checkout-session`, {
+  const response = await fetch(`/api/checkout-session`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

@@ -5,6 +5,8 @@ export interface ICreateOrderPayload {
   paymentMethod: PaymentMethod;
   couponCode?: string;
   notes?: string;
+  successUrl?: string;
+  cancelUrl?: string;
 }
 
 export interface IOrder {
