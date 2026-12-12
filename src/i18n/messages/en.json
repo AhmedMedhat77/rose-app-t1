@@ -631,6 +631,18 @@
     "addToWishlist": "Add to Wishlist",
     "removeFromWishlist": "Remove from Wishlist"
   },
+  "payment": {
+    "cash": "Cash on Delivery",
+    "cashTitle": "You’ll pay in cash when your order is delivered.",
+    "creditCard": "Credit Card",
+    "creditCardTitle": "You’ll be securely redirected to Stripe to complete your payment."
+  },
+  "paymentMethod": {
+    "paymentMethod": "Payment Method"
+  },
+  "checkout": {
+    "checkout": "Check Out"
+  },
   "Addresses": {
     "title": "My Addresses",
     "description": "Manage your saved delivery addresses",
@@ -677,5 +689,30 @@
     "selectLocation": "Please select a location on the map",
     "locationError": "Unable to get your current location. Please allow location access and try again.",
     "locationNotSupported": "Your browser does not support location services."
+  },
+  "back": {
+    "back": "back"
+  },
+  "paymentVerification": {
+    "paymentLabel": "Payment Verification",
+    "loadingTitle": "Please Wait",
+    "loading": "We are verifying your payment. Please don't close this page.",
+    "successTitle": "Payment Successful!",
+    "successDescription": "Your payment has been completed and your order is confirmed.",
+    "unpaidTitle": "Payment Not Completed",
+    "unpaidDescription": "Your payment has not been confirmed yet. Please try again.",
+    "errorTitle": "Verification Failed",
+    "errorDescription": "Something went wrong while verifying your payment. Please try again or contact support."
+  },
+  "Checkout": {
+    "checkout": "Checkout",
+    "processing": "Processing...",
+    "error": "Something went wrong. Please try again.",
+    "payment": {
+      "cash": "Cash",
+      "cashTitle": "Cash on delivery",
+      "creditCard": "Credit Card",
+      "creditCardTitle": "Pay securely with your card"
+    }
   }
 }
