@@ -83,10 +83,13 @@ export default function AddToCartButton({
         className={cn("relative", className)}
       >
         <span className="relative flex items-center justify-center">
-          <ShoppingCart size={20} />
+          <ShoppingCart aria-hidden="true" size={20} />
 
           {productQuantity > 0 && (
-            <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] font-bold">
+            <span
+              aria-hidden="true"
+              className="absolute -top-0.5 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] font-bold"
+            >
               {productQuantity}
             </span>
           )}
@@ -104,6 +107,11 @@ export default function AddToCartButton({
       disabled={isDisabled}
       loading={isAdding}
       onClick={handleAddToCart}
+      aria-label={
+        productQuantity > 0
+          ? t("addToCartInCart", { count: productQuantity })
+          : t("addToCart")
+      }
       className={cn(
         "bg-bg-maroon-secondary relative size-10.5 rounded-full",
         isPopular && "translate-y-[50%]",
@@ -111,7 +119,7 @@ export default function AddToCartButton({
       )}
     >
       <span className="relative flex items-center justify-center">
-        <ShoppingCart size={20} />
+        <ShoppingCart aria-hidden="true" size={20} />
 
         {productQuantity > 0 && (
           <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] font-bold">

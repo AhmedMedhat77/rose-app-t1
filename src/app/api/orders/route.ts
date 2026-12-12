@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import type {
+import { ApiError, apiFetch } from "@/shared/lib/apis/fetch.api";
+import {
   ICreateOrderPayload,
   ICreateOrderResponse,
-} from "@/features/checkout/types/checkout.types";
-import { ApiError, apiFetch } from "@/shared/lib/apis/fetch.api";
+} from "@/features/orders/types/type";
 
 export async function POST(request: NextRequest) {
   try {

@@ -39,7 +39,7 @@ export function NotificationsMenu({ label }: { label: string }) {
     },
   ]);
 
-  const unreadCount = notifications.filter((n) => !n.isRead).length;
+  const unreadCount = notifications.filter((n) => !n.isRead).length || 0;
 
   const markAllAsRead = () =>
     setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
@@ -58,7 +58,7 @@ export function NotificationsMenu({ label }: { label: string }) {
         aria-label={label}
         className={cn(ICON_BUTTON, "relative")}
       >
-        <BellIcon />
+        <BellIcon aria-hidden="true" />
         {unreadCount > 0 && (
           <Badge className="bg-bg-danger dark:bg-bg-danger text-text-inverse dark:text-secondary-foreground absolute inset-e-0 -top-1 flex size-3.5 items-center justify-center rounded-full">
             {unreadCount}

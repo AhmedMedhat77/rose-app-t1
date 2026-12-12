@@ -4,16 +4,14 @@ import { useMemo, useState, type ComponentType } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
-import type {
-  ICheckoutFormValues,
-  ICheckoutStepProps,
-} from "../types/checkout.types";
-
-import Stepper from "@/features/auth/components/shared/stepper";
+import Stepper from "@/shared/components/stepper";
 import ShippingStep from "./shipping-step";
 import PaymentStep from "./payment-step";
-
-import { createCheckoutSchema } from "../schemas/checkout.schema";
+import { createCheckoutSchema } from "../lib/schemas/checkout.schema";
+import {
+  ICheckoutFormValues,
+  ICheckoutStepProps,
+} from "../lib/types/checkout.types";
 
 type CheckoutStep = {
   id: string;
@@ -43,18 +41,21 @@ export default function CheckoutFlow() {
 
   const methods = useForm<ICheckoutFormValues>({
     resolver: zodResolver(schema),
-    defaultValues: {
-      addressId: "",
-      paymentMethod: undefined,
-    },
-    mode: "onChange",
+    defaultValues: { addressId: "", paymentMethod: null },
   });
 
   const { Component, fields } = STEPS[stepIndex];
 
   const handleNext = async () => {
     const isValid = await methods.trigger(fields);
-
+    console.log(
+      "isValid:",
+      isValid,
+      "value:",
+      methods.getValues("addressId"),
+      "error:",
+      methods.getFieldState("addressId").error,
+    );
     if (!isValid) return;
 
     setStepIndex((index) => Math.min(index + 1, STEPS.length - 1));
@@ -73,9 +74,12 @@ export default function CheckoutFlow() {
             total: STEPS.length,
           })}
         </p>
-
-        <Stepper step={stepIndex + 1} totalSteps={STEPS.length} fullWidth />
-
+        <Stepper
+          step={stepIndex + 1}
+          totalSteps={STEPS.length}
+          fullWidth
+          className="bg-bg-maroon-secondary"
+        />
         <Component onNext={handleNext} onBack={handleBack} />
       </div>
     </FormProvider>

@@ -17,9 +17,9 @@ export default function TestimonialsClient({
     <div>
       <section className="bg-bg-primary-fade dark:bg-bg-plain mt-10 w-full overflow-hidden px-6 pt-20">
         <div>
-          <div className="w-full overflow-hidden">
+          <div className="w-full overflow-hidden motion-reduce:overflow-x-auto">
             <div
-              className={`flex gap-12 p-10 hover:[animation-play-state:paused] ${
+              className={`flex gap-12 p-10 hover:[animation-play-state:paused] motion-reduce:animate-none ${
                 isArabic ? "animate-marquee-rtl" : "animate-marquee-ltr"
               }`}
             >
@@ -29,6 +29,9 @@ export default function TestimonialsClient({
               ].map((item, index) => (
                 <article
                   key={`${item.id}-${index}`}
+                  aria-hidden={
+                    index >= allTestimonials.payload.data.length || undefined
+                  }
                   className="shadow-bg-primary-saturated/10 relative mt-10 flex h-62.5 w-[21.437rem] shrink-0 flex-col rounded-3xl bg-white px-6 pt-[4.75rem] pb-6 text-center shadow-[0_4px_50.5px]"
                 >
                   {/* Customer Image */}
@@ -39,6 +42,7 @@ export default function TestimonialsClient({
                           src={item.image}
                           alt={item.name}
                           fill
+                          sizes="120px"
                           unoptimized
                           className="object-cover"
                         />
@@ -56,10 +60,15 @@ export default function TestimonialsClient({
                   </h3>
 
                   {/* Rating */}
-                  <div className="mb-3 flex justify-center gap-1">
+                  <div
+                    role="img"
+                    aria-label={`${item.rating}/5`}
+                    className="mb-3 flex justify-center gap-1"
+                  >
                     {Array.from({ length: 5 }).map((_, index) => (
                       <Star
                         key={index}
+                        aria-hidden="true"
                         size={13}
                         className={
                           index < item.rating
@@ -77,7 +86,7 @@ export default function TestimonialsClient({
 
                   {/* Date */}
                   <p className="text-[10px] text-gray-400">
-                    {new Date(item.createdAt).toLocaleDateString("en-US", {
+                    {new Date(item.createdAt).toLocaleDateString(locale, {
                       year: "numeric",
                       month: "long",
                       day: "numeric",

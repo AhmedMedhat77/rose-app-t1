@@ -15,7 +15,7 @@ export default function FormDecorative(props?: IProps) {
       width={260}
       height={42}
       className={cn("h-auto w-60 object-contain sm:w-65", props?.className)}
-      priority
+      preload
       {...props}
     />
   );

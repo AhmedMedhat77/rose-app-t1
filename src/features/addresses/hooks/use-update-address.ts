@@ -1,11 +1,14 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
 
-import { updateAddress } from "../apis/addresses.api";
+import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
+import { addToast } from "@/shared/ui/toast";
 
-import type { IAddress, TUpdateAddressPayload } from "../types/addresses.types";
-import { addressesKeys } from "../constant/addresses.keys";
+import { updateAddressAction } from "../lib/actions/update-address.action";
+import { addressesKeys } from "../lib/constant/addresses.keys";
+import type { TUpdateAddressPayload } from "../lib/types/addresses.types";
 
 interface IUpdateAddressVariables {
   id: string;
@@ -14,20 +17,30 @@ interface IUpdateAddressVariables {
 
 export function useUpdateAddress() {
   const queryClient = useQueryClient();
+  const t = useTranslations("Addresses");
 
   return useMutation({
     mutationFn: ({ id, payload }: IUpdateAddressVariables) =>
-      updateAddress(id, payload),
+      updateAddressAction(id, payload),
 
-    onSuccess: async (updatedAddress: IAddress) => {
-      queryClient.setQueryData(
-        addressesKeys.detail(updatedAddress.id),
-        updatedAddress,
-      );
+    onSuccess: async (result, variables) => {
+      if (!result.success) {
+        addToast(TOAST_STATE.Unsuccessful, t("updateFailed"));
+        return;
+      }
 
-      await queryClient.invalidateQueries({
-        queryKey: addressesKeys.lists(),
-      });
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: addressesKeys.lists(),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: addressesKeys.detail(variables.id),
+        }),
+      ]);
+    },
+
+    onError: () => {
+      addToast(TOAST_STATE.Unsuccessful, t("updateFailed"));
     },
   });
 }

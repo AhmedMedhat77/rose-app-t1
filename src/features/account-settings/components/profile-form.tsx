@@ -6,7 +6,8 @@ import { Controller, useForm } from "react-hook-form";
 
 import { Button } from "@/shared/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/shared/ui/field";
-import { Input, PhoneNumberInput } from "@/shared/ui/input";
+import { PhoneNumberInput } from "@/shared/components/phone-number-input";
+import { Input } from "@/shared/ui/input";
 import {
   Select,
   SelectContent,

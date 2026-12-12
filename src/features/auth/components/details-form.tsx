@@ -7,7 +7,8 @@ import { Controller, useForm } from "react-hook-form";
 import { createAccountDetailsSchema } from "@/features/auth/schemas";
 import { TAccountDetailsValues } from "@/features/auth/types";
 import { Button } from "@/shared/ui/button";
-import { Input, PhoneNumberInput } from "@/shared/ui/input";
+import { PhoneNumberInput } from "@/shared/components/phone-number-input";
+import { Input } from "@/shared/ui/input";
 import {
   Select,
   SelectContent,

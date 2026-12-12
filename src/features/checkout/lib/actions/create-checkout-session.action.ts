@@ -1,10 +1,10 @@
 "use server";
 
 import { apiFetch } from "@/shared/lib/apis/fetch.api";
-import type {
-  ICreateCheckoutSessionPayload,
+import {
   ICheckoutSessionResponse,
-} from "../../types/checkout.types";
+  ICreateCheckoutSessionPayload,
+} from "../types/checkout.types";
 
 export async function createCheckoutSessionAction(
   body: ICreateCheckoutSessionPayload,

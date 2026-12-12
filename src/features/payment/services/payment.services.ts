@@ -1,10 +1,9 @@
-import type {
-  ICreateCheckoutSessionPayload,
+import type { ISuccessResponse } from "@/shared/lib/types/api";
+import { ICreateCheckoutSessionPayload } from "../types/type";
+import {
   ICheckoutSessionResponse,
   IVerifyCheckoutSessionResponse,
-} from "@/features/checkout/types/checkout.types";
-
-import type { ISuccessResponse } from "@/shared/lib/types/api";
+} from "@/features/checkout/lib/types/checkout.types";
 
 export async function createCheckoutSession(
   payload: ICreateCheckoutSessionPayload,

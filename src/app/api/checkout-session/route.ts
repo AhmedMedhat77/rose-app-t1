@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ApiError, apiFetch } from "@/shared/lib/apis/fetch.api";
-import type {
-  ICreateCheckoutSessionPayload,
+import { ICreateCheckoutSessionPayload } from "@/features/payment/types/type";
+import {
   ICheckoutSessionResponse,
   IVerifyCheckoutSessionResponse,
-} from "@/features/checkout/types/checkout.types";
+} from "@/features/checkout/lib/types/checkout.types";
 
 // POST: Create a new checkout session
 export async function POST(request: NextRequest) {

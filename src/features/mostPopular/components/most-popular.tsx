@@ -1,20 +1,32 @@
+import { Suspense } from "react";
+
 import { getTranslations, getLocale } from "next-intl/server";
+import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
+import { cn } from "cn";
 
 import SectionsTitle from "@/shared/components/SectionsTitle";
 import { buttonVariants } from "@/shared/ui/button";
 import { Link } from "@/i18n/navigation";
-import { cn } from "cn";
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 
 import getAllOccasions from "../lib/apis/occasions.api";
+import { MostPopularSkeleton } from "../skeletons/most-popular.skeleton";
 import MostPopularTabs from "./most-popular-tabes";
 import MostPopularProducts from "./most-popular-products";
 
 type Props = {
-  occasionId?: string;
+  searchParams: Promise<{ occasionId?: string }>;
 };
 
-export default async function MostPopular({ occasionId }: Props) {
+export default function MostPopular({ searchParams }: Props) {
+  return (
+    <Suspense fallback={<MostPopularSkeleton />}>
+      <MostPopularContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function MostPopularContent({ searchParams }: Props) {
+  const { occasionId } = await searchParams;
   const t = await getTranslations();
   const locale = await getLocale();
 

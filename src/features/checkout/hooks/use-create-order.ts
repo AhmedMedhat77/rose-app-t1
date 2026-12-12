@@ -3,8 +3,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { createOrderAction } from "../lib/actions/create-order.action";
 
-import type { ICreateOrderPayload } from "../types/checkout.types";
 import { createCheckoutSessionAction } from "../lib/actions/create-checkout-session.action";
+import { ICreateOrderPayload } from "../lib/types/checkout.types";
 
 export function useCreateOrder() {
   const queryClient = useQueryClient();

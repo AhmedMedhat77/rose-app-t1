@@ -98,14 +98,13 @@ export default function ProductCard({
 
         {/* Popular Hover Actions */}
         {isPopular && (
-          <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 bg-[#E7969F]/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 bg-[#E7969F]/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-within:opacity-100">
             <Link
               href={`/products/${product.id}`}
-              type="button"
-              aria-label="Quick view"
+              aria-label={t("Product.quickView")}
               className="text-text-maroon-700 pointer-events-auto flex size-7.5 items-center justify-center rounded-full bg-white"
             >
-              <Eye size={15} />
+              <Eye aria-hidden="true" size={15} />
             </Link>
 
             <WishlistButton
@@ -173,10 +172,17 @@ export default function ProductCard({
 
         {/* Rating & Cart */}
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-0.5">
+          <div
+            role="img"
+            aria-label={t("Product.ratingValue", {
+              rating: Math.round(product.rating ?? 0),
+            })}
+            className="flex items-center gap-0.5"
+          >
             {Array.from({ length: starsCount }, (_, i) => (
               <Star
                 key={i}
+                aria-hidden="true"
                 size={isPopular ? 20 : 17}
                 strokeWidth={1.5}
                 fill={i < Math.round(product.rating ?? 0) ? "#F9A825" : "none"}

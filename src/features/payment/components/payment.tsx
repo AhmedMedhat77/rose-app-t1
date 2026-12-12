@@ -12,8 +12,8 @@ import PaymentMethodCard from "@/shared/components/payment-method-card";
 import cash from "@/assets/cash.png";
 import creditCard from "@/assets/credit.png";
 
-import type { ICheckoutFormValues } from "@/features/checkout/types/checkout.types";
 import { useCreateOrder } from "@/features/checkout/hooks/use-create-order";
+import { ICheckoutFormValues } from "@/features/checkout/lib/types/checkout.types";
 
 export default function Payment() {
   const t = useTranslations("Checkout");

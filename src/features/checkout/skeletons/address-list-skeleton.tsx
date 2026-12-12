@@ -14,7 +14,7 @@ export default function AddressListSkeleton({
       <span className="sr-only">{label}</span>
 
       {Array.from({ length: rows }, (_, index) => (
-        <Skeleton key={index} className="h-20 w-full rounded-lg" />
+        <Skeleton key={index} className="h-22.75 w-full rounded-lg" />
       ))}
     </div>
   );
