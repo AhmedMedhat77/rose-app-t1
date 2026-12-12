@@ -1,0 +1,3 @@
+export const CATEGORIES_PAGE_SIZE = 12;
+export const CATEGORY_SEARCH_DEBOUNCE_MS = 400;
+export const CATEGORY_SEARCH_MAX_LENGTH = 200;

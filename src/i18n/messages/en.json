@@ -711,6 +711,8 @@
     "delete-category": "Delete",
     "name": "Name",
     "no-categories": "No categories found",
+    "categories-error": "Couldn't load categories. Please try again.",
+    "search-categories": "Search categories...",
     "searchPlaceholder": "Search..."
   }
 }

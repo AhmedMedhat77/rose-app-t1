@@ -1,24 +1,40 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import DataTable from "./data-table";
-import type { ICategoriesItem } from "@/features/site/products/types/categories.types";
-import { useCategoryColumns } from "../hooks/useCategoryColumns";
 
-export default function CategoriesTable({ data }: { data: ICategoriesItem[] }) {
+import type { ICategoriesItem } from "@/shared/lib/types/category.types";
+
+import { useCategoryColumns } from "../hooks/use-category-columns";
+import { DataTable } from "./data-table";
+
+interface CategoriesTableProps {
+  categories: ICategoriesItem[];
+}
+
+// TODO: connect these once the category editor and delete action exist.
+function handleEditCategory(category: ICategoriesItem) {
+  void category;
+}
+
+function handleDeleteCategory(category: ICategoriesItem) {
+  void category;
+}
+
+export function CategoriesTable({ categories }: CategoriesTableProps) {
+  // Translation
   const t = useTranslations("Dashboard");
 
+  // Hooks
   const columns = useCategoryColumns({
-    onEdit: (category) => console.log("edit", category),
-    onDelete: (category) => console.log("delete", category),
+    onEdit: handleEditCategory,
+    onDelete: handleDeleteCategory,
   });
 
   return (
     <DataTable
-      data={data}
+      data={categories}
       columns={columns}
       emptyMessage={t("no-categories")}
-      searchPlaceholder={t("searchPlaceholder")}
     />
   );
 }

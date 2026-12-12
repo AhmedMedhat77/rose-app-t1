@@ -14,6 +14,7 @@ declare module "@tanstack/react-table" {
     TValue extends CellData = unknown,
   > {
     headClassName?: string;
+    // The generics only exist so this augmentation matches TanStack's signature.
     _types?: [TFeatures, TData, TValue];
   }
 }
@@ -21,7 +22,6 @@ declare module "@tanstack/react-table" {
 export const dataTableFeatures = tableFeatures({
   columnFilteringFeature,
   rowSortingFeature,
-
   filteredRowModel: createFilteredRowModel(),
   sortedRowModel: createSortedRowModel(),
 });

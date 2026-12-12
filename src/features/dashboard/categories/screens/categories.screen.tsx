@@ -1,0 +1,45 @@
+import { Suspense } from "react";
+import { Plus } from "lucide-react";
+import { getTranslations } from "next-intl/server";
+
+import { Link } from "@/i18n/navigation";
+import { Button } from "@/shared/ui/button";
+
+import { CategoriesPagination } from "../components/categories-pagination";
+import { CategoriesSearch } from "../components/categories-search";
+import { CategoriesSection } from "../components/categories-section";
+import { CategoriesSearchSkeleton } from "../skeletons/categories-search.skeleton";
+import type { CategoriesQueryProps } from "../types/categories.types";
+
+export default async function CategoriesScreen({
+  searchParams,
+}: CategoriesQueryProps) {
+  // Translation
+  const t = await getTranslations("Dashboard");
+
+  return (
+    <div className="flex h-full flex-col gap-6">
+      <section className="bg-bg-plain w-full rounded-2xl p-6">
+        <header className="flex items-center justify-between">
+          <h1 className="text-2xl font-semibold">{t("AllCategories")}</h1>
+          <Button
+            nativeButton={false}
+            variant="primary"
+            render={<Link href="/dashboard/categories/add" />}
+          >
+            <Plus aria-hidden="true" className="size-5.5" />
+            {t("add-category")}
+          </Button>
+        </header>
+
+        <Suspense fallback={<CategoriesSearchSkeleton />}>
+          <CategoriesSearch />
+        </Suspense>
+
+        <CategoriesSection searchParams={searchParams} />
+      </section>
+
+      <CategoriesPagination searchParams={searchParams} />
+    </div>
+  );
+}

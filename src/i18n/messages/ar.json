@@ -711,6 +711,8 @@
     "delete-category": "حذف",
     "name": "الاسم",
     "no-categories": "لا توجد فئات",
+    "categories-error": "تعذّر تحميل الفئات. حاول مرة أخرى.",
+    "search-categories": "ابحث في الفئات...",
     "searchPlaceholder": "ابحث..."
   }
 }
