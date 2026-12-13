@@ -9,14 +9,10 @@ import type { ICategoriesItem } from "@/shared/lib/types/category.types";
 import { dataTableFeatures } from "../components/data-table-features";
 
 interface UseCategoryColumnsOptions {
-  onEdit: (category: ICategoriesItem) => void;
   onDelete: (category: ICategoriesItem) => void;
 }
 
-export function useCategoryColumns({
-  onEdit,
-  onDelete,
-}: UseCategoryColumnsOptions) {
+export function useCategoryColumns({ onDelete }: UseCategoryColumnsOptions) {
   // Translation
   const t = useTranslations("Dashboard");
 
@@ -47,7 +43,7 @@ export function useCategoryColumns({
         <RowActions
           editLabel={t("edit-category")}
           deleteLabel={t("delete-category")}
-          onEdit={() => onEdit(row.original)}
+          editHref={`/dashboard/categories/${row.original.id}/update`}
           onDelete={() => onDelete(row.original)}
         />
       ),

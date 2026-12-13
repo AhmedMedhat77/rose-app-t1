@@ -6,35 +6,35 @@ import type { ICategoriesItem } from "@/shared/lib/types/category.types";
 
 import { useCategoryColumns } from "../hooks/use-category-columns";
 import { DataTable } from "./data-table";
+import { DeleteCategoryDialog } from "./delete-category-dialog";
+import { useState } from "react";
 
 interface CategoriesTableProps {
   categories: ICategoriesItem[];
 }
 
-// TODO: connect these once the category editor and delete action exist.
-function handleEditCategory(category: ICategoriesItem) {
-  void category;
-}
-
-function handleDeleteCategory(category: ICategoriesItem) {
-  void category;
-}
-
 export function CategoriesTable({ categories }: CategoriesTableProps) {
   // Translation
   const t = useTranslations("Dashboard");
+  // State
+  const [categoryToDelete, setCategoryToDelete] =
+    useState<ICategoriesItem | null>(null);
 
   // Hooks
-  const columns = useCategoryColumns({
-    onEdit: handleEditCategory,
-    onDelete: handleDeleteCategory,
-  });
+  const columns = useCategoryColumns({ onDelete: setCategoryToDelete });
 
   return (
-    <DataTable
-      data={categories}
-      columns={columns}
-      emptyMessage={t("no-categories")}
-    />
+    <>
+      <DataTable
+        data={categories}
+        columns={columns}
+        emptyMessage={t("no-categories")}
+      />
+
+      <DeleteCategoryDialog
+        category={categoryToDelete}
+        onClose={() => setCategoryToDelete(null)}
+      />
+    </>
   );
 }

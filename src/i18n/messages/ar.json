@@ -713,6 +713,34 @@
     "no-categories": "لا توجد فئات",
     "categories-error": "تعذّر تحميل الفئات. حاول مرة أخرى.",
     "search-categories": "ابحث في الفئات...",
-    "searchPlaceholder": "ابحث..."
+    "searchPlaceholder": "ابحث...",
+    "something-went-wrong": "حدث خطأ ما. من فضلك حاول مرة أخرى.",
+    "image-size": "يجب ألا يزيد حجم الصورة عن 2 ميجابايت.",
+    "title-required": "عنوان الفئة مطلوب.",
+    "image-required": "صورة الفئة مطلوبة.",
+    "image-type": "يجب أن تكون الصورة بصيغة JPEG أو PNG أو WebP.",
+    "category-title": "الاسم",
+    "category-image": "صورة الفئة",
+    "view-image": "عرض صورة الفئة",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ...",
+    "placeholder": {
+      "title": "أدخل اسم الفئة"
+    },
+    "category-added": "الفئة تم إضافتها بنجاح.",
+    "category-failed": "فشل في إضافة الفئة.",
+    "update-category": "تحديث الفئة",
+    "save-changes": "حفظ التعديلات",
+    "delete": "حذف",
+    "delete-category-confirm": "هل أنت متأكد أنك تريد حذف {name}؟",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "close": "إغلاق",
+    "update-category-head": "تعديل الفئة: {name}",
+    "update-category-btn": "تعديل الفئة",
+    "update-category-toast": "تم تعديل الفئة بنجاح.",
+    "saving-update": "تعديل الفئة ....",
+    "category-deleted": "تم حذف الفئة بنجاح",
+    "deleting": "جاري الحذف..."
   }
 }

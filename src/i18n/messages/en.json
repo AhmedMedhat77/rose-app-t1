@@ -713,6 +713,33 @@
     "no-categories": "No categories found",
     "categories-error": "Couldn't load categories. Please try again.",
     "search-categories": "Search categories...",
-    "searchPlaceholder": "Search..."
+    "searchPlaceholder": "Search...",
+    "something-went-wrong": "Something went wrong. Please try again.",
+    "image-size": "Image must be 2MB or less.",
+    "title-required": "Category title is required.",
+    "image-required": "Category image is required.",
+    "image-type": "Image must be a JPEG, PNG, or WebP file.",
+    "category-title": "Name",
+    "category-image": "Category image",
+    "view-image": "View Category image",
+    "save": "Add Category",
+    "saving": "Adding category...",
+    "placeholder": {
+      "title": "Enter category name"
+    },
+    "category-added": "Category added successfully.",
+    "category-failed": "Failed to add category.",
+    "update-category-head": "Update Category: {name}",
+    "save-changes": "Save Changes",
+    "delete": "Delete",
+    "delete-category-confirm": "Are you sure you want to delete {name}?",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "update-category-btn": "Update Category",
+    "update-category-toast": "Update Category successfully.",
+    "saving-update": "update category...",
+    "category-deleted": "delete category successfully",
+    "deleting": "Deleting..."
   }
 }
