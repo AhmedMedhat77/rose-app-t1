@@ -205,6 +205,7 @@ function PeriodChart({ points, period }: PeriodChartProps) {
               tickLine={false}
               axisLine={false}
               tickMargin={8}
+              tick={{ className: "dark:fill-text-plain" }}
             />
             <YAxis
               orientation={isRTL ? "right" : "left"}
@@ -212,8 +213,8 @@ function PeriodChart({ points, period }: PeriodChartProps) {
               tickLine={false}
               axisLine={false}
               tickMargin={8}
-              tickCount={3}
-              width={100}
+              tick={{ className: "dark:fill-text-plain" }}
+              width={70}
             />
             <ChartTooltip
               cursor={false}

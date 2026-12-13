@@ -1,12 +1,12 @@
 "use client";
 
 import { cn } from "cn";
+import { useTranslations } from "next-intl";
 import { Pie, PieChart } from "recharts";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import { ChartContainer, type ChartConfig } from "@/shared/ui/chart";
 import type { IAdminStatistics } from "../lib/types/statistics.types";
-import { useTranslations } from "next-intl";
 
 const STATUS_FILL = {
   completed: "var(--bg-success)",
@@ -38,15 +38,15 @@ export default function OrdersStatusChart({
 
   const chartConfig = {
     completed: {
-      label: "Completed",
+      label: t("completed"),
       color: "var(--chart-1)",
     },
     inProgress: {
-      label: "In Progress",
+      label: t("inProgress"),
       color: "var(--chart-2)",
     },
     canceled: {
-      label: "Canceled",
+      label: t("canceled"),
       color: "var(--chart-3)",
     },
   } satisfies ChartConfig;
