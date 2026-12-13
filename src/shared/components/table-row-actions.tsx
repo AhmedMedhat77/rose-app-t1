@@ -1,3 +1,5 @@
+"use client";
+
 import { Pencil, Trash } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
@@ -8,6 +10,7 @@ interface RowActionsProps {
   deleteLabel: string;
   editHref: string;
   onDelete: () => void;
+  disableDelete?: boolean;
 }
 
 export function RowActions({
@@ -15,9 +18,10 @@ export function RowActions({
   onDelete,
   editLabel,
   deleteLabel,
+  disableDelete = false,
 }: RowActionsProps) {
   return (
-    <div className="flex gap-3">
+    <div className="flex items-center gap-3">
       <Button
         variant="Edit"
         size="xs"
@@ -28,7 +32,14 @@ export function RowActions({
         {editLabel}
       </Button>
 
-      <Button type="button" variant="delete" size="xs" onClick={onDelete}>
+      <Button
+        type="button"
+        variant="delete"
+        size="xs"
+        disabled={disableDelete}
+        className="hover:bg-bg-danger/15"
+        onClick={onDelete}
+      >
         <Trash aria-hidden="true" className="size-3.5" />
         {deleteLabel}
       </Button>

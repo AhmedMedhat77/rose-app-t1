@@ -709,6 +709,7 @@
     "edit-category": "تعديل",
     "edit-occasion": "تعديل مناسبة",
     "delete-category": "حذف",
+    "delete-category-title": "حذف الفئة",
     "name": "الاسم",
     "no-categories": "لا توجد فئات",
     "categories-error": "تعذّر تحميل الفئات. حاول مرة أخرى.",

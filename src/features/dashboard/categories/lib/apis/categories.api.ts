@@ -108,7 +108,7 @@ export async function deleteCategory(
   id: string,
   accessToken: string,
 ): Promise<void> {
-  await apiFetch<void>(`/categories/${id}`, {
+  await apiFetch<void>(`/categories/${encodeURIComponent(id)}`, {
     method: "DELETE",
     auth: accessToken,
   });

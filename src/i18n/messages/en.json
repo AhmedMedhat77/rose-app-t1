@@ -709,6 +709,7 @@
     "edit-category": "Edit",
     "edit-occasion": "Edit Occasion",
     "delete-category": "Delete",
+    "delete-category-title": "Delete Category",
     "name": "Name",
     "no-categories": "No categories found",
     "categories-error": "Couldn't load categories. Please try again.",
@@ -739,7 +740,7 @@
     "update-category-btn": "Update Category",
     "update-category-toast": "Update Category successfully.",
     "saving-update": "update category...",
-    "category-deleted": "delete category successfully",
+    "category-deleted": "Category deleted successfully.",
     "deleting": "Deleting..."
   }
 }

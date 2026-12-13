@@ -29,7 +29,7 @@ export function useCategoryColumns({ onDelete }: UseCategoryColumnsOptions) {
     {
       id: "products",
       header: t("products"),
-      meta: { headClassName: "w-2/3" },
+      meta: { headClassName: "w-7/12" },
       cell: ({ row }) => (
         <span>
           {row.original._count.products} {t("products")}
@@ -39,6 +39,7 @@ export function useCategoryColumns({ onDelete }: UseCategoryColumnsOptions) {
     {
       id: "actions",
       header: "",
+      meta: { headClassName: "w-1/4" },
       cell: ({ row }) => (
         <RowActions
           editLabel={t("edit-category")}

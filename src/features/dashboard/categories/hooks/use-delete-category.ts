@@ -1,11 +1,10 @@
 "use client";
 
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 
 import { useRouter } from "@/i18n/navigation";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
-
 import { addToast } from "@/shared/ui/toast";
 
 import { deleteCategoryAction } from "../lib/actions/category.action";
@@ -19,12 +18,14 @@ export function useDeleteCategory() {
   const router = useRouter();
 
   // Mutation
+  const queryClient = useQueryClient();
   const { isPending, mutate } = useMutation({
     mutationFn: async (id: string) => {
       const result = await deleteCategoryAction(id);
       if (!result.success) throw new ActionError(result.message);
     },
-    onSuccess: () => {
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["categories"] });
       addToast(TOAST_STATE.Successful, t("category-deleted"));
       router.refresh();
     },

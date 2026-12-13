@@ -37,16 +37,19 @@ export function DeleteCategoryDialog({
     if (!open && !isPending) onClose();
   }
 
-  function handleConfirm(event: React.MouseEvent<HTMLButtonElement>) {
-    event.preventDefault();
+  function handleConfirm() {
     if (!category) return;
-    deleteCategory(category.id, { onSettled: onClose });
+    deleteCategory(category.id, { onSuccess: onClose });
   }
 
   return (
     <AlertDialog open={category !== null} onOpenChange={handleOpenChange}>
-      <AlertDialogContent className="bg-bg-plain justify-space-between max-h-93 w-full max-w-118.5 ring-0">
+      <AlertDialogContent
+        size="lg"
+        className="bg-bg-plain w-full max-w-118.5 gap-6 p-6 ring-0"
+      >
         <Button
+          type="button"
           variant="ghost"
           size="icon-xs"
           className="text-text-soft hover:text-text-plain absolute inset-e-4 top-4 bg-transparent transition-opacity hover:bg-transparent"
@@ -60,29 +63,31 @@ export function DeleteCategoryDialog({
         <div className="flex flex-col items-center gap-6 text-center">
           <div className="bg-bg-inverse/5 flex size-26 items-center justify-center rounded-full">
             <div className="bg-bg-inverse/15 flex size-17.5 items-center justify-center rounded-full">
-              <Trash className="text-text-plain size-7" aria-hidden />
+              <Trash className="text-text-plain size-7" aria-hidden="true" />
             </div>
           </div>
 
           <div className="flex flex-col gap-2.5">
             <AlertDialogTitle className="text-xl font-semibold">
-              {t("delete-category")}
+              {t("delete-category-title")}
             </AlertDialogTitle>
-            <AlertDialogDescription className="font-regular text-text-danger text-base">
+            <AlertDialogDescription className="text-text-danger text-base font-normal">
               {t("delete-category-confirm", { name: category?.title ?? "" })}
             </AlertDialogDescription>
           </div>
         </div>
 
-        <AlertDialogFooter className="bg-bg-plain gap-2.5 border-0 p-6">
+        <AlertDialogFooter className="mx-0 mb-0 grid w-full grid-cols-2 gap-2.5 border-0 bg-transparent p-0">
           <AlertDialogCancel
-            className="bg-bg-subtle border-border-default text-text-plain flex-1 px-4 py-3"
+            className="bg-bg-subtle border-border-default text-text-plain h-11 w-full px-4 py-3"
             disabled={isPending}
           >
             {t("cancel")}
           </AlertDialogCancel>
           <AlertDialogAction
-            className="bg-bg-danger text-text-inverse flex-1 px-4 py-3"
+            type="button"
+            variant="destructive"
+            className="h-11 w-full px-4 py-3"
             disabled={isPending}
             onClick={handleConfirm}
           >
