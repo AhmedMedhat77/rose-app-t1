@@ -1,6 +1,6 @@
 "use server";
 
-import { clearCartMutation } from "../server/clear-cart.api";
+import { clearCartMutation } from "../lib/apis/cart.api";
 
 export async function clearCartAction() {
   return clearCartMutation();
