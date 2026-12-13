@@ -24,7 +24,7 @@ NextAuth options live in `src/auth.ts` and are exported as `authOptions`.
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 
-import { loginSchema } from "@/features/auth/lib/schemas/auth.schema";
+import { loginMutation } from "@/features/site/auth/server";
 
 export const authOptions: NextAuthOptions = {
   session: { strategy: "jwt" },
@@ -39,42 +39,27 @@ export const authOptions: NextAuthOptions = {
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        const parsed = loginSchema.safeParse(credentials);
-        if (!parsed.success) return null;
+        if (!credentials?.email || !credentials.password) return null;
 
-        const res = await fetch(`${process.env.API}/auth/login`, {
-          method: "POST",
-          body: JSON.stringify(parsed.data),
-          headers: { "Content-Type": "application/json" },
+        const { user, token } = await loginMutation({
+          username: credentials.email,
+          password: credentials.password,
         });
 
-        if (!res.ok) return null;
-
-        const user = await res.json();
-
-        return {
-          id: user.id,
-          name: user.name,
-          email: user.email,
-          role: user.role,
-          token: user.token,
-        };
+        return { id: user.id, user, accessToken: token };
       },
     }),
   ],
   callbacks: {
     jwt({ token, user }) {
       if (user) {
-        token.id = user.id;
-        token.role = user.role;
-        token.accessToken = user.token;
+        token.user = user.user;
+        token.accessToken = user.accessToken;
       }
       return token;
     },
     session({ session, token }) {
-      session.user.id = token.id;
-      session.user.role = token.role;
-      session.user.accessToken = token.accessToken;
+      session.user = token.user;
       return session;
     },
   },
@@ -100,31 +85,26 @@ export { handler as GET, handler as POST };
 
 ## Type Augmentation
 
-Augment `User` (returned from `authorize`), `Session`, and `JWT`. Without this, strict TypeScript rejects `role` and `token`.
+Augment `User` from `authorize`, `Session`, and `JWT`. Keep the backend access token on `User` and the server-only `JWT`. The public session includes the user profile.
 
 ```typescript
-// src/features/auth/types/next-auth.d.ts
-import type { DefaultSession } from "next-auth";
+// src/features/site/auth/types/next-auth.d.ts
+import type { IUser } from "./auth.types";
 
 declare module "next-auth" {
   interface User {
-    role: string;
-    token: string;
+    user: IUser;
+    accessToken: string;
   }
 
   interface Session {
-    user: DefaultSession["user"] & {
-      id: string;
-      role: string;
-      accessToken: string;
-    };
+    user: IUser;
   }
 }
 
 declare module "next-auth/jwt" {
   interface JWT {
-    id: string;
-    role: string;
+    user: IUser;
     accessToken: string;
   }
 }
@@ -133,6 +113,8 @@ declare module "next-auth/jwt" {
 ---
 
 ## Getting Session
+
+Use `getServerSession(authOptions)` for user information. Use the server-only `getSessionToken()` helper when a Server Action needs the backend access token. An endpoint function can call `apiFetch` with `auth: true` to read it automatically. The password-change action rotates the encrypted HTTP-only cookie when the backend returns a replacement token. Browser calls to update the session never supply a backend token.
 
 ```typescript
 // Server Components / Route Handlers / Server Actions
@@ -238,10 +220,10 @@ If you have auth only and no i18n, this is enough: `export { default } from "nex
 ## Rules Summary
 
 - ✅ Auth options live in `src/auth.ts` as `authOptions`
-- ✅ Augment `User`, `Session`, and `JWT` types in `src/features/auth/types/next-auth.d.ts`
+- ✅ Augment `User`, `Session`, and `JWT` types in `src/features/site/auth/types/next-auth.d.ts`
 - ✅ Protect routes in `src/proxy.ts` — not inside pages
 - ✅ Use `getServerSession(authOptions)` on the server
 - ✅ Use `useSession()` in Client Components, under `NextAuthProvider` from `src/providers/next-auth.provider.tsx`
 - ✅ Use `redirect` from `@/i18n/navigation` with an explicit `locale`
 - ❌ Never use v5 APIs (`auth()`, `handlers`) with next-auth v4
-- ❌ Never expose raw tokens in session without type augmentation
+- ❌ Keep backend tokens out of public sessions and Server Action results

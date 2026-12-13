@@ -1,1 +1,1 @@
-export { default } from "@/features/auth/screens/register.screen";
+export { default } from "@/features/site/auth/screens/register.screen";

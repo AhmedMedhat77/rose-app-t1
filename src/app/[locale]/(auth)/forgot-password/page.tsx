@@ -1,1 +1,1 @@
-export { default } from "@/features/auth/screens/forgot-password";
+export { default } from "@/features/site/auth/screens/forgot-password";
