@@ -1,4 +1,4 @@
-import { IUser } from "./auth.types";
+import { ROLE, IUser } from "./auth.types";
 
 declare module "next-auth" {
   interface User {
@@ -15,5 +15,6 @@ declare module "next-auth/jwt" {
   interface JWT {
     accessToken: string;
     user: IUser;
+    role?: ROLE;
   }
 }

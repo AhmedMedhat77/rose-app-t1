@@ -7,17 +7,18 @@ import {
   SESSION_COOKIE,
   SESSION_SECRET,
 } from "@/shared/lib/constants/session-token.constant";
+import { ROLE } from "./features/site/auth";
 
-// Handles locale detection, cookie syncing and locale-prefixed rewrites.
 const intlMiddleware = createMiddleware(routing);
 
-// Matches a leading locale segment, e.g. `/en` or `/ar`, as a whole path part.
 const localePrefix = new RegExp(`^/(${routing.locales.join("|")})(?=/|$)`);
 
-// Locale-stripped paths that require authentication. Add routes here to
-// protect them. A request is protected when its pathname equals a listed
-// route or starts with `<route>/`. Everything not listed is public.
-const PROTECTED_ROUTES: string[] = ["/account", "/orders", "/checkout"];
+const PROTECTED_ROUTES: string[] = [
+  "/account",
+  "/orders",
+  "/checkout",
+  "/dashboard",
+];
 
 function isProtectedRoute(pathname: string) {
   return PROTECTED_ROUTES.some(
@@ -25,27 +26,33 @@ function isProtectedRoute(pathname: string) {
   );
 }
 
+function isDashboardRoute(pathname: string) {
+  return pathname === "/dashboard" || pathname.startsWith("/dashboard/");
+}
+
 function generateURL(path: string, locale: string, request: NextRequest) {
   const url = new URL(`/${locale}${path}`, request.nextUrl.origin);
+
   request.nextUrl.searchParams.forEach((value, key) => {
     url.searchParams.set(key, value);
   });
+
   return url;
 }
 
 export default async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
+
+  const locale = path.match(localePrefix)?.[1] ?? routing.defaultLocale;
+  const pathname = path.replace(localePrefix, "") || "/";
+
   const token = await getToken({
     req: request,
     secret: SESSION_SECRET,
     cookieName: SESSION_COOKIE.name,
   });
 
-  // Strip the locale (e.g. `/en/dashboard`) so auth checks are locale-agnostic,
-  // and keep the locale so redirects stay within localized routing.
-  const locale = path.match(localePrefix)?.[1] ?? routing.defaultLocale;
-  const pathname = path.replace(localePrefix, "") || "/";
-
+  // Redirect unauthenticated users to login.
   if (!token && isProtectedRoute(pathname)) {
     const loginUrl = generateURL("/login", locale, request);
 
@@ -57,12 +64,25 @@ export default async function proxy(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
+  // Only ADMIN and SUPER_ADMIN can access dashboard routes.
+  if (token && isDashboardRoute(pathname)) {
+    const userRole = token.role ?? token.user?.role;
+
+    const isAdmin = userRole === ROLE.ADMIN || userRole === ROLE.SUPER_ADMIN;
+
+    if (!isAdmin) {
+      const unauthorizedUrl = new URL(
+        `/${locale}/unauthorized`,
+        request.nextUrl.origin,
+      );
+
+      return NextResponse.redirect(unauthorizedUrl);
+    }
+  }
+
   return intlMiddleware(request);
 }
 
 export const config = {
-  // Match all pathnames except for
-  // - … if they start with `/api`, `/trpc`, `/_next` or `/_vercel`
-  // - … the ones containing a dot (e.g. `favicon.ico`)
   matcher: "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
 };
