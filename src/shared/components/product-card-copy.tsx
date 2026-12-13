@@ -1,4 +1,4 @@
-import { IProduct } from "@/features/products/types/product";
+import { IProduct } from "@/features/site/products/types/product";
 import { ProductCardCompound } from "./product-card-compound";
 
 export default function ProductCard({ product }: { product: IProduct }) {

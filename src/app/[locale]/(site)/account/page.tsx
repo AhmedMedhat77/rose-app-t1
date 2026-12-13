@@ -2,12 +2,12 @@ import { Suspense } from "react";
 import { getServerSession } from "next-auth";
 
 import { authOptions } from "@/auth";
-import { ChangePasswordForm } from "@/features/account-settings/components/change-password-form";
-import { ProfileForm } from "@/features/account-settings/components/profile-form";
-import { ProfileLoadError } from "@/features/account-settings/components/profile-load-error";
-import { getProfile } from "@/features/account-settings/lib/apis/profile.api";
-import { ProfileFormSkeleton } from "@/features/account-settings/skeletons/profile-form-skeleton";
-import { ChangePasswordSkeleton } from "@/features/account-settings/skeletons/change-password-skeleton";
+import { ChangePasswordForm } from "@/features/site/account-settings/components/change-password-form";
+import { ProfileForm } from "@/features/site/account-settings/components/profile-form";
+import { ProfileLoadError } from "@/features/site/account-settings/components/profile-load-error";
+import { getProfile } from "@/features/site/account-settings/lib/apis/profile.api";
+import { ProfileFormSkeleton } from "@/features/site/account-settings/skeletons/profile-form-skeleton";
+import { ChangePasswordSkeleton } from "@/features/site/account-settings/skeletons/change-password-skeleton";
 import { redirect } from "@/i18n/navigation";
 
 interface AccountSettingsPageProps {

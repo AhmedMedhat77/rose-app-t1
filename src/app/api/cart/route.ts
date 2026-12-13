@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { getCartApi } from "@/features/cart/server/get-cart.api";
+import { getCartApi } from "@/features/site/cart/server/get-cart.api";
 
 export async function GET() {
   try {

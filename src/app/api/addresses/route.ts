@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import type { IAddressesPayload } from "@/features/addresses/lib/types/addresses.types";
+import type { IAddressesPayload } from "@/features/site/addresses/lib/types/addresses.types";
 import { ApiError, apiFetch } from "@/shared/lib/apis/fetch.api";
 
 // helper function

@@ -23,11 +23,11 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
-import FormDivider from "@/features/auth/components/shared/form-divider";
+import FormDivider from "@/features/site/auth/components/shared/form-divider";
 import { useState } from "react";
 
 const AddressesDialog = dynamic(
-  () => import("@/features/addresses/components/addresses-dialog"),
+  () => import("@/features/site/addresses/components/addresses-dialog"),
   { ssr: false },
 );
 
