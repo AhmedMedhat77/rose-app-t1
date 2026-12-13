@@ -6,7 +6,6 @@ import {
 } from "lucide-react";
 
 export const DASHBOARD_PATH = "/dashboard";
-export const DASHBOARD_ACCOUNT_PATH = "dashboard/account";
 
 export const DASHBOARD_SECTIONS = [
   { slug: "overview", icon: LayoutDashboard },

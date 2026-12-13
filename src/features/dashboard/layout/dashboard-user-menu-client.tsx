@@ -22,8 +22,6 @@ import {
 } from "@/shared/ui/dropdown-menu";
 import { addToast } from "@/shared/ui/toast";
 
-import { DASHBOARD_ACCOUNT_PATH } from "../lib/constants/dashboard-navigation.constant";
-
 export type DashboardUserMenuVariant = "desktop" | "mobile";
 
 interface DashboardUserMenuClientProps {
@@ -134,7 +132,7 @@ export function DashboardUserMenuClient({
               {user ? (
                 <>
                   <DropdownMenuItem
-                    render={<Link href={DASHBOARD_ACCOUNT_PATH} />}
+                    render={<Link href={"account"} />}
                     nativeButton={false}
                     className="px-3 py-2.5"
                   >
