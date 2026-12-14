@@ -1,8 +1,8 @@
 import { cache, Suspense } from "react";
 
-import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { getProfile } from "@/shared/lib/apis/profile.api";
+import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
 import { DashboardUserMenuSkeleton } from "../skeletons/dashboard-user-menu.skeleton";
 import {
@@ -18,13 +18,11 @@ const getDashboardUser = cache(async () => {
   const session = await getSessionToken();
   if (!session?.user?.id || !session.accessToken) return null;
 
-  let user;
-  try {
-    user = (await getProfile(session.accessToken)) ?? session.user;
-  } catch (error) {
-    if (error instanceof ApiError && error.code === 401) return null;
-    user = session.user;
-  }
+  const user = await getProfile(session.user.id, session.accessToken).catch(
+    (error: unknown) =>
+      error instanceof ApiError && error.code === 401 ? null : session.user,
+  );
+  if (!user) return null;
 
   const { firstName, lastName, email, photo } = user;
   return { firstName, lastName, email, photo: photo ?? null };

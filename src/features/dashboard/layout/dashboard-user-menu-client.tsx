@@ -56,14 +56,7 @@ export function DashboardUserMenuClient({
       const callbackUrl = getPathname({ href: "/login", locale });
 
       try {
-        const result = await signOut({ callbackUrl, redirect: false });
-        if (
-          !result?.url ||
-          new URL(result.url, window.location.origin).pathname !== callbackUrl
-        ) {
-          throw new Error("Unexpected sign-out response");
-        }
-
+        await signOut({ callbackUrl, redirect: false });
         window.location.assign(callbackUrl);
       } catch {
         addToast(TOAST_STATE.Unsuccessful, t("logoutError"));
