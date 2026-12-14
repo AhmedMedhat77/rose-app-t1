@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { ApiError } from "@/shared/lib/apis/fetch.api";
-import { getAdminStatistics } from "@/features/dashboard/overView/lib/apis/statistics.api";
-import { statisticsQuerySchema } from "@/features/dashboard/overView/lib/schemas/statistics.schema";
+import { getAdminStatistics } from "@/features/dashboard/overview/lib/apis/statistics.api";
+import { statisticsQuerySchema } from "@/features/dashboard/overview/lib/schemas/statistics.schema";
 
 function handleApiError(error: unknown) {
   if (error instanceof ApiError) {

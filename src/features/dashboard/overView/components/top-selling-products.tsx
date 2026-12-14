@@ -3,8 +3,8 @@
 import type { RefObject } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { ITopSellingProduct } from "../lib/types/statistics.types";
-// types
+import type { ITopSellingProduct } from "../lib/types/statistics.types";
+
 interface Props {
   products: ITopSellingProduct[];
   currency: string;
@@ -18,11 +18,9 @@ export default function TopSellingProducts({
   sentinelRef,
   hasMore,
 }: Props) {
-  // translations
   const t = useTranslations("Overview");
-  // hooks
   const locale = useLocale();
-  // functions
+
   const formatPrice = (price: number) =>
     `${new Intl.NumberFormat(locale, {
       maximumFractionDigits: 0,
@@ -36,7 +34,7 @@ export default function TopSellingProducts({
 
       <div className="flex min-h-0 flex-1 scrollbar-none flex-col gap-2 overflow-y-auto">
         {products.length === 0 ? (
-          <p className="text-muted-foreground py-6 text-center text-sm">
+          <p className="text-text-muted py-6 text-center text-sm">
             {t("noData")}
           </p>
         ) : (

@@ -12,42 +12,31 @@ import AllCategories from "./all-categories";
 import OverviewSkeleton from "../skeletons/overview-skeleton";
 
 export default function Overview() {
-  // translations
   const t = useTranslations("Overview");
-  // data
-  const {
-    data,
-    isPending,
-    isError,
-    error,
-    params,
-    topProductsRef,
-    lowStockRef,
-  } = useStatistics();
-  // skeleton
+
+  const { data, isPending, isError, params, topProductsRef, lowStockRef } =
+    useStatistics();
+
   if (isPending) {
     return (
-      <>
-        <div className="flex flex-col gap-6">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <SummarySkeleton />
-            <OverviewSkeleton />
-          </div>
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <OverviewSkeleton />
-            <OverviewSkeleton />
-          </div>
+      <div className="flex flex-col gap-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <SummarySkeleton />
+          <OverviewSkeleton className="h-72 sm:h-76 lg:h-81.5" />
         </div>
-      </>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <OverviewSkeleton className="h-96 sm:h-105 lg:h-111" />
+          <OverviewSkeleton className="h-96 sm:h-105 lg:h-111" />
+        </div>
+      </div>
     );
   }
 
   if (isError && !data) {
     return (
       <div className="flex min-h-75 items-center justify-center">
-        <p className="text-destructive text-sm">
-          {error?.message || t("fetchError")}
-        </p>
+        <p className="text-text-danger text-sm">{t("fetchError")}</p>
       </div>
     );
   }
@@ -60,7 +49,7 @@ export default function Overview() {
         <Summary summary={data.summary} />
         <AllCategories categories={data.categories} />
       </div>
-      {/*  */}
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <TopSellingProducts
           products={data.topSellingProducts}
@@ -68,6 +57,7 @@ export default function Overview() {
           sentinelRef={topProductsRef}
           hasMore={params.topProductsLimit < 50}
         />
+
         <LowStockProducts
           products={data.lowStockProducts}
           sentinelRef={lowStockRef}

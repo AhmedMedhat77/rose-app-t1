@@ -1,9 +1,8 @@
 import type { IApiResponse } from "@/shared/lib/types/api";
+import { TStatisticsQuery } from "../schemas/statistics.schema";
+import { IAdminStatistics } from "../types/statistics.types";
 
-import type { TStatisticsQuery } from "../schemas/statistics.schema";
-import type { IAdminStatistics } from "../types/statistics.types";
-
-export async function getAdminStatistics(
+export async function fetchAdminStatistics(
   params: TStatisticsQuery,
 ): Promise<IAdminStatistics> {
   const searchParams = new URLSearchParams({

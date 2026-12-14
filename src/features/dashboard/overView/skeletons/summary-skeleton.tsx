@@ -2,7 +2,7 @@ import { Skeleton } from "@/shared/ui/skeleton";
 
 export default function SummarySkeleton() {
   return (
-    <div className="bg-bg-plain grid grid-cols-2 gap-4 rounded-2xl p-6 shadow-sm">
+    <div className="bg-bg-plain grid h-72 grid-cols-2 gap-4 rounded-2xl p-6 shadow-sm sm:h-76 lg:h-81.5">
       {Array.from({ length: 4 }).map((_, index) => (
         <div
           key={index}

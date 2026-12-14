@@ -4,7 +4,6 @@ import type { RefObject } from "react";
 import { useTranslations } from "next-intl";
 
 import { ILowStockProduct } from "../lib/types/statistics.types";
-// types
 interface Props {
   products: ILowStockProduct[];
   sentinelRef: RefObject<HTMLDivElement | null>;
@@ -16,8 +15,8 @@ export default function LowStockProducts({
   sentinelRef,
   hasMore,
 }: Props) {
-  // translations
   const t = useTranslations("Overview");
+  const productStock = 5;
 
   return (
     <section className="bg-bg-plain flex h-96 min-w-0 flex-col gap-4 rounded-2xl p-4 sm:h-105 sm:gap-5 sm:p-5 lg:h-111 lg:gap-6 lg:p-6">
@@ -45,7 +44,9 @@ export default function LowStockProducts({
 
               <p
                 className={`shrink-0 font-medium whitespace-nowrap ${
-                  product.stock <= 5 ? "text-text-danger" : "text-text-plain"
+                  product.stock <= productStock
+                    ? "text-text-danger"
+                    : "text-text-plain"
                 }`}
               >
                 {product.stock} {t("products")}
