@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { TStatisticsQuery } from "../lib/schemas/statistics.schema";
+
+import type { TStatisticsQuery } from "../lib/schemas/statistics.schema";
 import { overviewKeys } from "../lib/constant/overview.keys";
 import { fetchAdminStatistics } from "../lib/apis/statistics-query";
 
@@ -130,10 +131,8 @@ export function useStatistics() {
     isError,
     error,
     refetch,
-
     params,
     setRevenuePeriod,
-
     topProductsRef,
     lowStockRef,
   };

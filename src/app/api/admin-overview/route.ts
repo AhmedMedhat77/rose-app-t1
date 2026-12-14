@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { statisticsQuerySchema } from "@/features/dashboard/overview/lib/schemas/statistics.schema";
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { getAdminStatistics } from "@/features/dashboard/overview/lib/apis/statistics.api";
-import { statisticsQuerySchema } from "@/features/dashboard/overview/lib/schemas/statistics.schema";
 
 function handleApiError(error: unknown) {
   if (error instanceof ApiError) {
@@ -44,7 +44,6 @@ export async function GET(request: NextRequest) {
 
   try {
     const response = await getAdminStatistics(validation.data);
-
     return NextResponse.json(response);
   } catch (error) {
     return handleApiError(error);
