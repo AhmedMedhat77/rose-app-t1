@@ -72,7 +72,7 @@ Use section headers over a group of lines (`// State`, `// Effects`), `// WARNIN
 
 ## Component structure
 
-Declare things in this order, with a section comment above each group that is present:
+Declare things in this order, without a section comment above each group that is present:
 
 Translation → Navigation → State → Ref → Context → Hooks → Query → Mutation → Form → Variables → Functions → Effects
 
