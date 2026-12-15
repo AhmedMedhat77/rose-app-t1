@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Star } from "lucide-react";
+import { ArrowLeft, Star, X } from "lucide-react";
 import { useDebouncedCallback } from "use-debounce";
 import { Link } from "@/i18n/navigation";
 import { Input } from "@/shared/ui/input";
@@ -16,7 +16,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
-import { X } from "lucide-react";
 
 import { HighlightedText } from "./HighlightedText";
 import { useProductsSearch } from "../lib/hooks/use-products-search";
@@ -45,6 +44,39 @@ export function SearchBar() {
   const showTitle = !isSearching && products.length > 0;
   const showEmpty = !isFetching && !isError && products.length === 0;
 
+  const renderProductDetails = (product: (typeof products)[number]) => (
+    <>
+      <Image
+        src={product.cover}
+        alt={product.title}
+        width={64}
+        height={64}
+        className="size-16 rounded-lg object-cover"
+      />
+
+      <div className="flex flex-1 flex-col gap-1">
+        <span className="text-text-plain text-sm font-medium">
+          <HighlightedText text={product.title} query={query} />
+        </span>
+        <span className="text-lg font-semibold">
+          {product.price}{" "}
+          <span className="text-text-plain text-xs font-normal">
+            {tSearch("currency")}
+          </span>
+        </span>
+      </div>
+
+      <div className="flex items-center gap-1 text-sm">
+        <Star className="size-4 fill-amber-500 text-amber-500" />
+        <span>{tSearch("rating")}:</span>
+        <span className="font-semibold">{product.rating}/5</span>
+        <span className="text-text-info">
+          ({product.ratings} {tSearch("ratings")})
+        </span>
+      </div>
+    </>
+  );
+
   const searchField = (
     <Input
       type="search"
@@ -72,14 +104,99 @@ export function SearchBar() {
       type="button"
       variant="ghost"
       size="icon"
-      aria-label="Clear search"
-      className="text-text-muted hover:text-text-default absolute inset-e-4 top-1/2 h-4 w-4 -translate-y-1/2 hover:bg-transparent"
+      aria-label={tSearch("clear")}
+      onClick={() => {
+        updateDebouncedQuery.cancel();
+        setQuery("");
+        setDebouncedQuery("");
+        inputRef.current?.focus();
+      }}
+      className="text-text-muted hover:text-text-default absolute inset-e-1 top-1/2 -translate-y-1/2 hover:bg-transparent"
     >
       <X className="size-4" />
     </Button>
   ) : null;
 
-  const suggestions = (
+  const mobileSuggestions = (
+    <>
+      {showTitle && (
+        <h2 className="text-primary px-4 py-3 text-base">{tSearch("title")}</h2>
+      )}
+
+      {isSearching && isFetching && (
+        <p className="px-4 py-3 text-sm">{tSearch("loading")}</p>
+      )}
+      {isError && <p className="px-4 py-3 text-sm">{tSearch("error")}</p>}
+      {showEmpty && <p className="px-4 py-3 text-sm">{tSearch("empty")}</p>}
+
+      {products.length > 0 && (
+        <ul>
+          {products.map((product) => (
+            <li key={product.id}>
+              <Link
+                href={`/products/${product.id}`}
+                onClick={() => setIsOpen(false)}
+                className="flex items-center gap-3 border-t p-3"
+              >
+                {renderProductDetails(product)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+
+  useEffect(() => {
+    if (!isMobile || !isOpen) return;
+
+    inputRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMobile, isOpen]);
+
+  if (isMobile) {
+    if (isOpen) {
+      return (
+        <div className="bg-background fixed inset-0 z-50 h-dvh w-full overflow-y-auto">
+          <div className="bg-background sticky top-0 z-40 pt-[max(env(safe-area-inset-top),0.625rem)]">
+            <div className="mx-auto flex w-full items-center gap-2 px-4">
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label={tSearch("back")}
+                onClick={() => setIsOpen(false)}
+              >
+                <ArrowLeft className="rtl:rotate-180" />
+              </Button>
+              <div className="relative min-w-0 flex-1">
+                {searchField}
+                {clearSearch}
+              </div>
+            </div>
+          </div>
+          <div className="px-4 pt-3 pb-6">{mobileSuggestions}</div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="w-full">
+        <div className="relative mx-auto w-full">
+          {searchField}
+          {clearSearch}
+        </div>
+      </div>
+    );
+  }
+
+  const desktopSuggestions = (
     <>
       {showTitle && (
         <DropdownMenuGroup>
@@ -101,69 +218,11 @@ export function SearchBar() {
           className="border-t p-3"
           render={<Link href={`/products/${product.id}`} />}
         >
-          <Image
-            src={product.cover}
-            alt={product.title}
-            width={64}
-            height={64}
-            className="size-16 rounded-lg object-cover"
-          />
-
-          <div className="flex flex-1 flex-col gap-1">
-            <span className="text-text-plain text-sm font-medium">
-              <HighlightedText text={product.title} query={query} />
-            </span>
-            <span className="text-lg font-semibold">
-              {product.price}{" "}
-              <span className="text-text-plain text-xs font-normal">
-                {tSearch("currency")}
-              </span>
-            </span>
-          </div>
-
-          <div className="flex items-center gap-1 text-sm">
-            <Star className="size-4 fill-amber-500 text-amber-500" />
-            <span>{tSearch("rating")}:</span>
-            <span className="font-semibold">{product.rating}/5</span>
-            <span className="text-text-info">
-              ({product.ratings} {tSearch("ratings")})
-            </span>
-          </div>
+          {renderProductDetails(product)}
         </DropdownMenuItem>
       ))}
     </>
   );
-
-  useEffect(() => {
-    if (isMobile && isOpen) {
-      inputRef.current?.focus();
-    }
-  }, [isMobile, isOpen]);
-
-  if (isMobile) {
-    if (isOpen) {
-      return (
-        <div className="bg-background fixed inset-0 z-50 h-dvh w-full overflow-y-auto">
-          <div className="bg-background sticky top-0 z-40 pt-[env(safe-area-inset-top)]">
-            <div className="relative mx-auto w-full">
-              {searchField}
-              {clearSearch}
-            </div>
-          </div>
-          <div className="px-4 pt-3 pb-6">{suggestions}</div>
-        </div>
-      );
-    }
-
-    return (
-      <div className="w-full">
-        <div className="relative mx-auto w-full">
-          {searchField}
-          {clearSearch}
-        </div>
-      </div>
-    );
-  }
 
   return (
     <DropdownMenu
@@ -186,56 +245,7 @@ export function SearchBar() {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent className="max-h-96 p-0">
-        {showTitle && (
-          <DropdownMenuGroup>
-            <DropdownMenuLabel className="text-primary px-4 py-3 text-base">
-              {tSearch("title")}
-            </DropdownMenuLabel>
-          </DropdownMenuGroup>
-        )}
-
-        {isSearching && isFetching && (
-          <p className="px-4 py-3 text-sm">{tSearch("loading")}</p>
-        )}
-        {isError && <p className="px-4 py-3 text-sm">{tSearch("error")}</p>}
-        {showEmpty && <p className="px-4 py-3 text-sm">{tSearch("empty")}</p>}
-
-        {products.map((product) => (
-          <DropdownMenuItem
-            key={product.id}
-            className="border-t p-3"
-            render={<Link href={`/products/${product.id}`} />}
-          >
-            <Image
-              src={product.cover}
-              alt={product.title}
-              width={64}
-              height={64}
-              className="size-16 rounded-lg object-cover"
-            />
-
-            <div className="flex flex-1 flex-col gap-1">
-              <span className="text-text-plain text-sm font-medium">
-                <HighlightedText text={product.title} query={query} />
-              </span>
-              <span className="text-lg font-semibold">
-                {product.price}{" "}
-                <span className="text-text-plain text-xs font-normal">
-                  {tSearch("currency")}
-                </span>
-              </span>
-            </div>
-
-            <div className="flex items-center gap-1 text-sm">
-              <Star className="size-4 fill-amber-500 text-amber-500" />
-              <span>{tSearch("rating")}:</span>
-              <span className="font-semibold">{product.rating}/5</span>
-              <span className="text-text-info">
-                ({product.ratings} {tSearch("ratings")})
-              </span>
-            </div>
-          </DropdownMenuItem>
-        ))}
+        {desktopSuggestions}
       </DropdownMenuContent>
     </DropdownMenu>
   );

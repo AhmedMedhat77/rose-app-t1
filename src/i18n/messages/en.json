@@ -99,6 +99,8 @@
   },
   "Search": {
     "title": "Products you may like:",
+    "back": "Back",
+    "clear": "Clear search",
     "loading": "Loading...",
     "empty": "No products found",
     "error": "Something went wrong, please try again",

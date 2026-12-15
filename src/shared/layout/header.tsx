@@ -27,7 +27,7 @@ export function Header() {
       <header className="sticky top-0 z-50 w-full">
         {/* Sticky rows 1-2 on mobile and tablet; from lg up the header element itself is sticky. */}
         <div className="bg-background dark:bg-bg-subtle sticky top-0 z-40 lg:static">
-          <div className="px-4 pt-[env(safe-area-inset-top)] sm:px-9">
+          <div className="px-4 pt-[max(env(safe-area-inset-top),0.625rem)] sm:px-9 lg:pt-[env(safe-area-inset-top)]">
             <div className="mx-auto flex w-full flex-col lg:flex-row">
               {/* Row 1 - mobile: menu trigger, logo, cart. Account, wishlist, notifications, language and theme live in the menu drawer. */}
               <div className="sm:hidden">
