@@ -8,5 +8,3 @@ export const ACCEPTED_IMAGE_TYPES = [
 ];
 
 export const GENDER_VALUES = ["MALE", "FEMALE"] as const;
-
-export const PROFILE_TAG_PREFIX = "profile";
