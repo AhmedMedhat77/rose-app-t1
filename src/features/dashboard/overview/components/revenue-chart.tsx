@@ -72,10 +72,8 @@ export default function RevenueChart({
   isLoading,
   onPeriodChange,
 }: RevenueChartProps) {
-  // Translation
   const t = useTranslations("Overview");
 
-  // Functions (handlers)
   function handlePeriodChange(value: string) {
     if (value === "monthly" || value === "week") {
       onPeriodChange(value);
@@ -146,14 +144,11 @@ export default function RevenueChart({
 }
 
 function PeriodChart({ currency, points, period }: PeriodChartProps) {
-  // Translation
   const t = useTranslations("Overview");
 
-  // Hooks
   const locale = useLocale();
   const summaryId = useId();
 
-  // Variables
   const isRTL = locale === "ar";
   const gradientId = `fillRevenue-${summaryId.replace(/:/g, "")}`;
   const chartData = useMemo<ChartDataPoint[]>(

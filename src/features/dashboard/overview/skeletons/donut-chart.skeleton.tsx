@@ -15,7 +15,7 @@ export default function DonutChartSkeleton({
   return (
     <Card
       className={cn(
-        "radius-2xl bg-bg-plain flex h-full w-full flex-col p-4 ring-0",
+        "bg-bg-plain flex h-full w-full flex-col rounded-2xl p-4 ring-0",
         className,
       )}
     >

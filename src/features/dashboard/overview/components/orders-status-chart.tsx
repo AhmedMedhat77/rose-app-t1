@@ -92,7 +92,6 @@ export default function OrdersStatusChart({
   className,
   ordersStatus,
 }: OrdersStatusChartProps) {
-  // Translation
   const t = useTranslations("Overview");
 
   const chartConfig = {
@@ -102,7 +101,7 @@ export default function OrdersStatusChart({
     },
     inProgress: {
       label: t("inProgress"),
-      color: "var(--color-blue-500)",
+      color: "var(--bg-info)",
     },
     canceled: {
       label: t("canceled"),
@@ -110,7 +109,6 @@ export default function OrdersStatusChart({
     },
   } satisfies ChartConfig;
 
-  // Variables
   const { chartData, totalOrders } = getOrderStatusChartData(
     ordersStatus,
     chartConfig,

@@ -721,7 +721,7 @@
     "canceled": "Canceled",
     "revenue": "Revenue",
     "monthly": "Monthly",
-    "weekly": "Weekly",
+    "weekly": "Last Week",
     "periodSelector": "Revenue period",
     "periodChanged": "Revenue period changed to {period}",
     "chartSummary": "Revenue chart. Highest: {highest}. Lowest: {lowest}. Total: {total}.",
