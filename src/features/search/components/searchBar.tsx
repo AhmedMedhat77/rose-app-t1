@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ArrowLeft, Star, X } from "lucide-react";
@@ -117,35 +117,19 @@ export function SearchBar() {
     </Button>
   ) : null;
 
-  const mobileSuggestions = (
+  const suggestionMessages = (
     <>
-      {showTitle && (
-        <h2 className="text-primary px-4 py-3 text-base">{tSearch("title")}</h2>
-      )}
-
       {isSearching && isFetching && (
         <p className="px-4 py-3 text-sm">{tSearch("loading")}</p>
       )}
       {isError && <p className="px-4 py-3 text-sm">{tSearch("error")}</p>}
       {showEmpty && <p className="px-4 py-3 text-sm">{tSearch("empty")}</p>}
-
-      {products.length > 0 && (
-        <ul>
-          {products.map((product) => (
-            <li key={product.id}>
-              <Link
-                href={`/products/${product.id}`}
-                onClick={() => setIsOpen(false)}
-                className="flex items-center gap-3 border-t p-3"
-              >
-                {renderProductDetails(product)}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
     </>
   );
+
+  const renderProductSuggestions = (
+    renderProduct: (product: (typeof products)[number]) => ReactNode,
+  ) => products.map(renderProduct);
 
   useEffect(() => {
     if (!isMobile || !isOpen) return;
@@ -181,7 +165,29 @@ export function SearchBar() {
               </div>
             </div>
           </div>
-          <div className="px-4 pt-3 pb-6">{mobileSuggestions}</div>
+          <div className="px-4 pt-3 pb-6">
+            {showTitle && (
+              <h2 className="text-primary px-4 py-3 text-base">
+                {tSearch("title")}
+              </h2>
+            )}
+            {suggestionMessages}
+            {products.length > 0 && (
+              <ul>
+                {renderProductSuggestions((product) => (
+                  <li key={product.id}>
+                    <Link
+                      href={`/products/${product.id}`}
+                      onClick={() => setIsOpen(false)}
+                      className="flex items-center gap-3 border-t p-3"
+                    >
+                      {renderProductDetails(product)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
       );
     }
@@ -195,34 +201,6 @@ export function SearchBar() {
       </div>
     );
   }
-
-  const desktopSuggestions = (
-    <>
-      {showTitle && (
-        <DropdownMenuGroup>
-          <DropdownMenuLabel className="text-primary px-4 py-3 text-base">
-            {tSearch("title")}
-          </DropdownMenuLabel>
-        </DropdownMenuGroup>
-      )}
-
-      {isSearching && isFetching && (
-        <p className="px-4 py-3 text-sm">{tSearch("loading")}</p>
-      )}
-      {isError && <p className="px-4 py-3 text-sm">{tSearch("error")}</p>}
-      {showEmpty && <p className="px-4 py-3 text-sm">{tSearch("empty")}</p>}
-
-      {products.map((product) => (
-        <DropdownMenuItem
-          key={product.id}
-          className="border-t p-3"
-          render={<Link href={`/products/${product.id}`} />}
-        >
-          {renderProductDetails(product)}
-        </DropdownMenuItem>
-      ))}
-    </>
-  );
 
   return (
     <DropdownMenu
@@ -245,7 +223,23 @@ export function SearchBar() {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent className="max-h-96 p-0">
-        {desktopSuggestions}
+        {showTitle && (
+          <DropdownMenuGroup>
+            <DropdownMenuLabel className="text-primary px-4 py-3 text-base">
+              {tSearch("title")}
+            </DropdownMenuLabel>
+          </DropdownMenuGroup>
+        )}
+        {suggestionMessages}
+        {renderProductSuggestions((product) => (
+          <DropdownMenuItem
+            key={product.id}
+            className="border-t p-3"
+            render={<Link href={`/products/${product.id}`} />}
+          >
+            {renderProductDetails(product)}
+          </DropdownMenuItem>
+        ))}
       </DropdownMenuContent>
     </DropdownMenu>
   );
