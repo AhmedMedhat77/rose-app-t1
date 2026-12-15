@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 
 import { useStatistics } from "../hooks/use-statistics";
@@ -12,8 +13,13 @@ import AllCategories from "./all-categories";
 import OverviewSkeleton from "../skeletons/overview-skeleton";
 import DonutChartSkeleton from "../skeletons/donut-chart.skeleton";
 import AreaChartSkeleton from "../skeletons/area-chart.skeleton";
-import OrdersStatusChart from "./orders-status-chart";
-import RevenueChart from "./revenue-chart";
+
+const OrdersStatusChart = dynamic(() => import("./orders-status-chart"), {
+  loading: () => <DonutChartSkeleton className="lg:col-span-1" />,
+});
+const RevenueChart = dynamic(() => import("./revenue-chart"), {
+  loading: () => <AreaChartSkeleton className="lg:col-span-2" />,
+});
 
 export default function Overview() {
   const t = useTranslations("Overview");
@@ -74,6 +80,7 @@ export default function Overview() {
         />
         <RevenueChart
           className="lg:col-span-2"
+          currency={data.summary.currency}
           revenue={data.revenue}
           period={params.revenuePeriod}
           isLoading={isFetching && data.revenue.period !== params.revenuePeriod}
