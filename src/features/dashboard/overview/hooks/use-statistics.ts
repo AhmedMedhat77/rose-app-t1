@@ -6,18 +6,20 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { TStatisticsQuery } from "../lib/schemas/statistics.schema";
 import { overviewKeys } from "../lib/constant/overview.keys";
 import { fetchAdminStatistics } from "../lib/apis/statistics-query";
-
-const INITIAL_TOP_PRODUCTS_LIMIT = 10;
-const MAX_TOP_PRODUCTS_LIMIT = 50;
-const TOP_PRODUCTS_STEP = 10;
-const INITIAL_LOW_STOCK_LIMIT = 20;
-const MAX_LOW_STOCK_LIMIT = 100;
-const LOW_STOCK_STEP = 20;
+import {
+  INITIAL_LOW_STOCK_LIMIT,
+  INITIAL_TOP_PRODUCTS_LIMIT,
+  LOW_STOCK_STEP,
+  LOW_STOCK_THRESHOLD,
+  MAX_LOW_STOCK_LIMIT,
+  MAX_TOP_PRODUCTS_LIMIT,
+  TOP_PRODUCTS_STEP,
+} from "../lib/constant/statistics.constant";
 
 export function useStatistics() {
   const [params, setParams] = useState<TStatisticsQuery>({
     revenuePeriod: "monthly",
-    lowStockThreshold: 20,
+    lowStockThreshold: LOW_STOCK_THRESHOLD,
     topProductsLimit: INITIAL_TOP_PRODUCTS_LIMIT,
     lowStockLimit: INITIAL_LOW_STOCK_LIMIT,
   });

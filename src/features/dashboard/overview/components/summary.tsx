@@ -18,10 +18,9 @@ export default function Summary({ summary }: SummaryProps) {
   const t = useTranslations("Overview");
   const locale = useLocale();
 
-  const formatNumber = (value: number) =>
-    new Intl.NumberFormat(locale, {
-      maximumFractionDigits: 0,
-    }).format(value);
+  const numberFormatter = new Intl.NumberFormat(locale, {
+    maximumFractionDigits: 0,
+  });
 
   return (
     <div className="bg-bg-plain grid h-72 min-w-0 grid-cols-2 gap-3 rounded-2xl p-4 sm:h-76 sm:gap-4 sm:p-5 lg:h-81.5 lg:p-6">
@@ -30,7 +29,7 @@ export default function Summary({ summary }: SummaryProps) {
 
         <div className="flex min-w-0 flex-col gap-1">
           <span className="text-text-maroon text-xl font-semibold sm:text-2xl">
-            {formatNumber(summary.totalProducts)}
+            {numberFormatter.format(summary.totalProducts)}
           </span>
           <p className="text-text-plain text-xs font-medium sm:text-sm lg:text-base">
             {t("totalProducts")}
@@ -43,7 +42,7 @@ export default function Summary({ summary }: SummaryProps) {
 
         <div className="flex min-w-0 flex-col gap-1">
           <span className="text-text-info text-xl font-semibold sm:text-2xl">
-            {formatNumber(summary.totalOrders)}
+            {numberFormatter.format(summary.totalOrders)}
           </span>
           <p className="text-text-plain text-xs font-medium sm:text-sm lg:text-base">
             {t("totalOrders")}
@@ -56,7 +55,7 @@ export default function Summary({ summary }: SummaryProps) {
 
         <div className="flex min-w-0 flex-col gap-1">
           <span className="text-overview-category text-xl font-semibold sm:text-2xl">
-            {formatNumber(summary.totalCategories)}
+            {numberFormatter.format(summary.totalCategories)}
           </span>
           <p className="text-text-plain text-xs font-medium sm:text-sm lg:text-base">
             {t("totalCategories")}
@@ -69,7 +68,7 @@ export default function Summary({ summary }: SummaryProps) {
 
         <div className="flex min-w-0 flex-col gap-1">
           <p className="text-text-success truncate text-lg font-semibold sm:text-xl lg:text-2xl">
-            {formatNumber(summary.totalRevenue)}{" "}
+            {numberFormatter.format(summary.totalRevenue)}{" "}
             <span className="text-xs font-medium sm:text-sm">
               {summary.currency}
             </span>
