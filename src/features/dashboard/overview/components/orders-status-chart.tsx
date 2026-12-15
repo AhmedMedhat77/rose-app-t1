@@ -2,59 +2,124 @@
 
 import { cn } from "cn";
 import { useTranslations } from "next-intl";
-import { Pie, PieChart } from "recharts";
+import { Pie, PieChart, type PieLabelRenderProps } from "recharts";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import { ChartContainer, type ChartConfig } from "@/shared/ui/chart";
 import type { IAdminStatistics } from "../lib/types/statistics.types";
 
-const STATUS_FILL = {
-  completed: "var(--bg-success)",
-  inProgress: "var(--color-blue-500)",
-  canceled: "var(--bg-danger)",
-};
+const ORDER_STATUSES = ["completed", "inProgress", "canceled"] as const;
+type OrderStatus = (typeof ORDER_STATUSES)[number];
 
-// types
-interface OrdersStatusProps {
+interface OrdersStatusChartProps {
   className?: string;
   ordersStatus: IAdminStatistics["orderStatus"];
+}
+
+function getOrderStatusChartData(
+  ordersStatus: IAdminStatistics["orderStatus"],
+  chartConfig: Record<OrderStatus, { color: string }>,
+) {
+  const totalOrders = ORDER_STATUSES.reduce(
+    (total, status) => total + ordersStatus[status].count,
+    0,
+  );
+  const chartData = ORDER_STATUSES.map((status) => {
+    const count = ordersStatus[status].count;
+
+    return {
+      status,
+      count,
+      percent: totalOrders === 0 ? 0 : Math.round((count / totalOrders) * 100),
+      fill: chartConfig[status].color,
+    };
+  });
+
+  return { chartData, totalOrders };
+}
+
+function renderOrderStatusLabel({
+  cx,
+  cy,
+  midAngle,
+  outerRadius,
+  payload,
+}: PieLabelRenderProps) {
+  const count: unknown = payload?.count;
+  const percent: unknown = payload?.percent;
+
+  if (
+    typeof cx !== "number" ||
+    typeof cy !== "number" ||
+    typeof midAngle !== "number" ||
+    typeof outerRadius !== "number" ||
+    typeof count !== "number" ||
+    count <= 0 ||
+    typeof percent !== "number"
+  ) {
+    return null;
+  }
+
+  const radians = (-midAngle * Math.PI) / 180;
+  const x = cx + outerRadius * Math.cos(radians);
+  const y = cy + outerRadius * Math.sin(radians);
+
+  return (
+    <g>
+      <circle
+        cx={x}
+        cy={y}
+        r={16}
+        fill="var(--bg-subtle)"
+        style={{ filter: "drop-shadow(var(--shadow-outline))" }}
+      />
+      <text
+        x={x}
+        y={y}
+        textAnchor="middle"
+        dominantBaseline="central"
+        fill="var(--text-plain)"
+        fontWeight={700}
+        fontSize="0.625rem"
+      >
+        {percent}%
+      </text>
+    </g>
+  );
 }
 
 export default function OrdersStatusChart({
   className,
   ordersStatus,
-}: OrdersStatusProps) {
-  // translations
+}: OrdersStatusChartProps) {
+  // Translation
   const t = useTranslations("Overview");
-
-  const chartData = (
-    Object.keys(STATUS_FILL) as (keyof typeof STATUS_FILL)[]
-  ).map((status) => ({
-    status,
-    count: ordersStatus[status].count,
-    percent: ordersStatus[status].percent,
-    fill: STATUS_FILL[status],
-  }));
 
   const chartConfig = {
     completed: {
       label: t("completed"),
-      color: "var(--chart-1)",
+      color: "var(--bg-success)",
     },
     inProgress: {
       label: t("inProgress"),
-      color: "var(--chart-2)",
+      color: "var(--color-blue-500)",
     },
     canceled: {
       label: t("canceled"),
-      color: "var(--chart-3)",
+      color: "var(--bg-danger)",
     },
   } satisfies ChartConfig;
+
+  // Variables
+  const { chartData, totalOrders } = getOrderStatusChartData(
+    ordersStatus,
+    chartConfig,
+  );
 
   return (
     <Card
       className={cn(
-        "radius-2xl bg-bg-plain flex w-full flex-col p-4 ring-0",
+        "bg-bg-plain flex w-full flex-col rounded-2xl p-4 ring-0",
         className,
       )}
     >
@@ -64,88 +129,52 @@ export default function OrdersStatusChart({
         </CardTitle>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
-        <ChartContainer
-          config={chartConfig}
-          className="mx-auto aspect-square h-70 w-full"
-        >
-          <PieChart>
-            <Pie
-              data={chartData}
-              dataKey="count"
-              nameKey="status"
-              innerRadius={"35%"}
-              outerRadius={"70%"}
-              labelLine={false}
-              label={(props) => {
-                const { cx, cy, midAngle, innerRadius, outerRadius, payload } =
-                  props;
-
-                if (
-                  typeof cx !== "number" ||
-                  typeof cy !== "number" ||
-                  typeof midAngle !== "number" ||
-                  typeof innerRadius !== "number" ||
-                  typeof outerRadius !== "number"
-                ) {
-                  return null;
-                }
-
-                if (payload.count <= 0) return null;
-
-                const radians = (-midAngle * Math.PI) / 180;
-                const radius = outerRadius;
-                const x = cx + radius * Math.cos(radians);
-                const y = cy + radius * Math.sin(radians);
-
-                return (
-                  <g>
-                    <circle
-                      cx={x}
-                      cy={y}
-                      r={16}
-                      fill="var(--bg-subtle)"
-                      style={{
-                        filter: "drop-shadow(0 0 2px rgb(0 0 0 / 25%))",
-                      }}
-                    />
-                    <text
-                      x={x}
-                      y={y}
-                      textAnchor="middle"
-                      dominantBaseline="central"
-                      fill="var(--foreground)"
-                      fontWeight={700}
-                    >
-                      {payload.percent}
-                    </text>
-                  </g>
-                );
-              }}
-            />
-          </PieChart>
-        </ChartContainer>
-        {/* custom legend */}
-        <div className="mx-auto mt-2 grid max-w-69 gap-3">
-          {chartData.map((item) => (
-            <div
-              key={item.status}
-              className="grid grid-cols-[12px_1fr_auto] items-center gap-2"
+        {totalOrders === 0 ? (
+          <div className="flex h-70 items-center justify-center">
+            <p>{t("noOrders")}</p>
+          </div>
+        ) : (
+          <>
+            <ChartContainer
+              config={chartConfig}
+              className="mx-auto aspect-square h-70 w-full"
             >
-              <span
-                className="h-2.5 w-2.5 rounded-full"
-                style={{ backgroundColor: item.fill }}
-              />
+              <PieChart>
+                <Pie
+                  data={chartData}
+                  dataKey="count"
+                  nameKey="status"
+                  innerRadius={"35%"}
+                  outerRadius={"70%"}
+                  labelLine={false}
+                  label={renderOrderStatusLabel}
+                />
+              </PieChart>
+            </ChartContainer>
+            {/* custom legend */}
+            <div className="mx-auto mt-2 grid max-w-69 gap-3">
+              {chartData.map((item) => (
+                <div
+                  key={item.status}
+                  className="grid grid-cols-[12px_1fr_auto] items-center gap-2"
+                >
+                  <span
+                    className="h-2.5 w-2.5 rounded-full"
+                    style={{ backgroundColor: item.fill }}
+                  />
 
-              <span className="text-sm font-medium">
-                {chartConfig[item.status].label}
-              </span>
+                  <span className="text-sm font-medium">
+                    {chartConfig[item.status].label}
+                  </span>
 
-              <span className="text-sm font-semibold tabular-nums">
-                {item.count} ({item.percent}%)
-              </span>
+                  <span className="text-sm font-semibold tabular-nums">
+                    {item.count} ({item.percent}%)
+                  </span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        )}
       </CardContent>
     </Card>
   );

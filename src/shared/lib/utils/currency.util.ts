@@ -1,16 +1,12 @@
-export const CURRENCY_LABELS = {
-  en: "EGP",
-  ar: "ج.م",
-} as const;
-
-type CurrencyLocale = keyof typeof CURRENCY_LABELS;
-
 const numberFormatters = new Map<string, Intl.NumberFormat>();
 
-export function formatCurrency(value: number, locale: string): string {
-  const currencyLocale: CurrencyLocale = locale.startsWith("ar") ? "ar" : "en";
-  const intlLocale =
-    currencyLocale === "ar" ? "ar-EG-u-nu-latn" : "en-EG-u-nu-latn";
+export function formatCurrency(
+  value: number,
+  locale: string,
+  currency: string,
+): string {
+  const isArabic = locale.startsWith("ar");
+  const intlLocale = isArabic ? "ar-EG-u-nu-latn" : "en-EG-u-nu-latn";
   const useGrouping = Math.abs(value) >= 10_000;
   const maximumFractionDigits = Number.isInteger(value) ? 0 : 2;
   const formatterKey = `${intlLocale}:${useGrouping}:${maximumFractionDigits}`;
@@ -26,5 +22,5 @@ export function formatCurrency(value: number, locale: string): string {
     numberFormatters.set(formatterKey, formatter);
   }
 
-  return `${formatter.format(value)} ${CURRENCY_LABELS[currencyLocale]}`;
+  return `${formatter.format(value)} ${currency}`;
 }

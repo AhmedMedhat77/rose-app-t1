@@ -31,6 +31,7 @@ type RevenuePoint = IAdminStatistics["revenue"]["points"][number];
 
 interface RevenueChartProps {
   className?: string;
+  currency: string;
   revenue: IAdminStatistics["revenue"];
   period: TRevenuePeriod;
   isLoading: boolean;
@@ -38,22 +39,43 @@ interface RevenueChartProps {
 }
 
 interface PeriodChartProps {
+  currency: string;
   points: RevenuePoint[];
   period: TRevenuePeriod;
 }
+
+interface ChartDataPoint extends RevenuePoint {
+  chartLabel: string;
+}
+
+interface RevenueChartSummary {
+  highest: number;
+  lowest: number;
+  total: number;
+  peakPoint: ChartDataPoint;
+  peakIndex: number;
+}
+
+const CHART_MARGIN = { top: 36, left: -20, right: 12 };
+const RTL_CHART_MARGIN = { top: 36, left: 12, right: -20 };
+const PEAK_LABEL_OFFSET = 12;
+const Y_AXIS_WIDTH = 70;
 
 const triggerTabsClass =
   "hover:bg-bg-muted dark:text-text-muted text-text-soft bg-bg-plain border-0 data-active:bg-bg-plain data-active:text-text-maroon data-active:font-semibold data-active:hover:bg-bg-muted data-disabled:bg-bg-muted data-disabled:text-text-muted";
 
 export default function RevenueChart({
   revenue,
+  currency,
   className,
   period,
   isLoading,
   onPeriodChange,
 }: RevenueChartProps) {
+  // Translation
   const t = useTranslations("Overview");
 
+  // Functions (handlers)
   function handlePeriodChange(value: string) {
     if (value === "monthly" || value === "week") {
       onPeriodChange(value);
@@ -67,7 +89,7 @@ export default function RevenueChart({
       value={period}
       onValueChange={handlePeriodChange}
     >
-      <Card className="radius-2xl bg-bg-plain flex h-full w-full flex-col px-6 py-4 ring-0">
+      <Card className="bg-bg-plain flex h-full w-full flex-col rounded-2xl px-6 py-4 ring-0">
         <CardHeader className="flex flex-row items-center justify-between gap-3 pb-0">
           <CardTitle className="text-text-plain text-2xl font-semibold">
             {t("revenue")}
@@ -90,12 +112,14 @@ export default function RevenueChart({
             </p>
             <TabsContent value="monthly">
               <PeriodChart
+                currency={currency}
                 points={revenue.period === "monthly" ? revenue.points : []}
                 period="monthly"
               />
             </TabsContent>
             <TabsContent value="week">
               <PeriodChart
+                currency={currency}
                 points={revenue.period === "week" ? revenue.points : []}
                 period="week"
               />
@@ -121,14 +145,18 @@ export default function RevenueChart({
   );
 }
 
-function PeriodChart({ points, period }: PeriodChartProps) {
+function PeriodChart({ currency, points, period }: PeriodChartProps) {
+  // Translation
   const t = useTranslations("Overview");
-  const locale = useLocale();
-  const isRTL = locale === "ar";
-  const summaryId = useId();
-  const gradientId = `fillRevenue-${summaryId.replace(/:/g, "")}`;
 
-  const chartData = useMemo(
+  // Hooks
+  const locale = useLocale();
+  const summaryId = useId();
+
+  // Variables
+  const isRTL = locale === "ar";
+  const gradientId = `fillRevenue-${summaryId.replace(/:/g, "")}`;
+  const chartData = useMemo<ChartDataPoint[]>(
     () =>
       points.map((point) => ({
         ...point,
@@ -146,33 +174,12 @@ function PeriodChart({ points, period }: PeriodChartProps) {
       }) satisfies ChartConfig,
     [t],
   );
-  const peakPoint = useMemo(() => {
-    if (!chartData.length) return null;
+  const chartSummary = useMemo(
+    () => getRevenueChartSummary(chartData),
+    [chartData],
+  );
 
-    return chartData.reduce(
-      (peak, point, index) =>
-        point.revenue > peak.point.revenue ? { point, index } : peak,
-      { point: chartData[0], index: 0 },
-    );
-  }, [chartData]);
-  const summary = useMemo(() => {
-    if (!chartData.length) return null;
-
-    return chartData.reduce(
-      (totals, point) => ({
-        highest: Math.max(totals.highest, point.revenue),
-        lowest: Math.min(totals.lowest, point.revenue),
-        total: totals.total + point.revenue,
-      }),
-      {
-        highest: chartData[0].revenue,
-        lowest: chartData[0].revenue,
-        total: 0,
-      },
-    );
-  }, [chartData]);
-
-  if (!chartData.length) {
+  if (!chartSummary) {
     return (
       <p className="text-text-muted flex aspect-video w-full items-center justify-center text-sm">
         {t(period === "monthly" ? "noMonthlyData" : "noWeeklyData")}
@@ -192,11 +199,7 @@ function PeriodChart({ points, period }: PeriodChartProps) {
           <AreaChart
             accessibilityLayer
             data={chartData}
-            margin={{
-              top: 36,
-              left: isRTL ? 12 : -20,
-              right: isRTL ? -20 : 12,
-            }}
+            margin={isRTL ? RTL_CHART_MARGIN : CHART_MARGIN}
           >
             <CartesianGrid vertical={false} />
             <XAxis
@@ -209,12 +212,14 @@ function PeriodChart({ points, period }: PeriodChartProps) {
             />
             <YAxis
               orientation={isRTL ? "right" : "left"}
-              tickFormatter={(value: number) => formatCurrency(value, locale)}
+              tickFormatter={(value: number) =>
+                formatCurrency(value, locale, currency)
+              }
               tickLine={false}
               axisLine={false}
               tickMargin={8}
               tick={{ className: "dark:fill-text-plain" }}
-              width={70}
+              width={Y_AXIS_WIDTH}
             />
             <ChartTooltip
               cursor={false}
@@ -222,7 +227,7 @@ function PeriodChart({ points, period }: PeriodChartProps) {
                 <ChartTooltipContent
                   formatter={(value) =>
                     typeof value === "number"
-                      ? formatCurrency(value, locale)
+                      ? formatCurrency(value, locale, currency)
                       : value
                   }
                 />
@@ -255,16 +260,19 @@ function PeriodChart({ points, period }: PeriodChartProps) {
               fillOpacity={1}
               stroke="var(--bg-danger)"
             />
-            {peakPoint && peakPoint.point.revenue > 0 && (
+            {chartSummary.peakPoint.revenue > 0 && (
               <>
                 <ReferenceArea
                   fill="var(--color-white)"
                   fillOpacity={0.4}
                   pointerEvents="none"
-                  x1={chartData[Math.max(0, peakPoint.index - 1)].chartLabel}
+                  x1={
+                    chartData[Math.max(0, chartSummary.peakIndex - 1)]
+                      .chartLabel
+                  }
                   x2={
                     chartData[
-                      Math.min(chartData.length - 1, peakPoint.index + 1)
+                      Math.min(chartData.length - 1, chartSummary.peakIndex + 1)
                     ].chartLabel
                   }
                 />
@@ -274,10 +282,10 @@ function PeriodChart({ points, period }: PeriodChartProps) {
                   r={6}
                   stroke="var(--color-white)"
                   strokeWidth={2}
-                  x={peakPoint.point.chartLabel}
-                  y={peakPoint.point.revenue}
-                  label={(labelProps) => {
-                    const { x, y, width, height } = labelProps.viewBox ?? {};
+                  x={chartSummary.peakPoint.chartLabel}
+                  y={chartSummary.peakPoint.revenue}
+                  label={({ viewBox }) => {
+                    const { x, y, width, height } = viewBox ?? {};
                     if (
                       typeof x !== "number" ||
                       typeof y !== "number" ||
@@ -289,31 +297,24 @@ function PeriodChart({ points, period }: PeriodChartProps) {
                     const cx = x + width / 2;
                     const cy = y + height / 2;
 
-                    const isVisualStart = isRTL
-                      ? peakPoint.index === chartData.length - 1
-                      : peakPoint.index === 0;
-                    const isVisualEnd = isRTL
-                      ? peakPoint.index === 0
-                      : peakPoint.index === chartData.length - 1;
-                    const textAnchor =
-                      chartData.length === 1
-                        ? "middle"
-                        : isVisualStart
-                          ? "start"
-                          : isVisualEnd
-                            ? "end"
-                            : "middle";
-
                     return (
                       <text
                         fill="var(--text-danger)"
                         fontWeight={700}
                         pointerEvents="none"
-                        textAnchor={textAnchor}
+                        textAnchor={getPeakLabelTextAnchor(
+                          chartSummary.peakIndex,
+                          chartData.length,
+                          isRTL,
+                        )}
                         x={cx}
-                        y={cy - 12}
+                        y={cy - PEAK_LABEL_OFFSET}
                       >
-                        {formatCurrency(peakPoint.point.revenue, locale)}
+                        {formatCurrency(
+                          chartSummary.peakPoint.revenue,
+                          locale,
+                          currency,
+                        )}
                       </text>
                     );
                   }}
@@ -323,37 +324,73 @@ function PeriodChart({ points, period }: PeriodChartProps) {
           </AreaChart>
         </ChartContainer>
       </div>
-      {summary && (
-        <>
-          {/* Provide screen-reader users with a concise description of the chart's key statistics. */}
-          <p className="sr-only" id={summaryId}>
-            {t("chartSummary", {
-              highest: formatCurrency(summary.highest, locale),
-              lowest: formatCurrency(summary.lowest, locale),
-              total: formatCurrency(summary.total, locale),
-            })}
-          </p>
-          <table className="sr-only">
-            <caption>{t("revenueTableCaption")}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{t("period")}</th>
-                <th scope="col">{t("revenue")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {chartData.map((point) => (
-                <tr key={point.period}>
-                  <th scope="row">{point.chartLabel}</th>
-                  <td>{formatCurrency(point.revenue, locale)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </>
-      )}
+      {/* Provide screen-reader users with a concise description of the chart's key statistics. */}
+      <p className="sr-only" id={summaryId}>
+        {t("chartSummary", {
+          highest: formatCurrency(chartSummary.highest, locale, currency),
+          lowest: formatCurrency(chartSummary.lowest, locale, currency),
+          total: formatCurrency(chartSummary.total, locale, currency),
+        })}
+      </p>
+      <table className="sr-only">
+        <caption>{t("revenueTableCaption")}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{t("period")}</th>
+            <th scope="col">{t("revenue")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {chartData.map((point) => (
+            <tr key={point.period}>
+              <th scope="row">{point.chartLabel}</th>
+              <td>{formatCurrency(point.revenue, locale, currency)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </>
   );
+}
+
+function getRevenueChartSummary(
+  points: ChartDataPoint[],
+): RevenueChartSummary | null {
+  const firstPoint = points[0];
+  if (!firstPoint) return null;
+
+  return points.reduce(
+    (summary, point, index) => {
+      const isPeak = point.revenue > summary.peakPoint.revenue;
+
+      return {
+        highest: Math.max(summary.highest, point.revenue),
+        lowest: Math.min(summary.lowest, point.revenue),
+        total: summary.total + point.revenue,
+        peakPoint: isPeak ? point : summary.peakPoint,
+        peakIndex: isPeak ? index : summary.peakIndex,
+      };
+    },
+    {
+      highest: firstPoint.revenue,
+      lowest: firstPoint.revenue,
+      total: 0,
+      peakPoint: firstPoint,
+      peakIndex: 0,
+    },
+  );
+}
+
+function getPeakLabelTextAnchor(
+  peakIndex: number,
+  pointCount: number,
+  isRTL: boolean,
+): "start" | "middle" | "end" {
+  if (pointCount === 1) return "middle";
+  if (isRTL ? peakIndex === pointCount - 1 : peakIndex === 0) return "start";
+  if (isRTL ? peakIndex === 0 : peakIndex === pointCount - 1) return "end";
+
+  return "middle";
 }
 
 function localizeRevenueLabel(point: RevenuePoint, period: TRevenuePeriod) {

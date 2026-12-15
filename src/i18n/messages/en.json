@@ -715,6 +715,7 @@
     "totalRevenue": "Total Revenue",
     "allCategories": "All Categories",
     "ordersStatus": "Orders Status",
+    "noOrders": "No orders yet",
     "completed": "Completed",
     "inProgress": "In progress",
     "canceled": "Canceled",
