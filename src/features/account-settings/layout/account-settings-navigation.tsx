@@ -65,8 +65,8 @@ export function AccountSettingsNavigation({
                 ? "rounded-lg px-4 py-3"
                 : "flex-1 justify-center gap-2 rounded-xl px-2 py-3 whitespace-nowrap",
               isActive
-                ? "bg-zinc-900 text-white shadow-sm dark:bg-zinc-100 dark:text-zinc-900"
-                : "hover:bg-muted text-zinc-800 dark:text-zinc-200",
+                ? "bg-bg-inverse text-text-inverse shadow-sm"
+                : "hover:bg-bg-muted text-text-plain dark:text-text-default",
             )}
           >
             <Icon className="h-5 w-5 shrink-0" />
@@ -81,11 +81,11 @@ export function AccountSettingsNavigation({
       variant="ghost"
       onClick={handleLogout}
       className={cn(
-        "bg-bg-muted h-11 w-full gap-2.5 rounded-sm px-4 py-3 text-red-600 dark:text-red-400",
-        isSidebar ? "justify-start" : "order-last justify-center",
+        "bg-bg-muted text-text-danger h-11 w-full gap-2.5 rounded-sm px-4 py-3",
+        isSidebar ? "justify-start" : "justify-center",
       )}
     >
-      <LogOut className="h-5 w-5 shrink-0 text-red-600 ltr:rotate-180 dark:text-red-400" />
+      <LogOut className="text-text-danger h-5 w-5 shrink-0 ltr:rotate-180" />
       <span className="font-medium">{t("sidebar.logout")}</span>
     </Button>
   );

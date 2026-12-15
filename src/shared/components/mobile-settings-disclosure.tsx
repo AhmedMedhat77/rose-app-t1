@@ -67,6 +67,7 @@ export function MobileSettingsDisclosure({
       </button>
 
       <div
+        inert={!isOpen}
         className="grid transition-all duration-200 ease-in-out"
         style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
       >

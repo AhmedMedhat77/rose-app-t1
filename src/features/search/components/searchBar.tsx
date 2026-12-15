@@ -144,6 +144,8 @@ export function SearchBar() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isMobile, isOpen]);
 
+  if (isMobile === undefined) return null;
+
   if (isMobile) {
     if (isOpen) {
       return (
