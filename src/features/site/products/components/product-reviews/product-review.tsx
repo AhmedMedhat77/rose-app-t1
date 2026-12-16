@@ -28,10 +28,7 @@ export default function ProductReview({
         <div className="border-border-muted dark:border-border-subtle mx-5 border" />
 
         {/* Review Form */}
-        <ReviewForm
-          productId={productId}
-          isAuthenticated={!!session?.accessToken}
-        />
+        <ReviewForm productId={productId} isAuthenticated={!!session?.user} />
       </div>
     </div>
   );

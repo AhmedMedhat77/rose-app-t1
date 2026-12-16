@@ -1,7 +1,6 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
-import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
@@ -17,9 +16,6 @@ export function useChangePassword() {
   // Translation
   const t = useTranslations("accountSettings");
 
-  // Hooks
-  const { update } = useSession();
-
   // Mutation
   const { isPending, mutate } = useMutation({
     mutationFn: async (values: ChangePasswordFormValues) => {
@@ -27,11 +23,8 @@ export function useChangePassword() {
       if (!result.success) {
         throw new ChangePasswordRequestError(result.code, result.fields);
       }
-
-      return result.accessToken;
     },
-    onSuccess: async (accessToken) => {
-      await update(accessToken ? { accessToken } : undefined);
+    onSuccess: () => {
       addToast(TOAST_STATE.Successful, t("toasts.passwordUpdatedSuccess"));
     },
     onError: (error) => {

@@ -1,19 +1,16 @@
-import { getServerSession } from "next-auth";
 import { Suspense } from "react";
 
-import { authOptions } from "@/auth";
 import WishlistSide from "@/features/site/wishlist/components/wishlist-side";
+import { getWishlist } from "@/features/site/wishlist/lib/apis/get-wishlist.api";
 import { WishlistItem } from "@/features/site/wishlist/lib/types/wishlist.types";
-import { getWishlist } from "@/features/site/wishlist/lib/apis/get-wishlist";
+import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
 async function WishlistContent() {
-  const session = await getServerSession(authOptions);
+  const session = await getSessionToken();
 
   let initialItems: WishlistItem[] | undefined;
   if (session?.accessToken) {
-    try {
-      initialItems = await getWishlist(session.accessToken);
-    } catch {}
+    initialItems = await getWishlist(session.accessToken);
   }
 
   return <WishlistSide initialItems={initialItems} />;

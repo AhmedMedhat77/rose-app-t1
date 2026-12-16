@@ -1,6 +1,6 @@
 # Claude Code ToolBox — MCP & Skills awareness
 
-_Generated: 2026-11-29T13:12:51.292Z_
+_Generated: 2026-12-15T20:53:52.912Z_
 
 ## How to use this report
 
@@ -15,7 +15,7 @@ _Generated: 2026-11-29T13:12:51.292Z_
 
 Workspace `mcp.json` _(folder: rose-app-t1)_
 
-- **c:\Users\Paragon\Desktop\rose-app-t1\.mcp.json** — _File missing_
+- **c:\Users\Paragon\OneDrive\Desktop\rose-app-t1\.mcp.json** — _File missing_
 
 _No active workspace servers in mcp.json._
 

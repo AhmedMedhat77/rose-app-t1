@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { addToast } from "@/shared/ui/toast";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
-import { getVapidPublicKey } from "../lib/apis/notification-vapid-public-key.api";
+import { getVapidPublicKey } from "../lib/apis/vapid-public-key-query";
 import { useTranslations } from "next-intl";
 import {
   disablePush,

@@ -1,9 +1,7 @@
 import "server-only";
 
-import { getServerSession } from "next-auth";
-
 import { API_URL } from "@/shared/lib/constants/config";
-import { authOptions } from "@/auth";
+import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 import type { ISuccessResponse } from "@/shared/lib/types/api";
 
 export type ApiMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
@@ -22,17 +20,20 @@ export interface ApiFetchOptions extends Omit<RequestInit, "method" | "body"> {
    */
   auth?: boolean | string;
   next?: { revalidate?: number | false; tags?: string[] };
+  baseUrl?: string;
+  normalizeSuccess?: (body: unknown, code: number) => unknown;
 }
 
 export class ApiError extends Error {
-  readonly status: boolean;
-  readonly code?: number;
+  readonly status = false;
 
-  constructor(code: number, message: string) {
+  constructor(
+    readonly code: number,
+    message: string,
+    readonly fieldPaths: string[] = [],
+  ) {
     super(message);
     this.name = "ApiError";
-    this.status = false;
-    this.code = code;
   }
 }
 
@@ -46,15 +47,15 @@ async function resolveToken(auth: ApiFetchOptions["auth"]) {
   if (!auth) return undefined;
   if (typeof auth === "string") return auth;
 
-  const session = await getServerSession(authOptions);
+  const session = await getSessionToken();
   if (!session?.accessToken) throw new ApiError(401, "Unauthorized");
   return session.accessToken;
 }
 
-function requireApiBase() {
-  if (!API_URL) throw new ApiError(500, "API_URL is not configured");
+function requireApiBase(baseUrl: string | undefined) {
+  if (!baseUrl) throw new ApiError(500, "API_URL is not configured");
 
-  const withSlash = API_URL.endsWith("/") ? API_URL : `${API_URL}/`;
+  const withSlash = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
   let base: URL;
 
   try {
@@ -70,8 +71,12 @@ function requireApiBase() {
   return base;
 }
 
-function buildUrl(path: string, query?: ApiQuery) {
-  const url = new URL(path.replace(/^\//, ""), requireApiBase());
+function buildUrl(path: string, baseUrl: string | undefined, query?: ApiQuery) {
+  const base = requireApiBase(baseUrl);
+  const url = new URL(path.replace(/^\//, ""), base);
+  if (url.origin !== base.origin) {
+    throw new ApiError(500, "Invalid API path");
+  }
 
   for (const [key, value] of Object.entries(query ?? {})) {
     if (value !== undefined) url.searchParams.set(key, String(value));
@@ -92,12 +97,10 @@ function isRawBody(body: unknown): body is BodyInit {
 
 function encodeBody(body: unknown, headers: Headers) {
   if (body === undefined) return undefined;
+  if (body instanceof FormData) headers.delete("Content-Type");
   if (isRawBody(body)) return body;
 
-  if (!headers.has("Content-Type")) {
-    headers.set("Content-Type", "application/json");
-  }
-
+  headers.set("Content-Type", "application/json");
   return JSON.stringify(body);
 }
 
@@ -120,13 +123,16 @@ function bodyMessage(data: unknown) {
   return data.message;
 }
 
-function throwIfFailed(response: Response, data: unknown) {
-  const statusFailed = isRecord(data) && data.status === false;
-  if (response.ok && !statusFailed) return;
-
-  throw new ApiError(
+function responseError(response: Response, data: unknown) {
+  const errors =
+    isRecord(data) && Array.isArray(data.errors) ? data.errors : [];
+  const fieldPaths = errors.flatMap((error: unknown) =>
+    isRecord(error) && typeof error.path === "string" ? [error.path] : [],
+  );
+  return new ApiError(
     response.status,
     bodyMessage(data) ?? (response.statusText || "Request failed"),
+    fieldPaths,
   );
 }
 
@@ -139,10 +145,7 @@ function readSuccess<T>(
     data.status !== true ||
     typeof data.code !== "number"
   ) {
-    throw new ApiError(
-      response.status,
-      bodyMessage(data) ?? "Unexpected response",
-    );
+    throw responseError(response, data);
   }
 
   return {
@@ -160,20 +163,34 @@ function readSuccess<T>(
  */
 export async function apiFetch<T>(
   path: string,
-  { method = "GET", body, query, auth, headers, ...init }: ApiFetchOptions = {},
+  {
+    method = "GET",
+    body,
+    query,
+    auth,
+    headers,
+    baseUrl = API_URL,
+    normalizeSuccess,
+    ...init
+  }: ApiFetchOptions = {},
 ): Promise<ISuccessResponse<T>> {
   const token = await resolveToken(auth);
   const finalHeaders = new Headers(headers);
   finalHeaders.set("Accept", "application/json");
   if (token) finalHeaders.set("Authorization", `Bearer ${token}`);
 
-  const response = await fetch(buildUrl(path, query), {
+  const response = await fetch(buildUrl(path, baseUrl, query), {
     ...init,
     method,
     headers: finalHeaders,
     body: encodeBody(body, finalHeaders),
   });
   const data = await readBody(response);
-  throwIfFailed(response, data);
-  return readSuccess<T>(response, data);
+  if (!response.ok || (isRecord(data) && data.status === false)) {
+    throw responseError(response, data);
+  }
+  const success = normalizeSuccess
+    ? normalizeSuccess(data, response.status)
+    : data;
+  return readSuccess<T>(response, success);
 }

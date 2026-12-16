@@ -1,8 +1,6 @@
 "use server";
 
-import { getServerSession } from "next-auth";
-
-import { authOptions } from "@/auth";
+import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 
 import { createAddress } from "../apis/addresses.api";
@@ -25,7 +23,7 @@ export async function createAddressAction(
     };
   }
 
-  const session = await getServerSession(authOptions);
+  const session = await getSessionToken();
   const accessToken = session?.accessToken;
 
   if (!accessToken) {
