@@ -7,8 +7,7 @@ import {
   SESSION_COOKIE,
   SESSION_SECRET,
 } from "@/shared/lib/constants/session-token.constant";
-import { ROLE } from "./features/site/auth";
-
+import { ROLE } from "./features/site/auth/types/auth.types";
 const intlMiddleware = createMiddleware(routing);
 
 const localePrefix = new RegExp(`^/(${routing.locales.join("|")})(?=/|$)`);

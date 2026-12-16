@@ -715,6 +715,7 @@
   },
   "notFound": {
     "title": "This page does not exist.",
+    "home": "Back to Home",
     "description": "We couldn’t find the page you are looking for. Please make sure you are on the right path."
   },
   "ServerError": {
