@@ -708,6 +708,21 @@
     "edit-category": "Edit Category",
     "edit-occasion": "Edit Occasion"
   },
+  "Unauthorized": {
+    "title": "You are not authorized to access this page.",
+    "description": "If you think this is wrong, please contact the support.",
+    "home": "Go to Homepage"
+  },
+  "notFound": {
+    "title": "This page does not exist.",
+    "home": "Back to Home",
+    "description": "We couldn’t find the page you are looking for. Please make sure you are on the right path."
+  },
+  "ServerError": {
+    "errorTitle": "Oops, something went wrong!",
+    "errorDescription": "Something unexpected happened. Please refresh the page or try again shortly.",
+    "retry": "Try Again"
+  },
   "Overview": {
     "totalProducts": "Total Products",
     "totalOrders": "Total Orders",
