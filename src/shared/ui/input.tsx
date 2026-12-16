@@ -115,7 +115,6 @@ function Input({
               }}
             />
 
-            {/* اسم الملف أولاً علشان الزرار يروح لآخر السطر */}
             <p className="text-text-muted min-w-0 truncate text-sm">
               {fileName?.name}
             </p>

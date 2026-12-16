@@ -723,8 +723,8 @@
     "category-title": "Name",
     "category-image": "Category image",
     "view-image": "View Category image",
-    "save": "Add Category",
-    "saving": "Adding category...",
+    "save-category": "Add Category",
+    "saving-category": "Adding category...",
     "placeholder": {
       "title": "Enter category name"
     },

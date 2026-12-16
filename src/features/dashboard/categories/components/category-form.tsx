@@ -50,7 +50,9 @@ export function CategoryForm({
   });
 
   // Variables
-  const submitLabel = isEdit ? t("update-category-btn") : t("saving-update");
+  const { isValid } = form.formState;
+  const submitLabel = isEdit ? t("update-category-btn") : t("save-category");
+  const pendingLabel = isEdit ? t("saving-update") : t("saving-category");
 
   // Functions
   function handleValidSubmit(values: TCategoryFormValues) {
@@ -97,8 +99,13 @@ export function CategoryForm({
             </Button>
           </div>
         )}
-        <Button className="w-full" type="submit" disabled={isPending}>
-          {isPending ? t("saving-update") : submitLabel}
+        <Button
+          className="w-full"
+          type="submit"
+          disabled={!isValid || isPending}
+          aria-busy={isPending}
+        >
+          {isPending ? pendingLabel : submitLabel}
         </Button>
       </form>
     </div>
