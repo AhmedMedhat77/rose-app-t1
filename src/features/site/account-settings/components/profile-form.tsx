@@ -3,7 +3,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
-
 import { Button } from "@/shared/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/shared/ui/field";
 import { PhoneNumberInput } from "@/shared/components/phone-number-input";
@@ -25,11 +24,14 @@ import type {
 } from "../lib/types/profile.types";
 import { DeleteAccountDialog } from "./delete-account-dialog";
 import { ProfilePhotoUpload } from "./profile-photo-upload";
+import { ReactNode } from "react";
 
 const INPUT_CLASS = "h-12 rounded-xl shadow-none disabled:bg-bg-muted";
 
 interface ProfileFormProps {
   profile: UserProfile;
+  extraActions?: ReactNode;
+  fullWidthFields?: boolean;
 }
 
 function toFormValues(user: UserProfile): ProfileFormValues {
@@ -41,7 +43,11 @@ function toFormValues(user: UserProfile): ProfileFormValues {
   };
 }
 
-export function ProfileForm({ profile }: ProfileFormProps) {
+export function ProfileForm({
+  profile,
+  extraActions,
+  fullWidthFields,
+}: ProfileFormProps) {
   // Translation
   const t = useTranslations("accountSettings.Profile");
 
@@ -72,6 +78,8 @@ export function ProfileForm({ profile }: ProfileFormProps) {
     value,
     label: value === "MALE" ? t("gender.MALE") : t("gender.FEMALE"),
   }));
+
+  const wideFieldClass = fullWidthFields ? "sm:col-span-2" : "";
 
   // Functions
   function onSubmit(values: ProfileFormValues) {
@@ -140,7 +148,7 @@ export function ProfileForm({ profile }: ProfileFormProps) {
         />
 
         {/* Email is read-only */}
-        <Field>
+        <Field className={wideFieldClass}>
           <FieldLabel htmlFor="profile-email">{t("fields.email")}</FieldLabel>
           <Input
             id="profile-email"
@@ -158,7 +166,7 @@ export function ProfileForm({ profile }: ProfileFormProps) {
           name="phone"
           control={form.control}
           render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
+            <Field data-invalid={fieldState.invalid} className={wideFieldClass}>
               <FieldLabel htmlFor="profile-phone">
                 {t("fields.phone")}
               </FieldLabel>
@@ -175,7 +183,7 @@ export function ProfileForm({ profile }: ProfileFormProps) {
         />
 
         {/* Gender is read-only */}
-        <Field>
+        <Field className={wideFieldClass}>
           <FieldLabel htmlFor="profile-gender">{t("fields.gender")}</FieldLabel>
           <Select disabled items={genderItems} value={profile.gender ?? null}>
             <SelectTrigger
@@ -196,7 +204,11 @@ export function ProfileForm({ profile }: ProfileFormProps) {
       </FieldGroup>
 
       <div className="flex flex-col-reverse items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <DeleteAccountDialog />
+        <div>
+          <DeleteAccountDialog />
+          {extraActions}
+        </div>
+
         <Button
           type="submit"
           disabled={isPending}

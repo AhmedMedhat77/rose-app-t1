@@ -21,7 +21,6 @@ import {
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
 import { addToast } from "@/shared/ui/toast";
-
 import { DASHBOARD_ACCOUNT_PATH } from "../lib/constants/dashboard-navigation.constant";
 
 export type DashboardUserMenuVariant = "desktop" | "mobile";
