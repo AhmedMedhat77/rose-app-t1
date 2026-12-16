@@ -8,6 +8,7 @@ import { ProfileLoadError } from "@/features/site/account-settings/components/pr
 import { ProfileFormSkeleton } from "@/features/site/account-settings/skeletons/profile-form-skeleton";
 import { Link, redirect } from "@/i18n/navigation";
 import { getProfile } from "@/shared/lib/apis/profile.api";
+import { DASHBOARD_CHANGE_PASSWORD_PATH } from "@/features/dashboard/lib/constants/dashboard-navigation.constant";
 
 export default async function AdminAccountSettingsPage({
   params,
@@ -52,7 +53,7 @@ async function AdminProfileContent({
       fullWidthFields
       extraActions={
         <Link
-          href="/dashboard/account/change-password"
+          href={DASHBOARD_CHANGE_PASSWORD_PATH}
           className="text-text-plain ms-4 text-sm font-medium"
         >
           {t("changePassword")}

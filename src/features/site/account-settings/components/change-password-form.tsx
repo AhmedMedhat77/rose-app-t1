@@ -49,9 +49,7 @@ export function ChangePasswordForm() {
   // Functions
   function onSubmit(values: ChangePasswordFormValues) {
     changePassword(values, {
-      onSuccess: () => {
-        form.reset();
-      },
+      onSuccess: () => form.reset(),
       onError: (error) => {
         if (!(error instanceof ChangePasswordRequestError)) return;
 
@@ -65,9 +63,7 @@ export function ChangePasswordForm() {
   return (
     <form
       noValidate
-      onSubmit={(event) => {
-        form.handleSubmit(onSubmit)(event);
-      }}
+      onSubmit={form.handleSubmit(onSubmit)}
       className="flex min-h-128 flex-col"
     >
       <FieldGroup className="flex flex-col gap-6">

@@ -1,9 +1,9 @@
 import { ReactNode } from "react";
 
-interface AdminLayoutProps {
+interface AccountLayoutProps {
   children: ReactNode;
 }
 
-export default function AdminLayout({ children }: AdminLayoutProps) {
+export default function AccountLayout({ children }: AccountLayoutProps) {
   return <div className="p-6">{children}</div>;
 }

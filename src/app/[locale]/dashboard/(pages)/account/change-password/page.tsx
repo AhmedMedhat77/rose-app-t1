@@ -10,7 +10,7 @@ export default async function AdminChangePasswordPage() {
       <h1 className="text-text-plain text-2xl font-bold">
         {t("changePassword")}
       </h1>
-      <section className="mt-6 rounded-2xl bg-white p-6">
+      <section className="bg-bg-plain mt-6 rounded-2xl p-6">
         <ChangePasswordForm />
       </section>
     </div>

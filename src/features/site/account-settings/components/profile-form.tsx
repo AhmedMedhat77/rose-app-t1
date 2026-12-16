@@ -3,7 +3,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
-
 import { Button } from "@/shared/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/shared/ui/field";
 import { PhoneNumberInput } from "@/shared/components/phone-number-input";
@@ -25,12 +24,13 @@ import type {
 } from "../lib/types/profile.types";
 import { DeleteAccountDialog } from "./delete-account-dialog";
 import { ProfilePhotoUpload } from "./profile-photo-upload";
+import { ReactNode } from "react";
 
 const INPUT_CLASS = "h-12 rounded-xl shadow-none disabled:bg-bg-muted";
 
 interface ProfileFormProps {
   profile: UserProfile;
-  extraActions?: React.ReactNode;
+  extraActions?: ReactNode;
   fullWidthFields?: boolean;
 }
 
