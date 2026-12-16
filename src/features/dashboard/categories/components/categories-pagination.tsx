@@ -10,7 +10,6 @@ import type { CategoriesQueryProps } from "../types/categories.types";
 async function CategoriesPaginationContent({
   searchParams,
 }: CategoriesQueryProps) {
-  // Variables
   const query = getCategoriesQuery(await searchParams);
   const result = await getCategories(query).catch(() => null);
 

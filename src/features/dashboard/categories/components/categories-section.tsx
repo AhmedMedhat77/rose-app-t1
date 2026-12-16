@@ -8,10 +8,8 @@ import type { CategoriesQueryProps } from "../types/categories.types";
 import { CategoriesTable } from "./categories-table";
 
 async function CategoriesContent({ searchParams }: CategoriesQueryProps) {
-  // Translation
   const t = await getTranslations("Dashboard");
 
-  // Variables
   const query = getCategoriesQuery(await searchParams);
   const result = await getCategories(query).catch(() => null);
 

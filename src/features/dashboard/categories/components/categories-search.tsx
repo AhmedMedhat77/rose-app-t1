@@ -14,7 +14,6 @@ import { buildSearchQuery } from "../lib/utils/build-search-query.util";
 import { TableSearchField } from "./table-search-field";
 
 export function CategoriesSearch() {
-  // Translation
   const t = useTranslations("Dashboard");
 
   // Navigation
@@ -22,7 +21,6 @@ export function CategoriesSearch() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  // Hooks
   const updateSearchQuery = useDebouncedCallback((value: string) => {
     router.replace({ pathname, query: buildSearchQuery(searchParams, value) });
   }, CATEGORY_SEARCH_DEBOUNCE_MS);

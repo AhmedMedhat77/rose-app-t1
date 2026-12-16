@@ -716,6 +716,8 @@
     "search-categories": "Search categories...",
     "searchPlaceholder": "Search...",
     "something-went-wrong": "Something went wrong. Please try again.",
+    "unauthorized": "Your session has expired. Please sign in again.",
+    "request-failed": "The request failed. Please try again.",
     "image-size": "Image must be 2MB or less.",
     "title-required": "Category title is required.",
     "image-required": "Category image is required.",

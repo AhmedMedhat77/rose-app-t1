@@ -21,7 +21,6 @@ export function TableSearchField({
   maxLength,
   className,
 }: TableSearchFieldProps) {
-  // Hooks
   const searchInputId = useId();
 
   // Functions

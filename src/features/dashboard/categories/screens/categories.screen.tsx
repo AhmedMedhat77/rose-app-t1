@@ -14,7 +14,6 @@ import type { CategoriesQueryProps } from "../types/categories.types";
 export default async function CategoriesScreen({
   searchParams,
 }: CategoriesQueryProps) {
-  // Translation
   const t = await getTranslations("Dashboard");
 
   return (

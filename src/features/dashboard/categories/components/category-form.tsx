@@ -16,7 +16,7 @@ interface CategoryFormProps {
   heading: string;
   isEdit?: boolean;
   defaultTitle?: string;
-  currentImageUrl?: string;
+  currentImageUrl?: string | null;
   isPending: boolean;
   onSubmit: (formData: FormData) => void;
 }
@@ -29,10 +29,8 @@ export function CategoryForm({
   isPending,
   onSubmit,
 }: CategoryFormProps) {
-  // Translation
   const t = useTranslations("Dashboard");
 
-  // Form
   const form = useForm<TCategoryFormValues>({
     resolver: zodResolver(
       createCategorySchema(
@@ -49,12 +47,10 @@ export function CategoryForm({
     defaultValues: { title: defaultTitle },
   });
 
-  // Variables
   const { isValid } = form.formState;
   const submitLabel = isEdit ? t("update-category-btn") : t("save-category");
   const pendingLabel = isEdit ? t("saving-update") : t("saving-category");
 
-  // Functions
   function handleValidSubmit(values: TCategoryFormValues) {
     const formData = new FormData();
     formData.append("title", values.title);
@@ -69,7 +65,7 @@ export function CategoryForm({
       <form
         onSubmit={form.handleSubmit(handleValidSubmit)}
         className={cn(
-          "flex min-h-87 flex-col justify-between gap-6 rounded-2xl bg-white p-6",
+          "bg-bg-plain flex min-h-87 flex-col justify-between gap-6 rounded-2xl p-6",
           !isEdit && "min-h-95.5",
         )}
       >

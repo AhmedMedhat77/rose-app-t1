@@ -26,10 +26,8 @@ export function DeleteCategoryDialog({
   category,
   onClose,
 }: DeleteCategoryDialogProps) {
-  // Translation
   const t = useTranslations("Dashboard");
 
-  // Hooks
   const { deleteCategory, isPending } = useDeleteCategory();
 
   // Functions

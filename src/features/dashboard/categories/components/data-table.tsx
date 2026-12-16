@@ -25,14 +25,12 @@ export function DataTable<TData extends RowData>({
   columns,
   emptyMessage,
 }: DataTableProps<TData>) {
-  // Hooks
   const table = useTable({
     features: dataTableFeatures,
     columns,
     data,
   });
 
-  // Variables
   const rows = table.getRowModel().rows;
   const headerGroups = table.getHeaderGroups();
 

@@ -14,13 +14,11 @@ interface CategoriesTableProps {
 }
 
 export function CategoriesTable({ categories }: CategoriesTableProps) {
-  // Translation
   const t = useTranslations("Dashboard");
   // State
   const [categoryToDelete, setCategoryToDelete] =
     useState<ICategoriesItem | null>(null);
 
-  // Hooks
   const columns = useCategoryColumns({ onDelete: setCategoryToDelete });
 
   return (

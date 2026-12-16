@@ -1,8 +1,10 @@
 "use server";
 
 import { getServerSession } from "next-auth";
+import { revalidatePath } from "next/cache";
 
 import { authOptions } from "@/auth";
+import { ApiError } from "@/shared/lib/apis/fetch.api";
 
 import type { TCategoryActionResult } from "../../types/categories.types";
 import {
@@ -17,15 +19,23 @@ async function withToken(
   const session = await getServerSession(authOptions);
   const accessToken = session?.accessToken;
 
-  if (!accessToken) return { success: false, message: "Unauthorized" };
+  if (!accessToken) {
+    return { success: false, error: { key: "unauthorized" } };
+  }
 
   try {
     await task(accessToken);
+    revalidatePath("/[locale]/dashboard/categories", "page");
     return { success: true };
   } catch (error) {
     return {
       success: false,
-      message: error instanceof Error ? error.message : "Request failed",
+      error: {
+        key:
+          error instanceof ApiError && error.code === 401
+            ? "unauthorized"
+            : "request-failed",
+      },
     };
   }
 }

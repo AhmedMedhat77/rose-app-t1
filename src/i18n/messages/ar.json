@@ -682,7 +682,7 @@
     "dashboard": "لوحة التحكم",
     "overview": "نظرة عامة",
     "categories": "الفئات",
-    "All Categories": "جميع الفئات",
+    "AllCategories": "جميع الفئات",
     "occasions": "المناسبات",
     "products": "المنتجات",
     "account": "الحساب",
@@ -716,6 +716,8 @@
     "search-categories": "ابحث في الفئات...",
     "searchPlaceholder": "ابحث...",
     "something-went-wrong": "حدث خطأ ما. من فضلك حاول مرة أخرى.",
+    "unauthorized": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+    "request-failed": "فشل الطلب. يرجى المحاولة مرة أخرى.",
     "image-size": "يجب ألا يزيد حجم الصورة عن 2 ميجابايت.",
     "title-required": "عنوان الفئة مطلوب.",
     "image-required": "صورة الفئة مطلوبة.",
@@ -723,8 +725,8 @@
     "category-title": "الاسم",
     "category-image": "صورة الفئة",
     "view-image": "عرض صورة الفئة",
-    "save": "حفظ",
-    "saving": "جارٍ الحفظ...",
+    "save-category": "إضافة الفئة",
+    "saving-category": "جارٍ إضافة الفئة...",
     "placeholder": {
       "title": "أدخل اسم الفئة"
     },

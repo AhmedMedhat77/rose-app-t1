@@ -2,15 +2,14 @@
 
 import { useTranslations } from "next-intl";
 
+import type { ICategoriesItem } from "@/shared/lib/types/category.types";
+
 import { useUpdateCategory } from "../hooks/use-update-category";
-import type { ICategory } from "../types/categories.types";
 import { CategoryForm } from "./category-form";
 
-export function EditCategoryForm({ category }: { category: ICategory }) {
-  // Translation
+export function EditCategoryForm({ category }: { category: ICategoriesItem }) {
   const t = useTranslations("Dashboard");
 
-  // Hooks
   const { isPending, updateCategory } = useUpdateCategory(category.id);
 
   return (
