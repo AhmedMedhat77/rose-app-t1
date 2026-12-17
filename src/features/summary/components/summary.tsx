@@ -64,7 +64,7 @@ export default function Summary({ className, variant }: SummaryProps) {
   const isReadOnly = variant === "readonly";
 
   // Context
-  const { viewItems, isReady } = useCartContext();
+  const { viewItems, isReady, isCartError, refetchCart } = useCartContext();
   const { appliedCoupons, addAppliedCoupon, removeAppliedCoupon } =
     useCouponContext();
 
@@ -81,7 +81,7 @@ export default function Summary({ className, variant }: SummaryProps) {
 
   // Variables
   const subtotal = getCartSubtotal(viewItems);
-  const isCheckoutDisabled = !isReady || viewItems.length === 0;
+  const isCheckoutDisabled = !isReady || isCartError || viewItems.length === 0;
   const couponDiscount = getCouponsDiscount(appliedCoupons, subtotal);
   const total = subtotal - couponDiscount;
   const discountPercentage =
@@ -173,14 +173,14 @@ export default function Summary({ className, variant }: SummaryProps) {
                         fieldState.invalid ? COUPON_CODE_ERROR_ID : undefined
                       }
                       className="w-full min-w-0 bg-white shadow-none"
-                      readOnly={isReadOnly}
-                      disabled={isReadOnly}
+                      readOnly={isReadOnly || isCartError}
+                      disabled={isReadOnly || isCartError}
                     />
                   </div>
                   <div className="flex shrink-0 grow">
                     <Button
                       type="submit"
-                      disabled={isPending || isReadOnly}
+                      disabled={isPending || isReadOnly || isCartError}
                       className="bg-bg-maroon-secondary w-full"
                     >
                       <TicketPercent className="size-5" />
@@ -233,75 +233,92 @@ export default function Summary({ className, variant }: SummaryProps) {
             </p>
           )}
         </div>
-        <div className="flex min-w-0 flex-col gap-4" aria-busy={!isReady}>
-          <div className={SUMMARY_LINE_CLASS}>
-            <span className="text-text-plain min-w-0 text-lg font-medium">
-              {t("subtotal")}
-            </span>
-            <span
-              className={cn(
-                SUMMARY_AMOUNT_CLASS,
-                "text-text-plain text-xl font-semibold",
-              )}
+        {isCartError ? (
+          <div
+            role="alert"
+            className="border-destructive/30 flex min-w-0 flex-col items-center gap-3 rounded-md border p-4"
+          >
+            <p className="text-text-danger text-center text-sm">{t("error")}</p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => void refetchCart()}
             >
-              {isReady ? formatMoney(subtotal) : <SummaryAmountSkeleton />}
-            </span>
+              {t("retry")}
+            </Button>
           </div>
-          {isReadOnly ? (
-            <div className="flex items-center gap-2.5">
-              <hr className="border-border-soft w-full border" />
-              <span className="text-text-plain shrink-0 text-base font-semibold">
-                {isReady ? (
-                  `${discountPercentage} ${t("discount")}`
-                ) : (
-                  <SummaryAmountSkeleton />
-                )}
+        ) : (
+          <div className="flex min-w-0 flex-col gap-4" aria-busy={!isReady}>
+            <div className={SUMMARY_LINE_CLASS}>
+              <span className="text-text-plain min-w-0 text-lg font-medium">
+                {t("subtotal")}
               </span>
-              <hr className="border-border-soft w-full border" />
+              <span
+                className={cn(
+                  SUMMARY_AMOUNT_CLASS,
+                  "text-text-plain text-xl font-semibold",
+                )}
+              >
+                {isReady ? formatMoney(subtotal) : <SummaryAmountSkeleton />}
+              </span>
             </div>
-          ) : (
-            <>
-              <div className={SUMMARY_LINE_CLASS}>
-                <span className="text-text-plain min-w-0 text-lg font-medium">
-                  {t("discount")}
-                </span>
-                <span
-                  className={cn(
-                    SUMMARY_AMOUNT_CLASS,
-                    "text-text-plain text-xl font-semibold",
-                  )}
-                >
+            {isReadOnly ? (
+              <div className="flex items-center gap-2.5">
+                <hr className="border-border-soft w-full border" />
+                <span className="text-text-plain shrink-0 text-base font-semibold">
                   {isReady ? (
-                    formatMoney(couponDiscount)
+                    `${discountPercentage} ${t("discount")}`
                   ) : (
                     <SummaryAmountSkeleton />
                   )}
                 </span>
+                <hr className="border-border-soft w-full border" />
               </div>
-              <hr className="border-border-soft w-full shrink-0 border" />
-            </>
-          )}
-          <div className={SUMMARY_LINE_CLASS}>
-            <span
-              className={`${isReadOnly ? "text-text-plain" : "text-text-maroon"} min-w-0 text-2xl font-bold`}
-            >
-              {t("total")}
-            </span>
-            <span
-              className={cn(
-                SUMMARY_AMOUNT_CLASS,
-                `${isReadOnly ? "text-text-plain" : "text-text-maroon"}`,
-                "text-2xl font-bold",
-              )}
-            >
-              {isReady ? (
-                formatMoney(total)
-              ) : (
-                <SummaryAmountSkeleton className="h-8 w-28 max-w-full" />
-              )}
-            </span>
+            ) : (
+              <>
+                <div className={SUMMARY_LINE_CLASS}>
+                  <span className="text-text-plain min-w-0 text-lg font-medium">
+                    {t("discount")}
+                  </span>
+                  <span
+                    className={cn(
+                      SUMMARY_AMOUNT_CLASS,
+                      "text-text-plain text-xl font-semibold",
+                    )}
+                  >
+                    {isReady ? (
+                      formatMoney(couponDiscount)
+                    ) : (
+                      <SummaryAmountSkeleton />
+                    )}
+                  </span>
+                </div>
+                <hr className="border-border-soft w-full shrink-0 border" />
+              </>
+            )}
+            <div className={SUMMARY_LINE_CLASS}>
+              <span
+                className={`${isReadOnly ? "text-text-plain" : "text-text-maroon"} min-w-0 text-2xl font-bold`}
+              >
+                {t("total")}
+              </span>
+              <span
+                className={cn(
+                  SUMMARY_AMOUNT_CLASS,
+                  `${isReadOnly ? "text-text-plain" : "text-text-maroon"}`,
+                  "text-2xl font-bold",
+                )}
+              >
+                {isReady ? (
+                  formatMoney(total)
+                ) : (
+                  <SummaryAmountSkeleton className="h-8 w-28 max-w-full" />
+                )}
+              </span>
+            </div>
           </div>
-        </div>
+        )}
       </div>
       {!isReadOnly && (
         <Button

@@ -68,10 +68,16 @@ export function Header() {
             <div className="border-border flex items-center gap-1 border-s ps-4">
               <WishlistLink className={ICON_BUTTON} />
 
-              <Link href="/cart" aria-label={t("cart")} className={ICON_BUTTON}>
-                <ShoppingCartIcon className="size-5" />
+              <div className={ICON_BUTTON}>
+                <Link
+                  href="/cart"
+                  aria-label={t("cart")}
+                  className="flex size-full items-center justify-center"
+                >
+                  <ShoppingCartIcon className="size-5" />
+                </Link>
                 <CartCount />
-              </Link>
+              </div>
 
               <NotificationsMenu label={t("notifications")} />
               <NotificationToggle />

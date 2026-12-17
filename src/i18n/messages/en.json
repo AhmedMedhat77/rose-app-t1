@@ -96,6 +96,7 @@
     "pushEnabled": "Push notifications are enabled.",
     "pushDisabled": "Push notifications are disabled.",
     "pushNotEnabled": "Push notifications are not enabled.",
+    "pushRetry": "Try again",
     "openMenu": "Open menu",
     "menu": "Menu",
     "menuDescription": "Browse the site sections"
@@ -124,7 +125,8 @@
     "exploreSimilar": "Explore Similar Products",
     "addToCart": "Add to Cart",
     "loading": "Loading...",
-    "error": "Something went wrong, please try again"
+    "error": "Something went wrong, please try again",
+    "retry": "Try again"
   },
   "NotificationsPanel": {
     "title": "Notifications",
@@ -560,6 +562,7 @@
     "addToCart": "Add To Cart",
     "adding": "Adding",
     "error": "Failed to load cart",
+    "retry": "Try again",
     "loading": "Loading cart...",
     "no-cart": "Your cart is empty, wanna try shopping?",
     "quantity": "Quantity",
