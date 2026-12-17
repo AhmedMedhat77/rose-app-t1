@@ -4,17 +4,17 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ImageIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
+import { cn } from "cn";
 
 import { Button } from "@/shared/ui/button";
 
 import { createCategorySchema } from "../lib/schemas/category.schema";
 import type { TCategoryFormValues } from "../types/categories.types";
 import { TitleImageFields } from "./title-image-fields";
-import { cn } from "cn";
 
 interface CategoryFormProps {
   heading: string;
-  isEdit?: boolean;
+  mode: "add" | "edit";
   defaultTitle?: string;
   currentImageUrl?: string | null;
   isPending: boolean;
@@ -23,13 +23,14 @@ interface CategoryFormProps {
 
 export function CategoryForm({
   heading,
-  isEdit = false,
+  mode,
   defaultTitle = "",
   currentImageUrl,
   isPending,
   onSubmit,
 }: CategoryFormProps) {
   const t = useTranslations("Dashboard");
+  const isEdit = mode === "edit";
 
   const form = useForm<TCategoryFormValues>({
     resolver: zodResolver(
@@ -40,7 +41,7 @@ export function CategoryForm({
           imgSize: t("image-size"),
           imgType: t("image-type"),
         },
-        { isImageRequired: !isEdit },
+        { mode },
       ),
     ),
     mode: "onChange",
@@ -70,11 +71,11 @@ export function CategoryForm({
         )}
       >
         <TitleImageFields
+          mode={mode}
           control={form.control}
           titleLabel={t("category-title")}
           imageLabel={t("category-image")}
           placeholder={t("placeholder.title")}
-          showImageField={!isEdit}
         />
         {isEdit && currentImageUrl && (
           <div className="flex justify-end">

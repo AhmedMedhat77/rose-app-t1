@@ -8,19 +8,19 @@ import { Input } from "@/shared/ui/input";
 import type { TCategoryFormValues } from "../types/categories.types";
 
 interface TitleImageFieldsProps {
+  mode: "add" | "edit";
   control: Control<TCategoryFormValues>;
   titleLabel: string;
   imageLabel: string;
   placeholder?: string;
-  showImageField?: boolean;
 }
 
 export function TitleImageFields({
+  mode,
   control,
   titleLabel,
   imageLabel,
   placeholder,
-  showImageField = true,
 }: TitleImageFieldsProps) {
   return (
     <div className="flex flex-col gap-4.5">
@@ -52,7 +52,7 @@ export function TitleImageFields({
         )}
       />
 
-      {showImageField && (
+      {mode === "add" && (
         <Controller
           name="img"
           control={control}

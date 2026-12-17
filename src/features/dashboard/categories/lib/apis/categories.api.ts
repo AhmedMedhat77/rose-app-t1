@@ -90,7 +90,7 @@ export async function updateCategory(
       ? await uploadCategoryImage(image, accessToken)
       : undefined;
 
-  await apiFetch<void>(`/categories/${id}`, {
+  await apiFetch<void>(`/categories/${encodeURIComponent(id)}`, {
     method: "PATCH",
     auth: accessToken,
     body: {
@@ -116,7 +116,7 @@ export async function getCategory(
 ): Promise<ICategoriesItem | null> {
   try {
     const { payload } = await apiFetch<{ category: ICategoriesItem }>(
-      `/categories/${id}`,
+      `/categories/${encodeURIComponent(id)}`,
       {
         auth: accessToken,
         cache: "no-store",

@@ -23,7 +23,6 @@ export function TableSearchField({
 }: TableSearchFieldProps) {
   const searchInputId = useId();
 
-  // Functions
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     onValueChange(event.target.value);
   }

@@ -12,6 +12,7 @@ export function AddCategoryForm() {
 
   return (
     <CategoryForm
+      mode="add"
       heading={t("add-category")}
       isPending={isPending}
       onSubmit={addCategory}

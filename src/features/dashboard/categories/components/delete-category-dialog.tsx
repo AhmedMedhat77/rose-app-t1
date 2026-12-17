@@ -30,7 +30,6 @@ export function DeleteCategoryDialog({
 
   const { deleteCategory, isPending } = useDeleteCategory();
 
-  // Functions
   function handleOpenChange(open: boolean) {
     if (!open && !isPending) onClose();
   }

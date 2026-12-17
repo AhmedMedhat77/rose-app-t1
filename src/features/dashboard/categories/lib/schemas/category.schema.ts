@@ -10,7 +10,7 @@ export function createCategorySchema(
     imgSize: string;
     imgType: string;
   },
-  options: { isImageRequired: boolean },
+  { mode }: { mode: "add" | "edit" },
 ) {
   return z
     .object({
@@ -23,7 +23,7 @@ export function createCategorySchema(
         })
         .optional(),
     })
-    .refine((values) => !options.isImageRequired || values.img, {
+    .refine((values) => mode === "edit" || values.img, {
       error: messages.imgRequired,
       path: ["img"],
     });

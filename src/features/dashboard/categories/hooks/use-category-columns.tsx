@@ -13,10 +13,8 @@ interface UseCategoryColumnsOptions {
 }
 
 export function useCategoryColumns({ onDelete }: UseCategoryColumnsOptions) {
-  // Translation
   const t = useTranslations("Dashboard");
 
-  // Variables
   const columns: ColumnDef<typeof dataTableFeatures, ICategoriesItem>[] = [
     {
       accessorKey: "title",
@@ -44,7 +42,7 @@ export function useCategoryColumns({ onDelete }: UseCategoryColumnsOptions) {
         <RowActions
           editLabel={t("edit-category")}
           deleteLabel={t("delete-category")}
-          editHref={`/dashboard/categories/${row.original.id}/update`}
+          editHref={`/dashboard/categories/update/${row.original.id}`}
           onDelete={() => onDelete(row.original)}
         />
       ),

@@ -1,4 +1,5 @@
-import z from "zod";
+import { z } from "zod";
+
 import { createCategorySchema } from "../lib/schemas/category.schema";
 
 export interface CategoriesQueryProps {

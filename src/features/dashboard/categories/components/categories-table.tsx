@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import type { ICategoriesItem } from "@/shared/lib/types/category.types";
@@ -7,7 +8,6 @@ import type { ICategoriesItem } from "@/shared/lib/types/category.types";
 import { useCategoryColumns } from "../hooks/use-category-columns";
 import { DataTable } from "./data-table";
 import { DeleteCategoryDialog } from "./delete-category-dialog";
-import { useState } from "react";
 
 interface CategoriesTableProps {
   categories: ICategoriesItem[];
@@ -15,7 +15,6 @@ interface CategoriesTableProps {
 
 export function CategoriesTable({ categories }: CategoriesTableProps) {
   const t = useTranslations("Dashboard");
-  // State
   const [categoryToDelete, setCategoryToDelete] =
     useState<ICategoriesItem | null>(null);
 

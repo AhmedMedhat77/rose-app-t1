@@ -14,7 +14,7 @@ export function EditCategoryForm({ category }: { category: ICategoriesItem }) {
 
   return (
     <CategoryForm
-      isEdit
+      mode="edit"
       heading={t("update-category-head", { name: category.title })}
       defaultTitle={category.title}
       currentImageUrl={category.image}

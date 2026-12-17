@@ -16,7 +16,6 @@ import { TableSearchField } from "./table-search-field";
 export function CategoriesSearch() {
   const t = useTranslations("Dashboard");
 
-  // Navigation
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
