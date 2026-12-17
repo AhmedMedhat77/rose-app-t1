@@ -50,5 +50,3 @@ export interface IPushSubscriptionBody {
   endpoint: string;
   keys: { p256dh: string; auth: string };
 }
-
-export type TActionResult = { ok: true } | { ok: false; message: string };

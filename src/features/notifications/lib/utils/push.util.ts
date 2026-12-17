@@ -11,7 +11,9 @@ import type {
 
 export async function getVapidPublicKey(): Promise<string | null> {
   try {
-    const response = await fetch("/api/notifications/vapid-public-key");
+    const response = await fetch("/api/notifications/vapid-public-key", {
+      cache: "no-store",
+    });
     if (!response.ok) return null;
 
     const result: IVapidKeyPayload = await response.json();
@@ -20,7 +22,6 @@ export async function getVapidPublicKey(): Promise<string | null> {
     return null;
   }
 }
-
 function urlBase64ToUint8Array(base64String: string) {
   const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
   const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
@@ -67,7 +68,7 @@ export async function enablePush(): Promise<"subscribed" | "denied"> {
     }));
 
   const result = await subscribePushAction(toSubscriptionBody(subscription));
-  if (!result.ok) throw new Error(result.message);
+  if (!result.success) throw new Error(result.message);
 
   return "subscribed";
 }
@@ -78,8 +79,7 @@ export async function disablePush() {
   if (!subscription) return;
 
   const result = await unsubscribePushAction(subscription.endpoint);
-  if (!result.ok) throw new Error(result.message);
-
+  if (!result.success) throw new Error(result.message);
   await subscription.unsubscribe();
 }
 

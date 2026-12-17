@@ -47,14 +47,13 @@ function SidebarContent() {
   // Functions
   async function handleLogout() {
     try {
-      await disablePush();
+      await disablePush().catch(() => {});
       await signOut({ redirect: false });
       addToast(TOAST_STATE.Successful, t("toasts.logoutSuccess"));
       router.replace("/");
     } catch {
       addToast(TOAST_STATE.Unsuccessful, t("toasts.logoutError"));
     }
-    await signOut();
   }
 
   return (

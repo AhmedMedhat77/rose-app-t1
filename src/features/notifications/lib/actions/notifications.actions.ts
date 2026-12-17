@@ -1,23 +1,21 @@
 "use server";
 
+import { TActionResult } from "@/shared/lib/types/action-result";
 import { clearAllNotificationsApi } from "../apis/clear-all-notifications.api";
 import { deleteNotificationApi } from "../apis/delete-notification.api";
 import { markAllNotificationsReadApi } from "../apis/mark-all-notifications-read.api";
 import { markNotificationReadApi } from "../apis/mark-notification-read.api";
 import { subscribePushApi } from "../apis/subscribe-push.api";
 import { unsubscribePushApi } from "../apis/unsubscribe-push.api";
-import type {
-  IPushSubscriptionBody,
-  TActionResult,
-} from "../types/notification";
+import type { IPushSubscriptionBody } from "../types/notification";
 
 async function run(request: () => Promise<unknown>): Promise<TActionResult> {
   try {
     await request();
-    return { ok: true };
+    return { success: true };
   } catch (error) {
     return {
-      ok: false,
+      success: false,
       message: error instanceof Error ? error.message : "Something went wrong",
     };
   }

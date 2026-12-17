@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 
 import { ApiError } from "@/shared/lib/apis/fetch.api";
-import { getVapidPublicKey } from "@/features/notifications/lib/utils/push.util";
+import { getVapidPublicKeyApi } from "@/features/notifications/lib/apis/notification-vapid-public-key.api";
 
 export async function GET() {
   try {
-    const result = await getVapidPublicKey();
+    const result = await getVapidPublicKeyApi();
     return NextResponse.json(result);
   } catch (error) {
     const message =

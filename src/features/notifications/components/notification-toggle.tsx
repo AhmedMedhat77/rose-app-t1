@@ -12,6 +12,7 @@ import {
   isPushSupported,
 } from "../lib/utils/push.util";
 import { Button } from "@/shared/ui/button";
+import { useSession } from "next-auth/react";
 type State =
   | "loading"
   | "hidden"
@@ -22,21 +23,35 @@ type State =
   | "busy"
   | "error";
 
+async function resolveInitialState(): Promise<State> {
+  if (!isPushSupported()) return "unsupported";
+  const key = await getVapidPublicKey();
+  if (!key) return "hidden";
+  if (Notification.permission === "denied") return "denied";
+  return (await hasActiveSubscription()) ? "on" : "off";
+}
+
 export function NotificationToggle() {
   //Translations
   const t = useTranslations("Header");
   //States
   const [state, setState] = useState<State>("loading");
+  const { status } = useSession();
 
   useEffect(() => {
+    if (status !== "authenticated") return;
+
+    let cancelled = false;
+
     (async () => {
-      if (!isPushSupported()) return setState("unsupported");
-      const key = await getVapidPublicKey();
-      if (!key) return setState("hidden");
-      if (Notification.permission === "denied") return setState("denied");
-      setState((await hasActiveSubscription()) ? "on" : "off");
+      const next = await resolveInitialState();
+      if (!cancelled) setState(next);
     })();
-  }, []);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [status]);
 
   const handleEnable = async () => {
     setState("busy");
@@ -67,6 +82,7 @@ export function NotificationToggle() {
     }
   };
 
+  if (status !== "authenticated") return null;
   if (state === "loading" || state === "hidden") return null;
 
   if (state === "unsupported")

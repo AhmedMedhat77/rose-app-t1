@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useSession } from "next-auth/react";
 
 import type {
   INotificationsParams,
@@ -16,6 +17,8 @@ async function readJson<T>(response: Response, fallback: string): Promise<T> {
 }
 
 export function useUnreadCount() {
+  const { status } = useSession();
+
   return useQuery({
     queryKey: [...NOTIFICATIONS_KEY, "unread-count"],
     queryFn: async () => {
@@ -28,6 +31,7 @@ export function useUnreadCount() {
       return result.unreadCount;
     },
     refetchInterval: 60_000,
+    enabled: status === "authenticated",
   });
 }
 
@@ -35,6 +39,8 @@ export function useNotificationsList(
   enabled: boolean,
   params: INotificationsParams = {},
 ) {
+  const { status } = useSession();
+
   return useQuery({
     queryKey: [...NOTIFICATIONS_KEY, "list", params],
     queryFn: async () => {
@@ -52,6 +58,6 @@ export function useNotificationsList(
         "Unable to fetch notifications",
       );
     },
-    enabled,
+    enabled: enabled && status === "authenticated",
   });
 }
