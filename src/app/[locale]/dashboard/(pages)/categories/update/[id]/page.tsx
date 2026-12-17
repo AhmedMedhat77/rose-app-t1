@@ -1,9 +1,8 @@
-import { getServerSession } from "next-auth";
 import { notFound } from "next/navigation";
 
-import { authOptions } from "@/auth";
 import { getCategory } from "@/features/dashboard/categories/lib/apis/categories.api";
 import { EditCategoryForm } from "@/features/dashboard/categories/components/edit-category-form";
+import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
 export default async function EditCategoryPage({
   params,
@@ -12,7 +11,7 @@ export default async function EditCategoryPage({
 }) {
   const { id } = await params;
 
-  const session = await getServerSession(authOptions);
+  const session = await getSessionToken();
 
   const category = session?.accessToken
     ? await getCategory(id, session.accessToken)

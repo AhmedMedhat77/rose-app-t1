@@ -1,10 +1,9 @@
 "use server";
 
-import { getServerSession } from "next-auth";
 import { revalidatePath } from "next/cache";
 
-import { authOptions } from "@/auth";
 import { ApiError } from "@/shared/lib/apis/fetch.api";
+import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
 import type { TCategoryActionResult } from "../../types/categories.types";
 import {
@@ -16,7 +15,7 @@ import {
 async function withToken(
   task: (accessToken: string) => Promise<void>,
 ): Promise<TCategoryActionResult> {
-  const session = await getServerSession(authOptions);
+  const session = await getSessionToken();
   const accessToken = session?.accessToken;
 
   if (!accessToken) {
