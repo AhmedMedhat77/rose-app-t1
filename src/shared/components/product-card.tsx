@@ -3,11 +3,12 @@ import { Link } from "@/i18n/navigation";
 import { getDiscountedPrice } from "@/shared/lib/utils/price";
 import { Badge } from "@/shared/ui/badge";
 import { cn } from "cn";
-import { Eye, Star } from "lucide-react";
+import { Eye } from "lucide-react";
 import { useTranslations } from "next-intl";
 import AddToCartButton from "./add-to-cart-button";
 import { WishlistButton } from "@/features/wishlist/components/wishlist-button";
 import Image from "next/image";
+import { RatingStars } from "@/shared/components/rating-stars";
 import { mapToGuestCartProduct } from "@/features/cart/utils/cart-mapper";
 
 export interface ProductCardProduct {
@@ -48,15 +49,13 @@ export default function ProductCard({
   const t = useTranslations();
   const isPopular = variant === "mostPopular";
 
-  const starsCount = isPopular ? 5 : 4;
-
   const discountedPrice = getDiscountedPrice(product);
   const hasDiscount = discountedPrice < Number(product.price);
 
   return (
     <div
       className={cn(
-        "relative isolate w-full space-y-2",
+        "group @container relative isolate flex w-full flex-col gap-3",
         isPopular &&
           "group flex h-91 w-full max-w-75.5 flex-col gap-4 overflow-hidden rounded-t-2xl",
       )}
@@ -65,7 +64,7 @@ export default function ProductCard({
       <div
         className={cn(
           "relative w-full overflow-hidden rounded-xl",
-          isPopular ? "min-h-0 flex-1 rounded-2xl" : "h-55",
+          isPopular ? "min-h-0 flex-1 rounded-2xl" : "aspect-7/6",
         )}
       >
         <Link href={`/products/${product.id}`}>
@@ -74,16 +73,8 @@ export default function ProductCard({
               src={product.cover}
               alt={product.title}
               fill
-              sizes={
-                isPopular
-                  ? "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  : "302px"
-              }
-              className={cn(
-                "object-cover",
-                isPopular &&
-                  "transition-transform duration-300 group-hover:scale-105",
-              )}
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
             />
           )}
         </Link>
@@ -118,7 +109,9 @@ export default function ProductCard({
         <div
           className={cn(
             "pointer-events-none absolute top-2 z-20 flex flex-wrap gap-1",
-            isPopular ? "inset-e-1 justify-end" : "inset-e-2",
+            isPopular
+              ? "inset-e-1 justify-end"
+              : "inset-e-2.5 top-2.5 z-20 flex flex-wrap justify-end gap-1.5",
           )}
         >
           {product.stock <= 0 ? (
@@ -153,13 +146,13 @@ export default function ProductCard({
       </div>
 
       {/* Product Information */}
-      <div className={isPopular ? "space-y-2" : "space-y-1"}>
+      <div className="space-y-2">
         <p
           className={cn(
             "font-primary truncate leading-none font-semibold",
             isPopular
               ? "text-text-maroon-700 text-lg"
-              : "text-text-primary text-base",
+              : "font-primary text-text-primary truncate text-sm leading-snug font-semibold @3xs:text-base",
           )}
         >
           <Link
@@ -172,23 +165,8 @@ export default function ProductCard({
 
         {/* Rating & Cart */}
         <div className="flex items-center justify-between">
-          <div
-            role="img"
-            aria-label={t("Product.ratingValue", {
-              rating: Math.round(product.rating ?? 0),
-            })}
-            className="flex items-center gap-0.5"
-          >
-            {Array.from({ length: starsCount }, (_, i) => (
-              <Star
-                key={i}
-                aria-hidden="true"
-                size={isPopular ? 20 : 17}
-                strokeWidth={1.5}
-                fill={i < Math.round(product.rating ?? 0) ? "#F9A825" : "none"}
-                className="text-[#F9A825]"
-              />
-            ))}
+          <div className="flex items-center gap-0.5">
+            <RatingStars rating={product.rating ?? 0} />
           </div>
 
           <div className="relative z-20">
@@ -202,7 +180,7 @@ export default function ProductCard({
         {/* Price */}
         <div
           className={cn(
-            "flex items-center gap-2",
+            "flex flex-wrap items-center gap-2",
             isPopular && "flex-wrap gap-1",
           )}
         >
@@ -217,7 +195,7 @@ export default function ProductCard({
               "font-primary align-bottom text-[14px] leading-none font-medium",
               isPopular
                 ? "text-text-maroon-700 text-[16px]"
-                : "text-bg-primary",
+                : "text-text-maroon-700",
             )}
           >
             {discountedPrice} {t("Product.currency")}

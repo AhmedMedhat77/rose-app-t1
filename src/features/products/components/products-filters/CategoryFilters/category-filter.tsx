@@ -12,7 +12,7 @@ export default function CategoryFilter() {
   const { value: selectedTitle, reset } = useFilterParam(FILTER_KEYS.CATEGORY);
 
   return (
-    <div className="border-border-subtle h-64.25 border-b">
+    <div className="border-border-subtle h-64 border-b">
       {/* Heading */}
       <div className="flex justify-between py-2.5">
         <h3 className="text-text-plain text-lg leading-none font-semibold tracking-normal">

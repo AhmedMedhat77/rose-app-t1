@@ -21,7 +21,7 @@ async function WishlistContent() {
 
 export default function WishlistPage() {
   return (
-    <section className="mx-auto flex w-full flex-col gap-12.5 px-20 py-30">
+    <section className="mx-auto flex w-full flex-col gap-12.5 px-4 py-8 lg:px-20 lg:py-30">
       <Suspense fallback={null}>
         <WishlistContent />
       </Suspense>

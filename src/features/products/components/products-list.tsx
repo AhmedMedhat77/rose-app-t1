@@ -24,8 +24,8 @@ export default function ProductList({ filters }: ProductListProps) {
   // Loading State
   if (isLoading) {
     return (
-      <section className="mt-17 mb-10 w-full">
-        <div className="grid grid-cols-3 gap-4">
+      <section className="mb-10 w-full">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 12 }).map((_, index) => (
             <ProductCardSkeleton key={index} />
           ))}
@@ -37,7 +37,7 @@ export default function ProductList({ filters }: ProductListProps) {
   // Error State
   if (isError) {
     return (
-      <section className="mt-17 mb-10 flex min-h-80 flex-col items-center justify-center gap-4">
+      <section className="mb-10 flex min-h-80 flex-col items-center justify-center gap-4">
         <p className="text-text-primary text-lg">
           Something went wrong while loading products.
         </p>
@@ -57,8 +57,8 @@ export default function ProductList({ filters }: ProductListProps) {
   const metadata = data?.payload.metadata;
 
   return (
-    <section className="mt-17 mb-10 flex w-238.5 flex-col justify-between">
-      <div className="grid grid-cols-3 gap-4">
+    <section className="mb-10 flex w-full flex-col justify-between">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {products.length > 0 ? (
           products.map((product) => (
             <ProductCard

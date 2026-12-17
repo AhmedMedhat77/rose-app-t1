@@ -12,7 +12,7 @@ export default function OccasionFilter() {
   const { value: selectedTitle, reset } = useFilterParam(FILTER_KEYS.OCCASION);
 
   return (
-    <div className="border-border-subtle h-75 border-b">
+    <div className="border-border-subtle border-b pb-5">
       {/*heading*/}
       <div className="flex justify-between py-2.5">
         <h3 className="text-text-plain text-lg leading-none font-semibold tracking-normal">

@@ -197,10 +197,11 @@ export function ProfileForm({ profile }: ProfileFormProps) {
 
       <div className="flex flex-col-reverse items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
         <DeleteAccountDialog />
+        <hr className="border-border border-t pt-2 sm:hidden" />
         <Button
           type="submit"
           disabled={isPending}
-          className="bg-bg-primary h-11 rounded-xl sm:min-w-56"
+          className="h-11 rounded-xl sm:min-w-56"
         >
           {isPending ? t("actions.saving") : t("actions.save")}
         </Button>

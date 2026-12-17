@@ -28,7 +28,7 @@ export function WishlistLink({ className }: WishlistLinkProps) {
       aria-label={label}
       className={cn("relative", className)}
     >
-      <Heart aria-hidden="true" />
+      <Heart aria-hidden="true" className="size-6" />
 
       {count > 0 && (
         <Badge className="bg-bg-danger dark:bg-bg-danger text-text-inverse dark:text-secondary-foreground absolute inset-e-0 -top-1 flex size-3.5 items-center justify-center rounded-full">

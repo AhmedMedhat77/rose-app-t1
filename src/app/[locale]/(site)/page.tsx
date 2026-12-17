@@ -20,7 +20,7 @@ export default function HomePage({ searchParams }: Props) {
 
       <FeaturesStrip />
 
-      <div className="mx-auto w-full">
+      <div className="w-full">
         <BestSelling />
 
         <MostPopular searchParams={searchParams} />
@@ -32,7 +32,7 @@ export default function HomePage({ searchParams }: Props) {
 
       <Testimonials />
 
-      <div className="mx-auto w-full">
+      <div className="w-full">
         <Companies />
       </div>
     </div>
