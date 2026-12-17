@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-export default async function DashboardCategoriesPage() {
+import CategoriesScreen from "@/features/dashboard/categories/screens/categories.screen";
+
+export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Dashboard");
 
-  return <h1 className="text-2xl font-semibold">{t("categories")}</h1>;
+  return {
+    title: t("AllCategories"),
+  };
 }
+
+export default CategoriesScreen;

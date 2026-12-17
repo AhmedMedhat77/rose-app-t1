@@ -52,6 +52,7 @@ interface sideEffect {
   isError?: boolean;
   isDisabled?: boolean;
   error?: string;
+  onFileChange?: (file: File) => void;
 }
 function Input({
   className,
@@ -61,6 +62,7 @@ function Input({
   label,
   isError,
   isDisabled,
+  onFileChange,
   ...props
 }: InputProps) {
   const fileRef = React.useRef<HTMLInputElement>(null);
@@ -96,7 +98,7 @@ function Input({
           <div
             className={cn(
               defaultInputStyle,
-              "relative flex h-12.25 cursor-pointer items-center justify-between gap-3 text-right",
+              "relative flex h-12.25 items-center justify-between gap-3 text-start",
               isError === true && errorInputStyle,
             )}
           >
@@ -106,22 +108,25 @@ function Input({
               className="hidden"
               onChange={(e) => {
                 const file = e.target.files?.[0];
-                if (file) setFileName(file);
+                if (file) {
+                  setFileName(file);
+                  onFileChange?.(file);
+                }
               }}
             />
+
+            <p className="text-text-muted min-w-0 truncate text-sm">
+              {fileName?.name}
+            </p>
+
             <Button
               type="button"
-              className="text-text-primary flex shrink-0 cursor-pointer items-center gap-2"
+              className="text-primary flex shrink-0 cursor-pointer items-center gap-2 text-sm"
               onClick={() => fileRef.current?.click()}
             >
-              <Upload size={18} />
+              <Upload size={18} aria-hidden />
               <span>{t("uploadFile")}</span>
             </Button>
-            {fileName && (
-              <p className="text-text-muted min-w-0 truncate text-sm">
-                {fileName.name}
-              </p>
-            )}
           </div>
         ) : (
           <div className="relative w-full">
