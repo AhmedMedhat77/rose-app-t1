@@ -50,20 +50,20 @@ export default function NotificationsPanel({
     <Card
       aria-label="Notifications"
       className={cn(
-        "flex flex-col gap-0 overflow-hidden border-0 bg-white p-0 shadow-2xl",
+        "bg-bg-plain flex flex-col gap-0 overflow-hidden border-0 p-0 shadow-2xl",
         className,
       )}
     >
       {/* Header */}
       <header className="bg-maroon-700 px-4 py-4">
-        <h2 className="text-xl leading-tight font-bold text-white">
+        <h2 className="text-text-inverse text-xl leading-tight font-bold">
           {t("title")}
           {!isEmpty && ` (${total})`}
         </h2>
       </header>
 
       {/* Actions */}
-      <div className="flex items-center justify-between border-b border-white px-5 py-3">
+      <div className="border-border-inverse flex items-center justify-between border-b px-5 py-3">
         <Button
           variant="ghost"
           className={actionClass}
@@ -105,7 +105,7 @@ export default function NotificationsPanel({
               <li
                 key={n.id}
                 className={cn(
-                  "flex items-start gap-2 border-b border-white px-4 py-3",
+                  "border-border-inverse flex items-start gap-2 border-b px-4 py-3",
                   n.isRead && "bg-zinc-300",
                 )}
               >
@@ -139,7 +139,7 @@ export default function NotificationsPanel({
                       type="button"
                       disabled={n.isRead || isPending}
                       onClick={() => onMarkAsRead?.(n.id)}
-                      className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-zinc-100 disabled:cursor-not-allowed disabled:text-zinc-400 disabled:hover:bg-transparent"
+                      className="hover:bg-bg-muted flex items-center gap-2 rounded-md px-2 py-1.5 text-sm disabled:cursor-not-allowed disabled:text-zinc-400 disabled:hover:bg-transparent"
                     >
                       <Check className="size-4" />
                       {t("markAsRead")}
