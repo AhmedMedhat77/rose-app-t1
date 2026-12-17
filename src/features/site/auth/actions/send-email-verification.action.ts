@@ -1,6 +1,6 @@
 "use server";
 
-import { sendEmailVerificationMutation } from "./mutations";
+import { sendEmailVerificationMutation } from "../lib/apis/auth.api";
 import { toActionError, TAuthActionResult } from "./action-result";
 import { TSendEmailVerificationValues } from "../types/register.types";
 

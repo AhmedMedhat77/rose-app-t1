@@ -1,6 +1,6 @@
 "use server";
 
-import { updateCartItemMutation } from "../server/update-cart-item.api";
+import { updateCartItemMutation } from "../lib/apis/cart.api";
 
 export async function updateCartItemAction(
   cartItemId: string,

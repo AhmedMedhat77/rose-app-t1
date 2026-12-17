@@ -8,7 +8,7 @@ import SectionsTitle from "@/shared/components/SectionsTitle";
 import { buttonVariants } from "@/shared/ui/button";
 import { Link } from "@/i18n/navigation";
 
-import getAllOccasions from "../lib/apis/occasions.api";
+import { getOccasions } from "@/shared/lib/apis/occasions.api";
 import { MostPopularSkeleton } from "../skeletons/most-popular.skeleton";
 import MostPopularTabs from "./most-popular-tabes";
 import MostPopularProducts from "./most-popular-products";
@@ -30,12 +30,8 @@ async function MostPopularContent({ searchParams }: Props) {
   const t = await getTranslations();
   const locale = await getLocale();
 
-  const query = new URLSearchParams({
-    page: "1",
-    limit: "12",
-  }).toString();
-
-  const occasions = await getAllOccasions(query);
+  const { payload } = await getOccasions({ page: 1, limit: 12 });
+  const occasions = payload.data;
 
   const initialOccasionId = occasions?.[0]?.id ?? "";
 

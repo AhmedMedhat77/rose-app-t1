@@ -744,5 +744,50 @@
     "saving-update": "update category...",
     "category-deleted": "Category deleted successfully.",
     "deleting": "Deleting..."
+  },
+  "Unauthorized": {
+    "title": "You are not authorized to access this page.",
+    "description": "If you think this is wrong, please contact the support.",
+    "home": "Go to Homepage"
+  },
+  "notFound": {
+    "title": "This page does not exist.",
+    "home": "Back to Home",
+    "description": "We couldn’t find the page you are looking for. Please make sure you are on the right path."
+  },
+  "ServerError": {
+    "errorTitle": "Oops, something went wrong!",
+    "errorDescription": "Something unexpected happened. Please refresh the page or try again shortly.",
+    "retry": "Try Again"
+  },
+  "Overview": {
+    "totalProducts": "Total Products",
+    "totalOrders": "Total Orders",
+    "totalCategories": "Total Categories",
+    "totalRevenue": "Total Revenue",
+    "allCategories": "All Categories",
+    "ordersStatus": "Orders Status",
+    "noOrders": "No orders yet",
+    "completed": "Completed",
+    "inProgress": "In progress",
+    "canceled": "Canceled",
+    "revenue": "Revenue",
+    "monthly": "Monthly",
+    "weekly": "Last Week",
+    "periodSelector": "Revenue period",
+    "periodChanged": "Revenue period changed to {period}",
+    "chartSummary": "Revenue chart. Highest: {highest}. Lowest: {lowest}. Total: {total}.",
+    "revenueTableCaption": "Revenue values by period",
+    "period": "Period",
+    "noMonthlyData": "No monthly data to show",
+    "noWeeklyData": "No weekly data to show",
+    "topSellingProducts": "Top Selling Products",
+    "lowStockProducts": "Low Stock Products",
+    "sales": "Sales",
+    "products": "Products",
+    "noData": "No data available",
+    "loading": "Loading overview...",
+    "loadingMore": "Loading more...",
+    "fetchError": "Unable to fetch statistics"
   }
 }

@@ -1,10 +1,8 @@
 import { cache, Suspense } from "react";
 
-import { getServerSession } from "next-auth";
-
-import { authOptions } from "@/auth";
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { getProfile } from "@/shared/lib/apis/profile.api";
+import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
 import { DashboardUserMenuSkeleton } from "../skeletons/dashboard-user-menu.skeleton";
 import {
@@ -17,7 +15,7 @@ interface DashboardUserMenuProps {
 }
 
 const getDashboardUser = cache(async () => {
-  const session = await getServerSession(authOptions);
+  const session = await getSessionToken();
   if (!session?.user?.id || !session.accessToken) return null;
 
   const user = await getProfile(session.user.id, session.accessToken).catch(
