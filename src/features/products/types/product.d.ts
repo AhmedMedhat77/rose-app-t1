@@ -19,6 +19,7 @@ export type IProduct = {
   category: { id: string; title: string };
   immutable: boolean;
   subCategory: { id: string; title: string } | null;
+  _count: ICount;
 };
 
 export type IProductsMetadata = IMetaData;
@@ -86,6 +87,7 @@ interface ICount {
   reviews: number;
   cartItems: number;
   wishlistItems: number;
+  orderItems: number;
 }
 
 export interface IProductOverview extends IProduct {
