@@ -6,7 +6,8 @@ import { authOptions } from "@/auth";
 import { ChangePasswordForm } from "@/features/account-settings/components/change-password-form";
 import { ProfileForm } from "@/features/account-settings/components/profile-form";
 import { ProfileLoadError } from "@/features/account-settings/components/profile-load-error";
-import { AccountSettingsNavigation } from "@/features/account-settings/layout/account-settings-navigation";
+import { AccountSettingsSidebar } from "@/features/account-settings/layout/account-settings-sidebar";
+import { AccountSettingsTabs } from "@/features/account-settings/layout/account-settings-tabs";
 import { getProfile } from "@/features/account-settings/lib/apis/profile.api";
 import { ProfileFormSkeleton } from "@/features/account-settings/skeletons/profile-form-skeleton";
 import { ChangePasswordSkeleton } from "@/features/account-settings/skeletons/change-password-skeleton";
@@ -33,10 +34,10 @@ export default async function AccountSettingsPage({
 
       <div className="flex flex-col gap-6 lg:flex-row">
         <div className="hidden lg:block">
-          <AccountSettingsNavigation variant="sidebar" />
+          <AccountSettingsSidebar />
         </div>
         <div className="lg:hidden">
-          <AccountSettingsNavigation variant="tabs" />
+          <AccountSettingsTabs />
         </div>
 
         <section className="grow p-0 sm:p-4 lg:p-6">

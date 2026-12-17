@@ -39,7 +39,7 @@ export function NotificationsMenu({ label }: { label: string }) {
     },
   ]);
 
-  const unreadCount = notifications.filter((n) => !n.isRead).length;
+  const unreadCount = notifications.filter((n) => !n.isRead).length || 0;
 
   const markAllAsRead = () =>
     setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));

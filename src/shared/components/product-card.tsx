@@ -16,6 +16,7 @@ export interface ProductCardProduct {
   cover?: string | null;
   stock: number;
   rating?: number | null;
+  ratings?: number | null;
   price: number | string;
   discountType?: string | null;
   discountValue?: number | string | null;
@@ -87,14 +88,13 @@ export default function ProductCard({
 
         {/* Popular Hover Actions */}
         {isPopular && (
-          <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 bg-[#E7969F]/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 bg-[#E7969F]/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-within:opacity-100">
             <Link
               href={`/products/${product.id}`}
-              type="button"
-              aria-label="Quick view"
+              aria-label={t("Product.quickView")}
               className="text-text-maroon-700 pointer-events-auto flex size-7.5 items-center justify-center rounded-full bg-white"
             >
-              <Eye size={15} />
+              <Eye aria-hidden="true" size={15} />
             </Link>
 
             <WishlistButton
@@ -170,9 +170,8 @@ export default function ProductCard({
 
           <div className="relative z-20">
             <AddToCartButton
-              productId={String(product.id)}
+              product={mapToGuestCartProduct(product)}
               variant="icon"
-              stock={product.stock}
             />
           </div>
         </div>

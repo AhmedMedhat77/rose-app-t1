@@ -2,16 +2,17 @@ import AddToCartButton from "@/shared/components/add-to-cart-button";
 import { WishlistButton } from "@/features/wishlist/components/wishlist-button";
 import { getTranslations } from "next-intl/server";
 
+import type { IProductOverview } from "@/features/products/types/product";
+import { mapToGuestCartProduct } from "@/features/cart/utils/cart-mapper";
+
 interface ProductActionsProps {
-  productId: string;
-  stock: number;
+  product: IProductOverview;
   quantity?: number;
   disabled?: boolean;
 }
 
 export async function ProductActions({
-  productId,
-  stock,
+  product,
   quantity = 1,
   disabled = false,
 }: ProductActionsProps) {
@@ -20,7 +21,7 @@ export async function ProductActions({
   return (
     <div className="mt-auto flex flex-col gap-3 pt-3 sm:flex-row">
       <WishlistButton
-        productId={productId}
+        productId={product.id}
         className="bg-bg-muted text-text-plain w-full shrink-0 rounded-lg hover:px-0 sm:size-11.5"
         showLabel={false}
       >
@@ -28,8 +29,7 @@ export async function ProductActions({
       </WishlistButton>
 
       <AddToCartButton
-        productId={productId}
-        stock={stock}
+        product={mapToGuestCartProduct(product)}
         quantity={quantity}
         disabled={disabled}
         variant="full"

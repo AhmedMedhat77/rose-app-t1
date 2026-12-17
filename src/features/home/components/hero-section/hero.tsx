@@ -41,7 +41,7 @@ export function Hero() {
             </h2>
             <Button type="button" className={cn(LIGHT_BUTTON, "min-h-11 px-4")}>
               {t("side.button")}
-              <ArrowRight className="rtl:rotate-180" />
+              <ArrowRight aria-hidden="true" className="rtl:rotate-180" />
             </Button>
           </div>
         </div>

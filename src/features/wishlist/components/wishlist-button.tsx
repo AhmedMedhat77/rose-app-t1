@@ -52,7 +52,7 @@ export function WishlistButton({
         className,
       )}
     >
-      <Icon className="size-5 shrink-0" />
+      <Icon aria-hidden="true" className="size-5 shrink-0" />
       {showLabel && (
         <span
           className={cn(

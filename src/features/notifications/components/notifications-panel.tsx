@@ -40,9 +40,9 @@ export default function NotificationsPanel({
 
   return (
     <Card
-      aria-label="Notifications"
+      aria-label={t("title")}
       className={cn(
-        "flex flex-col gap-0 overflow-hidden border-0 bg-white p-0 shadow-2xl",
+        "dark:bg-bg-muted flex flex-col gap-0 overflow-hidden border-0 bg-white p-0 shadow-2xl",
         className,
       )}
     >
@@ -104,7 +104,7 @@ export default function NotificationsPanel({
 
                 <Popover>
                   <PopoverTrigger
-                    aria-label="Notification options"
+                    aria-label={t("options")}
                     className="text-text-soft hover:text-zinc-700"
                   >
                     <EllipsisVertical className="size-5" />

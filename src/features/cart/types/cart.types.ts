@@ -2,6 +2,19 @@ import { IProductOverview } from "@/features/products/types/product";
 
 export type ICartProduct = IProductOverview;
 
+// Minimal product data stored in the guest cart.
+export interface IGuestCartProduct {
+  id: string;
+  title: string;
+  cover: string;
+  stock: number;
+  rating: number;
+  ratings: number;
+  price: string;
+  discountType: "PERCENT" | "FIXED" | null;
+  discountValue: string | null;
+}
+
 export interface ICartItem {
   id: string;
   userId: string;
@@ -25,10 +38,11 @@ export interface ICartViewItem {
   quantity: number;
   stock: number;
 }
+
 export interface IGuestCartItem {
   productId: string;
   quantity: number;
-  product: ICartProduct;
+  product: IGuestCartProduct;
 }
 
 export interface ICartResponse {
@@ -41,9 +55,10 @@ export interface IAddToCartPayload {
 }
 
 export interface IAddToCartInput {
-  product: ICartProduct;
+  product: IGuestCartProduct;
   quantity: number;
 }
+
 export interface IUpdateCartItemPayload {
   quantity: number;
 }

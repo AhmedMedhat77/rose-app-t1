@@ -17,7 +17,6 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@tanstack/react-query": "^5.106.1",
     "@hookform/resolvers": "^7.0.2",
     "@tanstack/react-query": "^5.107.1",
     "@types/web-push": "^3.6.4",
@@ -26,6 +25,7 @@
     "cn": "^0.5.0",
     "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.5.0",
+    "leaflet": "^1.9.4",
     "libphonenumber-js": "^1.13.16",
     "lucide-react": "^1.63.0",
     "next": "16.4.6",
@@ -35,6 +35,7 @@
     "react-dom": "19.3.0",
     "react-hook-form": "^7.91.0",
     "react-international-phone": "^4.8.0",
+    "react-leaflet": "^5.0.0",
     "react-phone-input-2": "^2.15.1",
     "react-phone-number-input": "^3.4.18",
     "shadcn": "^4.23.0",
@@ -47,6 +48,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^20.19.43",
     "@types/react": "^19",
     "@types/react-dom": "^19",
