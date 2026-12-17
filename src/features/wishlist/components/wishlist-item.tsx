@@ -78,9 +78,8 @@ export default function WishlistItem({ item, onRemove }: WishlistRowProps) {
         <div className="min-w-0 flex-1 md:w-auto md:flex-none">
           {inStock ? (
             <AddToCartButton
-              productId={String(item.productId)}
+              product={cartProduct}
               variant="full"
-              stock={item.stock}
               className="h-auto min-h-11 max-w-55 rounded-xl px-6 py-3.5"
             />
           ) : (

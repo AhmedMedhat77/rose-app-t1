@@ -28,8 +28,8 @@ type ImageProps = {
   src: string;
   alt: string;
   dimmed?: boolean;
-  width: number;
-  height: number;
+  width?: number;
+  height?: number;
   className?: string;
 };
 

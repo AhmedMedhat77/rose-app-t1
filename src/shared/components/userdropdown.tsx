@@ -10,6 +10,7 @@ import {
   MapPin,
   UserRound,
 } from "lucide-react";
+import { useState } from "react";
 import { signOut, useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 
@@ -24,7 +25,6 @@ import {
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
 import FormDivider from "@/features/auth/components/shared/form-divider";
-import { useState } from "react";
 
 const AddressesDialog = dynamic(
   () => import("@/features/addresses/components/addresses-dialog"),
@@ -52,31 +52,32 @@ export default function UserDropdown({
   };
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            variant="ghost"
-            type="button"
-            aria-label={fullName}
-            className="gap-0 px-0 hover:bg-transparent dark:bg-transparent"
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          render={
+            <Button
+              variant="ghost"
+              type="button"
+              aria-label={fullName}
+              className="gap-0 px-0 hover:bg-transparent dark:bg-transparent"
+            />
+          }
+        >
+          <UserRound aria-hidden="true" className="size-6 shrink-0" />
+          <span className="hidden flex-col items-start lg:flex">
+            <span className="text-text-soft text-xs font-normal">
+              {t("hello")}
+            </span>
+            <span className="text-text-maroon-700 max-w-40 truncate text-base font-medium">
+              {firstName}
+            </span>
+          </span>
+          <ChevronDown
+            aria-hidden="true"
+            className="text-text-soft hidden size-4.5 shrink-0 sm:block"
           />
-        }
-      >
-        <UserRound aria-hidden="true" className="size-6 shrink-0" />
-        <span className="hidden flex-col items-start lg:flex">
-          <span className="text-text-soft text-xs font-normal">
-            {t("hello")}
-          </span>
-          <span className="text-text-maroon-700 max-w-40 truncate text-base font-medium">
-            {firstName}
-          </span>
-        </span>
-        <ChevronDown
-          aria-hidden="true"
-          className="text-text-soft hidden size-4.5 shrink-0 sm:block"
-        />
-      </DropdownMenuTrigger>
+        </DropdownMenuTrigger>
 
         <DropdownMenuContent
           align="end"

@@ -71,7 +71,6 @@ export function HeroSlider() {
           <button
             key={s.id}
             type="button"
-            type="button"
             onClick={() => api?.scrollTo(i)}
             aria-label={t("goToSlide", { number: i + 1 })}
             aria-current={i === current ? "true" : undefined}

@@ -9,6 +9,7 @@ import AddToCartButton from "./add-to-cart-button";
 import { WishlistButton } from "@/features/wishlist/components/wishlist-button";
 import Image from "next/image";
 import { RatingStars } from "@/shared/components/rating-stars";
+import { mapToGuestCartProduct } from "@/features/cart/utils/cart-mapper";
 
 export interface ProductCardProduct {
   id: string | number;
@@ -151,7 +152,7 @@ export default function ProductCard({
             "font-primary truncate leading-none font-semibold",
             isPopular
               ? "text-text-maroon-700 text-lg"
-              : "font-primary text-text-primary truncate text-sm leading-snug font-semibold @min-[16rem]:text-base",
+              : "font-primary text-text-primary truncate text-sm leading-snug font-semibold @3xs:text-base",
           )}
         >
           <Link
