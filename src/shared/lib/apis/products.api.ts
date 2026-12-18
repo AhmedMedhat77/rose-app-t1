@@ -4,7 +4,10 @@ import {
   ApiError,
   type ApiFetchOptions,
 } from "@/shared/lib/apis/fetch.api";
-import type { IProduct } from "@/features/site/products/types/product";
+import type {
+  IProduct,
+  TAddProductPayload,
+} from "@/shared/lib/types/product.types";
 import type { IPaginatedPayload } from "@/shared/lib/types/api";
 
 export async function getProductById<T extends IProduct = IProduct>(
@@ -31,4 +34,44 @@ export async function getProducts(
     ...options,
     query,
   });
+}
+
+export async function uploadProductImage(
+  file: File,
+  accessToken: string,
+): Promise<string> {
+  const formData = new FormData();
+  formData.append("image", file);
+
+  const { payload } = await apiFetch<{ url: string }>("/upload", {
+    method: "POST",
+    auth: accessToken,
+    body: formData,
+  });
+
+  if (!payload?.url) {
+    throw new ApiError(500, "Failed to upload product image");
+  }
+
+  return payload.url;
+}
+
+export async function addProduct(
+  payload: TAddProductPayload,
+  accessToken: string,
+): Promise<IProduct> {
+  const { payload: responsePayload } = await apiFetch<{ product: IProduct }>(
+    "/products",
+    {
+      method: "POST",
+      auth: accessToken,
+      body: payload,
+    },
+  );
+
+  if (!responsePayload?.product) {
+    throw new ApiError(500, "Product was created without a response");
+  }
+
+  return responsePayload.product;
 }

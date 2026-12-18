@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: "security",
     serverActions: {
-      bodySizeLimit: "5mb",
+      bodySizeLimit: "25mb",
     },
   },
   turbopack: {
