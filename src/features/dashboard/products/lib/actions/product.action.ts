@@ -6,7 +6,7 @@ import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { addProduct, uploadProductImage } from "@/shared/lib/apis/products.api";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
-import { createProductSchema } from "../schemas/product.schema";
+import { createAddProductSchema } from "../schemas/product.schema";
 import type {
   TProductActionResult,
   TProductFormValues,
@@ -28,6 +28,11 @@ const serverMessages = {
   imageType: "Image must be a JPEG, PNG, GIF, or WebP file",
 };
 
+function getTextField(formData: FormData, name: string) {
+  const value = formData.get(name);
+  return typeof value === "string" ? value : "";
+}
+
 export async function addProductAction(
   formData: FormData,
 ): Promise<TProductActionResult> {
@@ -35,42 +40,22 @@ export async function addProductAction(
   const gallery = formData
     .getAll("gallery")
     .filter((item): item is File => item instanceof File);
+  const discountText = getTextField(formData, "discount");
 
   const values: TProductFormValues = {
-    title:
-      typeof formData.get("title") === "string"
-        ? String(formData.get("title"))
-        : "",
-    description:
-      typeof formData.get("description") === "string"
-        ? String(formData.get("description"))
-        : "",
-    price:
-      typeof formData.get("price") === "string"
-        ? String(formData.get("price"))
-        : "",
-    discount:
-      typeof formData.get("discount") === "string"
-        ? String(formData.get("discount"))
-        : "",
+    title: getTextField(formData, "title"),
+    description: getTextField(formData, "description"),
+    price: Number(getTextField(formData, "price")),
+    discount: discountText ? Number(discountText) : undefined,
     discountType: "PERCENT",
-    stock:
-      typeof formData.get("stock") === "string"
-        ? String(formData.get("stock"))
-        : "",
-    categoryId:
-      typeof formData.get("categoryId") === "string"
-        ? String(formData.get("categoryId"))
-        : "",
-    occasionId:
-      typeof formData.get("occasionId") === "string"
-        ? String(formData.get("occasionId"))
-        : "",
+    stock: Number(getTextField(formData, "stock")),
+    categoryId: getTextField(formData, "categoryId"),
+    occasionId: getTextField(formData, "occasionId"),
     cover: cover instanceof File ? cover : undefined,
     gallery,
   };
 
-  const schema = createProductSchema(serverMessages, { mode: "add" });
+  const schema = createAddProductSchema(serverMessages);
   const result = schema.safeParse(values);
 
   if (!result.success) {
@@ -102,10 +87,7 @@ export async function addProductAction(
       result.data.gallery.map((file) => uploadProductImage(file, accessToken)),
     );
 
-    const discount =
-      result.data.discount.trim() === ""
-        ? undefined
-        : Number(result.data.discount);
+    const discount = result.data.discount;
 
     const product = await addProduct(
       {

@@ -6,6 +6,7 @@ import {
   PRODUCT_MAX_DISCOUNT,
 } from "../constants/product.constant";
 
+/** Localized validation messages used by product schema factories. */
 export interface TProductSchemaMessages {
   titleRequired: string;
   descriptionRequired: string;
@@ -18,22 +19,95 @@ export interface TProductSchemaMessages {
   occasionRequired: string;
   coverRequired: string;
   galleryRequired: string;
+  /** Localized image-size validation message. */
   imageSize: string;
   imageType: string;
 }
 
-interface TProductSchemaOptions {
+/** Options retained by the legacy schema factory. */
+export interface TProductSchemaOptions {
   mode?: "add" | "edit";
   hasExistingCover?: boolean;
   hasExistingGallery?: boolean;
 }
 
-export function createProductSchema(
-  messages: TProductSchemaMessages,
-  options: TProductSchemaOptions = {},
-) {
-  const mode = options.mode ?? "add";
+/** Creates validation for shared add and edit product fields. */
+export function createBaseProductSchema(messages: TProductSchemaMessages) {
+  const optionalNumber = z
+    .union([z.number(), z.string(), z.undefined()])
+    .transform((value) =>
+      typeof value === "string"
+        ? value.trim() === ""
+          ? undefined
+          : Number(value)
+        : value,
+    )
+    .pipe(z.number({ error: messages.quantityInvalid }).optional());
 
+  return z
+    .object({
+      title: z.string().trim().min(1, messages.titleRequired),
+      description: z.string().trim().min(1, messages.descriptionRequired),
+      price: z
+        .union([z.number(), z.string()])
+        .transform((value) =>
+          typeof value === "string" ? Number(value) : value,
+        )
+        .pipe(
+          z
+            .number({ error: messages.priceInvalid })
+            .positive({ error: messages.priceInvalid }),
+        ),
+      discount: z
+        .union([z.number(), z.string(), z.undefined()])
+        .transform((value) =>
+          typeof value === "string"
+            ? value.trim() === ""
+              ? undefined
+              : Number(value)
+            : value,
+        )
+        .pipe(z.number({ error: messages.discountInvalid }).optional()),
+      discountType: z.enum(["PERCENT", "FIXED"]).optional(),
+      stock: optionalNumber,
+      categoryId: z.string().trim().min(1, messages.categoryRequired),
+      occasionId: z.string().trim().min(1, messages.occasionRequired),
+    })
+    .superRefine((values, context) => {
+      if (values.stock === undefined) {
+        context.addIssue({
+          code: "custom",
+          path: ["stock"],
+          message: messages.quantityRequired,
+        });
+      } else if (!Number.isInteger(values.stock) || values.stock < 0) {
+        context.addIssue({
+          code: "custom",
+          path: ["stock"],
+          message: messages.quantityInvalid,
+        });
+      }
+
+      if (values.discount !== undefined) {
+        if (!Number.isFinite(values.discount) || values.discount < 0) {
+          context.addIssue({
+            code: "custom",
+            path: ["discount"],
+            message: messages.discountInvalid,
+          });
+        } else if (values.discount > PRODUCT_MAX_DISCOUNT) {
+          context.addIssue({
+            code: "custom",
+            path: ["discount"],
+            message: messages.discountRange,
+          });
+        }
+      }
+    });
+}
+
+/** Creates validation for add mode, including required cover and gallery files. */
+export function createAddProductSchema(messages: TProductSchemaMessages) {
   const imageSchema = z
     .instanceof(File)
     .refine((file) => file.size <= PRODUCT_IMAGE_MAX_SIZE, {
@@ -49,86 +123,47 @@ export function createProductSchema(
       },
     );
 
-  return z
-    .object({
-      title: z.string().trim().min(1, messages.titleRequired),
-      description: z.string().trim().min(1, messages.descriptionRequired),
-      price: z
-        .string()
-        .trim()
-        .refine(
-          (value) => {
-            const price = Number(value);
-            return value.length > 0 && Number.isFinite(price) && price > 0;
-          },
-          { error: messages.priceInvalid },
-        ),
-      discount: z.string().trim(),
-      discountType: z.enum(["PERCENT", "FIXED"]).optional(),
-      stock: z
-        .string()
-        .trim()
-        .refine(
-          (value) => {
-            if (!value) return true;
-            const stock = Number(value);
-            return Number.isInteger(stock) && stock >= 0;
-          },
-          { error: messages.quantityInvalid },
-        ),
-      categoryId: z.string().trim().min(1, messages.categoryRequired),
-      occasionId: z.string().trim().min(1, messages.occasionRequired),
+  return createBaseProductSchema(messages)
+    .extend({
       cover: imageSchema.optional(),
       gallery: z.array(imageSchema),
     })
     .superRefine((values, context) => {
-      if (mode === "add" && !options.hasExistingCover && !values.cover) {
+      if (!values.cover) {
         context.addIssue({
           code: "custom",
           path: ["cover"],
           message: messages.coverRequired,
         });
       }
-
-      if (mode === "edit" && options.hasExistingCover && !values.cover) {
-        return;
-      }
-
-      if (
-        mode === "add" &&
-        !options.hasExistingGallery &&
-        values.gallery.length === 0
-      ) {
+      if (values.gallery.length === 0) {
         context.addIssue({
           code: "custom",
           path: ["gallery"],
           message: messages.galleryRequired,
         });
       }
-
-      if (values.stock.trim() === "") {
-        context.addIssue({
-          code: "custom",
-          path: ["stock"],
-          message: messages.quantityRequired,
-        });
-      }
-
-      if (values.discount) {
-        const discount = Number(values.discount);
-        if (!Number.isFinite(discount) || discount < 0) {
-          context.addIssue({
-            code: "custom",
-            path: ["discount"],
-            message: messages.discountInvalid,
-          });
-        } else if (discount > PRODUCT_MAX_DISCOUNT) {
-          context.addIssue({
-            code: "custom",
-            path: ["discount"],
-            message: messages.discountRange,
-          });
-        }
-      }
     });
+}
+
+/** Creates validation for edit mode without image fields. */
+export function createEditProductSchema(messages: TProductSchemaMessages) {
+  return createBaseProductSchema(messages);
+}
+
+/** Backward-compatible name for the shared product schema factory. */
+export const createProductBaseSchema = createBaseProductSchema;
+/** Backward-compatible name for the add product schema factory. */
+export const createProductAddSchema = createAddProductSchema;
+/** Backward-compatible name for the edit product schema factory. */
+export const createProductEditSchema = createEditProductSchema;
+
+/** Creates the schema for add or edit mode. */
+export function createProductSchema(
+  messages: TProductSchemaMessages,
+  options: TProductSchemaOptions = {},
+) {
+  return options.mode === "edit"
+    ? createEditProductSchema(messages)
+    : createAddProductSchema(messages);
 }
