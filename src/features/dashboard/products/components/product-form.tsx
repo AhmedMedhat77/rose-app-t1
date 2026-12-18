@@ -23,6 +23,13 @@ import {
 } from "@/shared/ui/dialog";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/shared/ui/field";
 import { Input } from "@/shared/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/shared/ui/select";
 import { Textarea } from "@/shared/ui/textarea";
 
 import {
@@ -202,6 +209,7 @@ function getSchemaMessages(
     priceInvalid: t("price-invalid"),
     discountInvalid: t("product-discount-invalid"),
     discountRange: t("product-discount-range"),
+    discountExceedsPrice: t("product-discount-exceeds-price"),
     quantityRequired: t("product-quantity-required"),
     quantityInvalid: t("product-quantity-invalid"),
     categoryRequired: t("product-category-required"),
@@ -299,7 +307,9 @@ export function ProductForm(props: TProductFormProps) {
       discount === null ||
       (Number.isFinite(numericDiscount) &&
         numericDiscount >= 0 &&
-        numericDiscount <= 100));
+        (discountType === "FIXED"
+          ? numericDiscount <= numericPrice
+          : numericDiscount <= 100)));
   const discountedPrice = canDisplayDiscountedPrice
     ? getDiscountedPrice({
         price: numericPrice,
@@ -409,7 +419,7 @@ export function ProductForm(props: TProductFormProps) {
             )}
           />
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <Controller
               control={form.control}
               name="price"
@@ -484,6 +494,52 @@ export function ProductForm(props: TProductFormProps) {
                   {fieldState.invalid && (
                     <FieldError
                       id="product-discount-error"
+                      errors={[fieldState.error]}
+                    />
+                  )}
+                </Field>
+              )}
+            />
+
+            <Controller
+              control={form.control}
+              name="discountType"
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FieldLabel htmlFor="product-discount-type">
+                    {t("product-discount-type")}
+                  </FieldLabel>
+                  <Select
+                    value={field.value ?? "PERCENT"}
+                    onValueChange={(value) =>
+                      field.onChange(value ?? "PERCENT")
+                    }
+                  >
+                    <SelectTrigger
+                      id="product-discount-type"
+                      ref={field.ref}
+                      onBlur={field.onBlur}
+                      aria-invalid={fieldState.invalid}
+                      aria-describedby={
+                        fieldState.invalid
+                          ? "product-discount-type-error"
+                          : undefined
+                      }
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="PERCENT">
+                        {t("product-discount-percent")}
+                      </SelectItem>
+                      <SelectItem value="FIXED">
+                        {t("product-discount-fixed")}
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                  {fieldState.invalid && (
+                    <FieldError
+                      id="product-discount-type-error"
                       errors={[fieldState.error]}
                     />
                   )}

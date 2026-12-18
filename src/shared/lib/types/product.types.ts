@@ -1,3 +1,6 @@
+export const PRODUCT_DISCOUNT_TYPES = ["PERCENT", "FIXED"] as const;
+export type TDiscountType = (typeof PRODUCT_DISCOUNT_TYPES)[number];
+
 export interface IProduct {
   id: string;
   title: string;
@@ -6,7 +9,7 @@ export interface IProduct {
   ratings: number;
   stock: number;
   price: string;
-  discountType: "PERCENT" | "FIXED" | null;
+  discountType: TDiscountType | null;
   discountValue: string | null;
   cover: string;
   gallery?: string | string[] | null;
@@ -27,7 +30,7 @@ export interface TAddProductPayload {
   description?: string;
   stock: number;
   price: number;
-  discountType?: "PERCENT" | "FIXED";
+  discountType?: TDiscountType;
   discountValue?: number;
   cover?: string;
   gallery?: string[];

@@ -7,10 +7,7 @@ import { addProduct, uploadProductImage } from "@/shared/lib/apis/products.api";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
 import { createAddProductSchema } from "../schemas/product.schema";
-import type {
-  TProductActionResult,
-  TProductFormValues,
-} from "../types/product.types";
+import type { TProductActionResult } from "../types/product.types";
 
 const serverMessages = {
   titleRequired: "Product title is required",
@@ -18,6 +15,7 @@ const serverMessages = {
   priceInvalid: "Please enter a valid price",
   discountInvalid: "Please enter a valid discount",
   discountRange: "Discount must be between 0 and 100",
+  discountExceedsPrice: "Fixed discount cannot exceed the product price",
   quantityRequired: "Product quantity is required",
   quantityInvalid: "Please enter a valid quantity",
   categoryRequired: "Please select a category",
@@ -42,12 +40,12 @@ export async function addProductAction(
     .filter((item): item is File => item instanceof File);
   const discountText = getTextField(formData, "discount");
 
-  const values: TProductFormValues = {
+  const values = {
     title: getTextField(formData, "title"),
     description: getTextField(formData, "description"),
     price: Number(getTextField(formData, "price")),
     discount: discountText ? Number(discountText) : undefined,
-    discountType: "PERCENT",
+    discountType: getTextField(formData, "discountType"),
     stock: Number(getTextField(formData, "stock")),
     categoryId: getTextField(formData, "categoryId"),
     occasionId: getTextField(formData, "occasionId"),
@@ -100,7 +98,10 @@ export async function addProductAction(
         cover: coverUrl,
         gallery: galleryUrls,
         ...(discount !== undefined
-          ? { discountType: "PERCENT" as const, discountValue: discount }
+          ? {
+              discountType: result.data.discountType,
+              discountValue: discount,
+            }
           : {}),
       },
       accessToken,
