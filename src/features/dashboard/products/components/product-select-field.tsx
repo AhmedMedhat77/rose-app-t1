@@ -13,18 +13,17 @@ import {
 } from "@/shared/ui/select";
 
 import type {
-  TProductFormValues,
+  TProductFormFields,
   TProductSelectState,
 } from "../lib/types/product.types";
 
 interface ProductSelectFieldProps {
-  control: Control<TProductFormValues>;
+  control: Control<TProductFormFields>;
   name: "categoryId" | "occasionId";
   id: string;
   label: string;
   state: TProductSelectState;
   placeholder: string;
-  errorMessage?: string;
   emptyMessage: string;
   loadingMessage: string;
   stateErrorMessage: string;

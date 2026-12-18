@@ -11,6 +11,23 @@ import { addProductAction } from "../lib/actions/product.action";
 import { ActionError, getErrorMessage } from "../lib/utils/action-error.util";
 import type { TProductFormValues } from "../lib/types/product.types";
 
+function createProductFormData(values: TProductFormValues) {
+  const formData = new FormData();
+  formData.append("title", values.title);
+  formData.append("description", values.description);
+  formData.append("price", String(values.price));
+  formData.append(
+    "discount",
+    values.discount === undefined ? "" : String(values.discount),
+  );
+  formData.append("stock", String(values.stock));
+  formData.append("categoryId", values.categoryId);
+  formData.append("occasionId", values.occasionId);
+  if (values.cover) formData.append("cover", values.cover);
+  values.gallery.forEach((file) => formData.append("gallery", file));
+  return formData;
+}
+
 export function useAddProduct() {
   const t = useTranslations("Dashboard");
   const router = useRouter();
@@ -18,18 +35,7 @@ export function useAddProduct() {
 
   const { isPending, mutate } = useMutation({
     mutationFn: async (values: TProductFormValues) => {
-      const formData = new FormData();
-      formData.append("title", values.title);
-      formData.append("description", values.description);
-      formData.append("price", values.price);
-      formData.append("discount", values.discount ?? "");
-      formData.append("stock", values.stock);
-      formData.append("categoryId", values.categoryId);
-      formData.append("occasionId", values.occasionId);
-      if (values.cover) formData.append("cover", values.cover);
-      values.gallery.forEach((file) => formData.append("gallery", file));
-
-      const result = await addProductAction(formData);
+      const result = await addProductAction(createProductFormData(values));
       if (!result.success) throw new ActionError(result.error);
       return result.product;
     },
