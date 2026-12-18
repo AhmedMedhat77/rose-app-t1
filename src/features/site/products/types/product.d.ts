@@ -1,24 +1,7 @@
 import { ITimeStamp } from "@/shared/lib/types/time";
+import type { IProduct } from "@/shared/lib/types/product.types";
 
-export type IProduct = {
-  id: string;
-  title: string;
-  description: string;
-  rating: number;
-  ratings: number;
-  stock: number;
-  price: string;
-  discountType: "PERCENT" | "FIXED" | null;
-  discountValue: string | null;
-  cover: string;
-  categoryId: string;
-  subCategoryId: string | null;
-  createdAt: string;
-  updatedAt: string;
-  category: { id: string; title: string };
-  immutable: boolean;
-  subCategory: { id: string; title: string } | null;
-};
+export type { IProduct } from "@/shared/lib/types/product.types";
 
 export type IProductsMetadata = {
   page: number;

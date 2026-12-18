@@ -1,7 +1,7 @@
 import "server-only";
 
 import { apiFetch, type ApiFetchOptions } from "./fetch.api";
-import type { IOccasionsItem } from "@/features/site/products/types/occasions.types";
+import type { IOccasionsItem } from "@/shared/lib/types/occasion.types";
 import type { IPaginatedPayload } from "@/shared/lib/types/api";
 
 export function getOccasions(
