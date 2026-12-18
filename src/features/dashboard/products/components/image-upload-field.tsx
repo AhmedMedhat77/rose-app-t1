@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Upload, X } from "lucide-react";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/shared/ui/button";
@@ -39,6 +39,7 @@ export function ImageUploadField({
   onRemoveExisting,
 }: ImageUploadFieldProps) {
   const t = useTranslations("Dashboard");
+  const [selectionErrors, setSelectionErrors] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const previewFiles = useMemo(
@@ -64,7 +65,29 @@ export function ImageUploadField({
   function handleFiles(files: FileList | null) {
     if (!files) return;
     const selected = Array.from(files);
-    onChange(mode === "multiple" ? [...value, ...selected] : [selected[0]]);
+    const invalidTypes = selected.some(
+      (file) =>
+        !PRODUCT_IMAGE_TYPES.includes(
+          file.type as (typeof PRODUCT_IMAGE_TYPES)[number],
+        ),
+    );
+    const oversizedFiles = selected.some(
+      (file) => file.size > PRODUCT_IMAGE_MAX_SIZE,
+    );
+    setSelectionErrors([
+      ...(invalidTypes ? [t("product-image-type")] : []),
+      ...(oversizedFiles ? [t("product-image-size")] : []),
+    ]);
+
+    const accepted = selected.filter(
+      (file) =>
+        PRODUCT_IMAGE_TYPES.includes(
+          file.type as (typeof PRODUCT_IMAGE_TYPES)[number],
+        ) && file.size <= PRODUCT_IMAGE_MAX_SIZE,
+    );
+    if (accepted.length === 0) return;
+
+    onChange(mode === "multiple" ? [...value, ...accepted] : [accepted[0]]);
   }
 
   return (
@@ -79,7 +102,7 @@ export function ImageUploadField({
       </p>
 
       <div
-        aria-invalid={Boolean(error)}
+        aria-invalid={Boolean(error) || selectionErrors.length > 0}
         className="border-border-soft bg-bg-plain aria-invalid:border-border-danger aria-invalid:ring-ring-danger flex min-h-12.5 items-center gap-3 rounded-lg border px-3 py-0"
       >
         <input
@@ -175,6 +198,15 @@ export function ImageUploadField({
           {error}
         </p>
       )}
+      {selectionErrors.map((selectionError) => (
+        <p
+          key={selectionError}
+          role="alert"
+          className="text-text-danger text-sm"
+        >
+          {selectionError}
+        </p>
+      ))}
     </div>
   );
 }

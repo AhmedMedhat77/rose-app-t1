@@ -20,6 +20,7 @@ function createProductFormData(values: TProductFormValues) {
     "discount",
     values.discount === undefined ? "" : String(values.discount),
   );
+  formData.append("discountType", values.discountType);
   formData.append("stock", String(values.stock));
   formData.append("categoryId", values.categoryId);
   formData.append("occasionId", values.occasionId);

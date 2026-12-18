@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { PRODUCT_DISCOUNT_TYPES } from "@/shared/lib/types/product.types";
+
 import {
   PRODUCT_IMAGE_MAX_SIZE,
   PRODUCT_IMAGE_TYPES,
@@ -13,6 +15,7 @@ export interface TProductSchemaMessages {
   priceInvalid: string;
   discountInvalid: string;
   discountRange: string;
+  discountExceedsPrice: string;
   quantityRequired: string;
   quantityInvalid: string;
   categoryRequired: string;
@@ -68,7 +71,7 @@ export function createBaseProductSchema(messages: TProductSchemaMessages) {
             : value,
         )
         .pipe(z.number({ error: messages.discountInvalid }).optional()),
-      discountType: z.enum(["PERCENT", "FIXED"]).optional(),
+      discountType: z.enum(PRODUCT_DISCOUNT_TYPES),
       stock: optionalNumber,
       categoryId: z.string().trim().min(1, messages.categoryRequired),
       occasionId: z.string().trim().min(1, messages.occasionRequired),
@@ -95,11 +98,23 @@ export function createBaseProductSchema(messages: TProductSchemaMessages) {
             path: ["discount"],
             message: messages.discountInvalid,
           });
-        } else if (values.discount > PRODUCT_MAX_DISCOUNT) {
+        } else if (
+          values.discountType === "PERCENT" &&
+          values.discount > PRODUCT_MAX_DISCOUNT
+        ) {
           context.addIssue({
             code: "custom",
             path: ["discount"],
             message: messages.discountRange,
+          });
+        } else if (
+          values.discountType === "FIXED" &&
+          values.discount > values.price
+        ) {
+          context.addIssue({
+            code: "custom",
+            path: ["discount"],
+            message: messages.discountExceedsPrice,
           });
         }
       }
