@@ -46,6 +46,8 @@ export function HeroSlider() {
                 alt={t(`slides.${slide.id}.title`)}
                 fill
                 loading={index === 0 ? "eager" : "lazy"}
+                preload={index === 0}
+                fetchPriority={index === 0 ? "high" : undefined}
                 quality={65}
                 sizes="(max-width: 63.99rem) 90vw, calc(67.5vw - 18px)"
                 className="h-[27.4rem] object-cover object-center"

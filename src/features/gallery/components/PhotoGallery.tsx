@@ -17,7 +17,7 @@ export default function PhotoGallery() {
               src={imageOne}
               alt="Beautiful Rose"
               fill
-              sizes=" 100vw, 33vw"
+              sizes="(max-width: 640px) 100vw, 33vw"
               className="object-fit h-154.25 w-104.5 transition-transform duration-500 hover:scale-105"
             />
           </div>

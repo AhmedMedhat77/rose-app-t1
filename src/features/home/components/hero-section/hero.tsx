@@ -23,9 +23,9 @@ export function Hero() {
             src="/images/red-gifts.webp"
             alt=""
             fill
-            fetchPriority="high"
-            preload
-            unoptimized
+            loading="eager"
+            quality={65}
+            sizes="(max-width: 1023px) 95vw, 23vw"
             className="h-110 object-cover"
           />
           <div className={OVERLAY} />
