@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    // AVIF first, WebP fallback: smaller LCP images than the source PNGs.
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",

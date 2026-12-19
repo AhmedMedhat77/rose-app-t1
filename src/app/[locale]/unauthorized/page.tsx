@@ -16,7 +16,7 @@ export default function UnauthorizedPage() {
         <Image
           src={shieldLock}
           alt=""
-          priority
+          preload
           className="mb-8 h-auto w-32 object-contain sm:w-40"
         />
 

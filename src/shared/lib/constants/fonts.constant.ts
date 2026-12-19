@@ -24,6 +24,7 @@ export const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
+  preload: false,
 });
 
 export const monsieur = Monsieur_La_Doulaise({
@@ -31,10 +32,12 @@ export const monsieur = Monsieur_La_Doulaise({
   subsets: ["latin"],
   weight: "400",
   display: "swap",
+  preload: false,
 });
 export const greatVibes = Great_Vibes({
   variable: "--font-great-vibes",
   subsets: ["latin"],
   weight: "400",
   display: "swap",
+  preload: false,
 });

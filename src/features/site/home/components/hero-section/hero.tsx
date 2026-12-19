@@ -55,7 +55,6 @@ export function Hero() {
               src={card.image}
               alt=""
               fill
-              loading="eager"
               sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw"
               className="object-cover"
             />

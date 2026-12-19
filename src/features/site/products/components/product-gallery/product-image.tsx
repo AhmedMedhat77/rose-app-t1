@@ -12,8 +12,9 @@ export default function ProductImage({ image, title }: ProductImageProps) {
       alt={title}
       fill
       loading="eager"
+      fetchPriority="high"
       sizes="(max-width: 768px) 100vw, 50vw"
-      className="bg-white bg-center object-center"
+      className="bg-white object-contain object-center"
     />
   );
 }
