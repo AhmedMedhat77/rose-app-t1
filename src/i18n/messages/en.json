@@ -472,9 +472,6 @@
     "description": "Your account is ready. Log in to get started.",
     "login": "Log in"
   },
-  "ContactUs": {
-    "title": "Contact Us"
-  },
   "LoginPopover": {
     "tabsLabel": "Authentication tabs",
     "login": "Login",
@@ -875,5 +872,73 @@
       "title": "Product",
       "description": "Shop this product on Rose with fast delivery."
     }
+  },
+  "AboutPage": {
+    "label": "Our Story",
+    "title": "About Rose",
+    "intro": "Rose is an online gift shop for the moments that matter. We bring together fresh flowers, chocolates, rings and curated gift boxes, so you can say what you feel in one beautiful package.",
+    "shopNow": "Shop gifts",
+    "contactUs": "Contact us",
+    "heroImageAlt": "Rose gift box with red roses",
+    "valuesLabel": "What we offer",
+    "valuesTitle": "Gifts made with care",
+    "flowersTitle": "Fresh flowers",
+    "flowersText": "Handpicked bouquets and arrangements for love, apology, thanks and celebration.",
+    "giftsTitle": "Curated gift boxes",
+    "giftsText": "Chocolates, rings and keepsakes, packed together and ready to surprise.",
+    "deliveryTitle": "Reliable delivery",
+    "deliveryText": "Your order is prepared with care and delivered to the address you choose.",
+    "paymentTitle": "Secure payment",
+    "paymentText": "Pay by card or cash on delivery, with a checkout you can trust.",
+    "missionLabel": "Our mission",
+    "missionTitle": "Make every occasion unforgettable",
+    "missionText": "Weddings, birthdays, graduations, anniversaries or a simple thank you: we help you find the right gift for every occasion and send it in a few clicks.",
+    "promiseFresh": "Fresh flowers and premium products",
+    "promisePackaging": "Elegant packaging on every order",
+    "promiseOccasions": "Gifts sorted by occasion and category",
+    "promiseBilingual": "Shop in English or Arabic",
+    "flowersImageAlt": "Bouquet of red roses",
+    "giftsImageAlt": "Red gift boxes",
+    "ctaTitle": "Have a question or an idea?",
+    "ctaText": "Our team reads every message. Tell us how we can make your gifting easier."
+  },
+  "ContactPage": {
+    "label": "Get in touch",
+    "title": "Contact Us",
+    "intro": "Questions about an order, a delivery or a special request? Send us a message and the Rose team will get back to you.",
+    "emailTitle": "Email us",
+    "emailText": "Write to the team inbox at any time.",
+    "faqsTitle": "Help center",
+    "faqsText": "Quick answers about orders, delivery, payment and refunds.",
+    "faqsLink": "Read the FAQs",
+    "issuesTitle": "Report a problem",
+    "issuesText": "Found a bug on the website? Open an issue for the dev team.",
+    "issuesLink": "Open an issue on GitHub",
+    "formTitle": "Send us a message",
+    "formSubtitle": "Fill in the form and we will reply by email.",
+    "nameLabel": "Full name",
+    "namePlaceholder": "Your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "subjectLabel": "Subject",
+    "subjectPlaceholder": "How can we help?",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Write your message here",
+    "send": "Send message",
+    "sendHint": "This opens your email app with the message ready to send.",
+    "nameRequired": "Please enter your name",
+    "emailInvalid": "Please enter a valid email address",
+    "subjectRequired": "Please enter a subject",
+    "messageRequired": "Your message must be at least 10 characters",
+    "messageTooLong": "Your message must be at most {max} characters"
+  },
+  "Team": {
+    "label": "Dev team",
+    "title": "Meet the people behind Rose",
+    "subtitle": "{count} developers built Rose together.",
+    "contactTitle": "Reach the dev team",
+    "contactSubtitle": "Contact a team member directly.",
+    "role": "Frontend Developer",
+    "github": "{name} on GitHub"
   }
 }
