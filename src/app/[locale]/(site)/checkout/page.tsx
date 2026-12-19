@@ -1,6 +1,11 @@
 import Summary from "@/features/site/summary/components/summary";
 import ProductsYouMayLike from "@/features/site/products/components/products-you-may-like";
 import CheckoutFlow from "@/features/site/checkout/components/checkout-flow";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
+
+export const generateMetadata = pageMetadata("checkout", "/checkout", {
+  index: false,
+});
 
 export default async function CheckoutPage() {
   return (

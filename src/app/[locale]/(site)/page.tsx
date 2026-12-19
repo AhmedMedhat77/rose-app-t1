@@ -6,6 +6,32 @@ import Testimonials from "@/features/site/testimonials/components/Testimonials";
 import Companies from "@/features/site/companies/Companies";
 import { Hero } from "@/features/site/home/components/hero-section/hero";
 import BestSelling from "@/features/site/bestSelling/components/best-selling";
+import { JsonLd } from "@/shared/components/json-ld";
+import { SITE_NAME, SITE_URL } from "@/shared/lib/constants/site.constant";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
+
+export const generateMetadata = pageMetadata("home", "/", {
+  absoluteTitle: true,
+});
+
+const HOME_JSON_LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/images/logo.png`,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  },
+];
 
 type Props = {
   searchParams: Promise<{
@@ -16,6 +42,7 @@ type Props = {
 export default function HomePage({ searchParams }: Props) {
   return (
     <div>
+      <JsonLd data={HOME_JSON_LD} />
       <Hero />
 
       <FeaturesStrip />

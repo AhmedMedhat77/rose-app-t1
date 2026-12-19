@@ -4,6 +4,9 @@ import ProductsFilters from "@/features/site/products/components/products-filter
 import ProductList from "@/features/site/products/components/products-list";
 import { ProductsListSkeleton } from "@/features/site/products/skeletons/products-list.skeleton";
 import { GetAllProductsParams } from "@/features/site/products/types/allProducts";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
+
+export const generateMetadata = pageMetadata("products", "/products");
 
 interface PropsFilters {
   searchParams: Promise<GetAllProductsParams>;

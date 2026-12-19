@@ -12,8 +12,9 @@ import {
   systemCookie,
   themeCookie,
 } from "@/shared/lib/utils/theme.util";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { routing } from "../../i18n/routing";
@@ -27,10 +28,43 @@ import { CouponProvider } from "@/features/site/summary/context/coupon-provider"
 import { Toaster } from "@/shared/ui/toast";
 import { GuestWishlistMerger } from "@/features/site/wishlist/components/guest-wishlist-merger";
 import { DeliveryLocationProvider } from "@/features/site/addresses/context/delivery-location-context";
-export const metadata: Metadata = {
-  title: "Rose App",
-  description: "Rose Application",
-  icons: "../favicon.ico",
+import {
+  OG_LOCALE,
+  SITE_NAME,
+  SITE_URL,
+  THEME_COLOR,
+} from "@/shared/lib/constants/site.constant";
+import { toLocale } from "@/shared/lib/utils/seo.util";
+
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  const siteName = t("siteName");
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    applicationName: SITE_NAME,
+    title: { template: `%s | ${siteName}`, default: t("home.title") },
+    description: t("home.description"),
+    formatDetection: { telephone: false, email: false, address: false },
+    openGraph: {
+      type: "website",
+      siteName,
+      locale: OG_LOCALE[toLocale(locale)],
+    },
+    twitter: { card: "summary_large_image" },
+  };
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: THEME_COLOR.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLOR.dark },
+  ],
 };
 
 // The <html> theme class is resolved from the request cookie, so this route

@@ -1,6 +1,9 @@
 import CartSide from "@/features/site/cart/components/cart-side";
 import Summary from "@/features/site/summary/components/summary";
 import ProductsYouMayLike from "@/features/site/products/components/products-you-may-like";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
+
+export const generateMetadata = pageMetadata("cart", "/cart", { index: false });
 
 export default async function CartPage() {
   return (

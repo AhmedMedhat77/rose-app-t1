@@ -9,6 +9,11 @@ import { getProfile } from "@/features/site/account-settings/lib/apis/profile.ap
 import { ChangePasswordSkeleton } from "@/features/site/account-settings/skeletons/change-password-skeleton";
 import { ProfileFormSkeleton } from "@/features/site/account-settings/skeletons/profile-form-skeleton";
 import { redirect } from "@/i18n/navigation";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
+
+export const generateMetadata = pageMetadata("account", "/account", {
+  index: false,
+});
 
 interface AccountSettingsPageProps {
   params: Promise<{ locale: string }>;

@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  // Resolve metadata into <head> for every user agent. Streamed metadata lands in
+  // <body>, which Lighthouse and some crawlers treat as missing. SEO data is cached,
+  // so blocking on it costs little.
+  htmlLimitedBots: /.*/,
   experimental: {
     agentUpgrade: "security",
     serverActions: {

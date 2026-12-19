@@ -4,6 +4,11 @@ import WishlistSide from "@/features/site/wishlist/components/wishlist-side";
 import { getWishlist } from "@/features/site/wishlist/lib/apis/get-wishlist.api";
 import { WishlistItem } from "@/features/site/wishlist/lib/types/wishlist.types";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
+
+export const generateMetadata = pageMetadata("wishlist", "/wishlist", {
+  index: false,
+});
 
 async function WishlistContent() {
   const session = await getSessionToken();

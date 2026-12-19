@@ -800,5 +800,80 @@
     "sessionExpired": "Your session has expired. Please sign in again.",
     "forbidden": "You do not have permission to view these statistics.",
     "retry": "Try again"
+  },
+  "Metadata": {
+    "siteName": "Rose",
+    "home": {
+      "title": "Rose | Flowers & Gifts Delivered",
+      "description": "Order fresh flowers, roses and curated gift boxes online. Same-day delivery for birthdays, weddings, anniversaries and every occasion."
+    },
+    "products": {
+      "title": "Shop Flowers & Gifts",
+      "description": "Browse roses, bouquets, chocolates and gift boxes. Filter by category, occasion, price and rating to find the perfect gift."
+    },
+    "categories": {
+      "title": "Categories",
+      "description": "Explore Rose gift categories: flowers, chocolates, rings, gift boxes and more."
+    },
+    "occasions": {
+      "title": "Occasions",
+      "description": "Find gifts for weddings, birthdays, graduations, anniversaries and every special occasion."
+    },
+    "about": {
+      "title": "About Us",
+      "description": "Learn about Rose, our story and how we craft and deliver memorable flower and gift experiences."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "description": "Get in touch with the Rose team for orders, delivery questions and support."
+    },
+    "faqs": {
+      "title": "FAQs",
+      "description": "Answers to common questions about Rose orders, delivery, payment and refunds."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How Rose collects, uses and protects your personal data."
+    },
+    "terms": {
+      "title": "Terms & Conditions",
+      "description": "The terms that apply when you shop with Rose."
+    },
+    "cart": {
+      "title": "Cart",
+      "description": "Review the items in your Rose cart."
+    },
+    "wishlist": {
+      "title": "Wishlist",
+      "description": "Your saved Rose products."
+    },
+    "checkout": {
+      "title": "Checkout",
+      "description": "Complete your Rose order."
+    },
+    "orders": {
+      "title": "My Orders",
+      "description": "Track your Rose orders."
+    },
+    "account": {
+      "title": "Account Settings",
+      "description": "Manage your Rose profile and password."
+    },
+    "login": {
+      "title": "Log In",
+      "description": "Log in to your Rose account."
+    },
+    "register": {
+      "title": "Create Account",
+      "description": "Create a Rose account to order gifts faster."
+    },
+    "forgotPassword": {
+      "title": "Reset Password",
+      "description": "Reset the password of your Rose account."
+    },
+    "productFallback": {
+      "title": "Product",
+      "description": "Shop this product on Rose with fast delivery."
+    }
   }
 }
