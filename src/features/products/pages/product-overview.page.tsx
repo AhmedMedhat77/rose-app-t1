@@ -37,7 +37,9 @@ export default async function ProductOverViewPage({
   const { id } = await params;
 
   // Product
-  let product = await getProductById<IProductOverview>(id);
+  let product = await getProductById<IProductOverview>(id, {
+    cache: "no-store",
+  });
 
   // If product not found, return 404
   if (!product) notFound();

@@ -11,7 +11,7 @@ interface ProductListProps {
 
 export default async function ProductList({ filters }: ProductListProps) {
   const { data: products, metadata } = await getProductsPage(filters, {
-    next: { revalidate: 300 },
+    cache: "no-store",
   });
 
   return (

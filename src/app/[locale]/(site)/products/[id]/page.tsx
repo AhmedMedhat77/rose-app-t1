@@ -19,7 +19,9 @@ export async function generateMetadata({
   const path = `/products/${encodeURIComponent(id)}`;
 
   try {
-    const product = await getProductById<IProductOverview>(id);
+    const product = await getProductById<IProductOverview>(id, {
+      cache: "no-store",
+    });
 
     if (!product) {
       return getLocalizedPageMetadata({

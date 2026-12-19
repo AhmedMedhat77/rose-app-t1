@@ -26,7 +26,9 @@ export default async function ProductOverviewContent({
     limit: String(RELATED_PRODUCTS_LIMIT),
   }).toString();
 
-  const products: IProduct[] = await getProducts(relatedProductsQuery);
+  const products: IProduct[] = await getProducts(relatedProductsQuery, {
+    cache: "no-store",
+  });
   const relatedProducts = products.filter((p) => p.id !== product.id);
 
   return (

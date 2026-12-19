@@ -13,6 +13,7 @@ export async function GET(
 
     const product = await getProductById<IProductOverview>(id, {
       signal: request.signal,
+      cache: "no-store",
     });
 
     if (!product) {
