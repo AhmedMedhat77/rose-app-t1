@@ -18,10 +18,15 @@ export type TAddProductFormValues = z.infer<
   ReturnType<typeof createAddProductSchema>
 >;
 
-/** Edit-mode values contain only shared fields; image URLs are preview-only props. */
+/** Edit-mode values: shared fields plus an optional new cover and new gallery files. */
 export type TEditProductFormValues = z.infer<
   ReturnType<typeof createEditProductSchema>
 >;
+
+/** What the edit form submits: the edit values plus the old gallery URLs that were kept. */
+export type TEditProductSubmitValues = TEditProductFormValues & {
+  keptGalleryUrls: string[];
+};
 
 /** Backward-compatible add-mode alias used by the existing add mutation. */
 export type TProductFormValues = TAddProductFormValues;

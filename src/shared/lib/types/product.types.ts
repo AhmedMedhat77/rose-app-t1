@@ -21,7 +21,7 @@ export interface IProduct {
   deletedAt?: string | null;
   category: { id: string; title: string };
   subCategory: { id: string; title: string } | null;
-  occasions?: unknown[];
+  occasions?: { occasionId: string }[];
   _count?: { reviews: number };
 }
 
@@ -37,3 +37,5 @@ export interface TAddProductPayload {
   categoryId: string;
   occasionIds?: string[];
 }
+
+export type TUpdateProductPayload = Partial<TAddProductPayload>;

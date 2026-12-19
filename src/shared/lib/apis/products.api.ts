@@ -7,6 +7,7 @@ import {
 import type {
   IProduct,
   TAddProductPayload,
+  TUpdateProductPayload,
 } from "@/shared/lib/types/product.types";
 import type { IPaginatedPayload } from "@/shared/lib/types/api";
 
@@ -24,6 +25,22 @@ export async function getProductById<T extends IProduct = IProduct>(
     if (error instanceof ApiError && error.code === 404) return null;
     throw error;
   }
+}
+
+export async function updateProduct(
+  id: string,
+  payload: TUpdateProductPayload,
+  accessToken: string,
+): Promise<IProduct> {
+  const { payload: responsePayload } = await apiFetch<{ product: IProduct }>(
+    `/products/${encodeURIComponent(id)}`,
+    { method: "PATCH", auth: accessToken, body: payload },
+  );
+
+  if (!responsePayload?.product) {
+    throw new ApiError(500, "Product was updated without a response");
+  }
+  return responsePayload.product;
 }
 
 export async function getProducts(

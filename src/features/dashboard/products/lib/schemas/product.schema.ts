@@ -27,11 +27,15 @@ export interface TProductSchemaMessages {
   imageType: string;
 }
 
-/** Options retained by the legacy schema factory. */
-export interface TProductSchemaOptions {
-  mode?: "add" | "edit";
+/** Tells the edit schema whether the product already has images. */
+export interface TProductImageOptions {
   hasExistingCover?: boolean;
   hasExistingGallery?: boolean;
+}
+
+/** Options retained by the legacy schema factory. */
+export interface TProductSchemaOptions extends TProductImageOptions {
+  mode?: "add" | "edit";
 }
 
 /** Creates validation for shared add and edit product fields. */
@@ -121,8 +125,14 @@ export function createBaseProductSchema(messages: TProductSchemaMessages) {
     });
 }
 
-/** Creates validation for add mode, including required cover and gallery files. */
-export function createAddProductSchema(messages: TProductSchemaMessages) {
+/** Shared by add and edit: same fields plus cover and gallery, with rules that depend on existing images. */
+function createProductWithImagesSchema(
+  messages: TProductSchemaMessages,
+  {
+    hasExistingCover = false,
+    hasExistingGallery = false,
+  }: TProductImageOptions = {},
+) {
   const imageSchema = z
     .instanceof(File)
     .refine((file) => file.size <= PRODUCT_IMAGE_MAX_SIZE, {
@@ -144,14 +154,14 @@ export function createAddProductSchema(messages: TProductSchemaMessages) {
       gallery: z.array(imageSchema),
     })
     .superRefine((values, context) => {
-      if (!values.cover) {
+      if (!values.cover && !hasExistingCover) {
         context.addIssue({
           code: "custom",
           path: ["cover"],
           message: messages.coverRequired,
         });
       }
-      if (values.gallery.length === 0) {
+      if (values.gallery.length === 0 && !hasExistingGallery) {
         context.addIssue({
           code: "custom",
           path: ["gallery"],
@@ -161,9 +171,17 @@ export function createAddProductSchema(messages: TProductSchemaMessages) {
     });
 }
 
-/** Creates validation for edit mode without image fields. */
-export function createEditProductSchema(messages: TProductSchemaMessages) {
-  return createBaseProductSchema(messages);
+/** Creates validation for add mode, including required cover and gallery files. */
+export function createAddProductSchema(messages: TProductSchemaMessages) {
+  return createProductWithImagesSchema(messages);
+}
+
+/** Creates validation for edit mode; existing images satisfy the cover and gallery rules. */
+export function createEditProductSchema(
+  messages: TProductSchemaMessages,
+  options: TProductImageOptions = {},
+) {
+  return createProductWithImagesSchema(messages, options);
 }
 
 /** Backward-compatible name for the shared product schema factory. */
@@ -179,6 +197,6 @@ export function createProductSchema(
   options: TProductSchemaOptions = {},
 ) {
   return options.mode === "edit"
-    ? createEditProductSchema(messages)
+    ? createEditProductSchema(messages, options)
     : createAddProductSchema(messages);
 }

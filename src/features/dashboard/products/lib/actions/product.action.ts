@@ -6,25 +6,9 @@ import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { addProduct, uploadProductImage } from "@/shared/lib/apis/products.api";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
+import { serverMessages } from "../constants/server-messages.constant";
 import { createAddProductSchema } from "../schemas/product.schema";
 import type { TProductActionResult } from "../types/product.types";
-
-const serverMessages = {
-  titleRequired: "Product title is required",
-  descriptionRequired: "Product description is required",
-  priceInvalid: "Please enter a valid price",
-  discountInvalid: "Please enter a valid discount",
-  discountRange: "Discount must be between 0 and 100",
-  discountExceedsPrice: "Fixed discount cannot exceed the product price",
-  quantityRequired: "Product quantity is required",
-  quantityInvalid: "Please enter a valid quantity",
-  categoryRequired: "Please select a category",
-  occasionRequired: "Please select an occasion",
-  coverRequired: "Product cover is required",
-  galleryRequired: "Product gallery images are required",
-  imageSize: "Image must be 5MB or less",
-  imageType: "Image must be a JPEG, PNG, GIF, or WebP file",
-};
 
 function getTextField(formData: FormData, name: string) {
   const value = formData.get(name);
