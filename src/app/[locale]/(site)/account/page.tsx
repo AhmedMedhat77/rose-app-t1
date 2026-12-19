@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getServerSession } from "next-auth";
 
@@ -8,10 +9,23 @@ import { ProfileLoadError } from "@/features/account-settings/components/profile
 import { getProfile } from "@/features/account-settings/lib/apis/profile.api";
 import { ProfileFormSkeleton } from "@/features/account-settings/skeletons/profile-form-skeleton";
 import { redirect } from "@/i18n/navigation";
+import { getLocalizedPageMetadata } from "@/shared/lib/utils/metadata.util";
 
 interface AccountSettingsPageProps {
   params: Promise<{ locale: string }>;
   searchParams: Promise<{ tab?: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: Pick<AccountSettingsPageProps, "params">): Promise<Metadata> {
+  const { locale } = await params;
+  return getLocalizedPageMetadata({
+    locale,
+    pageKey: "account",
+    path: "/account",
+    noIndex: true,
+  });
 }
 
 export default function AccountSettingsPage({

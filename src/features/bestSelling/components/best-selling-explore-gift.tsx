@@ -14,7 +14,7 @@ export default function BestSellingExploreGift() {
         <p className="text-text-secondary text-base leading-relaxed font-bold tracking-[0.2em] uppercase rtl:tracking-normal">
           {t("bestSelling.label")}
         </p>
-        <p className="text-text-primary mt-2 text-2xl leading-snug font-bold sm:text-3xl">
+        <h2 className="text-text-primary mt-2 text-2xl leading-snug font-bold sm:text-3xl">
           <span className="text-text-secondary">
             {t("bestSelling.title.highlight")}
           </span>{" "}
@@ -23,7 +23,7 @@ export default function BestSellingExploreGift() {
             {t("bestSelling.title.chosen")}
           </span>{" "}
           {t("bestSelling.title.now")}
-        </p>
+        </h2>
         <p className="text-text-soft mt-3 text-base leading-relaxed">
           {t("bestSelling.description")}
         </p>

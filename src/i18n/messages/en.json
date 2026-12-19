@@ -593,5 +593,34 @@
   "WishList": {
     "addToWishlist": "Add to Wishlist",
     "removeFromWishlist": "Remove from Wishlist"
+  },
+  "Metadata": {
+    "siteName": "Rose",
+    "siteTitle": "Rose — Flowers & Gift Boxes",
+    "siteDescription": "Shop curated flowers, gift boxes, and thoughtful surprises for every special occasion.",
+    "homeTitle": "Flowers & Gift Boxes",
+    "homeDescription": "Discover best-selling floral arrangements, luxury gift boxes, and curated surprises for every occasion.",
+    "productsTitle": "Products",
+    "productsDescription": "Browse flowers, gift boxes, and gifts filtered by category, occasion, rating, and price.",
+    "productFallbackTitle": "Product Details",
+    "productFallbackDescription": "Explore product details, pricing, and customer reviews on Rose.",
+    "productNotFoundTitle": "Product Not Found",
+    "productNotFoundDescription": "The requested product could not be found.",
+    "cartTitle": "Shopping Cart",
+    "cartDescription": "Review items in your shopping cart, apply coupons, and proceed to checkout.",
+    "wishlistTitle": "Wishlist",
+    "wishlistDescription": "View and manage your saved favorite flowers and gifts.",
+    "checkoutTitle": "Checkout",
+    "checkoutDescription": "Complete your Rose order and review your order summary.",
+    "accountTitle": "Account Settings",
+    "accountDescription": "Manage your Rose profile details and password settings.",
+    "contactUsTitle": "Contact Us",
+    "contactUsDescription": "Get in touch with Rose customer support.",
+    "loginTitle": "Login",
+    "loginDescription": "Sign in to your Rose account to manage your orders, cart, and wishlist.",
+    "registerTitle": "Create Account",
+    "registerDescription": "Create a Rose account for faster checkout and saved wishlists.",
+    "forgotPasswordTitle": "Forgot Password",
+    "forgotPasswordDescription": "Reset your Rose account password securely."
   }
 }
