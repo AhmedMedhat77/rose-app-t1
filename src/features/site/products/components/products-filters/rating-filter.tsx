@@ -1,9 +1,10 @@
 "use client";
 
-import { Star, X } from "lucide-react";
+import { Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useFilterParam } from "../../hooks/use-filter-param";
 import { FILTER_KEYS } from "../../lib/constants/filters.constant";
+import FilterSection from "./filter-section";
 
 const STARS = [1, 2, 3, 4, 5];
 
@@ -21,25 +22,12 @@ export default function RatingFilter() {
   };
 
   return (
-    <div className="border-border-subtle border-b">
-      <div className="flex justify-between py-2.5">
-        <h3 className="text-text-plain text-lg leading-none font-semibold tracking-normal">
-          {t("productFilter.filtersRating")}
-        </h3>
-        {/*reset btn */}
-        {rating > 0 && (
-          <button
-            type="button"
-            onClick={reset}
-            className="text-text-danger flex items-center gap-1 text-sm"
-          >
-            <X className="h-3.75 w-3.75" />
-            {t("productFilter.filtersReset")}
-          </button>
-        )}
-      </div>
-
-      <div className="flex gap-2 pb-4">
+    <FilterSection
+      title={t("productFilter.filtersRating")}
+      isActive={rating > 0}
+      onReset={reset}
+    >
+      <div className="flex gap-2">
         {STARS.map((star) => {
           const fill =
             rating >= star ? "full" : rating >= star - 0.5 ? "half" : "empty";
@@ -74,6 +62,6 @@ export default function RatingFilter() {
           );
         })}
       </div>
-    </div>
+    </FilterSection>
   );
 }

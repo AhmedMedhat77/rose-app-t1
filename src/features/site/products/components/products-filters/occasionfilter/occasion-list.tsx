@@ -57,7 +57,7 @@ export default function OccasionList() {
       className="grid max-h-60.5 scrollbar-none grid-cols-2 gap-2.5 overflow-y-auto [&::-webkit-scrollbar]:hidden"
     >
       {occasions.map((el) => {
-        const isActive = selectedId === el.title;
+        const isActive = selectedId === el.id;
 
         return (
           <button
@@ -65,7 +65,7 @@ export default function OccasionList() {
             type="button"
             onClick={() => select(el.id)}
             aria-pressed={isActive}
-            className="relative h-18.5 w-33.25 overflow-hidden rounded-lg"
+            className="relative h-18.5 w-full overflow-hidden rounded-lg"
           >
             {el.image && (
               <Image

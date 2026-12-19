@@ -2,7 +2,7 @@
 
 import { OCCASIONS_ENDPOINT } from "../lib/constants/product.endpoint";
 import { FILTER_KEYS } from "../lib/constants/filters.constant";
-import type { IOccasionsItem } from "../types/occasions.types";
+import type { IOccasionsItem } from "@/shared/lib/types/occasion.types";
 import { useInfiniteFilterQuery } from "./use-infinite-filter-query";
 
 const OCCASIONS_PAGE_SIZE = 20;

@@ -1,38 +1,30 @@
 "use client";
-import { X } from "lucide-react";
-import CategoryList from "./category-list";
+
 import { useTranslations } from "next-intl";
-import { FILTER_KEYS } from "@/features/site/products/lib/constants/filters.constant";
+
 import { useFilterParam } from "@/features/site/products/hooks/use-filter-param";
+import { FILTER_KEYS } from "@/features/site/products/lib/constants/filters.constant";
+
+import FilterSection from "../filter-section";
+import CategoryList from "./category-list";
 
 export default function CategoryFilter() {
   // Translation
-  const t = useTranslations();
+  const t = useTranslations("productFilter");
+
   // Hooks
-  const { value: selectedTitle, reset } = useFilterParam(FILTER_KEYS.CATEGORY);
+  const { value: selectedId, reset } = useFilterParam(FILTER_KEYS.CATEGORY);
 
   return (
-    <div className="border-border-subtle h-64.25 border-b">
-      {/* Heading */}
-      <div className="flex justify-between py-2.5">
-        <h3 className="text-text-plain text-lg leading-none font-semibold tracking-normal">
-          {t("productFilter.filterCategory")}
-        </h3>
-        {selectedTitle && (
-          <button
-            onClick={reset}
-            type="button"
-            aria-label={t("productFilter.filtersReset")}
-            className="text-text-danger flex items-center gap-1 text-sm"
-          >
-            <X className="h-3.75 w-3.75" aria-hidden />
-            {t("productFilter.filtersReset")}
-          </button>
-        )}
+    <FilterSection
+      title={t("filterCategory")}
+      isActive={!!selectedId}
+      onReset={reset}
+    >
+      {/* On mobile the sidebar sits above the products: reserve the list box to avoid layout shift */}
+      <div className="min-h-49.75 lg:min-h-0">
+        <CategoryList />
       </div>
-
-      {/* Category List */}
-      <CategoryList />
-    </div>
+    </FilterSection>
   );
 }

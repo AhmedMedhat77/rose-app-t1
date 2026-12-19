@@ -1,8 +1,9 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 
 import { ApiError } from "@/shared/lib/apis/fetch.api";
+import { CATEGORIES_TAG } from "@/shared/lib/constants/tags.constant";
 import { ADMIN_ROLES, can } from "@/shared/lib/utils/role.util";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
@@ -55,6 +56,7 @@ async function withAdminToken(
   try {
     await task(accessToken);
     revalidatePath("/[locale]/dashboard/categories", "page");
+    updateTag(CATEGORIES_TAG);
     return { success: true };
   } catch (error) {
     return { success: false, error: { key: toErrorKey(error) } };

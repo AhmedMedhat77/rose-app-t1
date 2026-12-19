@@ -940,5 +940,17 @@
     "contactSubtitle": "Contact a team member directly.",
     "role": "Frontend Developer",
     "github": "{name} on GitHub"
+  },
+  "CollectionsPage": {
+    "categoriesLabel": "Shop by category",
+    "categoriesTitle": "All Categories",
+    "categoriesIntro": "Flowers, chocolates, rings and gift boxes. Pick a category to see every gift in it.",
+    "occasionsLabel": "Shop by occasion",
+    "occasionsTitle": "All Occasions",
+    "occasionsIntro": "Weddings, birthdays, graduations and more. Pick an occasion to find the right gift.",
+    "productCount": "{count, plural, =0 {No products} one {# product} other {# products}}",
+    "loadError": "We could not load this list. Please try again.",
+    "retry": "Try again",
+    "empty": "Nothing here yet. Check back soon."
   }
 }

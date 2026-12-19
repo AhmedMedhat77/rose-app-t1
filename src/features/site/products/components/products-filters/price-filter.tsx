@@ -2,9 +2,9 @@
 
 import { useId } from "react";
 import { Input } from "@/shared/ui/input";
-import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { usePriceFilter } from "../../hooks/use-price-filter";
+import FilterSection from "./filter-section";
 
 export default function PriceFilter() {
   // Translation
@@ -18,33 +18,19 @@ export default function PriceFilter() {
   const errorId = useId();
 
   return (
-    <div className="border-border-subtle border-b">
-      <div className="flex justify-between py-2.5">
-        <h3 className="text-text-plain text-lg leading-none font-semibold">
-          {t("productFilter.filtersPrice")}
-        </h3>
-        {/* reset btn */}
-        {isActive && (
-          <button
-            type="button"
-            onClick={reset}
-            aria-label={t("productFilter.filtersReset")}
-            className="text-text-danger flex items-center gap-1 text-sm"
-          >
-            <X className="h-3.75 w-3.75" aria-hidden />
-            {t("productFilter.filtersReset")}
-          </button>
-        )}
-      </div>
-
-      <div className="grid grid-cols-2 gap-2 pb-2">
+    <FilterSection
+      title={t("productFilter.filtersPrice")}
+      isActive={isActive}
+      onReset={reset}
+    >
+      <div className="grid grid-cols-2 gap-3">
         {/*input from */}
-        <label className="block">
+        <label className="flex flex-col gap-1.5">
           <span className="text-text-plain text-sm font-medium">
             {t("productFilter.filtersPriceFrom")}
           </span>
           <Input
-            className={`text w-33.75 shadow-none ${min === "0" ? "text-zinc-400" : "text-zinc-900"}`}
+            className={`w-full shadow-none ${min === "0" ? "text-zinc-400" : "text-zinc-900"}`}
             type="text"
             inputMode="numeric"
             value={min}
@@ -55,12 +41,12 @@ export default function PriceFilter() {
           />
         </label>
         {/*input to */}
-        <label className="block">
+        <label className="flex flex-col gap-1.5">
           <span className="text-text-plain text-sm font-medium">
             {t("productFilter.filtersPriceTo")}
           </span>
           <Input
-            className={`w-33.75 shadow-none ${max === "1000000" ? "text-zinc-400" : "text-zinc-900"}`}
+            className={`w-full shadow-none ${max === "1000000" ? "text-zinc-400" : "text-zinc-900"}`}
             type="text"
             inputMode="numeric"
             value={max}
@@ -72,13 +58,13 @@ export default function PriceFilter() {
         </label>
       </div>
       {/*message error */}
-      <div className="min-h-5 pb-3">
+      <div className="mt-1.5 min-h-5">
         {errorField && (
           <p id={errorId} role="alert" className="text-text-danger text-xs">
             {t("productFilter.filtersPriceError")}
           </p>
         )}
       </div>
-    </div>
+    </FilterSection>
   );
 }

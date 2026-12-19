@@ -20,15 +20,13 @@ async function ProductListContent({ searchParams }: PropsFilters) {
 
 export default function Products({ searchParams }: PropsFilters) {
   return (
-    <div className="container mx-auto min-h-screen">
-      <div className="flex min-h-screen justify-between gap-6.25">
-        <div className="w-75.25">
-          <Suspense fallback={null}>
-            <ProductsFilters />
-          </Suspense>
-        </div>
+    <div className="container mx-auto px-4 py-10">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
+        <Suspense fallback={null}>
+          <ProductsFilters />
+        </Suspense>
 
-        <div className="w-238.5">
+        <div className="min-w-0 flex-1">
           <Suspense fallback={<ProductsListSkeleton />}>
             <ProductListContent searchParams={searchParams} />
           </Suspense>

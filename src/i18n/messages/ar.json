@@ -941,5 +941,17 @@
     "contactSubtitle": "راسل أحد أعضاء الفريق مباشرة.",
     "role": "مطور واجهات أمامية",
     "github": "{name} على GitHub"
+  },
+  "CollectionsPage": {
+    "categoriesLabel": "تسوق حسب الفئة",
+    "categoriesTitle": "كل الفئات",
+    "categoriesIntro": "ورود وشوكولاتة وخواتم وصناديق هدايا. اختر فئة لرؤية كل هداياها.",
+    "occasionsLabel": "تسوق حسب المناسبة",
+    "occasionsTitle": "كل المناسبات",
+    "occasionsIntro": "أفراح وأعياد ميلاد وتخرج والمزيد. اختر مناسبة لتجد الهدية المناسبة.",
+    "productCount": "{count, plural, =0 {لا توجد منتجات} one {منتج واحد} two {منتجان} few {# منتجات} many {# منتجًا} other {# منتج}}",
+    "loadError": "تعذر تحميل القائمة. حاول مرة أخرى.",
+    "retry": "حاول مرة أخرى",
+    "empty": "لا يوجد شيء هنا بعد. عد قريبًا."
   }
 }
