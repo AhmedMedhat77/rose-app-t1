@@ -249,9 +249,8 @@
   --bg-maroon-secondary: var(--color-pink-200);
   --text-maroon: var(--color-soft-pink-200);
   --text-maroon-700: var(--color-soft-pink-200);
-  --text-soft-pink-500: var(
-    --color-maroon-400
-  ); /* --bg-primary-fade: var(--color-zinc-700); */
+  /* maroon-200: 7.1:1 on zinc-800, 4.9:1 on zinc-700 (maroon-400 was 3.8:1). */
+  --text-soft-pink-500: var(--color-maroon-200);
 
   --bg-plain: var(--color-zinc-700);
   --bg-subtle: var(--color-zinc-800);
@@ -302,7 +301,8 @@
     var(--color-yellow-500) 25%,
     transparent
   );
-  --bg-danger: var(--color-red-500);
+  /* red-600: white text 4.8:1 (red-500 was 3.8:1). */
+  --bg-danger: var(--color-red-600);
   --bg-danger-faint: color-mix(in srgb, var(--color-red-500) 50%, transparent);
   --bg-danger-fade: var(--color-maroon-850);
   --text-plain: var(--color-zinc-50);
@@ -322,10 +322,12 @@
     var(--color-soft-pink-300) 25%,
     transparent
   );
-  --text-info: var(--color-blue-500);
+  /* blue-400: 5.7:1 on zinc-800 (blue-500 was 3.9:1). */
+  --text-info: var(--color-blue-400);
   --text-info-faint: var(--color-blue-900);
   --text-info-fade: color-mix(in srgb, var(--color-blue-500) 25%, transparent);
-  --text-secondary: var(--color-maroon-600);
+  /* maroon-200: 7.1:1 on zinc-800 (maroon-600 was 2.1:1). */
+  --text-secondary: var(--color-maroon-200);
   --text-secondary-faint: color-mix(
     in srgb,
     var(--color-maroon-600) 50%,

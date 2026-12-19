@@ -23,7 +23,7 @@ export default function BestSellingExploreGift() {
           </span>{" "}
           {t("bestSelling.title.now")}
         </p>
-        <p className="font-primary align-middle text-base leading-[120%] font-normal tracking-normal text-zinc-500">
+        <p className="font-primary align-middle text-base leading-[120%] font-normal tracking-normal text-zinc-500 dark:text-zinc-400">
           {t("bestSelling.description")}
         </p>
       </div>

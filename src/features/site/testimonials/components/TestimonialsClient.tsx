@@ -85,7 +85,7 @@ export default function TestimonialsClient({
                   </p>
 
                   {/* Date */}
-                  <p className="text-[10px] text-gray-400">
+                  <p className="text-[10px] text-gray-500">
                     {new Date(item.createdAt).toLocaleDateString(locale, {
                       year: "numeric",
                       month: "long",

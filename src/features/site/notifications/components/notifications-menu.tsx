@@ -55,7 +55,8 @@ export function NotificationsMenu({ label }: { label: string }) {
   return (
     <Popover>
       <PopoverTrigger
-        aria-label={label}
+        // The visible unread count must be part of the accessible name.
+        aria-label={unreadCount > 0 ? `${label} ${unreadCount}` : label}
         className={cn(ICON_BUTTON, "relative")}
       >
         <BellIcon aria-hidden="true" />

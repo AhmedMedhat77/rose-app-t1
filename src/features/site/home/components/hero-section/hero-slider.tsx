@@ -71,7 +71,7 @@ export function HeroSlider() {
         ))}
       </CarouselContent>
 
-      <div className="absolute inset-e-8 top-7 flex gap-2">
+      <div className="absolute inset-e-8 top-5 flex">
         {SLIDES.map((s, i) => (
           <button
             key={s.id}
@@ -79,8 +79,14 @@ export function HeroSlider() {
             onClick={() => api?.scrollTo(i)}
             aria-label={t("goToSlide", { number: i + 1 })}
             aria-current={i === current ? "true" : undefined}
-            className={`h-2.5 cursor-pointer rounded-full ${i === current ? "bg-bg-danger-saturated w-9" : "bg-bg-plain w-2.5"}`}
-          />
+            // 24px hit area around the small visual dot (WCAG 2.5.8).
+            className="flex h-6 min-w-6 cursor-pointer items-center justify-center"
+          >
+            <span
+              aria-hidden="true"
+              className={`h-2.5 rounded-full ${i === current ? "bg-bg-danger-saturated w-9" : "bg-bg-plain w-2.5"}`}
+            />
+          </button>
         ))}
       </div>
 

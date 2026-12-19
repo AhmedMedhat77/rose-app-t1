@@ -2,6 +2,9 @@ import BestSellingExploreGift from "./best-selling-explore-gift";
 import { getProducts } from "@/shared/lib/apis/products.api";
 import ProductsCarousel from "@/shared/components/products-carousel";
 
+// Each card costs DOM and hydration work; 10 fills the carousel at every breakpoint.
+const BEST_SELLING_LIMIT = 10;
+
 export default async function BestSelling() {
   return (
     <div className="container mt-15 flex justify-between gap-10 align-middle">
@@ -9,9 +12,10 @@ export default async function BestSelling() {
 
       <div className="relative w-full min-w-0">
         <ProductsCarousel
-          productsList={getProducts({ sortBy: "bestSelling" }).then(
-            ({ payload }) => payload.data,
-          )}
+          productsList={getProducts({
+            sortBy: "bestSelling",
+            limit: BEST_SELLING_LIMIT,
+          }).then(({ payload }) => payload.data)}
         />
       </div>
     </div>

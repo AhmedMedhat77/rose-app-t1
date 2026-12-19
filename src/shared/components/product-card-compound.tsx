@@ -98,7 +98,7 @@ function Badges({ product }: { product: IProduct }) {
       {isHot && (
         <Badge
           variant="secondary"
-          className="bg-bg-primary-fade text-text-maroon dark:bg-bg-maroon-secondary dark:text-text-secondary"
+          className="bg-bg-primary-fade text-text-maroon dark:bg-bg-maroon-secondary dark:text-maroon-700"
         >
           <span>{t("Product.hot")}</span>
         </Badge>

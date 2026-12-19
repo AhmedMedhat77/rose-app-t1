@@ -13,19 +13,15 @@ export default function AboutSection() {
       <AboutImages />
 
       <div className="min-w-80 flex-1">
-        <p className="text-soft-pink-500 dark:text-maroon-400 text-sm font-medium tracking-[0.3em]">
+        <p className="text-soft-pink-500 text-sm font-medium tracking-[0.3em]">
           {t("label")}
         </p>
 
         <h2 className="text-maroon-700 dark:text-soft-pink-200 mt-3 text-3xl font-bold">
           {t("titleStart")}{" "}
-          <span className="text-soft-pink-500 dark:text-maroon-400">
-            {t("titleHighlight1")}
-          </span>{" "}
+          <span className="text-soft-pink-500">{t("titleHighlight1")}</span>{" "}
           {t("titleMiddle")}{" "}
-          <span className="text-soft-pink-500 dark:text-maroon-400">
-            {t("titleHighlight2")}
-          </span>{" "}
+          <span className="text-soft-pink-500">{t("titleHighlight2")}</span>{" "}
           {t("titleEnd")}
         </h2>
 
