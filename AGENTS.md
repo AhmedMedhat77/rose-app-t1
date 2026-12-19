@@ -198,4 +198,5 @@ Read the matching file before working on that topic.
 - [i18n](.agents/rules/i18n.md) — read before touching translations, locale routing, navigation imports, or RTL layout
 - [Auth](.agents/rules/auth.md) — read before touching NextAuth v4 config, session types, or route protection in `proxy.ts`
 - [API fetch](.agents/rules/api-fetch.md) — read before writing or changing a `*.api.ts` file or `apiFetch`
+- [SEO and performance](.agents/rules/seo-performance.md) — read before adding a page, metadata, sitemap entry, JSON-LD, above-the-fold image, font, or heavy client component; LCP and CLS rules live here
 - [Dashboard review](.agents/rules/dashboard-review.md) — read only when asked to review or audit the dashboard
