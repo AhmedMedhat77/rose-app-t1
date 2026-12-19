@@ -144,6 +144,9 @@ function ProductSelectFields({
 type ProductPreview =
   { kind: "cover"; url: string } | { kind: "gallery"; urls: string[] };
 
+const SLIDER_ARROW_CLASS =
+  "border-maroon-200 text-maroon-500  flex size-9 shrink-0 items-center justify-center rounded-full border bg-transparent transition-colors disabled:cursor-not-allowed disabled:opacity-40";
+
 function GallerySlider({ urls }: { urls: string[] }) {
   const t = useTranslations("Dashboard");
   const [index, setIndex] = useState(0);
@@ -177,29 +180,27 @@ function GallerySlider({ urls }: { urls: string[] }) {
           ))}
         </div>
         <div className="flex gap-2">
-          <Button
+          <button
             type="button"
-            variant="outline"
-            size="icon-xs"
             aria-label={t("previous-image")}
             disabled={index === 0}
             onClick={() => setIndex((i) => i - 1)}
+            className={SLIDER_ARROW_CLASS}
           >
             <ChevronLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
-          </Button>
-          <Button
+          </button>
+          <button
             type="button"
-            variant="outline"
-            size="icon-xs"
             aria-label={t("next-image")}
             disabled={index === last}
             onClick={() => setIndex((i) => i + 1)}
+            className={SLIDER_ARROW_CLASS}
           >
             <ChevronRight
               className="size-4 rtl:rotate-180"
               aria-hidden="true"
             />
-          </Button>
+          </button>
         </div>
       </div>
     </div>
@@ -338,7 +339,6 @@ export function ProductForm(props: TProductFormProps) {
     },
   });
 
-  // لما تتمسح صورة قديمة من المعرض، نعيد فحص حقل المعرض
   const isFirstRender = useRef(true);
   useEffect(() => {
     if (isFirstRender.current) {
