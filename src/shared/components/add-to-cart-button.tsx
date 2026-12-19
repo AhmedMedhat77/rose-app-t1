@@ -5,6 +5,7 @@ import { ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { useCartContext } from "@/features/cart/context/cart-provider";
+import type { IGuestCartProduct } from "@/features/cart/types/cart.types";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";
 import { addToast } from "@/shared/ui/toast";
@@ -14,8 +15,7 @@ import { cn } from "cn";
 
 // types
 interface IAddToCartButtonProps {
-  productId: string;
-  stock: number;
+  product: IGuestCartProduct;
   quantity?: number;
   variant?: "icon" | "full";
   isPopular?: boolean;
@@ -25,24 +25,26 @@ interface IAddToCartButtonProps {
 }
 
 export default function AddToCartButton({
-  productId,
+  product,
   quantity = 1,
   variant = "icon",
   isPopular = false,
   className,
-  stock,
   disabled = false,
   onError,
 }: IAddToCartButtonProps) {
-  // transilation
+  // Translation
   const t = useTranslations("Cart");
-  // state
+
+  // State
   const [isAdding, setIsAdding] = useState(false);
-  // context
+
+  // Context
   const { addToCart, getProductQuantity } = useCartContext();
-  // apis hook
-  const productQuantity = getProductQuantity(productId);
-  const isOutOfStock = stock <= 0;
+
+  // Variables
+  const productQuantity = getProductQuantity(product.id);
+  const isOutOfStock = product.stock <= 0;
   const isDisabled = disabled || isOutOfStock || isAdding;
 
   async function handleAddToCart() {
@@ -52,7 +54,7 @@ export default function AddToCartButton({
 
     try {
       const response = await fetch(
-        `/api/products/${encodeURIComponent(productId)}`,
+        `/api/products/${encodeURIComponent(product.id)}`,
         { cache: "no-store" },
       );
 
@@ -61,14 +63,14 @@ export default function AddToCartButton({
         throw new Error(error.message);
       }
 
-      const product: IProductOverview = await response.json();
+      const latestProduct: IProductOverview = await response.json();
 
-      if (product.stock <= 0) {
+      if (latestProduct.stock <= 0) {
         throw new Error("Product is out of stock");
       }
 
       await addToCart({
-        product,
+        product: latestProduct,
         quantity,
       });
     } catch (error) {
@@ -99,10 +101,13 @@ export default function AddToCartButton({
         className={cn("relative", className)}
       >
         <span className="relative flex items-center justify-center">
-          <ShoppingCart size={20} />
+          <ShoppingCart aria-hidden="true" size={20} />
 
           {productQuantity > 0 && (
-            <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] font-bold">
+            <span
+              aria-hidden="true"
+              className="absolute -top-0.5 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] font-bold"
+            >
               {productQuantity}
             </span>
           )}
@@ -120,7 +125,11 @@ export default function AddToCartButton({
       disabled={isDisabled}
       loading={isAdding}
       onClick={handleAddToCart}
-      aria-label={variant === "icon" ? t("addToCart") : undefined}
+      aria-label={
+        productQuantity > 0
+          ? t("addToCartInCart", { count: productQuantity })
+          : t("addToCart")
+      }
       className={cn(
         "bg-bg-maroon-secondary relative size-10.5 rounded-full",
         isPopular && "translate-y-[50%]",
@@ -128,7 +137,7 @@ export default function AddToCartButton({
       )}
     >
       <span className="relative flex items-center justify-center">
-        <ShoppingCart size={20} />
+        <ShoppingCart aria-hidden="true" size={20} />
 
         {productQuantity > 0 && (
           <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] font-bold">

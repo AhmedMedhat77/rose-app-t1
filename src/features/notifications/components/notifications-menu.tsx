@@ -39,7 +39,7 @@ export function NotificationsMenu({ label }: { label: string }) {
         aria-label={label}
         className={cn(ICON_BUTTON, "relative")}
       >
-        <BellIcon />
+        <BellIcon aria-hidden="true" />
         <HeaderIconBadge count={unreadCount} />
       </PopoverTrigger>
 

@@ -14,6 +14,7 @@ import AuthMenu from "../components/auth-menu";
 import { WishlistLink } from "@/features/wishlist/components/wishlist-link";
 import CartCount from "@/features/cart/components/cart-count";
 import { ThemeMode } from "../components/theme-mode";
+import { DeliveryLocation } from "@/features/addresses/components/delevery-location";
 
 const ICON_BUTTON =
   "text-zinc-700 relative flex size-9 shrink-0 items-center justify-center rounded-md transition-colors dark:text-text-plain";
@@ -35,11 +36,11 @@ export function Header() {
                 src="/images/logo.png"
                 alt="Rose"
                 width={64}
-                height={64}
-                priority
-                style={{ width: "auto", height: "auto" }}
+                height={60}
+                loading="eager"
               />
             </Link>
+            <DeliveryLocation />
           </div>
 
           {/* Search */}

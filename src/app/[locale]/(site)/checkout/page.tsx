@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import CheckoutFlow from "@/features/checkout/components/checkout-flow";
 import Summary from "@/features/summary/components/summary";
 import ProductsYouMayLike from "@/features/products/components/products-you-may-like";
 import { getLocalizedPageMetadata } from "@/shared/lib/utils/metadata.util";
@@ -24,9 +25,7 @@ export default async function CheckoutPage() {
       <div className="flex gap-10">
         <div className="flex-5">
           {/* Checkout Stepper */}
-          <h1 className="text-text-plain text-2xl font-semibold">
-            Shipping Address
-          </h1>
+          <CheckoutFlow />
         </div>
         <div className="flex-3">
           <Summary variant="readonly" />

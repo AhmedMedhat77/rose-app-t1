@@ -77,6 +77,7 @@ export function HeroSlider() {
         {SLIDES.map((s, i) => (
           <button
             key={s.id}
+            type="button"
             onClick={() => api?.scrollTo(i)}
             aria-label={t("slides.goToSlide", { number: i + 1 })}
             className={`h-2.5 cursor-pointer rounded-full ${i === current ? "bg-bg-danger-saturated w-9" : "bg-bg-plain w-2.5"}`}
@@ -92,7 +93,10 @@ export function HeroSlider() {
           aria-label={t("slides.previousSlide")}
           className="size-auto bg-transparent p-0 hover:bg-transparent"
         >
-          <ChevronLeft className="text-maroon-700 size-7.5 rtl:rotate-180" />
+          <ChevronLeft
+            aria-hidden="true"
+            className="text-maroon-700 size-7.5 rtl:rotate-180"
+          />
         </Button>
 
         <Button
@@ -102,7 +106,10 @@ export function HeroSlider() {
           aria-label={t("slides.nextSlide")}
           className="size-auto bg-transparent p-0 hover:bg-transparent"
         >
-          <ChevronRight className="text-maroon-700 size-7.5 rtl:rotate-180" />
+          <ChevronRight
+            aria-hidden="true"
+            className="text-maroon-700 size-7.5 rtl:rotate-180"
+          />
         </Button>
       </div>
     </Carousel>

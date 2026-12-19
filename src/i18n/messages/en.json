@@ -77,7 +77,10 @@
         "title": "24/7 Support",
         "text": "Contact us at any time"
       }
-    }
+    },
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "goToSlide": "Go to slide {number}"
   },
   "Header": {
     "searchPlaceholder": "What awesome gift are you looking for?",
@@ -151,6 +154,30 @@
       "quality": "Premium Quality & Elegant Packaging",
       "occasion": "Perfect for Every Occasion",
       "delivery": "Fast & Reliable Delivery"
+    }
+  },
+  "Checkout": {
+    "shippingTitle": "Shipping Address",
+    "or": "OR",
+    "addNewAddress": "Add a New Address",
+    "next": "Next",
+    "back": "Back",
+    "stepOf": "Step {current} of {total}",
+    "addressRequired": "Please select a shipping address",
+    "addressesLoading": "Loading addresses...",
+    "addressesError": "We couldn't load your addresses",
+    "retry": "Try again",
+    "noAddresses": "You have no saved addresses",
+    "noAddressesHint": "Add an address to continue",
+    "checkout": "Checkout",
+    "processing": "Processing...",
+    "error": "Something went wrong. Please try again.",
+    "insufficientStock": "There isn't enough stock for {productName}. Please adjust the quantity or remove it from your cart.",
+    "payment": {
+      "cash": "Cash",
+      "cashTitle": "Cash on delivery",
+      "creditCard": "Credit Card",
+      "creditCardTitle": "Pay securely with your card"
     }
   },
   "Footer": {
@@ -521,6 +548,7 @@
     "ratingCount": "({count} ratings)",
     "addToWishlist": "Add to wishlist",
     "relatedProducts": "Related Products",
+    "notFound": "Product not found.",
     "loadError": "Unable to load this product. Please try again.",
     "retry": "Try again",
     "galleryLabel": "Product images",
@@ -528,7 +556,8 @@
     "viewImage": "View product image {number}",
     "previousImages": "Previous product images",
     "nextImages": "Next product images",
-    "quickView": "Quick view"
+    "quickView": "Quick view",
+    "rateValue": "Rate {rating} out of 5"
   },
   "Cart": {
     "title": "Cart",
@@ -587,6 +616,33 @@
     "empty": "No products to show",
     "error": "Something went wrong. Please try again."
   },
+  "Orders": {
+    "title": "Orders",
+    "orderNumber": "Order #{number}",
+    "createdIn": "Created in:",
+    "totalPrice": "Total Price:",
+    "currency": "EGP",
+    "paid": "Paid",
+    "status": "Status:",
+    "statusInProgress": "In Progress",
+    "statusDone": "Done",
+    "statusCancelled": "Canceled",
+    "statusRefunded": "Refunded",
+    "paymentMethod": "Payment Method:",
+    "paymentCash": "Cash",
+    "paymentCreditCard": "Credit Card",
+    "deliveryStatus": "Delivery Status:",
+    "deliveryPending": "Pending",
+    "deliveryShipped": "Shipped",
+    "deliveryDelivered": "Delivered",
+    "deliveryCancelled": "Canceled",
+    "orderItems": "Order Items:",
+    "showAll": "Show All",
+    "showLess": "Show Less",
+    "empty": "You have no orders yet",
+    "startShopping": "Start Shopping",
+    "error": "Something went wrong while loading your orders. Please try again."
+  },
   "NoItemsFound": {
     "title": "No Items Found",
     "description": "We couldn't find any products matching your selection. Try changing your filters or search for something else."
@@ -623,5 +679,78 @@
     "registerDescription": "Create a Rose account for faster checkout and saved wishlists.",
     "forgotPasswordTitle": "Forgot Password",
     "forgotPasswordDescription": "Reset your Rose account password securely."
+  },
+  "payment": {
+    "cash": "Cash on Delivery",
+    "cashTitle": "You’ll pay in cash when your order is delivered.",
+    "creditCard": "Credit Card",
+    "creditCardTitle": "You’ll be securely redirected to Stripe to complete your payment."
+  },
+  "paymentMethod": {
+    "paymentMethod": "Payment Method"
+  },
+  "checkout": {
+    "checkout": "Check Out"
+  },
+  "Addresses": {
+    "title": "My Addresses",
+    "description": "Manage your saved delivery addresses",
+    "addNew": "Add a New Address",
+    "empty": "You haven't added any addresses yet",
+    "editAddress": "Edit address in {city}",
+    "deleteAddress": "Delete address in {city}",
+    "deleteConfirm": "Are you sure you want to delete this address?",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "addTitle": "Add a New Address",
+    "editTitle": "Update Address Info",
+    "formDescription": "Enter the address details and pick your location",
+    "enterAddressDetails": "Enter address details",
+    "city": "City",
+    "cityPlaceholder": "Enter city name",
+    "address": "Address",
+    "addressPlaceholder": "Enter your full address",
+    "phone": "Phone",
+    "next": "Next",
+    "back": "Back",
+    "findYourLocation": "Find Your Location",
+    "addAddress": "Add Address",
+    "updateAddress": "Update Address",
+    "cityRequired": "Please enter the city",
+    "addressRequired": "Please enter your full address",
+    "phoneRequired": "Please enter a phone number",
+    "phoneInvalid": "Please enter a valid phone number",
+    "created": "Address added",
+    "createFailed": "Failed to create address",
+    "updated": "Address updated",
+    "updateFailed": "Failed to update address",
+    "deleted": "Address deleted",
+    "deleteFailed": "Failed to delete address",
+    "loading": "Loading addresses",
+    "loadError": "Couldn't load your addresses",
+    "retry": "Try again",
+    "deleting": "Deleting...",
+    "loadingMap": "Loading map...",
+    "coordinates": "Latitude: {latitude} | Longitude: {longitude}",
+    "deliverTo": "Deliver to:",
+    "selectAddress": "Select",
+    "findMyLocation": "Find My Location",
+    "selectLocation": "Please select a location on the map",
+    "locationError": "Unable to get your current location. Please allow location access and try again.",
+    "locationNotSupported": "Your browser does not support location services."
+  },
+  "back": {
+    "back": "back"
+  },
+  "paymentVerification": {
+    "paymentLabel": "Payment Verification",
+    "loadingTitle": "Please Wait",
+    "loading": "We are verifying your payment. Please don't close this page.",
+    "successTitle": "Payment Successful!",
+    "successDescription": "Your payment has been completed and your order is confirmed.",
+    "unpaidTitle": "Payment Not Completed",
+    "unpaidDescription": "Your payment has not been confirmed yet. Please try again.",
+    "errorTitle": "Verification Failed",
+    "errorDescription": "Something went wrong while verifying your payment. Please try again or contact support."
   }
 }

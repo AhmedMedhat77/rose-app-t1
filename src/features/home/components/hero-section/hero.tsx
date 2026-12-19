@@ -24,6 +24,7 @@ export function Hero() {
             alt=""
             fill
             loading="eager"
+            fetchPriority="high"
             quality={65}
             sizes="(max-width: 1023px) 95vw, 23vw"
             className="h-110 object-cover"
@@ -35,11 +36,10 @@ export function Hero() {
             <Button
               size="sm"
               type="button"
-
               className={cn(LIGHT_BUTTON, "h-9 w-[8.12rem]")}
             >
               {t("side.button")}
-              <ArrowRight className="rtl:rotate-180" />
+              <ArrowRight aria-hidden="true" className="rtl:rotate-180" />
             </Button>
           </div>
         </div>
@@ -56,6 +56,7 @@ export function Hero() {
               src={card.image}
               alt=""
               fill
+              loading="eager"
               sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="object-cover"
             />

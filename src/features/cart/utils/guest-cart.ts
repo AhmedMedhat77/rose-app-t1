@@ -1,4 +1,4 @@
-import type { ICartProduct, IGuestCartItem } from "../types/cart.types";
+import type { IGuestCartProduct, IGuestCartItem } from "../types/cart.types";
 
 const CART_STORAGE_KEY = "rose-guest-cart";
 const CART_OWNER_KEY = "rose-guest-cart-owner";
@@ -13,6 +13,28 @@ const listeners = new Set<() => void>();
 
 function notifyListeners() {
   listeners.forEach((listener) => listener());
+}
+
+function isValidGuestProduct(product: unknown): product is IGuestCartProduct {
+  if (!product || typeof product !== "object") return false;
+
+  const item = product as Record<string, unknown>;
+
+  return (
+    typeof item.id === "string" &&
+    typeof item.title === "string" &&
+    typeof item.cover === "string" &&
+    typeof item.stock === "number" &&
+    Number.isFinite(item.stock) &&
+    item.stock >= 0 &&
+    typeof item.rating === "number" &&
+    typeof item.ratings === "number" &&
+    typeof item.price === "string" &&
+    (item.discountType === null ||
+      item.discountType === "PERCENT" ||
+      item.discountType === "FIXED") &&
+    (item.discountValue === null || typeof item.discountValue === "string")
+  );
 }
 
 function readCart(): IGuestCartItem[] {
@@ -42,12 +64,8 @@ function readCart(): IGuestCartItem[] {
         typeof item?.quantity === "number" &&
         Number.isInteger(item.quantity) &&
         item.quantity > 0 &&
-        typeof item?.product === "object" &&
-        item.product !== null &&
-        item.product.id === item.productId &&
-        typeof item.product.stock === "number" &&
-        Number.isFinite(item.product.stock) &&
-        item.product.stock >= 0,
+        isValidGuestProduct(item.product) &&
+        item.product.id === item.productId,
     );
 
     return cachedSnapshot;
@@ -83,6 +101,7 @@ export function subscribeGuestCart(listener: () => void) {
     }
   };
 }
+
 // Storage events only fire in other tabs; local writes notify listeners in saveCart.
 function handleStorage(event: StorageEvent) {
   if (event.key === CART_STORAGE_KEY || event.key === null) {
@@ -99,7 +118,7 @@ export function getGuestCartServerSnapshot(): IGuestCartItem[] {
   return EMPTY_GUEST_CART;
 }
 
-export function addGuestCartItem(product: ICartProduct, quantity: number) {
+export function addGuestCartItem(product: IGuestCartProduct, quantity: number) {
   if (quantity <= 0 || product.stock <= 0) return;
 
   const cart = readCart();
@@ -131,6 +150,7 @@ export function addGuestCartItem(product: ICartProduct, quantity: number) {
     },
   ]);
 }
+
 export function updateGuestCartItem(productId: string, quantity: number) {
   const cart = readCart();
 
@@ -150,6 +170,7 @@ export function updateGuestCartItem(productId: string, quantity: number) {
     ),
   );
 }
+
 export function removeGuestCartItem(productId: string) {
   const cart = readCart();
 

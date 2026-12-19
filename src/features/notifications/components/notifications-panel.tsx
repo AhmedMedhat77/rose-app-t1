@@ -27,7 +27,7 @@ interface NotificationsPanelProps {
 }
 
 const actionClass =
-  "h-auto gap-2 px-1 py-1   text-text-muted hover:bg-transparent hover:text-zinc-600";
+  "h-auto gap-2 px-1 py-1 dark:text-text-plain   text-text-muted hover:bg-transparent hover:text-zinc-600";
 
 export default function NotificationsPanel({
   notifications = [],
@@ -44,22 +44,22 @@ export default function NotificationsPanel({
     <Card
       aria-label={t("title")}
       className={cn(
-        "flex flex-col gap-0 overflow-hidden border-0 bg-white p-0 shadow-2xl",
+        "dark:bg-bg-muted flex flex-col gap-0 overflow-hidden border-0 bg-white p-0 shadow-2xl",
         className,
       )}
     >
       {/* Header */}
-      <header className="bg-maroon-700 px-4 py-4">
-        <h2 className="text-xl leading-tight font-bold text-white">
+      <header className="bg-bg-primary-saturated dark:bg-bg-primary-saturated px-4 py-4">
+        <h2 className="dark:text-text-inverse text-xl leading-tight font-bold text-white">
           {t("title")}
           {!isEmpty && ` (${notifications.length})`}
         </h2>
       </header>
 
       {/* Actions */}
-      <div className="flex items-center justify-between border-b border-white px-5 py-3">
+      <div className="flex items-center justify-between border-b border-white px-5 py-3 dark:border-zinc-600 dark:bg-zinc-700">
         <Button variant="ghost" className={actionClass} onClick={onClearAll}>
-          <BrushCleaning />
+          <BrushCleaning className="dark:text-text-muted" />
           {t("clearAll")}
         </Button>
 
@@ -68,7 +68,7 @@ export default function NotificationsPanel({
           className={actionClass}
           onClick={onMarkAllAsRead}
         >
-          <CheckCheck />
+          <CheckCheck className="dark:text-text-muted" />
           {t("markAllAsRead")}
         </Button>
       </div>
@@ -91,8 +91,8 @@ export default function NotificationsPanel({
               <li
                 key={n.id}
                 className={cn(
-                  "flex items-start gap-2 border-b border-white px-4 py-3",
-                  n.isRead && "bg-zinc-300",
+                  "flex items-start gap-2 border-b border-white px-4 py-3 dark:border-zinc-600",
+                  n.isRead && "bg-bg-subtle",
                 )}
               >
                 <div className="flex-1">
@@ -114,7 +114,7 @@ export default function NotificationsPanel({
                     aria-label={t("options")}
                     className="text-text-soft hover:text-zinc-700"
                   >
-                    <EllipsisVertical className="size-4" />
+                    <EllipsisVertical aria-hidden="true" className="size-4" />
                   </PopoverTrigger>
                   <PopoverContent align="end" className="gap-1 p-1">
                     <button

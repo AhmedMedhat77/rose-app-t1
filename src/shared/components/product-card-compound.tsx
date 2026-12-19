@@ -5,6 +5,7 @@ import { Eye } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import type { IProduct } from "@/features/products/types/product";
+import { mapToGuestCartProduct } from "@/features/cart/utils/cart-mapper";
 import { WishlistButton } from "@/features/wishlist/components/wishlist-button";
 import { Link } from "@/i18n/navigation";
 import { RatingStars } from "@/shared/components/rating-stars";
@@ -75,7 +76,7 @@ function HoverActions({ productId }: { productId: string }) {
         aria-label={t("quickView")}
         className="bg-bg-plain text-text-primary pointer-events-auto flex size-7.5 items-center justify-center rounded-full"
       >
-        <Eye className="size-5" />
+        <Eye aria-hidden="true" className="size-5" />
       </button>
 
       <WishlistButton productId={productId} className="pointer-events-auto" />
@@ -136,9 +137,8 @@ function Details({ product }: { product: IProduct }) {
 
         <div className="relative z-20">
           <AddToCartButton
-            productId={String(product.id)}
+            product={mapToGuestCartProduct(product)}
             variant="icon"
-            stock={product.stock}
           />
         </div>
       </div>
