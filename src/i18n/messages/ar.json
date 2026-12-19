@@ -751,7 +751,8 @@
     "edit-category-named": "تعديل {name}",
     "delete-category-named": "حذف {name}",
     "edit-category-title": "تحديث الفئة",
-    "retry": "حاول مرة أخرى"
+    "retry": "حاول مرة أخرى",
+    "loading": "جارٍ التحميل..."
   },
   "Unauthorized": {
     "title": "غير مصرح لك بالوصول إلى هذه الصفحة.",

@@ -27,17 +27,20 @@
 
 ## Performance and optimization
 
-| ID  | Severity | Where                                  | Rule       | Problem                                                                                 | Result                                                                                           |
-| --- | -------- | -------------------------------------- | ---------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| P1  | Medium   | `overview/page.tsx`                    | D1         | First view fetched in the browser after load.                                           | Fixed                                                                                            |
-| P2  | Medium   | `overview.tsx`                         | P2         | "Load more" kept requesting up to the maximum when the list was shorter than the limit. | Fixed                                                                                            |
-| P3  | Medium   | category mutation hooks                | D2         | Overview cache was not invalidated after a category change.                             | Fixed                                                                                            |
-| P4  | Low      | `use-statistics.ts`                    | A2         | 401 and 403 responses were retried. No `staleTime`.                                     | Fixed                                                                                            |
-| P5  | Low      | `shared/lib/apis/profile.api.ts`       | D3         | Per-user profile used a per-user cache tag, not `no-store`.                             | Fixed                                                                                            |
-| P6  | Low      | dashboard `error.tsx`, `not-found.tsx` | Next 16    | Deprecated `priority` on images.                                                        | Fixed                                                                                            |
-| P7  | Low      | `dashboard-user-menu-client.tsx`       | image rule | Avatar photo is a plain `img`, not `next/image`.                                        | Not fixed: Base UI Avatar handles load fallback, and photo hosts are not all in `remotePatterns` |
-| P8  | Low      | `/api/admin-overview`                  | P2         | Each "load more" reloads all statistics.                                                | Not fixed: the backend has one statistics endpoint                                               |
-| P9  | info     | `overview.tsx`                         | P1         | Charts are already loaded with `next/dynamic`.                                          | No change needed                                                                                 |
+| ID  | Severity | Where                                  | Rule       | Problem                                                                                                               | Result                                                                                           |
+| --- | -------- | -------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| P1  | Medium   | `overview/page.tsx`                    | D1         | First view fetched in the browser after load.                                                                         | Fixed                                                                                            |
+| P2  | Medium   | `overview.tsx`                         | P2         | "Load more" kept requesting up to the maximum when the list was shorter than the limit.                               | Fixed                                                                                            |
+| P3  | Medium   | category mutation hooks                | D2         | Overview cache was not invalidated after a category change.                                                           | Fixed                                                                                            |
+| P4  | Low      | `use-statistics.ts`                    | A2         | 401 and 403 responses were retried. No `staleTime`.                                                                   | Fixed                                                                                            |
+| P5  | Low      | `shared/lib/apis/profile.api.ts`       | D3         | Per-user profile used a per-user cache tag, not `no-store`.                                                           | Fixed                                                                                            |
+| P6  | Low      | dashboard `error.tsx`, `not-found.tsx` | Next 16    | Deprecated `priority` on images.                                                                                      | Fixed                                                                                            |
+| P7  | Low      | `dashboard-user-menu-client.tsx`       | image rule | Avatar photo is a plain `img`, not `next/image`.                                                                      | Not fixed: Base UI Avatar handles load fallback, and photo hosts are not all in `remotePatterns` |
+| P8  | Low      | `/api/admin-overview`                  | P2         | Each "load more" reloads all statistics.                                                                              | Not fixed: the backend has one statistics endpoint                                               |
+| P9  | info     | `overview.tsx`                         | P1         | Charts are already loaded with `next/dynamic`.                                                                        | No change needed                                                                                 |
+| P10 | Low      | `revenue-chart.tsx`                    | P3         | Three manual `useMemo` calls with the React Compiler on.                                                              | Fixed                                                                                            |
+| P11 | Medium   | dashboard `error.tsx`, `not-found.tsx` | P4         | No `sizes`: a 160px slot requested the image at its full intrinsic width (up to 2048px).                              | Fixed                                                                                            |
+| P12 | info     | chart chunks                           | P5         | Production chunks that contain Recharts: 117.5, 22.1 and 8.5 kB gzip. None is referenced by the sampled public pages. | No change needed                                                                                 |
 
 ## Accessibility
 
@@ -54,6 +57,7 @@
 | X9  | Low      | overview skeleton                       | X1     | Loading was not announced.                                                                             | Fixed                                                                    |
 | X10 | Medium   | `summary.tsx` revenue and success tiles | X4     | `emerald-500` text on a light background is below 3:1.                                                 | Not fixed: Figma colour token; needs a design decision                   |
 | X11 | Low      | delete dialog                           | X1     | After a delete, the focused row button is gone.                                                        | Not fixed: needs a decision on where focus goes; not tested in a browser |
+| X12 | Medium   | `categories/update/[id]`                | S1     | No loading state while the category is fetched.                                                        | Fixed                                                                    |
 
 Delete dialogs use Base UI `AlertDialog`, which provides the focus trap and Escape. This was checked in code, not by hand.
 
@@ -64,6 +68,24 @@ Delete dialogs use Base UI `AlertDialog`, which provides the focus trap and Esca
 | E1  | High     | dashboard layout | E1   | Dashboard pages had no `noindex`.        | Fixed  |
 | E2  | Medium   | dashboard pages  | E2   | Only categories had its own title.       | Fixed  |
 | E3  | Medium   | overview         | E2   | No `h1`; chart titles were not headings. | Fixed  |
+
+## Coverage by rule
+
+| Rules      | Result                                                                             |
+| ---------- | ---------------------------------------------------------------------------------- |
+| D1, D2, D3 | Findings P1, P3, P5                                                                |
+| A1, A2, A3 | Findings L1, L2, L3, P4                                                            |
+| V1, V2, V3 | Findings L4, L5, L6, L8, L10, X2                                                   |
+| S1         | Findings L7, L9, X12                                                               |
+| S2         | Passed: delete has a confirm dialog and revalidates the list                       |
+| P1         | Passed: both charts load with `next/dynamic`                                       |
+| P2 to P5   | Findings P2, P8, P10, P11, P12                                                     |
+| X1 to X4   | Findings X1 to X11                                                                 |
+| X5         | Passed in code: sidebar links sit in a `nav` with focus styles and `aria-current`  |
+| X6         | Passed in code (Base UI `AlertDialog`); not tested by hand                         |
+| X7, X8     | Findings X2, X3; other icon buttons have names and decorative images have `alt=""` |
+| E1, E2     | Findings E1, E2, E3                                                                |
+| E3         | Passed: `/en`, `/en/login`, `/ar/products` keep their title and have no `noindex`  |
 
 ## Found outside the dashboard
 

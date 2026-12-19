@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo } from "react";
+import { useId } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { LoaderCircle } from "lucide-react";
 import {
@@ -151,28 +151,17 @@ function PeriodChart({ currency, points, period }: PeriodChartProps) {
 
   const isRTL = locale === "ar";
   const gradientId = `fillRevenue-${summaryId.replace(/:/g, "")}`;
-  const chartData = useMemo<ChartDataPoint[]>(
-    () =>
-      points.map((point) => ({
-        ...point,
-        chartLabel: isRTL ? localizeRevenueLabel(point, period) : point.label,
-      })),
-    [isRTL, period, points],
-  );
-  const chartConfig = useMemo(
-    () =>
-      ({
-        revenue: {
-          label: t("revenue"),
-          color: "var(--chart-1)",
-        },
-      }) satisfies ChartConfig,
-    [t],
-  );
-  const chartSummary = useMemo(
-    () => getRevenueChartSummary(chartData),
-    [chartData],
-  );
+  const chartData: ChartDataPoint[] = points.map((point) => ({
+    ...point,
+    chartLabel: isRTL ? localizeRevenueLabel(point, period) : point.label,
+  }));
+  const chartConfig = {
+    revenue: {
+      label: t("revenue"),
+      color: "var(--chart-1)",
+    },
+  } satisfies ChartConfig;
+  const chartSummary = getRevenueChartSummary(chartData);
 
   if (!chartSummary) {
     return (

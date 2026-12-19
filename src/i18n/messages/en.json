@@ -750,7 +750,8 @@
     "edit-category-named": "Edit {name}",
     "delete-category-named": "Delete {name}",
     "edit-category-title": "Update Category",
-    "retry": "Try again"
+    "retry": "Try again",
+    "loading": "Loading..."
   },
   "Unauthorized": {
     "title": "You are not authorized to access this page.",

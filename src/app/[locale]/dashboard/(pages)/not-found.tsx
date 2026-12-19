@@ -13,6 +13,7 @@ export default function DashboardNotFound() {
           src={notFound}
           alt=""
           loading="eager"
+          sizes="(min-width: 40rem) 160px, 128px"
           className="mb-8 h-auto w-32 object-contain sm:w-40"
         />
 
