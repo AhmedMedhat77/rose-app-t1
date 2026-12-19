@@ -7,7 +7,7 @@ import { Eye, Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 import AddToCartButton from "./add-to-cart-button";
 import { WishlistButton } from "@/features/site/wishlist/components/wishlist-button";
-import Image from "next/image";
+import { ProductImage } from "./product-image";
 import { mapToGuestCartProduct } from "@/features/site/cart/utils/cart-mapper";
 
 export interface ProductCardProduct {
@@ -74,24 +74,21 @@ export default function ProductCard({
           href={`/products/${product.id}`}
           className="relative block size-full"
         >
-          {product.cover && (
-            <Image
-              src={product.cover}
-              alt={product.title}
-              fill
-              loading={imageLoading}
-              sizes={
-                isPopular
-                  ? "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  : "302px"
-              }
-              className={cn(
-                "object-cover",
-                isPopular &&
-                  "transition-transform duration-300 group-hover:scale-105",
-              )}
-            />
-          )}
+          <ProductImage
+            src={product.cover}
+            alt={product.title}
+            loading={imageLoading}
+            sizes={
+              isPopular
+                ? "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                : "302px"
+            }
+            className={cn(
+              "object-cover",
+              isPopular &&
+                "transition-transform duration-300 group-hover:scale-105",
+            )}
+          />
         </Link>
 
         {/* Wishlist Button */}
