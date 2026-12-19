@@ -2,7 +2,7 @@ import { Suspense, use } from "react";
 import { useTranslations } from "next-intl";
 import type { IProduct } from "@/features/products/types/product";
 import SectionsTitle from "@/shared/components/SectionsTitle";
-import ProductCard from "@/shared/components/product-card-copy";
+import ProductCard from "@/shared/components/product-card";
 import { ProductsCarouselErrorBoundary } from "@/shared/components/products-carousel-error-boundary";
 import { ProductsCarouselSkeleton } from "@/shared/skeletons/products-carousel.skeleton";
 import {
@@ -62,7 +62,7 @@ function ProductsCarouselSlides({
       <CarouselContent>
         {products.map((product) => (
           <CarouselItem key={product.id} className="basis-79.5">
-            <ProductCard product={product} />
+            <ProductCard product={product} imageSizes="302px" />
           </CarouselItem>
         ))}
       </CarouselContent>

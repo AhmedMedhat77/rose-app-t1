@@ -20,9 +20,9 @@ export default function PriceFilter() {
   return (
     <div className="border-border-subtle border-b">
       <div className="flex justify-between py-2.5">
-        <h3 className="text-text-plain text-lg leading-none font-semibold">
+        <h2 className="text-text-plain text-lg leading-none font-semibold">
           {t("productFilter.filtersPrice")}
-        </h3>
+        </h2>
         {/* reset btn */}
         {isActive && (
           <button

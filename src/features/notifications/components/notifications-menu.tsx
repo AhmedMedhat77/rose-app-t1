@@ -1,46 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import { BellIcon } from "lucide-react";
-import { cn } from "cn";
 
-import { Badge } from "@/shared/ui/badge";
+import { BellIcon } from "lucide-react";
+
+import { HeaderIconBadge } from "@/shared/components/header-icon-badge";
+import { cn } from "@/shared/lib/utils/cn.util";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
+
+import type { INotificationItem } from "../lib/types/notification";
 import NotificationsPanel from "./notifications-panel";
-import { INotificationItem } from "../lib/types/notification";
 
 const ICON_BUTTON =
-  "text-zinc-700 dark:text-text-plain  flex size-9 items-center justify-center transition-colors";
+  "text-zinc-700 dark:text-text-plain flex size-9 items-center justify-center transition-colors";
 
 export function NotificationsMenu({ label }: { label: string }) {
-  const [notifications, setNotifications] = useState<INotificationItem[]>([
-    {
-      id: "1",
-      userId: "u1",
-      type: "order",
-      title: "Your Order Has Been Shipped",
-      message:
-        "Your order #12345 has been shipped and will arrive in 2-3 business days.",
-      isRead: false,
-      link: "/",
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    },
-    {
-      id: "2",
-      userId: "u1",
-      type: "order",
-      title: "Your Order Has Been Shipped",
-      message: "Your order #12346 has been shipped.",
-      isRead: true,
-      link: "/",
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    },
-  ]);
+  // State
+  const [notifications, setNotifications] = useState<INotificationItem[]>([]);
 
-  const unreadCount = notifications.filter((n) => !n.isRead).length || 0;
+  // Variables
+  const unreadCount = notifications.filter((n) => !n.isRead).length;
 
+  // Functions
   const markAllAsRead = () =>
     setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
 
@@ -59,11 +40,7 @@ export function NotificationsMenu({ label }: { label: string }) {
         className={cn(ICON_BUTTON, "relative")}
       >
         <BellIcon aria-hidden="true" />
-        {unreadCount > 0 && (
-          <Badge className="bg-bg-danger dark:bg-bg-danger text-text-inverse dark:text-secondary-foreground absolute inset-e-0 -top-1 flex size-3.5 items-center justify-center rounded-full">
-            {unreadCount}
-          </Badge>
-        )}
+        <HeaderIconBadge count={unreadCount} />
       </PopoverTrigger>
 
       <PopoverContent

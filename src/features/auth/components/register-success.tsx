@@ -13,7 +13,7 @@ export default function RegisterSuccess() {
       <CircleCheck aria-hidden="true" className="text-text-primary size-16" />
 
       <div className="space-y-2">
-        <h2 className="text-text-plain text-3xl font-bold">{t("title")}</h2>
+        <h1 className="text-text-plain text-3xl font-bold">{t("title")}</h1>
         <p className="text-text-soft text-sm">{t("description")}</p>
       </div>
 

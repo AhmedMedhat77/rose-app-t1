@@ -15,6 +15,8 @@ import creditCard from "@/assets/credit.png";
 import { useCreateOrder } from "@/features/checkout/hooks/use-create-order";
 import { ICheckoutFormValues } from "@/features/checkout/lib/types/checkout.types";
 
+const INSUFFICIENT_STOCK_ERROR_PREFIX = "Insufficient stock for product: ";
+
 export default function Payment() {
   const t = useTranslations("Checkout");
 
@@ -34,6 +36,14 @@ export default function Payment() {
   });
 
   const { mutateAsync: createOrder, isPending, error } = useCreateOrder();
+  const stockErrorProduct =
+    error instanceof Error &&
+    error.message.startsWith(INSUFFICIENT_STOCK_ERROR_PREFIX)
+      ? error.message.slice(INSUFFICIENT_STOCK_ERROR_PREFIX.length).trim()
+      : "";
+  const errorMessage = stockErrorProduct
+    ? t("insufficientStock", { productName: stockErrorProduct })
+    : t("error");
 
   const selectPaymentMethod = (
     method: ICheckoutFormValues["paymentMethod"],
@@ -97,7 +107,7 @@ export default function Payment() {
         </p>
       )}
 
-      {error && <p className="mt-4 text-sm text-red-500">{t("error")}</p>}
+      {error && <p className="mt-4 text-sm text-red-500">{errorMessage}</p>}
 
       <div className="mt-6 flex justify-end">
         <button

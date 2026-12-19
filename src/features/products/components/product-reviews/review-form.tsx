@@ -127,6 +127,7 @@ export default function ReviewForm({
                 {/* Field */}
                 <Textarea
                   {...field}
+                  label=""
                   id={field.name}
                   aria-invalid={fieldState.invalid}
                   placeholder={t("reviewPlaceholder")}
