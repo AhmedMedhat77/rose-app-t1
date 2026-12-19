@@ -4,7 +4,7 @@ import {
   ApiError,
   type ApiFetchOptions,
 } from "@/shared/lib/apis/fetch.api";
-import type { IProduct } from "@/features/products/types/product";
+import type { IProduct } from "@/features/site/products/types/product";
 import type { IPaginatedPayload } from "@/shared/lib/types/api";
 
 export async function getProductById<T extends IProduct = IProduct>(
@@ -24,14 +24,11 @@ export async function getProductById<T extends IProduct = IProduct>(
 }
 
 export async function getProducts(
-  query: string,
+  query: NonNullable<ApiFetchOptions["query"]>,
   options?: ApiFetchOptions,
-): Promise<IProduct[]> {
-  const response = await apiFetch<IPaginatedPayload<IProduct>>(
-    `/products?${query}`,
-    {
-      ...options,
-    },
-  );
-  return response.payload.data;
+) {
+  return apiFetch<IPaginatedPayload<IProduct>>("/products", {
+    ...options,
+    query,
+  });
 }

@@ -30,7 +30,7 @@ Other features use `src/features/<feature-name>/lib/actions/<scope>.action.ts`.
 // src/features/auth/actions/forgot-password.action.ts
 "use server";
 
-import { forgotPasswordMutation } from "./mutations";
+import { forgotPasswordMutation } from "../lib/apis/auth.api";
 import { toActionError, type TAuthActionResult } from "./action-result";
 import type { TForgotPasswordFormValues } from "../types/forgot-password.types";
 
@@ -46,15 +46,15 @@ export async function forgotPasswordAction(
 }
 ```
 
-HTTP calls that an action or a Server Component shares go in `src/features/<feature-name>/lib/apis/<scope>.api.ts`. Shared request headers live in `src/shared/lib/constants/api.constant.ts` (`HEADERS.JSON_HEADER`). Response types live in `src/shared/lib/types/api.d.ts` (`IApiResponse<T>`).
+HTTP calls that an action or a Server Component shares go in `src/features/<feature-name>/lib/apis/<scope>.api.ts`. Call `apiFetch` from the endpoint module to handle headers, auth, and the response envelope. Response types live in `src/shared/lib/types/api.d.ts` (`IApiResponse<T>`).
 
 ### Refreshing server-fetched data after a mutation (Next 16)
 
-Tag the read, then invalidate that tag from the action.
+For cached public reads, tag the read and invalidate that tag from the action. Per-user reads use `cache: "no-store"`.
 
 ```typescript
 // src/features/products/lib/apis/product.api.ts
-const res = await fetch(`${process.env.API}/products`, {
+const result = await apiFetch<IPaginatedPayload<IProduct>>("/products", {
   next: { revalidate: 300, tags: ["products"] },
 });
 
@@ -229,9 +229,9 @@ export function useProducts(filters: ProductFilters) {
 - ✅ Server Actions for mutations triggered from Client Components
 - ✅ Custom hook wraps every mutation and query — never call `useMutation` or `useQuery` raw in a component
 - ✅ Always handle `onError` in mutation hooks
-- ✅ Use `fetch()` — never Axios
+- ✅ Use `apiFetch` for server endpoint functions and native `fetch()` for same-origin client queries
 - ✅ `lib/apis/` for HTTP calls. Actions for mutations from Client Components
 - ✅ Centralize query keys in a constants file
-- ✅ After a mutation that affects server-fetched data, call `updateTag(tag)` (or `revalidateTag(tag, "max")` / `revalidatePath`) inside the action
+- ✅ After a mutation that affects cached public data, call `updateTag(tag)` (or `revalidateTag(tag, "max")` / `revalidatePath`) inside the action
 - ❌ Never fetch in `useEffect`
 - ❌ Never filter or sort on the client when the server can do it

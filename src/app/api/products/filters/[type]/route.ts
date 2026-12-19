@@ -1,15 +1,13 @@
 import "server-only";
 import { NextRequest, NextResponse } from "next/server";
 
-import { HEADERS } from "@/shared/lib/constants/api.constant";
-import {
-  CATEGORY_ENDPOINT,
-  OCCASIONS_ENDPOINT,
-} from "@/features/products/lib/constants/product.endpoint";
+import { getCategories } from "@/features/site/products/lib/apis/categories.api";
+import { ApiError } from "@/shared/lib/apis/fetch.api";
+import { getOccasions } from "@/shared/lib/apis/occasions.api";
 
-const FILTER_ENDPOINTS = {
-  categories: CATEGORY_ENDPOINT,
-  occasions: OCCASIONS_ENDPOINT,
+const FILTER_LOADERS = {
+  categories: getCategories,
+  occasions: getOccasions,
 } as const;
 
 const fail = (message: string, status: number) =>
@@ -26,7 +24,7 @@ export async function GET(
 ) {
   const { type } = await params;
 
-  if (!Object.hasOwn(FILTER_ENDPOINTS, type)) {
+  if (!Object.hasOwn(FILTER_LOADERS, type)) {
     return fail("Invalid filter type", 404);
   }
 
@@ -36,30 +34,16 @@ export async function GET(
 
   if (!page || !limit) return fail("Invalid pagination parameters", 400);
 
-  const apiUrl = process.env.API_URL?.replace(/\/+$/, "");
-  if (!apiUrl) return fail("API URL is not configured", 500);
-
-  const endpoint = FILTER_ENDPOINTS[type as keyof typeof FILTER_ENDPOINTS];
-  const query = new URLSearchParams({
-    page: String(page),
-    limit: String(limit),
-  });
+  const loadFilters = FILTER_LOADERS[type as keyof typeof FILTER_LOADERS];
 
   try {
-    const response = await fetch(`${apiUrl}/${endpoint}?${query}`, {
-      headers: HEADERS.ACCEPT_JSON,
-      signal: request.signal,
-    });
-
-    return new Response(response.body, {
-      status: response.status,
-      headers: {
-        "Content-Type":
-          response.headers.get("content-type") ?? "application/json",
-      },
-    });
+    const result = await loadFilters({ page, limit }, request.signal);
+    return NextResponse.json(result);
   } catch (error) {
     if (error instanceof Error && error.name === "AbortError") throw error;
+    if (error instanceof ApiError) {
+      return fail(error.message, error.code >= 400 ? error.code : 502);
+    }
     console.error("[filters] upstream fetch failed:", error);
     return fail("Unable to reach the backend API", 502);
   }
