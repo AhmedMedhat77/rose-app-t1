@@ -9,7 +9,7 @@ Use this rule to review the application for actionable defects and rule violatio
 
 ## How to run a review
 
-1. **Read the project rules first.** Load every rule file in `.cursor/rules/` (for example `nextjs`, `api-fetch`, `mutations`, `components`, `forms`, `i18n`, `auth`, `clean-code`). Review against what they actually say, not against general habits.
+1. **Read the project rules first.** Load every rule file in `.agents/rules/` (for example `nextjs`, `api-fetch`, `mutations`, `components`, `forms`, `i18n`, `auth`, `clean-code`). Review against what they actually say, not against general habits.
 2. **Use a production build** (`next build && next start`) for every performance claim. Never use `next dev` as evidence.
 3. **Review category by category**, in the order of the report format below. For every finding, collect: file and line, the violated rule, and evidence (code, build output, trace, or Lighthouse detail).
 4. **Deduplicate.** One underlying issue is one finding, even if several audits or checklist items point at it.

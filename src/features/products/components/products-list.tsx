@@ -1,5 +1,5 @@
 import { Pagination } from "@/shared/ui/pagination";
-import ProductCard from "@/shared/components/product-card-copy";
+import ProductCard from "@/shared/components/product-card";
 import { getProductsPage } from "@/shared/lib/apis/products.api";
 import type { IProductListParams } from "../types/product";
 

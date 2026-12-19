@@ -1,16 +1,19 @@
 import type { ComponentProps, ReactNode } from "react";
 import Image from "next/image";
+
 import { Eye } from "lucide-react";
-import { cn } from "cn";
+import { useTranslations } from "next-intl";
+
 import type { IProduct } from "@/features/products/types/product";
 import { WishlistButton } from "@/features/wishlist/components/wishlist-button";
 import { Link } from "@/i18n/navigation";
 import { RatingStars } from "@/shared/components/rating-stars";
+import { cn } from "@/shared/lib/utils/cn.util";
 import { Badge } from "@/shared/ui/badge";
-import AddToCartButton from "./add-to-cart-button";
-import { useTranslations } from "next-intl";
-import { NewBadge } from "./new-badge";
+
 import { getDiscountedPrice } from "../lib/utils/price";
+import AddToCartButton from "./add-to-cart-button";
+import { NewBadge } from "./new-badge";
 
 function Root({ className, ...props }: ComponentProps<"div">) {
   return (
@@ -63,11 +66,13 @@ function WishlistCorner({ productId }: { productId: string }) {
 
 // version WITH hover: eye + heart appear when the card is hovered
 function HoverActions({ productId }: { productId: string }) {
+  const t = useTranslations("Product");
+
   return (
     <div className="bg-product-overlay/50 pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-within:opacity-100">
       <button
         type="button"
-        aria-label="Quick view"
+        aria-label={t("quickView")}
         className="bg-bg-plain text-text-primary pointer-events-auto flex size-7.5 items-center justify-center rounded-full"
       >
         <Eye className="size-5" />
@@ -109,7 +114,6 @@ function Badges({ product }: { product: IProduct }) {
 
 // title, rating, add to cart and price (same in every version)
 function Details({ product }: { product: IProduct }) {
-  // const t = await getTranslations();
   const t = useTranslations();
   const discountedPrice = getDiscountedPrice(product);
   const hasDiscount = discountedPrice < Number(product.price);

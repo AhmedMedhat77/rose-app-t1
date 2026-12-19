@@ -527,7 +527,8 @@
     "imageUnavailable": "No image available",
     "viewImage": "View product image {number}",
     "previousImages": "Previous product images",
-    "nextImages": "Next product images"
+    "nextImages": "Next product images",
+    "quickView": "Quick view"
   },
   "Cart": {
     "title": "Cart",
