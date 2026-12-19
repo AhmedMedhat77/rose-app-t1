@@ -25,6 +25,7 @@ import { useCart, cartQueryKey } from "../hooks/use-cart";
 
 import type { IAddToCartInput, ICartViewItem } from "../types/cart.types";
 
+import { CART_ERROR } from "../lib/constants/cart-errors.constant";
 import { mapCartItems, mapGuestCartItems } from "../utils/cart-mapper";
 
 import {
@@ -115,7 +116,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }
 
       if (product.stock <= 0) {
-        throw new Error("Product is out of stock.");
+        throw new Error(CART_ERROR.OUT_OF_STOCK);
       }
 
       if (isAuthenticated) {

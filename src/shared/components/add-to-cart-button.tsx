@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ShoppingCart } from "lucide-react";
+import { LoaderCircle, ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { useCartContext } from "@/features/site/cart/context/cart-provider";
+import { CART_ERROR } from "@/features/site/cart/lib/constants/cart-errors.constant";
 import type { IGuestCartProduct } from "@/features/site/cart/types/cart.types";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";
@@ -20,6 +21,33 @@ interface IAddToCartButtonProps {
   className?: string;
   disabled?: boolean;
   onError?: (error: unknown) => void;
+}
+
+interface ICartIconProps {
+  isAdding: boolean;
+  productQuantity: number;
+}
+
+// The spinner replaces the cart icon, so the button keeps its size while adding.
+function CartIcon({ isAdding, productQuantity }: ICartIconProps) {
+  if (isAdding) {
+    return <LoaderCircle aria-hidden="true" className="size-5 animate-spin" />;
+  }
+
+  return (
+    <span className="relative flex items-center justify-center">
+      <ShoppingCart aria-hidden="true" size={20} />
+
+      {productQuantity > 0 && (
+        <span
+          aria-hidden="true"
+          className="absolute -top-0.5 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] font-bold"
+        >
+          {productQuantity}
+        </span>
+      )}
+    </span>
+  );
 }
 
 export default function AddToCartButton({
@@ -38,12 +66,12 @@ export default function AddToCartButton({
   const [isAdding, setIsAdding] = useState(false);
 
   // Context
-  const { addToCart, getProductQuantity } = useCartContext();
+  const { addToCart, getProductQuantity, isReady } = useCartContext();
 
   // Variables
   const productQuantity = getProductQuantity(product.id);
   const isOutOfStock = product.stock <= 0;
-  const isDisabled = disabled || isOutOfStock || isAdding;
+  const isDisabled = disabled || isOutOfStock || isAdding || !isReady;
 
   async function handleAddToCart() {
     if (isDisabled) return;
@@ -59,7 +87,7 @@ export default function AddToCartButton({
       console.error("Failed to add product to cart:", error);
 
       const message =
-        error instanceof Error && error.message === "Product is out of stock"
+        error instanceof Error && error.message === CART_ERROR.OUT_OF_STOCK
           ? t("outOfStock")
           : t("addToCartFailed");
 
@@ -78,22 +106,15 @@ export default function AddToCartButton({
         variant="primary"
         size="default"
         disabled={isDisabled}
-        loading={isAdding}
+        aria-busy={isAdding || undefined}
         onClick={handleAddToCart}
-        className={cn("relative", className)}
+        className={cn(
+          "relative",
+          isAdding && "disabled:bg-bg-primary disabled:text-text-inverse",
+          className,
+        )}
       >
-        <span className="relative flex items-center justify-center">
-          <ShoppingCart aria-hidden="true" size={20} />
-
-          {productQuantity > 0 && (
-            <span
-              aria-hidden="true"
-              className="absolute -top-0.5 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] font-bold"
-            >
-              {productQuantity}
-            </span>
-          )}
-        </span>
+        <CartIcon isAdding={isAdding} productQuantity={productQuantity} />
 
         {isAdding ? t("adding") : t("addToCart")}
       </Button>
@@ -105,7 +126,7 @@ export default function AddToCartButton({
       type="button"
       variant="primary"
       disabled={isDisabled}
-      loading={isAdding}
+      aria-busy={isAdding || undefined}
       onClick={handleAddToCart}
       aria-label={
         productQuantity > 0
@@ -113,20 +134,14 @@ export default function AddToCartButton({
           : t("addToCart")
       }
       className={cn(
-        "bg-bg-maroon-secondary relative size-10.5 rounded-full",
+        "bg-bg-maroon-secondary relative size-10.5 rounded-full p-0",
+        isAdding &&
+          "disabled:bg-bg-maroon-secondary disabled:text-text-inverse",
         isPopular && "translate-y-[50%]",
         className,
       )}
     >
-      <span className="relative flex items-center justify-center">
-        <ShoppingCart aria-hidden="true" size={20} />
-
-        {productQuantity > 0 && (
-          <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[10px] font-bold">
-            {productQuantity}
-          </span>
-        )}
-      </span>
+      <CartIcon isAdding={isAdding} productQuantity={productQuantity} />
     </Button>
   );
 }

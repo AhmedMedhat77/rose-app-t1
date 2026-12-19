@@ -13,10 +13,11 @@ export function useAddCartItem() {
     mutationFn: (payload: IAddToCartPayload) => {
       return addCartItemAction(payload);
     },
-    onSuccess: () => {
+    // Returning the promise keeps the mutation pending until the cart refetches,
+    // so the button spinner ends when the new count shows.
+    onSuccess: () =>
       queryClient.invalidateQueries({
         queryKey: cartQueryKey,
-      });
-    },
+      }),
   });
 }
