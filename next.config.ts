@@ -6,10 +6,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
-  // Resolve metadata into <head> for every user agent. Streamed metadata lands in
-  // <body>, which Lighthouse and some crawlers treat as missing. SEO data is cached,
-  // so blocking on it costs little.
-  htmlLimitedBots: /.*/,
+  // Keep Next's default `htmlLimitedBots`. It already resolves metadata into <head>
+  // for Chrome-Lighthouse, Google, Bing and social preview bots. Matching every user
+  // agent (/.*/) blocks the shell on param-dependent metadata for real browsers too,
+  // and instant validation then fails on /products/[id] with an Invariant error.
   experimental: {
     agentUpgrade: "security",
     serverActions: {

@@ -26,6 +26,7 @@ export interface ProductCardProduct {
 interface ProductCardProps {
   product: ProductCardProduct;
   variant?: "bestSelling" | "mostPopular" | "displayAllProduct";
+  imageLoading?: "eager" | "lazy";
 }
 
 // Checks whether the product was created within the last 7 days.
@@ -44,6 +45,7 @@ function isNewProduct(createdAt?: string | Date | null) {
 export default function ProductCard({
   product,
   variant = "bestSelling",
+  imageLoading = "lazy",
 }: ProductCardProps) {
   const t = useTranslations();
   const isPopular = variant === "mostPopular";
@@ -68,12 +70,16 @@ export default function ProductCard({
           isPopular ? "min-h-0 flex-1 rounded-2xl" : "h-55",
         )}
       >
-        <Link href={`/products/${product.id}`}>
+        <Link
+          href={`/products/${product.id}`}
+          className="relative block size-full"
+        >
           {product.cover && (
             <Image
               src={product.cover}
               alt={product.title}
               fill
+              loading={imageLoading}
               sizes={
                 isPopular
                   ? "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"

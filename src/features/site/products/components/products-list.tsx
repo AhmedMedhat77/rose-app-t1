@@ -52,11 +52,12 @@ export default function ProductList({ filters }: ProductListProps) {
     <section className="mt-17 mb-10 flex w-238.5 flex-col justify-between">
       <div className="grid grid-cols-3 gap-4">
         {products.length > 0 ? (
-          products.map((product) => (
+          products.map((product, index) => (
             <ProductCard
               key={product.id}
               product={product}
               variant="displayAllProduct"
+              imageLoading={index < 3 ? "eager" : "lazy"}
             />
           ))
         ) : (
