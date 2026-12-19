@@ -593,6 +593,16 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body), Arial, Helvetica, sans-serif;
@@ -622,9 +632,71 @@
   }
 }
 
+/*
+ * Suspense reveal (shared/components/suspense-reveal.tsx).
+ * Asymmetric timing: the skeleton leaves fast, the content arrives gently.
+ * The ease-out curve decelerates like a damped spring.
+ */
+:root {
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-skeleton-exit: 180ms;
+  --duration-content-fade: 320ms;
+  --duration-content-rise: 520ms;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.skeleton-exit) {
+  animation: var(--duration-skeleton-exit) ease-out both reveal-fade reverse;
+}
+
+::view-transition-new(.content-enter) {
+  animation:
+    var(--duration-content-fade) var(--ease-reveal) 80ms both reveal-fade,
+    var(--duration-content-rise) var(--ease-reveal) both reveal-rise;
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none !important;
+  }
+
+  /* Keep the crossfade, drop the movement and blur. */
+  ::view-transition-old(.skeleton-exit),
+  ::view-transition-new(.content-enter) {
+    animation: 150ms ease both reveal-opacity;
+  }
+
+  ::view-transition-old(.skeleton-exit) {
+    animation-direction: reverse;
+  }
+}
+
+@keyframes reveal-opacity {
+  from {
+    opacity: 0;
   }
 }
 

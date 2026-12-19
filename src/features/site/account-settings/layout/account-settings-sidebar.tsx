@@ -1,6 +1,5 @@
 "use client";
 
-import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
 import { cn } from "cn";
@@ -12,6 +11,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";
 import { addToast } from "@/shared/ui/toast";
+import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 
 function SidebarContent() {
   // Translation
@@ -97,12 +97,12 @@ function SidebarContent() {
 
 export function AccountSettingsSidebar() {
   return (
-    <Suspense
+    <SuspenseReveal
       fallback={
         <div className="bg-muted h-180 w-full animate-pulse rounded-lg border md:w-74.75" />
       }
     >
       <SidebarContent />
-    </Suspense>
+    </SuspenseReveal>
   );
 }

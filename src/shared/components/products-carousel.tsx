@@ -1,4 +1,4 @@
-import { Suspense, use } from "react";
+import { use } from "react";
 import { useTranslations } from "next-intl";
 import type { IProduct } from "@/features/site/products/types/product";
 import SectionsTitle from "@/shared/components/SectionsTitle";
@@ -12,6 +12,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/shared/ui/carousel";
+import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 
 const CAROUSEL_NAV_BUTTONS_CLASS =
   "bg-bg-maroon-secondary text-text-inverse hover:bg-bg-primary-saturated dark:bg-bg-maroon dark:text-white dark:hover:text-text-inverse absolute z-20 border-0";
@@ -30,9 +31,9 @@ export default function ProductsCarousel({
           <SectionsTitle mainTitle={title} />
         </div>
       )}
-      <Suspense fallback={<ProductsCarouselSkeleton />}>
+      <SuspenseReveal fallback={<ProductsCarouselSkeleton />}>
         <ProductsCarouselSlides productsList={productsList} />
-      </Suspense>
+      </SuspenseReveal>
     </ProductsCarouselErrorBoundary>
   );
 }

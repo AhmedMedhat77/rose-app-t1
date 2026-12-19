@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { getServerSession } from "next-auth";
 import { getTranslations } from "next-intl/server";
 
@@ -10,6 +9,7 @@ import { ProfileFormSkeleton } from "@/features/site/account-settings/skeletons/
 import { Link, redirect } from "@/i18n/navigation";
 import { getProfile } from "@/shared/lib/apis/profile.api";
 import { DASHBOARD_CHANGE_PASSWORD_PATH } from "@/features/dashboard/lib/constants/dashboard-navigation.constant";
+import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("accountSettings");
@@ -28,9 +28,9 @@ export default async function AdminAccountSettingsPage({
     <div>
       <h1 className="text-text-plain text-2xl font-bold">{t("title")}</h1>
       <section className="bg-bg-plain mt-6 rounded-2xl p-6">
-        <Suspense fallback={<ProfileFormSkeleton />}>
+        <SuspenseReveal fallback={<ProfileFormSkeleton />}>
           <AdminProfileContent params={params} />
-        </Suspense>
+        </SuspenseReveal>
       </section>
     </div>
   );

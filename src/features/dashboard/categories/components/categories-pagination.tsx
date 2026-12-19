@@ -1,6 +1,5 @@
-import { Suspense } from "react";
-
 import { Pagination } from "@/shared/ui/pagination";
+import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 
 import { getCategories } from "../lib/apis/categories.api";
 import { getCategoriesQuery } from "../lib/utils/categories-query.util";
@@ -30,8 +29,8 @@ async function CategoriesPaginationContent({
 
 export function CategoriesPagination({ searchParams }: CategoriesQueryProps) {
   return (
-    <Suspense fallback={<CategoriesPaginationSkeleton />}>
+    <SuspenseReveal fallback={<CategoriesPaginationSkeleton />}>
       <CategoriesPaginationContent searchParams={searchParams} />
-    </Suspense>
+    </SuspenseReveal>
   );
 }

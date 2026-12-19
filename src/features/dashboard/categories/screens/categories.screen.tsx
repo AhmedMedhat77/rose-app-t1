@@ -1,9 +1,9 @@
-import { Suspense } from "react";
 import { Plus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/shared/ui/button";
+import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 
 import { CategoriesPagination } from "../components/categories-pagination";
 import { CategoriesSearch } from "../components/categories-search";
@@ -31,9 +31,9 @@ export default async function CategoriesScreen({
           </Button>
         </header>
 
-        <Suspense fallback={<CategoriesSearchSkeleton />}>
+        <SuspenseReveal fallback={<CategoriesSearchSkeleton />}>
           <CategoriesSearch />
-        </Suspense>
+        </SuspenseReveal>
 
         <CategoriesSection searchParams={searchParams} />
       </section>

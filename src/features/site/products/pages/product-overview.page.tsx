@@ -1,6 +1,5 @@
-import { Suspense } from "react";
-
 import { JsonLd } from "@/shared/components/json-ld";
+import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 
 import ProductOverviewContent from "../components/product-overview-content";
 import ReviewsSection from "../components/product-reviews/reviews-section";
@@ -28,9 +27,9 @@ export default async function ProductOverViewPage({
         productId={id}
         initialProduct={product}
         reviewsSlot={
-          <Suspense fallback={<ReviewsListSkeleton />}>
+          <SuspenseReveal fallback={<ReviewsListSkeleton />}>
             <ReviewsSection productId={id} />
-          </Suspense>
+          </SuspenseReveal>
         }
       />
     </>

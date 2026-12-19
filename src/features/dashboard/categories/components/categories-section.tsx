@@ -1,7 +1,7 @@
-import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 
 import { RetryButton } from "@/shared/components/retry-button";
+import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 
 import { getCategories } from "../lib/apis/categories.api";
 import { getCategoriesQuery } from "../lib/utils/categories-query.util";
@@ -31,8 +31,8 @@ async function CategoriesContent({ searchParams }: CategoriesQueryProps) {
 
 export function CategoriesSection({ searchParams }: CategoriesQueryProps) {
   return (
-    <Suspense fallback={<CategoriesTableSkeleton />}>
+    <SuspenseReveal fallback={<CategoriesTableSkeleton />}>
       <CategoriesContent searchParams={searchParams} />
-    </Suspense>
+    </SuspenseReveal>
   );
 }

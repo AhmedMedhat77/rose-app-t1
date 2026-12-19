@@ -84,7 +84,12 @@ Rules:
 - hreflang: `buildMetadata` emits `en`, `ar` and `x-default`. Never write `alternates` by hand.
 - `noindex` pages: everything behind auth, cart, wishlist, auth screens, dashboard, unauthorized, missing products. Use `index: false` (keeps `follow`).
 - Do not put metadata in Client Components. `generateMetadata` runs only in Server Components.
-- `next.config.ts` sets `htmlLimitedBots: /.*/`. Without it, dynamic pages stream metadata into `<body>` for user agents not on Next's bot list, and Lighthouse reports "Document does not have a meta description". Keep it, and keep `generateMetadata` fast: read cached data only.
+- Keep Next's default `htmlLimitedBots`. Never set it to `/.*/`.
+  - The default list (Bingbot, social preview bots, `Chrome-Lighthouse` and others) always gets metadata in `<head>`. Googlebot renders JavaScript, so it reads streamed metadata.
+  - Browsers get streamed metadata: in `<head>` when the data is already cached, in `<body>` on a cold cache.
+  - `/.*/` makes `next dev` fail instant validation on `/products/[id]` with `InvariantError: ... failed to render during instant validation`. It also blocks the shell for real users on param-dependent metadata.
+  - A Lighthouse "Document does not have a meta description" on a dynamic page after a server restart is a cold cache. Run the page a second time before you treat it as a bug.
+- Keep `generateMetadata` fast: read data through the same `"use cache"` function the page uses.
 
 ---
 

@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { unstable_rethrow } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
@@ -6,6 +5,7 @@ import Overview from "../components/overview";
 import { getAdminStatistics } from "../lib/apis/statistics.api";
 import { DEFAULT_STATISTICS_PARAMS } from "../lib/constant/statistics.constant";
 import { OverviewPageSkeleton } from "../skeletons/overview-page.skeleton";
+import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 
 async function OverviewContent() {
   const initialData = await getAdminStatistics(DEFAULT_STATISTICS_PARAMS)
@@ -25,9 +25,9 @@ export async function OverviewScreen() {
   return (
     <>
       <h1 className="sr-only">{t("overview")}</h1>
-      <Suspense fallback={<OverviewPageSkeleton />}>
+      <SuspenseReveal fallback={<OverviewPageSkeleton />}>
         <OverviewContent />
-      </Suspense>
+      </SuspenseReveal>
     </>
   );
 }

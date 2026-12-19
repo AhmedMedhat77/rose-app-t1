@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-
 import { getTranslations, getLocale } from "next-intl/server";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { cn } from "cn";
@@ -9,6 +7,7 @@ import { buttonVariants } from "@/shared/ui/button";
 import { Link } from "@/i18n/navigation";
 
 import { getOccasions } from "@/shared/lib/apis/occasions.api";
+import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 import { MostPopularSkeleton } from "../skeletons/most-popular.skeleton";
 import MostPopularTabs from "./most-popular-tabes";
 import MostPopularProducts from "./most-popular-products";
@@ -19,9 +18,9 @@ type Props = {
 
 export default function MostPopular({ searchParams }: Props) {
   return (
-    <Suspense fallback={<MostPopularSkeleton />}>
+    <SuspenseReveal fallback={<MostPopularSkeleton />}>
       <MostPopularContent searchParams={searchParams} />
-    </Suspense>
+    </SuspenseReveal>
   );
 }
 

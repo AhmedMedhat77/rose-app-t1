@@ -101,6 +101,8 @@ export default async function RootLayout({
       suppressHydrationWarning
       lang={locale}
       dir={dir}
+      // Smooth for in-page scrolls only; Next switches it off for route navigations.
+      data-scroll-behavior="smooth"
       className={`${sarabun.variable} ${tajawal.variable} ${geistMono.variable} ${monsieur.variable} ${greatVibes.variable} ${resolvedTheme} h-full antialiased`}
     >
       <body

@@ -1,5 +1,4 @@
 import { getServerSession } from "next-auth";
-import { Suspense } from "react";
 
 import { authOptions } from "@/auth";
 import { ChangePasswordForm } from "@/features/site/account-settings/components/change-password-form";
@@ -10,6 +9,7 @@ import { ChangePasswordSkeleton } from "@/features/site/account-settings/skeleto
 import { ProfileFormSkeleton } from "@/features/site/account-settings/skeletons/profile-form-skeleton";
 import { redirect } from "@/i18n/navigation";
 import { pageMetadata } from "@/shared/lib/utils/seo.util";
+import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 
 export const generateMetadata = pageMetadata("account", "/account", {
   index: false,
@@ -26,9 +26,9 @@ export default async function AccountSettingsPage({
 }: AccountSettingsPageProps) {
   return (
     <section>
-      <Suspense fallback={<ProfileFormSkeleton />}>
+      <SuspenseReveal fallback={<ProfileFormSkeleton />}>
         <AccountSettingsContent params={params} searchParams={searchParams} />
-      </Suspense>
+      </SuspenseReveal>
     </section>
   );
 }
@@ -52,7 +52,7 @@ async function AccountSettingsContent({
   if (!profile) return <ProfileLoadError />;
 
   return (
-    <Suspense
+    <SuspenseReveal
       fallback={
         isPasswordTab ? <ChangePasswordSkeleton /> : <ProfileFormSkeleton />
       }
@@ -62,6 +62,6 @@ async function AccountSettingsContent({
       ) : (
         <ProfileForm profile={profile} />
       )}
-    </Suspense>
+    </SuspenseReveal>
   );
 }
