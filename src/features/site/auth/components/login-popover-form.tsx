@@ -4,7 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 
-import { createLoginSchema } from "@/features/site/auth/schemas";
+// Direct import: the schemas barrel also pulls register.schema and libphonenumber-js.
+import { createLoginSchema } from "@/features/site/auth/schemas/login.schema";
 import { Link } from "@/i18n/navigation";
 
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";

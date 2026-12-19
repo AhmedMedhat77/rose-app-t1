@@ -48,27 +48,34 @@ export function RatingStars({
   const starFills = getRatingStarFills(rating);
 
   const stars = starFills.map((fill, index) => {
-    const star = (
-      <span
-        aria-hidden="true"
-        className="relative inline-flex"
-        style={{ width: size, height: size }}
-      >
-        <Star size={size} strokeWidth={1.5} className="text-text-rating" />
-
+    // One SVG per star. Only a half star needs the outline + clipped overlay.
+    // Product grids render many cards, so every SVG counts toward DOM size.
+    const star =
+      fill === 0.5 ? (
         <span
-          className="absolute inset-y-0 inset-s-0 overflow-hidden"
-          style={{ width: `${fill * 100}%` }}
+          aria-hidden="true"
+          className="relative inline-flex"
+          style={{ width: size, height: size }}
         >
-          <Star
-            size={size}
-            strokeWidth={1.5}
-            fill="currentColor"
-            className="text-text-rating"
-          />
+          <Star size={size} strokeWidth={1.5} className="text-text-rating" />
+          <span className="absolute inset-y-0 inset-s-0 w-1/2 overflow-hidden">
+            <Star
+              size={size}
+              strokeWidth={1.5}
+              fill="currentColor"
+              className="text-text-rating"
+            />
+          </span>
         </span>
-      </span>
-    );
+      ) : (
+        <Star
+          aria-hidden="true"
+          size={size}
+          strokeWidth={1.5}
+          fill={fill === 1 ? "currentColor" : "none"}
+          className="text-text-rating inline-flex"
+        />
+      );
 
     if (!onRatingChange) {
       return <span key={index}>{star}</span>;
