@@ -743,7 +743,14 @@
     "update-category-toast": "Update Category successfully.",
     "saving-update": "update category...",
     "category-deleted": "Category deleted successfully.",
-    "deleting": "Deleting..."
+    "deleting": "Deleting...",
+    "skipToContent": "Skip to content",
+    "forbidden": "You do not have permission to do this.",
+    "actions": "Actions",
+    "edit-category-named": "Edit {name}",
+    "delete-category-named": "Delete {name}",
+    "edit-category-title": "Update Category",
+    "retry": "Try again"
   },
   "Unauthorized": {
     "title": "You are not authorized to access this page.",
@@ -788,6 +795,9 @@
     "noData": "No data available",
     "loading": "Loading overview...",
     "loadingMore": "Loading more...",
-    "fetchError": "Unable to fetch statistics"
+    "fetchError": "Unable to fetch statistics",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "forbidden": "You do not have permission to view these statistics.",
+    "retry": "Try again"
   }
 }

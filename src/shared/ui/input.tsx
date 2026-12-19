@@ -63,6 +63,7 @@ function Input({
   isError,
   isDisabled,
   onFileChange,
+  error,
   ...props
 }: InputProps) {
   const fileRef = React.useRef<HTMLInputElement>(null);
@@ -104,6 +105,8 @@ function Input({
           >
             <input
               ref={fileRef}
+              name={props.name}
+              accept={props.accept}
               type="file"
               className="hidden"
               onChange={(e) => {
@@ -115,17 +118,22 @@ function Input({
               }}
             />
 
-            <p className="text-text-muted min-w-0 truncate text-sm">
+            <p className="text-text-soft min-w-0 truncate text-sm">
               {fileName?.name}
             </p>
 
             <Button
               type="button"
-              className="text-primary flex shrink-0 cursor-pointer items-center gap-2 text-sm"
+              id={props.id}
+              aria-labelledby={props["aria-labelledby"]}
+              aria-describedby={props["aria-describedby"]}
+              className="text-primary focus-visible:ring-ring flex shrink-0 cursor-pointer items-center gap-2 rounded-sm text-sm focus-visible:ring-2 focus-visible:outline-none"
               onClick={() => fileRef.current?.click()}
             >
               <Upload size={18} aria-hidden />
-              <span>{t("uploadFile")}</span>
+              <span id={props.id && `${props.id}-action`}>
+                {t("uploadFile")}
+              </span>
             </Button>
           </div>
         ) : (
@@ -191,9 +199,7 @@ function Input({
           </div>
         )}
       </div>
-      {props.error && (
-        <p className="text-bg-danger text-sm font-medium">{props.error}</p>
-      )}
+      {error && <p className="text-bg-danger text-sm font-medium">{error}</p>}
     </div>
   );
 }

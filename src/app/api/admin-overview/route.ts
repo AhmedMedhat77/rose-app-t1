@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { statisticsQuerySchema } from "@/features/dashboard/overview/lib/schemas/statistics.schema";
 import { ApiError } from "@/shared/lib/apis/fetch.api";
+import { ADMIN_ROLES, can } from "@/shared/lib/utils/role.util";
+import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 import { getAdminStatistics } from "@/features/dashboard/overview/lib/apis/statistics.api";
 
 function handleApiError(error: unknown) {
@@ -26,7 +28,17 @@ function handleApiError(error: unknown) {
   );
 }
 
+function reject(code: 401 | 403, message: string) {
+  return NextResponse.json({ status: false, code, message }, { status: code });
+}
+
 export async function GET(request: NextRequest) {
+  const session = await getSessionToken();
+  if (!session?.accessToken) return reject(401, "Unauthorized");
+  if (!can(session.role ?? session.user?.role, ADMIN_ROLES)) {
+    return reject(403, "Forbidden");
+  }
+
   const validation = statisticsQuerySchema.safeParse(
     Object.fromEntries(request.nextUrl.searchParams),
   );

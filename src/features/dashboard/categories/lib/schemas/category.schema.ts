@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
-const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 export function createCategorySchema(
   messages: {

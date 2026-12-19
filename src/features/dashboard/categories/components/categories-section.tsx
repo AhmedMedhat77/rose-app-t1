@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 
+import { RetryButton } from "@/shared/components/retry-button";
+
 import { getCategories } from "../lib/apis/categories.api";
 import { getCategoriesQuery } from "../lib/utils/categories-query.util";
 import { CategoriesTableSkeleton } from "../skeletons/categories-table.skeleton";
@@ -15,9 +17,12 @@ async function CategoriesContent({ searchParams }: CategoriesQueryProps) {
 
   if (!result) {
     return (
-      <p role="alert" className="text-text-danger py-10 text-center">
-        {t("categories-error")}
-      </p>
+      <div className="flex flex-col items-center gap-3 py-10">
+        <p role="alert" className="text-text-danger text-center">
+          {t("categories-error")}
+        </p>
+        <RetryButton label={t("retry")} />
+      </div>
     );
   }
 

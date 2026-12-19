@@ -90,7 +90,7 @@ export default function RevenueChart({
       <Card className="bg-bg-plain flex h-full w-full flex-col rounded-2xl px-6 py-4 ring-0">
         <CardHeader className="flex flex-row items-center justify-between gap-3 pb-0">
           <CardTitle className="text-text-plain text-2xl font-semibold">
-            {t("revenue")}
+            <h2>{t("revenue")}</h2>
           </CardTitle>
           <TabsList aria-label={t("periodSelector")}>
             <TabsTrigger className={triggerTabsClass} value="monthly">
@@ -176,7 +176,7 @@ function PeriodChart({ currency, points, period }: PeriodChartProps) {
 
   if (!chartSummary) {
     return (
-      <p className="text-text-muted flex aspect-video w-full items-center justify-center text-sm">
+      <p className="text-text-soft flex aspect-video w-full items-center justify-center text-sm">
         {t(period === "monthly" ? "noMonthlyData" : "noWeeklyData")}
       </p>
     );
@@ -188,7 +188,7 @@ function PeriodChart({ currency, points, period }: PeriodChartProps) {
         aria-describedby={summaryId}
         aria-label={t("revenue")}
         className="w-full"
-        role="img"
+        role="group"
       >
         <ChartContainer config={chartConfig}>
           <AreaChart

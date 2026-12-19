@@ -17,6 +17,5 @@ export function getErrorMessage(
   if (error instanceof ActionError) {
     return translate(error.actionError.key);
   }
-  if (error instanceof Error && error.message) return error.message;
   return fallback;
 }

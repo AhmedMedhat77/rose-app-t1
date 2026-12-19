@@ -18,9 +18,8 @@ const getDashboardUser = cache(async () => {
   const session = await getSessionToken();
   if (!session?.user?.id || !session.accessToken) return null;
 
-  const user = await getProfile(session.user.id, session.accessToken).catch(
-    (error: unknown) =>
-      error instanceof ApiError && error.code === 401 ? null : session.user,
+  const user = await getProfile(session.accessToken).catch((error: unknown) =>
+    error instanceof ApiError && error.code === 401 ? null : session.user,
   );
   if (!user) return null;
 

@@ -8,6 +8,9 @@ import { Button } from "@/shared/ui/button";
 interface RowActionsProps {
   editLabel: string;
   deleteLabel: string;
+  /** Accessible names that identify the row, e.g. "Edit Roses". */
+  editAriaLabel: string;
+  deleteAriaLabel: string;
   editHref: string;
   onDelete: () => void;
   disableDelete?: boolean;
@@ -18,6 +21,8 @@ export function RowActions({
   onDelete,
   editLabel,
   deleteLabel,
+  editAriaLabel,
+  deleteAriaLabel,
   disableDelete = false,
 }: RowActionsProps) {
   return (
@@ -27,6 +32,7 @@ export function RowActions({
         size="xs"
         nativeButton={false}
         render={<Link href={editHref} />}
+        aria-label={editAriaLabel}
       >
         <Pencil aria-hidden="true" className="size-3.5" />
         {editLabel}
@@ -39,6 +45,7 @@ export function RowActions({
         disabled={disableDelete}
         className="hover:bg-bg-danger/15"
         onClick={onDelete}
+        aria-label={deleteAriaLabel}
       >
         <Trash aria-hidden="true" className="size-3.5" />
         {deleteLabel}

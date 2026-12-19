@@ -7,12 +7,12 @@ export default function DashboardNotFound() {
   const t = useTranslations("notFound");
 
   return (
-    <main className="flex min-h-[60vh] items-center justify-center px-5 py-10">
+    <div className="flex min-h-[60vh] items-center justify-center px-5 py-10">
       <section className="flex w-full max-w-3xl flex-col items-center text-center">
         <Image
           src={notFound}
           alt=""
-          priority
+          loading="eager"
           className="mb-8 h-auto w-32 object-contain sm:w-40"
         />
 
@@ -33,6 +33,6 @@ export default function DashboardNotFound() {
           {t("home")}
         </Link>
       </section>
-    </main>
+    </div>
   );
 }
