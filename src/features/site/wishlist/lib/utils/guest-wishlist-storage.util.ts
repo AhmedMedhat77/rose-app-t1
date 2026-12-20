@@ -1,7 +1,7 @@
 import {
   GUEST_WISHLIST_OWNER_STORAGE_KEY,
   GUEST_WISHLIST_STORAGE_KEY,
-} from "../constants/wishlist-constants";
+} from "../constants/wishlist.constant";
 
 const EMPTY_IDS: string[] = [];
 const listeners = new Set<() => void>();

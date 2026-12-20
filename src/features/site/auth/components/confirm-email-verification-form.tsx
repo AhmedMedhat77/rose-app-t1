@@ -11,7 +11,7 @@ import { useSendEmailVerification } from "@/features/site/auth/hooks/use-send-em
 import {
   clearOtpSent,
   getRemainingSeconds,
-} from "@/features/site/auth/lib/otp-cooldown";
+} from "@/features/site/auth/lib/utils/otp-cooldown.util";
 import { createConfirmEmailSchema } from "@/features/site/auth/lib/schemas/confirm-email.schema";
 import { TConfirmEmailFormValues } from "@/features/site/auth/lib/types/confirm-email.types";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";

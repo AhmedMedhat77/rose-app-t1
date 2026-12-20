@@ -1,7 +1,7 @@
 "use client";
 import { Link } from "@/i18n/navigation";
 import type { ProductCardProduct } from "@/shared/lib/types/product";
-import { getDiscountedPrice } from "@/shared/lib/utils/price";
+import { getDiscountedPrice } from "@/shared/lib/utils/price.util";
 import { Badge } from "@/shared/ui/badge";
 import { cn } from "cn";
 import { Eye, Star } from "lucide-react";
@@ -9,7 +9,7 @@ import { useTranslations } from "next-intl";
 import AddToCartButton from "./add-to-cart-button";
 import { WishlistButton } from "@/features/site/wishlist/components/wishlist-button";
 import { ProductImage } from "./product-image";
-import { mapToGuestCartProduct } from "@/features/site/cart/lib/utils/cart-mapper";
+import { mapToGuestCartProduct } from "@/features/site/cart/lib/utils/cart-mapper.util";
 
 interface ProductCardProps {
   product: ProductCardProduct;

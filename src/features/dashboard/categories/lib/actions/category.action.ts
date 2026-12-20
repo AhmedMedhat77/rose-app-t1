@@ -17,7 +17,7 @@ import {
   addCategory,
   deleteCategory,
   updateCategory,
-} from "../apis/category-management.api";
+} from "@/shared/lib/apis/categories.api";
 
 function toErrorKey(error: unknown): TCategoryActionErrorKey {
   if (!(error instanceof ApiError)) return "request-failed";

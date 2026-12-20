@@ -2,7 +2,7 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { cn } from "cn";
 
-import SectionsTitle from "@/shared/components/SectionsTitle";
+import SectionsTitle from "@/shared/components/sections-title";
 import { buttonVariants } from "@/shared/ui/button";
 import { Link } from "@/i18n/navigation";
 

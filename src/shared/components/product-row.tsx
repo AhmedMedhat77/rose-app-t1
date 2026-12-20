@@ -4,7 +4,7 @@ import { Star, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import type { TDiscountType } from "@/shared/lib/types/discount.types";
-import { getDiscountedPrice } from "@/shared/lib/utils/price";
+import { getDiscountedPrice } from "@/shared/lib/utils/price.util";
 import { Button } from "@/shared/ui/button";
 import { cn } from "cn";
 import { Skeleton } from "../ui/skeleton";

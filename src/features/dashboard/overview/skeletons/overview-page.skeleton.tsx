@@ -2,8 +2,8 @@ import { useTranslations } from "next-intl";
 
 import AreaChartSkeleton from "./area-chart.skeleton";
 import DonutChartSkeleton from "./donut-chart.skeleton";
-import OverviewSkeleton from "./overview-skeleton";
-import SummarySkeleton from "./summary-skeleton";
+import OverviewSkeleton from "./overview.skeleton";
+import SummarySkeleton from "./summary.skeleton";
 
 export function OverviewPageSkeleton() {
   const t = useTranslations("Overview");

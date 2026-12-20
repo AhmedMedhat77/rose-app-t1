@@ -10,8 +10,8 @@ import AddToCartButton from "./add-to-cart-button";
 import { ProductImage } from "./product-image";
 import { useTranslations } from "next-intl";
 import { NewBadge } from "./new-badge";
-import { getDiscountedPrice } from "../lib/utils/price";
-import { mapToGuestCartProduct } from "@/features/site/cart/lib/utils/cart-mapper";
+import { getDiscountedPrice } from "../lib/utils/price.util";
+import { mapToGuestCartProduct } from "@/features/site/cart/lib/utils/cart-mapper.util";
 
 function Root({ className, ...props }: ComponentProps<"div">) {
   return (

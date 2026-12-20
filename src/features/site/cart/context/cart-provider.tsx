@@ -26,7 +26,7 @@ import { useCart, cartQueryKey } from "../hooks/use-cart";
 import type { IAddToCartInput, ICartViewItem } from "../lib/types/cart.types";
 
 import { CART_ERROR } from "../lib/constants/cart-errors.constant";
-import { mapCartItems, mapGuestCartItems } from "../lib/utils/cart-mapper";
+import { mapCartItems, mapGuestCartItems } from "../lib/utils/cart-mapper.util";
 
 import {
   addGuestCartItem,
@@ -39,7 +39,7 @@ import {
   setGuestCartOwner,
   subscribeGuestCart,
   updateGuestCartItem,
-} from "../lib/utils/guest-cart";
+} from "../lib/utils/guest-cart.util";
 
 interface ICartContext {
   viewItems: ICartViewItem[];

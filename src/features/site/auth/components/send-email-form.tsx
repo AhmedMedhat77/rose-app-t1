@@ -14,7 +14,7 @@ import { addToast } from "@/shared/ui/toast";
 
 import FormDivider from "./shared/form-divider";
 import { useSendEmailVerification } from "../hooks/use-send-email-verification";
-import { getRemainingSeconds } from "../lib/otp-cooldown";
+import { getRemainingSeconds } from "../lib/utils/otp-cooldown.util";
 
 export default function SendEmailVerificationForm({
   onSent,

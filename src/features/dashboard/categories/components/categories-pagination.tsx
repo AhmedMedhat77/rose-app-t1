@@ -1,8 +1,10 @@
 import { Pagination } from "@/shared/ui/pagination";
 import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 
-import { getDashboardCategories } from "../lib/apis/category-management.api";
-import { getCategoriesQuery } from "../lib/utils/categories-query.util";
+import {
+  getCategoriesQuery,
+  getDashboardCategories,
+} from "../lib/utils/categories-query.util";
 import { CategoriesPaginationSkeleton } from "../skeletons/categories-pagination.skeleton";
 import type { CategoriesQueryProps } from "../lib/types/category-management.types";
 

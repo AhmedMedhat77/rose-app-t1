@@ -24,7 +24,7 @@ import { useMutation } from "@tanstack/react-query";
 import { sendEmailVerificationAction } from "@/features/site/auth/actions/send-email-verification.action";
 import type { TSendEmailVerificationValues } from "@/features/site/auth/lib/types";
 
-import { markOtpSent } from "../lib/otp-cooldown";
+import { markOtpSent } from "../lib/utils/otp-cooldown.util";
 
 export function useSendEmailVerification() {
   return useMutation({

@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 
-import SectionsTitle from "@/shared/components/SectionsTitle";
+import SectionsTitle from "@/shared/components/sections-title";
 import ProductsCarousel from "@/shared/components/products-carousel";
 import { ProductsCarouselSkeleton } from "@/shared/skeletons/products-carousel.skeleton";
 

@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 
-import PopularLabel from "@/shared/components/popularLabel";
+import PopularLabel from "@/shared/components/popular-label";
 import { TeamMemberCard } from "@/shared/components/team-member-card";
 import { TEAM_MEMBERS } from "@/shared/lib/constants/team.constant";
 

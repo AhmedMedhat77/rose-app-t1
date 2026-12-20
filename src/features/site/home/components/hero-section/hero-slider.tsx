@@ -13,7 +13,7 @@ import {
   CarouselItem,
 } from "@/shared/ui/carousel";
 import { cn } from "cn";
-import { SLIDES } from "../../lib/constants/hero";
+import { SLIDES } from "../../lib/constants/hero.constant";
 const LIGHT_BUTTON =
   "w-fit bg-bg-danger-fade text-red-800 hover:bg-bg-danger-faint dark:bg-maroon-50";
 export function HeroSlider() {

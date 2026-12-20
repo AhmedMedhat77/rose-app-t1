@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
-import PopularLabel from "@/shared/components/popularLabel";
+import PopularLabel from "@/shared/components/popular-label";
 import { Button } from "@/shared/ui/button";
 
 export function AboutHero() {

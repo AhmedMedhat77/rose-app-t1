@@ -1,5 +1,5 @@
 import { RatingStars } from "@/shared/components/rating-stars";
-import SectionsTitle from "@/shared/components/SectionsTitle";
+import SectionsTitle from "@/shared/components/sections-title";
 import { useTranslations } from "next-intl";
 interface ReviewTitleProps {
   averageRating: number;

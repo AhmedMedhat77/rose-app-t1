@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import type { TStatisticsQuery } from "../lib/schemas/statistics.schema";
-import { overviewKeys } from "../lib/constants/overview.keys";
+import { overviewKeys } from "../lib/constants/overview-keys.constant";
 import {
   fetchAdminStatistics,
   StatisticsError,

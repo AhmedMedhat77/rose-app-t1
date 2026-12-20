@@ -1,6 +1,6 @@
 import React from "react";
-import CompaniesTitle from "./CompaniesTitle";
-import CompaniesImages from "./CompaniesImages";
+import CompaniesTitle from "./companies-title";
+import CompaniesImages from "./companies-images";
 
 export default function Companies() {
   return (

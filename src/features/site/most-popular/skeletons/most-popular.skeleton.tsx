@@ -1,4 +1,4 @@
-import ProductCardSkeleton from "@/shared/components/product-card-skeleton";
+import ProductCardSkeleton from "@/shared/skeletons/product-card.skeleton";
 import { Skeleton } from "@/shared/ui/skeleton";
 
 const TAB_COUNT = 4;

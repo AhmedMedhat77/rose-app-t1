@@ -1,4 +1,4 @@
-import ProductCardSkeleton from "@/shared/components/product-card-skeleton";
+import ProductCardSkeleton from "@/shared/skeletons/product-card.skeleton";
 
 export function ProductsListSkeleton() {
   return (

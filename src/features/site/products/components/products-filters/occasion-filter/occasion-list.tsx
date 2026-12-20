@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useFilterParam } from "@/features/site/products/hooks/use-filter-param";
 import { FILTER_KEYS } from "@/features/site/products/lib/constants/filters.constant";
-import { OccasionSkeleton } from "@/features/site/products/skeletons/occasion.skelaton";
+import { OccasionSkeleton } from "@/features/site/products/skeletons/occasion.skeleton";
 import { useOccasions } from "@/features/site/products/hooks/use-occasion";
 
 import FilterResults from "../filter-results";

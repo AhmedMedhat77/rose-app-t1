@@ -9,7 +9,7 @@ import { MobileNav } from "./mobile-nav";
 import { NotificationsMenu } from "@/features/site/notifications/components/notifications-menu";
 import { NotificationToggle } from "@/features/site/notifications/components/notification-toggle";
 import { Input } from "@/shared/ui/input";
-import { SearchBar } from "@/features/site/search/components/searchBar";
+import { SearchBar } from "@/features/site/search/components/search-bar";
 import AuthMenu from "../components/auth-menu";
 import { WishlistLink } from "@/features/site/wishlist/components/wishlist-link";
 import CartCount from "@/features/site/cart/components/cart-count";

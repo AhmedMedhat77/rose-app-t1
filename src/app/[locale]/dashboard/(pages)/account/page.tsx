@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { authOptions } from "@/auth";
 import { ProfileForm } from "@/features/site/account-settings/components/profile-form";
 import { ProfileLoadError } from "@/features/site/account-settings/components/profile-load-error";
-import { ProfileFormSkeleton } from "@/features/site/account-settings/skeletons/profile-form-skeleton";
+import { ProfileFormSkeleton } from "@/features/site/account-settings/skeletons/profile-form.skeleton";
 import { Link, redirect } from "@/i18n/navigation";
 import { getProfile } from "@/shared/lib/apis/profile.api";
 import { DASHBOARD_CHANGE_PASSWORD_PATH } from "@/features/dashboard/lib/constants/dashboard-navigation.constant";

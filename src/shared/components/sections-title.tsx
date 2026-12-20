@@ -1,4 +1,4 @@
-import PopularLabel from "./popularLabel";
+import PopularLabel from "./popular-label";
 import { cn } from "cn";
 interface PropsTitles {
   mainTitle: string;

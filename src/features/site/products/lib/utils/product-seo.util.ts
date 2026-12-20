@@ -3,7 +3,7 @@ import "server-only";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import { getProductOverview } from "@/features/site/products/lib/apis/product.api";
+import { getProductOverview } from "@/shared/lib/apis/products.api";
 import { getGalleryImages } from "@/features/site/products/lib/utils/product-gallery.util";
 import type { IProductOverview } from "@/shared/lib/types/product";
 import { SITE_NAME, SITE_URL } from "@/shared/lib/constants/site.constant";
@@ -12,7 +12,7 @@ import {
   localizedUrl,
   truncateDescription,
 } from "@/shared/lib/utils/seo.util";
-import { getDiscountedPrice } from "@/shared/lib/utils/price";
+import { getDiscountedPrice } from "@/shared/lib/utils/price.util";
 
 type ProductMetadataProps = {
   params: Promise<{ locale: string; id: string }>;

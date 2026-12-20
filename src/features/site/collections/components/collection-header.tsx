@@ -1,4 +1,4 @@
-import PopularLabel from "@/shared/components/popularLabel";
+import PopularLabel from "@/shared/components/popular-label";
 
 interface CollectionHeaderProps {
   label: string;

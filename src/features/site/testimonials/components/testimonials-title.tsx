@@ -1,4 +1,4 @@
-import SectionsTitle from "@/shared/components/SectionsTitle";
+import SectionsTitle from "@/shared/components/sections-title";
 import { useTranslations } from "next-intl";
 
 export default function TestimonialsTitle() {

@@ -5,8 +5,8 @@ import { ChangePasswordForm } from "@/features/site/account-settings/components/
 import { ProfileForm } from "@/features/site/account-settings/components/profile-form";
 import { ProfileLoadError } from "@/features/site/account-settings/components/profile-load-error";
 import { getProfile } from "@/shared/lib/apis/profile.api";
-import { ChangePasswordSkeleton } from "@/features/site/account-settings/skeletons/change-password-skeleton";
-import { ProfileFormSkeleton } from "@/features/site/account-settings/skeletons/profile-form-skeleton";
+import { ChangePasswordSkeleton } from "@/features/site/account-settings/skeletons/change-password.skeleton";
+import { ProfileFormSkeleton } from "@/features/site/account-settings/skeletons/profile-form.skeleton";
 import { redirect } from "@/i18n/navigation";
 import { pageMetadata } from "@/shared/lib/utils/seo.util";
 import { SuspenseReveal } from "@/shared/components/suspense-reveal";

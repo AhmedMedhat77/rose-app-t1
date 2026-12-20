@@ -66,7 +66,7 @@ src/
 │       │   └── shared?/
 │       │       └── <component-name>.tsx
 │       ├── skeletons?/                  # skeleton components related to the route
-│       │   └── <component-name>-skeleton.tsx
+│       │   └── <component-name>.skeleton.tsx
 │       ├── layout?/
 │       │   └── <component-name>.tsx
 │       ├── screens?/
@@ -92,7 +92,7 @@ src/
 │   ├── components/
 │   │   └── <component-name>.tsx
 │   ├── skeletons?/                     # global skeleton components.
-│   │   └── <component-name>-skeleton.tsx
+│   │   └── <component-name>.skeleton.tsx
 │   ├── layout/
 │   │   └── <component-name>.tsx
 │   ├── providers/
@@ -133,6 +133,7 @@ src/
             └── page.tsx
 ```
 
+- Features are grouped under `features/site/` and `features/dashboard/`. Apply the feature folder structure within each group.
 - A feature never imports from a sibling feature. Promote shared code to `shared/`.
 - Route files in `app/` stay thin: import the screen from `features/`.
 - Feature skeletons live in `features/<feature-name>/skeletons/`. Shared skeleton pieces live in `shared/skeletons/`. File names end in `.skeleton.tsx`.
@@ -144,10 +145,11 @@ src/
 
 - Before adding or changing a component, hook, utility, schema, type, constant, API wrapper, or feature folder, search `src/` with `rg` and `rg --files` for existing implementations and equivalent behavior.
 - Search API definitions by HTTP method and backend endpoint, and check existing callers before introducing a new wrapper. Extend or reuse the existing API when its contract supports the use case.
+- Group related backend operations for the same resource in one `*.api.ts` module (for example, `products.api.ts` or `wishlist.api.ts`). Keep resource-specific caching helpers with the API when they are reusable, and keep feature-only query adapters with the feature.
 - Reuse feature-local code within its feature. When multiple features need the same implementation, move it to the appropriate `shared/` location and update callers.
 - Preserve behavior, caching, authorization, response shapes, and error handling when consolidating code. Keep separate implementations when they represent genuinely different contracts or behavior.
 - Shared domain contracts belong in `src/shared/lib/types/`, including products, categories, occasions, payment methods, and `TDiscountType`. Use `TDiscountType.PERCENT` and `TDiscountType.FIXED` for discount comparisons and use the shared enum for discount fields. Keep serialized enum values compatible with the backend and existing stored data.
-- A feature owns its feature-specific form values, action results, queries, mutations, and UI. The shared module owns API operations and domain types used by multiple features. Extend that shared contract rather than reintroducing a feature-local copy during a merge.
+- A feature owns its feature-specific form values, action results, query adapters, Server Actions, and UI. The shared module owns API operations for a resource and domain types used by multiple features. Extend that shared contract rather than reintroducing a feature-local copy during a merge.
 - Before finishing, check the changed files for repeated implementations, obsolete imports, unused duplicate files, and parallel folder structures. Use the established folder and naming conventions.
 
 ---

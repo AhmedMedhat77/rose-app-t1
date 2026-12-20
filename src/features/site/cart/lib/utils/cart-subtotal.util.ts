@@ -1,4 +1,4 @@
-import { getDiscountedPrice } from "@/shared/lib/utils/price";
+import { getDiscountedPrice } from "@/shared/lib/utils/price.util";
 
 import type { ICartViewItem } from "../types/cart.types";
 

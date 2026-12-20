@@ -2,7 +2,7 @@ import AddToCartButton from "@/shared/components/add-to-cart-button";
 import { WishlistButton } from "@/features/site/wishlist/components/wishlist-button";
 
 import type { IProductOverview } from "@/shared/lib/types/product";
-import { mapToGuestCartProduct } from "@/features/site/cart/lib/utils/cart-mapper";
+import { mapToGuestCartProduct } from "@/features/site/cart/lib/utils/cart-mapper.util";
 
 // types
 interface ProductActionsProps {

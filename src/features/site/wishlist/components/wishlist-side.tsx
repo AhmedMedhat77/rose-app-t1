@@ -16,11 +16,11 @@ import WishlistRow from "./wishlist-item";
 import {
   mapGuestWishlistProducts,
   mapWishlistItems,
-} from "../lib/utils/wishlist-mapper";
+} from "../lib/utils/wishlist-mapper.util";
 import {
   clearGuestWishlist,
   removeGuestWishlistItems,
-} from "../lib/utils/guest-wishlist-storage";
+} from "../lib/utils/guest-wishlist-storage.util";
 import { WishlistItem, WishlistViewItem } from "../lib/types/wishlist.types";
 
 type WishlistSideProps = {

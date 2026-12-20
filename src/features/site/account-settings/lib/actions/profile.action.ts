@@ -4,7 +4,7 @@ import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { uploadImage } from "@/shared/lib/apis/upload.api";
 
-import { deleteAccount, updateProfile } from "../apis/profile.api";
+import { deleteAccount, updateProfile } from "@/shared/lib/apis/profile.api";
 import { createProfileSchema } from "../schemas/profile.schema";
 import type {
   DeleteAccountActionResult,

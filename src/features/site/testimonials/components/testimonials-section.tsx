@@ -1,6 +1,6 @@
 import React from "react";
-import TestimonialsTitle from "./TestimonialsTitle";
-import TestimonialsClient from "./TestimonialsClient";
+import TestimonialsTitle from "./testimonials-title";
+import TestimonialsClient from "./testimonials-client";
 import getAllTestimonials from "../lib/apis/testimonials.api";
 
 export default async function Testimonials() {

@@ -16,7 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
 
-import { HighlightedText } from "./HighlightedText";
+import { HighlightedText } from "./highlighted-text";
 import { useProductsSearch } from "../hooks/use-products-search";
 
 export function SearchBar() {

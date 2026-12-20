@@ -1,5 +1,5 @@
 import { TDiscountType } from "@/shared/lib/types/discount.types";
-import { getDiscount } from "@/shared/lib/utils/price";
+import { getDiscount } from "@/shared/lib/utils/price.util";
 
 import type { Coupon } from "@/features/site/summary/lib/types/coupon";
 

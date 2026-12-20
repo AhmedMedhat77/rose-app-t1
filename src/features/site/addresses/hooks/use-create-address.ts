@@ -6,7 +6,7 @@ import { addToast } from "@/shared/ui/toast";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { TCreateAddressPayload } from "../lib/types/addresses.types";
 import { createAddressAction } from "../lib/actions/create-address.action";
-import { addressesKeys } from "../lib/constants/addresses.keys";
+import { addressesKeys } from "../lib/constants/addresses-keys.constant";
 import { useTranslations } from "next-intl";
 
 export function useCreateAddress() {

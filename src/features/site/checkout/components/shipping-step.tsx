@@ -18,7 +18,7 @@ import type {
   ICheckoutStepProps,
 } from "../lib/types/checkout.types";
 
-import AddressListSkeleton from "../skeletons/address-list-skeleton";
+import AddressListSkeleton from "../skeletons/address-list.skeleton";
 import AddressListEmpty from "./address-list-empty";
 
 export default function ShippingStep({ onNext }: ICheckoutStepProps) {

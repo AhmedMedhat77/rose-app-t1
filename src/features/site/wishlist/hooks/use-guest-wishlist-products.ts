@@ -4,7 +4,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 
 import { useGuestWishlist } from "./use-guest-wishlist";
-import { removeGuestWishlistItems } from "../lib/utils/guest-wishlist-storage";
+import { removeGuestWishlistItems } from "../lib/utils/guest-wishlist-storage.util";
 import { fetchGuestWishlistProducts } from "../lib/apis/fetch-guest-wishlist-products";
 
 export function useGuestWishlistProducts(enabled: boolean) {

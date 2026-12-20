@@ -1,6 +1,6 @@
 "use client";
 
-import { CATEGORY_ENDPOINT } from "../lib/constants/product.endpoint";
+import { CATEGORY_ENDPOINT } from "../lib/constants/product-endpoint.constant";
 import { FILTER_KEYS } from "../lib/constants/filters.constant";
 import type { ICategoriesItem } from "@/shared/lib/types/category.types";
 import { useInfiniteFilterQuery } from "./use-infinite-filter-query";
