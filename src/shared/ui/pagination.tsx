@@ -159,7 +159,7 @@ function Pagination({
       data-slot="pagination"
       className={cn("mx-auto flex w-full justify-center", className)}
     >
-      <ul className="flex items-center gap-2">
+      <ul className="flex items-center gap-1 sm:gap-2">
         {/* Point outward along the reading direction. In Arabic the row is RTL, so first/previous point right and next/last point left. */}
         <li>
           <PaginationControl
@@ -187,27 +187,39 @@ function Pagination({
             )}
           </PaginationControl>
         </li>
-        {items.map((item, index) => (
-          <li key={item === "ellipsis" ? `ellipsis-${index}` : item}>
-            {item === "ellipsis" ? (
-              <span
-                aria-hidden
-                data-slot="pagination-ellipsis"
-                className={controlClassName()}
-              >
-                ...
-              </span>
-            ) : (
-              <PaginationControl
-                label={t("page", { page: formatPageNumber(item, locale) })}
-                active={item === page}
-                onClick={() => goTo(item)}
-              >
-                {formatPageNumber(item, locale)}
-              </PaginationControl>
-            )}
-          </li>
-        ))}
+        {items.map((item, index) => {
+          const isEllipsis = item === "ellipsis";
+          const isEdge = item === 1 || item === totalPages;
+          const isActive = item === page;
+
+          return (
+            <li
+              key={isEllipsis ? `ellipsis-${index}` : item}
+              className={cn(
+                // موبايل: الأول والحالي والأخير والـ … بس
+                !isEllipsis && !isEdge && !isActive && "hidden sm:block",
+              )}
+            >
+              {isEllipsis ? (
+                <span
+                  aria-hidden
+                  data-slot="pagination-ellipsis"
+                  className={controlClassName()}
+                >
+                  ...
+                </span>
+              ) : (
+                <PaginationControl
+                  label={t("page", { page: formatPageNumber(item, locale) })}
+                  active={isActive}
+                  onClick={() => goTo(item)}
+                >
+                  {formatPageNumber(item, locale)}
+                </PaginationControl>
+              )}
+            </li>
+          );
+        })}
         <li>
           <PaginationControl
             label={t("next")}

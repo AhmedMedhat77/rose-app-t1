@@ -743,7 +743,18 @@
     "update-category-toast": "Update Category successfully.",
     "saving-update": "update category...",
     "category-deleted": "Category deleted successfully.",
-    "deleting": "Deleting..."
+    "deleting": "Deleting...",
+    "AllProducts": "All Products",
+    "search-products": "Search products...",
+    "col-price": "Price",
+    "col-stock": "Stock",
+    "col-sales": "Sales",
+    "col-ratings": "Ratings",
+    "edit": "Edit",
+    "actions": "Actions",
+    "no-products": "No products found",
+    "loading-products": "Loading products...",
+    "products-error": "Couldn't load products. Please try again."
   },
   "Unauthorized": {
     "title": "You are not authorized to access this page.",

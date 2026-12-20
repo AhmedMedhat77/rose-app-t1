@@ -744,7 +744,18 @@
     "update-category-toast": "تم تعديل الفئة بنجاح.",
     "saving-update": "تعديل الفئة ....",
     "category-deleted": "تم حذف الفئة بنجاح",
-    "deleting": "جاري الحذف..."
+    "deleting": "جاري الحذف...",
+    "AllProducts": "كل المنتجات",
+    "search-products": "ابحث عن المنتجات...",
+    "col-price": "السعر",
+    "col-stock": "المخزون",
+    "col-sales": "المبيعات",
+    "col-ratings": "التقييمات",
+    "edit": "تعديل",
+    "actions": "الإجراءات",
+    "no-products": "لا توجد منتجات",
+    "loading-products": "جارٍ تحميل المنتجات...",
+    "products-error": "تعذّر تحميل المنتجات. حاول مرة أخرى."
   },
   "Unauthorized": {
     "title": "غير مصرح لك بالوصول إلى هذه الصفحة.",
