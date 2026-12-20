@@ -62,7 +62,7 @@ function TestimonialCard({ item, locale }: { item: Review; locale: string }) {
   return (
     <article className="shadow-bg-primary-saturated/10 bg-bg-plain relative mt-12 flex min-h-62.5 flex-col rounded-3xl px-5 pt-16 pb-6 text-center shadow-[0_4px_50.5px] sm:px-6">
       <div className="absolute inset-s-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2">
-        <div className="border-border-inverse relative size-24 overflow-hidden rounded-full border-3 sm:size-30">
+        <div className="border-border-inverse bg-bg-soft relative size-24 overflow-hidden rounded-full border-3 sm:size-30">
           {item.image ? (
             <Image
               src={item.image}
@@ -73,14 +73,14 @@ function TestimonialCard({ item, locale }: { item: Review; locale: string }) {
               className="object-cover"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center font-semibold text-gray-600">
+            <div className="text-text-plain flex h-full w-full items-center justify-center text-2xl font-semibold">
               {item.name.charAt(0).toUpperCase()}
             </div>
           )}
         </div>
       </div>
 
-      <h3 className="mb-3 text-sm leading-snug font-semibold text-gray-900">
+      <h3 className="text-text-plain mb-3 text-sm leading-snug font-semibold">
         {item.name}
       </h3>
 
@@ -89,20 +89,18 @@ function TestimonialCard({ item, locale }: { item: Review; locale: string }) {
           <Star
             key={index}
             size={13}
-            className={
-              index < item.rating
-                ? "fill-amber-400 text-amber-400"
-                : "text-gray-300"
-            }
+            className={`text-amber-400 ${
+              index < item.rating ? "fill-amber-400" : ""
+            }`}
           />
         ))}
       </div>
 
-      <p className="mb-5 line-clamp-4 min-h-12 text-xs leading-relaxed text-gray-700">
+      <p className="text-text-plain mb-5 line-clamp-4 min-h-12 text-xs leading-relaxed">
         {item.content}
       </p>
 
-      <p className="text-[10px] leading-relaxed text-gray-400">
+      <p className="text-text-muted text-[10px] leading-relaxed">
         {new Intl.DateTimeFormat(locale, {
           year: "numeric",
           month: "long",
