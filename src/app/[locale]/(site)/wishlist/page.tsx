@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { getServerSession } from "next-auth";
+import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
-import { authOptions } from "@/auth";
-import WishlistSide from "@/features/wishlist/components/wishlist-side";
-import { WishlistItem } from "@/features/wishlist/lib/types/wishlist.types";
-import { getWishlist } from "@/features/wishlist/lib/apis/get-wishlist";
+import WishlistSide from "@/features/site/wishlist/components/wishlist-side";
+import { WishlistItem } from "@/features/site/wishlist/lib/types/wishlist.types";
+import { getWishlist } from "@/features/site/wishlist/lib/apis/get-wishlist.api";
 import { getLocalizedPageMetadata } from "@/shared/lib/utils/metadata.util";
 
 export async function generateMetadata({
@@ -24,10 +23,11 @@ export async function generateMetadata({
 }
 
 async function WishlistContent() {
-  const session = await getServerSession(authOptions);
+  const session = await getSessionToken();
 
   let initialItems: WishlistItem[] | undefined;
   if (session?.accessToken) {
+    initialItems = await getWishlist(session.accessToken);
     initialItems = await getWishlist(session.accessToken);
   }
 

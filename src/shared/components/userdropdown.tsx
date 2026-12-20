@@ -24,20 +24,15 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
-import FormDivider from "@/features/auth/components/shared/form-divider";
+import FormDivider from "@/features/site/auth/components/shared/form-divider";
+import { useRole } from "@/features/site/auth/hooks/use-role";
 
 const AddressesDialog = dynamic(
-  () => import("@/features/addresses/components/addresses-dialog"),
+  () => import("@/features/site/addresses/components/addresses-dialog"),
   { ssr: false },
 );
 
-interface UserDropdownProps {
-  showDashboard?: boolean;
-}
-
-export default function UserDropdown({
-  showDashboard = false,
-}: UserDropdownProps) {
+export default function UserDropdown() {
   const t = useTranslations("UserDropdown");
   const { data: session } = useSession();
   const [addressesOpen, setAddressesOpen] = useState(false);
@@ -50,7 +45,7 @@ export default function UserDropdown({
   const handleLogout = async () => {
     await signOut({ callbackUrl: "/" });
   };
-
+  const { can } = useRole();
   return (
     <>
       <DropdownMenu>
@@ -121,7 +116,7 @@ export default function UserDropdown({
             </DropdownMenuItem>
           </DropdownMenuGroup>
 
-          {showDashboard && (
+          {can(["ADMIN", "SUPER_ADMIN"]) && (
             <>
               <FormDivider />
               <DropdownMenuGroup className="p-1.25">

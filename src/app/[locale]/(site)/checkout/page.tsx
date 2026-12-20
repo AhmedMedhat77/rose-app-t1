@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-import CheckoutFlow from "@/features/checkout/components/checkout-flow";
-import Summary from "@/features/summary/components/summary";
-import ProductsYouMayLike from "@/features/products/components/products-you-may-like";
+import CheckoutFlow from "@/features/site/checkout/components/checkout-flow";
+import Summary from "@/features/site/summary/components/summary";
+import ProductsYouMayLike from "@/features/site/products/components/products-you-may-like";
 import { getLocalizedPageMetadata } from "@/shared/lib/utils/metadata.util";
 
 export async function generateMetadata({

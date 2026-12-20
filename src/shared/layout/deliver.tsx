@@ -1,12 +1,27 @@
 "use client";
+
+import { useState } from "react";
+import dynamic from "next/dynamic";
 import { useSession } from "next-auth/react";
 import { MapPinPen } from "lucide-react";
-import Link from "next/link";
+
+const AddressesDialog = dynamic(
+  () => import("@/features/site/addresses/components/addresses-dialog"),
+  { ssr: false },
+);
 
 const DELIVER_CITY = "Cairo";
 
 export default function Deliver({ label }: { label: string }) {
   const { data: session, status } = useSession();
+  const [addressesOpen, setAddressesOpen] = useState(false);
+  const [addressesMounted, setAddressesMounted] = useState(false);
+
+  function handleOpenAddresses() {
+    setAddressesMounted(true);
+    setAddressesOpen(true);
+  }
+
   if (status === "loading") {
     return (
       <div
@@ -19,10 +34,13 @@ export default function Deliver({ label }: { label: string }) {
   if (session?.user) {
     return (
       <>
-        <Link
-          href="/addresses"
+        <button
+          type="button"
           aria-label={label}
-          className="flex w-full items-center sm:w-auto"
+          aria-haspopup="dialog"
+          aria-expanded={addressesOpen}
+          onClick={handleOpenAddresses}
+          className="flex w-full cursor-pointer items-center border-0 bg-transparent p-0 text-start sm:w-auto"
         >
           {/* Mobile: slim delivery strip. */}
           <div className="bg-bg-primary-fade dark:bg-bg-plain flex w-full items-center gap-1.5 px-4 py-2 sm:hidden">
@@ -46,8 +64,14 @@ export default function Deliver({ label }: { label: string }) {
               {DELIVER_CITY}
             </span>
           </div>
-        </Link>
+        </button>
         <div className="border-border-muted dark:border-border-subtle mx-3 block shrink-0 border-e lg:hidden"></div>
+        {addressesMounted && (
+          <AddressesDialog
+            open={addressesOpen}
+            onOpenChange={setAddressesOpen}
+          />
+        )}
       </>
     );
   }

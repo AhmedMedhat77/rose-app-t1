@@ -4,7 +4,7 @@ import { ICreateCheckoutSessionPayload } from "@/features/payment/types/type";
 import {
   ICheckoutSessionResponse,
   IVerifyCheckoutSessionResponse,
-} from "@/features/checkout/lib/types/checkout.types";
+} from "@/features/site/checkout/lib/types/checkout.types";
 
 // POST: Create a new checkout session
 export async function POST(request: NextRequest) {

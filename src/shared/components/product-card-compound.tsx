@@ -4,9 +4,9 @@ import Image from "next/image";
 import { Eye } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import type { IProduct } from "@/features/products/types/product";
-import { mapToGuestCartProduct } from "@/features/cart/utils/cart-mapper";
-import { WishlistButton } from "@/features/wishlist/components/wishlist-button";
+import type { IProduct } from "@/features/site/products/types/product";
+import { mapToGuestCartProduct } from "@/features/site/cart/utils/cart-mapper";
+import { WishlistButton } from "@/features/site/wishlist/components/wishlist-button";
 import { Link } from "@/i18n/navigation";
 import { RatingStars } from "@/shared/components/rating-stars";
 import { cn } from "@/shared/lib/utils/cn.util";

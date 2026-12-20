@@ -96,34 +96,28 @@ See `mutations.md` for the full pattern.
 
 Use Route Handlers only when you need to avoid exposing sensitive information (tokens, API URLs) on the client. Do not create a Route Handler for every endpoint — server-side fetching directly in Server Components is preferred. `GET` handlers are not cached by default (since Next 15); opt in with `export const dynamic = "force-static"` only if you need it.
 
+Route Handlers call endpoint functions in `*.api.ts`. Those endpoint functions call the server-only `apiFetch` client. See `api-fetch.md`.
+
 ```typescript
 // src/app/api/products/route.ts
 import { NextRequest, NextResponse } from "next/server";
 
-import { ApiError, apiFetch } from "@/shared/lib/apis/fetch.api";
-import type { IPaginatedPayload } from "@/shared/lib/types/api";
+import { ApiError } from "@/shared/lib/apis/fetch.api";
+import { getProducts } from "@/shared/lib/apis/products.api";
 
 export async function GET(request: NextRequest) {
   const page = request.nextUrl.searchParams.get("page") ?? "1";
 
   try {
-    // apiFetch is the generic fetch API created for this project.
-    const result = await apiFetch<
-      IPaginatedPayload<{ id: string; name: string }>
-    >("/products", { query: { page } });
-
-    return NextResponse.json(result.payload);
+    const { payload } = await getProducts({ page });
+    return NextResponse.json(payload);
   } catch (error) {
     const status =
-      error instanceof ApiError &&
-      error.code !== undefined &&
-      error.code >= 400 &&
-      error.code <= 599
-        ? error.code
-        : 500;
-    const message = error instanceof Error ? error.message : "Request failed";
-
-    return NextResponse.json({ message }, { status });
+      error instanceof ApiError && error.code >= 400 ? error.code : 502;
+    return NextResponse.json(
+      { message: "Failed to load products" },
+      { status },
+    );
   }
 }
 ```

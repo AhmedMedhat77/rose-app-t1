@@ -5,11 +5,11 @@ import { MapPin, PenLine, Phone, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useFormContext } from "react-hook-form";
 
-import type { IAddress } from "@/features/addresses/lib/types/addresses.types";
+import type { IAddress } from "@/features/site/addresses/lib/types/addresses.types";
 
 import { Button } from "@/shared/ui/button";
 import { Label } from "@/shared/ui/label";
-import { ICheckoutFormValues } from "@/features/checkout/lib/types/checkout.types";
+import { ICheckoutFormValues } from "@/features/site/checkout/lib/types/checkout.types";
 
 interface IAddressCardContext {
   address: IAddress;

@@ -3,7 +3,7 @@ import { ICreateCheckoutSessionPayload } from "../types/type";
 import {
   ICheckoutSessionResponse,
   IVerifyCheckoutSessionResponse,
-} from "@/features/checkout/lib/types/checkout.types";
+} from "@/features/site/checkout/lib/types/checkout.types";
 
 export async function createCheckoutSession(
   payload: ICreateCheckoutSessionPayload,

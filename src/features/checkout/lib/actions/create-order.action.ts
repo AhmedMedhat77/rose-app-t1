@@ -4,7 +4,7 @@ import { apiFetch } from "@/shared/lib/apis/fetch.api";
 import {
   ICreateOrderPayload,
   ICreateOrderResponse,
-} from "../types/checkout.types";
+} from "@/features/site/checkout/lib/types/checkout.types";
 
 export async function createOrderAction(body: ICreateOrderPayload) {
   return apiFetch<ICreateOrderResponse>("/orders", {

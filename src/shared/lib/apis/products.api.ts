@@ -4,10 +4,7 @@ import {
   ApiError,
   type ApiFetchOptions,
 } from "@/shared/lib/apis/fetch.api";
-import type {
-  IProduct,
-  IProductListParams,
-} from "@/features/products/types/product";
+import type { IProduct } from "@/features/site/products/types/product";
 import type { IPaginatedPayload } from "@/shared/lib/types/api";
 
 export async function getProductById<T extends IProduct = IProduct>(
@@ -27,38 +24,11 @@ export async function getProductById<T extends IProduct = IProduct>(
 }
 
 export async function getProducts(
-  query: string,
+  query: NonNullable<ApiFetchOptions["query"]>,
   options?: ApiFetchOptions,
-): Promise<IProduct[]> {
-  return (await getProductsPage(query, options)).data;
-}
-
-function toProductsQuery(
-  params: IProductListParams | string,
-): NonNullable<ApiFetchOptions["query"]> {
-  if (typeof params === "string") {
-    return Object.fromEntries(new URLSearchParams(params));
-  }
-
-  return {
-    page: params.page,
-    limit: params.limit,
-    categoryId: params.category,
-    occasionId: params.occasion,
-    minRating: params.rating,
-    minPrice: params.minPrice,
-    maxPrice: params.maxPrice,
-  };
-}
-
-export async function getProductsPage(
-  params: IProductListParams | string = {},
-  options?: ApiFetchOptions,
-): Promise<IPaginatedPayload<IProduct>> {
-  const response = await apiFetch<IPaginatedPayload<IProduct>>("/products", {
+) {
+  return apiFetch<IPaginatedPayload<IProduct>>("/products", {
     ...options,
-    query: toProductsQuery(params),
+    query,
   });
-
-  return response.payload;
 }

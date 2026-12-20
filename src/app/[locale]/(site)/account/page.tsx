@@ -4,13 +4,13 @@ import { getServerSession } from "next-auth";
 import { getTranslations } from "next-intl/server";
 
 import { authOptions } from "@/auth";
-import { ChangePasswordForm } from "@/features/account-settings/components/change-password-form";
-import { ProfileForm } from "@/features/account-settings/components/profile-form";
-import { ProfileLoadError } from "@/features/account-settings/components/profile-load-error";
-import { AccountSettingsNavigation } from "@/features/account-settings/layout/account-settings-navigation";
-import { getProfile } from "@/features/account-settings/lib/apis/profile.api";
-import { ProfileFormSkeleton } from "@/features/account-settings/skeletons/profile-form-skeleton";
-import { ChangePasswordSkeleton } from "@/features/account-settings/skeletons/change-password-skeleton";
+import { ChangePasswordForm } from "@/features/site/account-settings/components/change-password-form";
+import { ProfileForm } from "@/features/site/account-settings/components/profile-form";
+import { ProfileLoadError } from "@/features/site/account-settings/components/profile-load-error";
+import { AccountSettingsNavigation } from "@/features/site/account-settings/layout/account-settings-navigation";
+import { getProfile } from "@/features/site/account-settings/lib/apis/profile.api";
+import { ProfileFormSkeleton } from "@/features/site/account-settings/skeletons/profile-form-skeleton";
+import { ChangePasswordSkeleton } from "@/features/site/account-settings/skeletons/change-password-skeleton";
 import { redirect } from "@/i18n/navigation";
 import { getLocalizedPageMetadata } from "@/shared/lib/utils/metadata.util";
 

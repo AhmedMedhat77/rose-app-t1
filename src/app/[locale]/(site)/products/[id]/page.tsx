@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { ProductOverViewPage } from "@/features/products";
-import type { IProductOverview } from "@/features/products/types/product";
+import { ProductOverViewPage } from "@/features/site/products";
+import type { IProductOverview } from "@/features/site/products/types/product";
 import { getProductById } from "@/shared/lib/apis/products.api";
 import {
   buildPageMetadata,

@@ -6,13 +6,13 @@ import { Link } from "@/i18n/navigation";
 import { NavBar } from "./navbar";
 import { ShoppingCartIcon } from "lucide-react";
 import { MobileNav } from "./mobile-nav";
-import { NotificationsMenu } from "@/features/notifications/components/notifications-menu";
-import { NotificationToggle } from "@/features/notifications/components/notification-toggle";
+import { NotificationsMenu } from "@/features/site/notifications/components/notifications-menu";
+import { NotificationToggle } from "@/features/site/notifications/components/notification-toggle";
 import { Input } from "@/shared/ui/input";
-import { SearchBar } from "@/features/search/components/searchBar";
+import { SearchBar } from "@/features/site/search/components/searchBar";
 import AuthMenu from "../components/auth-menu";
-import { WishlistLink } from "@/features/wishlist/components/wishlist-link";
-import CartCount from "@/features/cart/components/cart-count";
+import { WishlistLink } from "@/features/site/wishlist/components/wishlist-link";
+import CartCount from "@/features/site/cart/components/cart-count";
 import { ThemeMode } from "../components/theme-mode";
 import Deliver from "./deliver";
 

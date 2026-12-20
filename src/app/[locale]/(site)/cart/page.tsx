@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import CartSide from "@/features/cart/components/cart-side";
-import Summary from "@/features/summary/components/summary";
-import ProductsYouMayLike from "@/features/products/components/products-you-may-like";
+import CartSide from "@/features/site/cart/components/cart-side";
+import Summary from "@/features/site/summary/components/summary";
+import ProductsYouMayLike from "@/features/site/products/components/products-you-may-like";
 import { getLocalizedPageMetadata } from "@/shared/lib/utils/metadata.util";
 
 export async function generateMetadata({

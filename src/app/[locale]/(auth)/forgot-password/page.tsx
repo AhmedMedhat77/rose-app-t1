@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import ForgotPassword from "@/features/auth/screens/forgot-password";
+import ForgotPassword from "@/features/site/auth/screens/forgot-password";
 import { getLocalizedPageMetadata } from "@/shared/lib/utils/metadata.util";
 
 export async function generateMetadata({

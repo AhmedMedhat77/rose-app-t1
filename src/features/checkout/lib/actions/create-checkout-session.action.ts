@@ -4,7 +4,7 @@ import { apiFetch } from "@/shared/lib/apis/fetch.api";
 import {
   ICheckoutSessionResponse,
   ICreateCheckoutSessionPayload,
-} from "../types/checkout.types";
+} from "@/features/site/checkout/lib/types/checkout.types";
 
 export async function createCheckoutSessionAction(
   body: ICreateCheckoutSessionPayload,

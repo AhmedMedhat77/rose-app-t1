@@ -4,12 +4,12 @@ import { useState } from "react";
 import { ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { useCartContext } from "@/features/cart/context/cart-provider";
-import type { IGuestCartProduct } from "@/features/cart/types/cart.types";
+import { useCartContext } from "@/features/site/cart/context/cart-provider";
+import type { IGuestCartProduct } from "@/features/site/cart/types/cart.types";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";
 import { addToast } from "@/shared/ui/toast";
-import type { IProductOverview } from "@/features/products/types/product";
+import type { IProductOverview } from "@/features/site/products/types/product";
 import type { IErrorResponse } from "@/shared/lib/types/api";
 import { cn } from "cn";
 

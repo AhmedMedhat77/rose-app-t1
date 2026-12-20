@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { getProductById } from "@/shared/lib/apis/products.api";
-import type { IProductOverview } from "@/features/products/types/product";
+import type { IProductOverview } from "@/features/site/products/types/product";
 
 export async function GET(
   request: NextRequest,

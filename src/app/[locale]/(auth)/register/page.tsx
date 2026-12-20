@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import RegisterScreen from "@/features/auth/screens/register.screen";
+import RegisterScreen from "@/features/site/auth/screens/register.screen";
 import { getLocalizedPageMetadata } from "@/shared/lib/utils/metadata.util";
 
 export async function generateMetadata({

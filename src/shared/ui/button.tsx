@@ -60,6 +60,18 @@ const buttonVariants = cva(
           // hover
           "hover:bg-bg-danger-saturated",
         ],
+        Edit: [
+          // color
+          "bg-bg-info-faint text-text-info",
+          // hover
+          "hover:bg-bg-info-faint",
+        ],
+        delete: [
+          // color
+          "bg-bg-danger-faint text-text-danger",
+          // hover
+          "hover:bg-bg-danger-faint",
+        ],
       },
 
       size: {

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 
-import ProductsFilters from "@/features/products/components/products-filters/products-filters";
-import ProductList from "@/features/products/components/products-list";
-import { ProductsListSkeleton } from "@/features/products/skeletons/products-list.skeleton";
-import { parseProductsSearchParams } from "@/features/products/lib/utils/products-search-params.util";
+import ProductsFilters from "@/features/site/products/components/products-filters/products-filters";
+import ProductList from "@/features/site/products/components/products-list";
+import { ProductsListSkeleton } from "@/features/site/products/skeletons/products-list.skeleton";
+import { parseProductsSearchParams } from "@/features/site/products/lib/utils/products-search-params.util";
 import { getLocalizedPageMetadata } from "@/shared/lib/utils/metadata.util";
 
 interface ProductsPageProps {

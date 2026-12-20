@@ -13,7 +13,7 @@ import cash from "@/assets/cash.png";
 import creditCard from "@/assets/credit.png";
 
 import { useCreateOrder } from "@/features/checkout/hooks/use-create-order";
-import { ICheckoutFormValues } from "@/features/checkout/lib/types/checkout.types";
+import { ICheckoutFormValues } from "@/features/site/checkout/lib/types/checkout.types";
 
 const INSUFFICIENT_STOCK_ERROR_PREFIX = "Insufficient stock for product: ";
 

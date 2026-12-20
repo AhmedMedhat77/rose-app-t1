@@ -1,29 +1,70 @@
 "use client";
 
-import { useEffect } from "react";
+import React, { Component, ErrorInfo, ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
-import { Button } from "@/shared/ui/button";
+interface ErrorBoundaryProps {
+  children: ReactNode;
+  onError?: (error: Error, errorInfo: ErrorInfo) => void;
+  errorTitle: string;
+  errorDescription: string;
+  retry: string;
+}
 
-type RouteErrorProps = {
-  error: Error & { digest?: string };
-  retry: () => void;
-};
+interface ErrorBoundaryState {
+  hasError: boolean;
+}
 
-export default function RouteError({ error, retry }: RouteErrorProps) {
-  const t = useTranslations("RouteError");
+class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  constructor(props: ErrorBoundaryProps) {
+    super(props);
 
-  useEffect(() => {
-    console.error(error);
-  }, [error]);
+    this.state = {
+      hasError: false,
+    };
+  }
+
+  static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    this.props.onError?.(error, errorInfo);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex min-h-75 flex-col items-center justify-center gap-4 p-6 text-center">
+          <h2 className="text-xl font-semibold">{this.props.errorTitle}</h2>
+
+          <p className="text-gray-500">{this.props.errorDescription}</p>
+
+          <button
+            onClick={() => this.setState({ hasError: false })}
+            className="rounded-md bg-blue-600 px-4 py-2 text-white"
+          >
+            {this.props.retry}
+          </button>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
+export default function GracefullyDegradingErrorBoundary(
+  props: Omit<ErrorBoundaryProps, "errorTitle" | "errorDescription" | "retry">,
+) {
+  const t = useTranslations("ServerError");
 
   return (
-    <div
-      role="alert"
-      className="container mx-auto flex flex-col items-center gap-4 px-4 py-16 text-center"
-    >
-      <p>{t("message")}</p>
-      <Button onClick={retry}>{t("retry")}</Button>
-    </div>
+    <ErrorBoundary
+      {...props}
+      errorTitle={t("errorTitle")}
+      errorDescription={t("errorDescription")}
+      retry={t("retry")}
+    />
   );
 }

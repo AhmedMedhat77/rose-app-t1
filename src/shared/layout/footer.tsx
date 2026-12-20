@@ -2,13 +2,13 @@ import Image from "next/image";
 
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 
-import NewsletterForm from "@/features/newsletter/components/newsletter-form";
+import NewsletterForm from "@/features/site/newsletter/components/newsletter-form";
 import { Link } from "@/i18n/navigation";
 import {
   LEGAL_LINKS,
   MAIN_LINKS,
 } from "@/shared/lib/constants/navigation.constant";
-import { getCurrentYear } from "@/features/products/lib/utils/current-year.util";
+import { getCurrentYear } from "@/features/site/products/lib/utils/current-year.util";
 
 const FOOTER_LINKS = [...MAIN_LINKS, ...LEGAL_LINKS];
 
