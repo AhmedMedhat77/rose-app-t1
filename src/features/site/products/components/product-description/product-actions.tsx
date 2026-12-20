@@ -1,6 +1,6 @@
 import AddToCartButton from "@/shared/components/add-to-cart-button";
 import { WishlistButton } from "@/features/site/wishlist/components/wishlist-button";
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 
 import type { IProductOverview } from "@/features/site/products/types/product";
 import { mapToGuestCartProduct } from "@/features/site/cart/utils/cart-mapper";
@@ -11,12 +11,12 @@ interface ProductActionsProps {
   disabled?: boolean;
 }
 
-export async function ProductActions({
+export function ProductActions({
   product,
   quantity = 1,
   disabled = false,
 }: ProductActionsProps) {
-  const t = await getTranslations("Wishlist");
+  const t = useTranslations("Wishlist");
 
   return (
     <div className="mt-auto flex flex-col gap-3 pt-3 sm:flex-row">
