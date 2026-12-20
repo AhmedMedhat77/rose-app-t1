@@ -268,7 +268,7 @@ export default function Summary({ className, variant }: SummaryProps) {
                 <hr className="border-border-soft w-full border" />
                 {isReady ? (
                   <span className="text-text-plain shrink-0 text-base font-semibold">
-                    `${discountPercentage} ${t("discount")}`
+                    {discountPercentage} {t("discount")}
                   </span>
                 ) : (
                   <SummaryAmountSkeleton />
