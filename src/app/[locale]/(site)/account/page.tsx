@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getServerSession } from "next-auth";
 import { getTranslations } from "next-intl/server";
@@ -11,10 +12,23 @@ import { getProfile } from "@/features/account-settings/lib/apis/profile.api";
 import { ProfileFormSkeleton } from "@/features/account-settings/skeletons/profile-form-skeleton";
 import { ChangePasswordSkeleton } from "@/features/account-settings/skeletons/change-password-skeleton";
 import { redirect } from "@/i18n/navigation";
+import { getLocalizedPageMetadata } from "@/shared/lib/utils/metadata.util";
 
 interface AccountSettingsPageProps {
   params: Promise<{ locale: string }>;
   searchParams: Promise<{ tab?: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: Pick<AccountSettingsPageProps, "params">): Promise<Metadata> {
+  const { locale } = await params;
+  return getLocalizedPageMetadata({
+    locale,
+    pageKey: "account",
+    path: "/account",
+    noIndex: true,
+  });
 }
 
 export default async function AccountSettingsPage({

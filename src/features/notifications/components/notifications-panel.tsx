@@ -9,11 +9,13 @@ import {
   Trash2,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+
+import { cn } from "@/shared/lib/utils/cn.util";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
-import { cn } from "cn";
-import { INotificationItem } from "../lib/types/notification";
+
+import type { INotificationItem } from "../lib/types/notification";
 
 interface NotificationsPanelProps {
   notifications?: INotificationItem[];

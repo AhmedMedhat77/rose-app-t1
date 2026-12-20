@@ -1,40 +1,44 @@
 "use client";
 
-import { cn } from "cn";
+import { Link } from "@/i18n/navigation";
+
 import { Heart } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { Link } from "@/i18n/navigation";
+import { HeaderIconBadge } from "@/shared/components/header-icon-badge";
+import { cn } from "@/shared/lib/utils/cn.util";
 
 import { useWishlistCount } from "../hooks/use-wishlist-count";
-import { Badge } from "@/shared/ui/badge";
-
-const MAX_BADGE_COUNT = 99;
 
 type WishlistLinkProps = {
   className?: string;
 };
 
 export function WishlistLink({ className }: WishlistLinkProps) {
+  // Translation
   const t = useTranslations("Wishlist");
-  const count = useWishlistCount();
 
+  // Hooks
+  const { count, isLoading, isError, refetch } = useWishlistCount();
+
+  // Variables
   const label =
     count > 0 ? `${t("title")} (${t("count", { count })})` : t("title");
 
   return (
     <Link
       href="/wishlist"
-      aria-label={label}
+      aria-label={isError ? `${t("title")}: ${t("error")}` : label}
       className={cn("relative", className)}
     >
       <Heart aria-hidden="true" className="size-6" />
 
-      {count > 0 && (
-        <Badge className="bg-bg-danger dark:bg-bg-danger text-text-inverse dark:text-secondary-foreground absolute inset-e-0 -top-1 flex size-3.5 items-center justify-center rounded-full">
-          {count > MAX_BADGE_COUNT ? `${MAX_BADGE_COUNT}+` : count}
-        </Badge>
-      )}
+      <HeaderIconBadge
+        count={isLoading ? 0 : count}
+        isError={isError}
+        errorLabel={`${t("error")}. ${t("retry")}`}
+        onRetry={() => void refetch()}
+      />
     </Link>
   );
 }

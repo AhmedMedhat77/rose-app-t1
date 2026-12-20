@@ -50,6 +50,7 @@ interface ICartContext {
   isCartLoading: boolean;
   isCartError: boolean;
   cartError: unknown;
+  refetchCart: () => Promise<unknown>;
 
   getProductQuantity: (productId: string) => number;
   addToCart: (payload: IAddToCartInput) => Promise<void>;
@@ -95,6 +96,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     isLoading: isCartLoading,
     isError: isCartError,
     error: cartError,
+    refetch: refetchCart,
   } = useCart(isAuthenticated);
 
   // Refs
@@ -316,6 +318,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     isCartLoading,
     isCartError,
     cartError,
+    refetchCart: () => refetchCart(),
 
     getProductQuantity,
     addToCart,

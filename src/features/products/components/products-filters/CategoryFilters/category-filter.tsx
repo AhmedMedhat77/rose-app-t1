@@ -15,9 +15,9 @@ export default function CategoryFilter() {
     <div className="border-border-subtle h-64 border-b">
       {/* Heading */}
       <div className="flex justify-between py-2.5">
-        <h3 className="text-text-plain text-lg leading-none font-semibold tracking-normal">
+        <h2 className="text-text-plain text-lg leading-none font-semibold tracking-normal">
           {t("productFilter.filterCategory")}
-        </h3>
+        </h2>
         {selectedTitle && (
           <button
             onClick={reset}

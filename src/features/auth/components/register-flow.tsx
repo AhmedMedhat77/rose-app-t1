@@ -87,7 +87,7 @@ export default function RegisterFlow() {
     }
   }
 
-  if (!ready) return null;
+  if (!ready) return <h1 className="sr-only">{t("header")}</h1>;
   if (isRegistered) return <RegisterSuccess />;
 
   return (

@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
-import ProductCard from "@/shared/components/product-card-copy";
+import ProductCard from "@/shared/components/product-card";
 import { getProducts } from "@/shared/lib/apis/products.api";
 import { IProduct } from "@/features/products/types/product";
 

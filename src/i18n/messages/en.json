@@ -1,6 +1,10 @@
 {
   "welcome": "welcome",
   "language": "language",
+  "RouteError": {
+    "message": "An error occurred while loading this page.",
+    "retry": "Try again"
+  },
   "theme": {
     "label": "Theme",
     "light": "Light",
@@ -29,6 +33,9 @@
       "button": "Shop Now"
     },
     "slides": {
+      "goToSlide": "Go to slide {number}",
+      "previousSlide": "Previous slide",
+      "nextSlide": "Next slide",
       "flowers": {
         "title": "Say It with Flowers",
         "subtitle": "Elegant gifts for every special moment."
@@ -93,6 +100,7 @@
     "pushEnabled": "Push notifications are enabled.",
     "pushDisabled": "Push notifications are disabled.",
     "pushNotEnabled": "Push notifications are not enabled.",
+    "pushRetry": "Try again",
     "openMenu": "Open menu",
     "menu": "Menu",
     "menuDescription": "Browse the site sections"
@@ -123,7 +131,8 @@
     "exploreSimilar": "Explore Similar Products",
     "addToCart": "Add to Cart",
     "loading": "Loading...",
-    "error": "Something went wrong, please try again"
+    "error": "Something went wrong, please try again",
+    "retry": "Try again"
   },
   "NotificationsPanel": {
     "title": "Notifications",
@@ -166,6 +175,7 @@
     "checkout": "Checkout",
     "processing": "Processing...",
     "error": "Something went wrong. Please try again.",
+    "insufficientStock": "There isn't enough stock for {productName}. Please adjust the quantity or remove it from your cart.",
     "payment": {
       "cash": "Cash",
       "cashTitle": "Cash on delivery",
@@ -509,7 +519,7 @@
       "text": "What Everyone’s",
       "now": "Right Now"
     },
-    "description": "Not sure what to choose? Start with our best sellers, these are the gifts our customers keep coming back for. Whether you're celebrating a birthday, anniversary or wedding, our top picks are guaranteed to leave a lasting impression.",
+    "description": "Not sure what to choose?\nStart with our best sellers, these are the gifts our customers keep coming back for. Whether you're celebrating a birthday, anniversary or wedding, our top picks are guaranteed to leave a lasting impression.",
     "exploreGift": "Explore gifts"
   },
   "mostPopular": {
@@ -586,6 +596,7 @@
     "addToCart": "Add To Cart",
     "adding": "Adding",
     "error": "Failed to load cart",
+    "retry": "Try again",
     "loading": "Loading cart...",
     "no-cart": "Your cart is empty, wanna try shopping?",
     "quantity": "Quantity",
@@ -644,6 +655,35 @@
   "WishList": {
     "addToWishlist": "Add to Wishlist",
     "removeFromWishlist": "Remove from Wishlist"
+  },
+  "Metadata": {
+    "siteName": "Rose",
+    "siteTitle": "Rose — Flowers & Gift Boxes",
+    "siteDescription": "Shop curated flowers, gift boxes, and thoughtful surprises for every special occasion.",
+    "homeTitle": "Flowers & Gift Boxes",
+    "homeDescription": "Discover best-selling floral arrangements, luxury gift boxes, and curated surprises for every occasion.",
+    "productsTitle": "Products",
+    "productsDescription": "Browse flowers, gift boxes, and gifts filtered by category, occasion, rating, and price.",
+    "productFallbackTitle": "Product Details",
+    "productFallbackDescription": "Explore product details, pricing, and customer reviews on Rose.",
+    "productNotFoundTitle": "Product Not Found",
+    "productNotFoundDescription": "The requested product could not be found.",
+    "cartTitle": "Shopping Cart",
+    "cartDescription": "Review items in your shopping cart, apply coupons, and proceed to checkout.",
+    "wishlistTitle": "Wishlist",
+    "wishlistDescription": "View and manage your saved favorite flowers and gifts.",
+    "checkoutTitle": "Checkout",
+    "checkoutDescription": "Complete your Rose order and review your order summary.",
+    "accountTitle": "Account Settings",
+    "accountDescription": "Manage your Rose profile details and password settings.",
+    "contactUsTitle": "Contact Us",
+    "contactUsDescription": "Get in touch with Rose customer support.",
+    "loginTitle": "Login",
+    "loginDescription": "Sign in to your Rose account to manage your orders, cart, and wishlist.",
+    "registerTitle": "Create Account",
+    "registerDescription": "Create a Rose account for faster checkout and saved wishlists.",
+    "forgotPasswordTitle": "Forgot Password",
+    "forgotPasswordDescription": "Reset your Rose account password securely."
   },
   "payment": {
     "cash": "Cash on Delivery",

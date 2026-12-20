@@ -15,9 +15,7 @@ export function FeaturesStrip() {
             <p className="dark:text-bg-primary-saturated text-maroon-600 text-base leading-snug font-semibold sm:text-lg lg:text-xl">
               {t(`${id}.title`)}
             </p>
-            <p className="text-text-soft text-sm leading-relaxed">
-              {t(`${id}.text`)}
-            </p>
+            <p className="text-text-soft text-sm">{t(`${id}.text`)}</p>
           </div>
         </div>
       ))}

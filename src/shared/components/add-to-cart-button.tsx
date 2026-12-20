@@ -9,6 +9,8 @@ import type { IGuestCartProduct } from "@/features/cart/types/cart.types";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";
 import { addToast } from "@/shared/ui/toast";
+import type { IProductOverview } from "@/features/products/types/product";
+import type { IErrorResponse } from "@/shared/lib/types/api";
 import { cn } from "cn";
 
 // types
@@ -51,8 +53,24 @@ export default function AddToCartButton({
     setIsAdding(true);
 
     try {
+      const response = await fetch(
+        `/api/products/${encodeURIComponent(product.id)}`,
+        { cache: "no-store" },
+      );
+
+      if (!response.ok) {
+        const error: IErrorResponse = await response.json();
+        throw new Error(error.message);
+      }
+
+      const latestProduct: IProductOverview = await response.json();
+
+      if (latestProduct.stock <= 0) {
+        throw new Error("Product is out of stock");
+      }
+
       await addToCart({
-        product,
+        product: latestProduct,
         quantity,
       });
     } catch (error) {

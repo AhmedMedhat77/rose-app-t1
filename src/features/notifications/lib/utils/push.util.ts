@@ -23,8 +23,13 @@ export function isPushSupported() {
 }
 
 export async function enablePush(): Promise<"subscribed" | "denied"> {
-  const publicKey = await getVapidPublicKey();
-  if (!publicKey) throw new Error("Push is not available");
+  const keyResult = await getVapidPublicKey();
+  if (keyResult.status === "not-configured") {
+    throw new Error("Push is not configured");
+  }
+  if (keyResult.status === "error") {
+    throw new Error("Push configuration could not be loaded");
+  }
 
   const permission = await Notification.requestPermission();
   if (permission !== "granted") return "denied";
@@ -36,7 +41,7 @@ export async function enablePush(): Promise<"subscribed" | "denied"> {
     (await registration.pushManager.getSubscription()) ??
     (await registration.pushManager.subscribe({
       userVisibleOnly: true,
-      applicationServerKey: urlBase64ToUint8Array(publicKey),
+      applicationServerKey: urlBase64ToUint8Array(keyResult.publicKey),
     }));
 
   await sendSubscriptionToServer(subscription);

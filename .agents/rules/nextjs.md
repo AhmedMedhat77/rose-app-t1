@@ -147,18 +147,20 @@ export async function GET(request: NextRequest) {
 
 type ErrorProps = {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 };
 
-export default function RouteError({ error, reset }: ErrorProps) {
+export default function RouteError({ error, retry }: ErrorProps) {
   return (
     <div>
       <p>{error.message}</p>
-      <button onClick={reset}>Try again</button>
+      <button onClick={() => retry()}>Try again</button>
     </div>
   );
 }
 ```
+
+Use `retry()` to re-fetch and re-render the segment's children. Use `reset()` only when you specifically need to clear the error state without re-fetching.
 
 ---
 

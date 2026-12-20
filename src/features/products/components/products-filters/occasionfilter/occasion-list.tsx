@@ -58,6 +58,7 @@ export default function OccasionList() {
     >
       {occasions.map((el) => {
         const isActive = selectedId === el.id;
+
         return (
           <button
             key={el.id}

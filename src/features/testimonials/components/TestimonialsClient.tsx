@@ -103,11 +103,11 @@ function TestimonialCard({ item, locale }: { item: Review; locale: string }) {
       </p>
 
       <p className="text-[10px] leading-relaxed text-gray-400">
-        {new Date(item.createdAt).toLocaleDateString(locale, {
+        {new Intl.DateTimeFormat(locale, {
           year: "numeric",
           month: "long",
           day: "numeric",
-        })}
+        }).format(new Date(item.createdAt))}
       </p>
     </article>
   );

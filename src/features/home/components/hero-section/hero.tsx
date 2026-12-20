@@ -26,12 +26,14 @@ export function Hero() {
           )}
         >
           <Image
-            src="/images/red-gifts.png"
+            src="/images/red-gifts.webp"
             alt=""
             fill
-            priority
+            loading="eager"
+            fetchPriority="high"
+            quality={65}
             sizes="(min-width: 1024px) 22vw, 90vw"
-            className="object-cover"
+            className="h-110 object-cover"
           />
           <div className={OVERLAY} />
           <div className="absolute inset-0 flex flex-col justify-end gap-3 p-4 sm:p-5">

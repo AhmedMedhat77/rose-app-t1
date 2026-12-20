@@ -24,9 +24,11 @@ export default function SectionsTitle({
             {sideTitle}
           </p>
         )}
-        <PopularLabel className="font-primary text-bg-primary-saturated align-middle text-4xl leading-none font-bold tracking-normal">
-          {mainTitle}
-        </PopularLabel>
+        <h2 className="leading-none">
+          <PopularLabel className="font-primary text-bg-primary-saturated align-middle text-4xl leading-none font-bold tracking-normal">
+            {mainTitle}
+          </PopularLabel>
+        </h2>
       </div>
     </div>
   );
