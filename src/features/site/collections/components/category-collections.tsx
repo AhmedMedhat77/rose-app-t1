@@ -1,4 +1,4 @@
-import { getCategoryCollections } from "../lib/apis/collections.api";
+import { getCategoryCollections } from "../lib/utils/collections-query.util";
 import { loadCollections } from "../lib/utils/load-collections.util";
 import { CollectionGrid } from "./collection-grid";
 

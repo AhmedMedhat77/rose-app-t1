@@ -5,7 +5,7 @@ function isImageSource(value: unknown): value is string {
   return /^https?:\/\//i.test(value) && URL.canParse(value);
 }
 
-/** Gallery images in display order, falling back to the cover image. */
+/** Gallery images in display order, with the cover image first. */
 export function getGalleryImages(gallery: unknown, cover: string): string[] {
   let images = gallery;
 
@@ -17,9 +17,10 @@ export function getGalleryImages(gallery: unknown, cover: string): string[] {
     }
   }
 
-  const sources = (Array.isArray(images) ? images : [images]).filter(
-    isImageSource,
-  );
+  const sources = [
+    cover,
+    ...(Array.isArray(images) ? images : [images]),
+  ].filter(isImageSource);
 
-  return sources.length ? sources : [cover].filter(isImageSource);
+  return [...new Set(sources)];
 }

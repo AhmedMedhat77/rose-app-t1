@@ -154,6 +154,15 @@ src/
 
 ---
 
+## Image Fallbacks
+
+- Every image slot across the storefront and dashboard must display the Rose app icon (`/images/logo.png`) when its image source is missing, empty, or fails to load.
+- Center the icon within the existing image area, preserve the layout and aspect ratio, and use a semantic muted background where appropriate.
+- Reuse the shared image fallback implementation in `src/shared/components/product-image.tsx` for positioned image containers. Extend the shared implementation when another image layout needs the same fallback.
+- Keep loading skeletons while image data is pending. Apply the icon fallback once the source is known to be unavailable or the image fails to load.
+
+---
+
 ## Naming Conventions
 
 | Type          | Convention                                                | Example                                                    |

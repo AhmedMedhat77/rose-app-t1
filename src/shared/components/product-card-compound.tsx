@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { ComponentProps, ReactNode } from "react";
 
 import { Eye } from "lucide-react";
@@ -15,6 +14,7 @@ import { IProduct } from "../lib/types/product";
 import { getDiscountedPrice } from "../lib/utils/price.util";
 import AddToCartButton from "./add-to-cart-button";
 import { NewBadge } from "./new-badge";
+import { ProductImage } from "./product-image";
 
 function Root({ className, ...props }: ComponentProps<"div">) {
   return (
@@ -40,17 +40,14 @@ function Media({
 }) {
   return (
     <div className="relative aspect-7/6 w-full overflow-hidden rounded-xl">
-      {product.cover && (
-        <Image
-          src={product.cover}
-          alt={product.title}
-          fill
-          quality={65}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          priority={priority}
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
-        />
-      )}
+      <ProductImage
+        src={product.cover}
+        alt={product.title}
+        quality={65}
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+        preload={priority}
+        className="object-cover transition-transform duration-300 group-hover:scale-105"
+      />
       {children}
     </div>
   );

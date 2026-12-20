@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { getSitemapProducts } from "@/shared/lib/apis/sitemap.api";
+import { getSitemapProducts } from "@/shared/lib/utils/sitemap.util";
 import { SITE_URL } from "@/shared/lib/constants/site.constant";
 import { routing } from "@/i18n/routing";
 import { getPathname } from "@/i18n/navigation";

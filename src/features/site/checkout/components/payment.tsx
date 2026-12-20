@@ -73,8 +73,8 @@ export default function Payment() {
       }
 
       window.location.assign(result.checkoutUrl);
-    } catch (error) {
-      console.error("Payment failed:", error);
+    } catch {
+      // Mutation errors are displayed by the payment form.
     }
   });
 
