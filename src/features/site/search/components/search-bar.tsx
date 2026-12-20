@@ -46,13 +46,20 @@ export function SearchBar() {
 
   const renderProductDetails = (product: (typeof products)[number]) => (
     <>
-      <Image
-        src={product.cover}
-        alt={product.title}
-        width={64}
-        height={64}
-        className="size-16 rounded-lg object-cover"
-      />
+      {product.cover ? (
+        <Image
+          src={product.cover}
+          alt={product.title}
+          width={64}
+          height={64}
+          className="size-16 rounded-lg object-cover"
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="bg-bg-muted size-16 shrink-0 rounded-lg bg-[url(/images/logo.png)] bg-size-[40%] bg-center bg-no-repeat"
+        />
+      )}
 
       <div className="flex flex-1 flex-col gap-1">
         <span className="text-text-plain text-sm font-medium">
