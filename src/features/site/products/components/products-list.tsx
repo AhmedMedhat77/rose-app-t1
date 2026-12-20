@@ -1,6 +1,6 @@
 import { Pagination } from "@/shared/ui/pagination";
 import ProductCard from "@/shared/components/product-card";
-import { getProducts } from "@/shared/lib/apis/products.api";
+import { getProductsPage } from "@/shared/lib/apis/products.api";
 import type { IProductListParams } from "../types/product";
 
 import NoItemsFound from "./not-found-items";
@@ -10,9 +10,9 @@ interface ProductListProps {
 }
 
 export default async function ProductList({ filters }: ProductListProps) {
-  const {
-    payload: { data: products, metadata },
-  } = await getProducts(filters, { cache: "no-store" });
+  const { data: products, metadata } = await getProductsPage(filters, {
+    cache: "no-store",
+  });
 
   return (
     <section className="mb-10 flex w-full flex-col justify-between">
