@@ -23,9 +23,9 @@ export default function RatingFilter() {
   return (
     <div className="border-border-subtle border-b">
       <div className="flex justify-between py-2.5">
-        <h3 className="text-text-plain text-lg leading-none font-semibold tracking-normal">
+        <h2 className="text-text-plain text-lg leading-none font-semibold tracking-normal">
           {t("productFilter.filtersRating")}
-        </h3>
+        </h2>
         {/*reset btn */}
         {rating > 0 && (
           <button

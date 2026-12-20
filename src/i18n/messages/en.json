@@ -1,6 +1,10 @@
 {
   "welcome": "welcome",
   "language": "language",
+  "RouteError": {
+    "message": "An error occurred while loading this page.",
+    "retry": "Try again"
+  },
   "theme": {
     "label": "Theme",
     "light": "Light",
@@ -20,12 +24,18 @@
   },
   "Hero": {
     "buy": "I'm buying!",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "goToSlide": "Go to slide {number}",
     "side": {
       "badge": "Staring from 10.99 EGP",
       "title": "Special Gifts For The People You Love",
       "button": "Shop Now"
     },
     "slides": {
+      "goToSlide": "Go to slide {number}",
+      "previousSlide": "Previous slide",
+      "nextSlide": "Next slide",
       "flowers": {
         "title": "Say It with Flowers",
         "subtitle": "Elegant gifts for every special moment."
@@ -42,15 +52,15 @@
     "cards": {
       "wedding": {
         "title": "Celebrate Her Forever with a Gift She'll Always Remember",
-        "badge": "wedding"
+        "badge": "Wedding"
       },
       "engagement": {
         "title": "Start Your Engagement Journey with a Gift She'll Love",
-        "badge": "engagement"
+        "badge": "Engagement"
       },
       "anniversary": {
         "title": "Celebrate Your Anniversary with a Gift She'll Always Remember",
-        "badge": "anniversary"
+        "badge": "Anniversary"
       }
     },
     "features": {
@@ -70,12 +80,10 @@
         "title": "24/7 Support",
         "text": "Contact us at any time"
       }
-    },
-    "previousSlide": "Previous slide",
-    "nextSlide": "Next slide",
-    "goToSlide": "Go to slide {number}"
+    }
   },
   "Header": {
+    "deliver": "Deliver to",
     "searchPlaceholder": "What awesome gift are you looking for?",
     "searchLabel": "Search",
     "login": "Login",
@@ -92,12 +100,15 @@
     "pushEnabled": "Push notifications are enabled.",
     "pushDisabled": "Push notifications are disabled.",
     "pushNotEnabled": "Push notifications are not enabled.",
+    "pushRetry": "Try again",
     "openMenu": "Open menu",
     "menu": "Menu",
     "menuDescription": "Browse the site sections"
   },
   "Search": {
     "title": "Products you may like:",
+    "back": "Back",
+    "clear": "Clear search",
     "loading": "Loading...",
     "empty": "No products found",
     "error": "Something went wrong, please try again",
@@ -120,7 +131,8 @@
     "exploreSimilar": "Explore Similar Products",
     "addToCart": "Add to Cart",
     "loading": "Loading...",
-    "error": "Something went wrong, please try again"
+    "error": "Something went wrong, please try again",
+    "retry": "Try again"
   },
   "NotificationsPanel": {
     "title": "Notifications",
@@ -159,7 +171,17 @@
     "addressesError": "We couldn't load your addresses",
     "retry": "Try again",
     "noAddresses": "You have no saved addresses",
-    "noAddressesHint": "Add an address to continue"
+    "noAddressesHint": "Add an address to continue",
+    "checkout": "Checkout",
+    "processing": "Processing...",
+    "error": "Something went wrong. Please try again.",
+    "insufficientStock": "There isn't enough stock for {productName}. Please adjust the quantity or remove it from your cart.",
+    "payment": {
+      "cash": "Cash",
+      "cashTitle": "Cash on delivery",
+      "creditCard": "Credit Card",
+      "creditCardTitle": "Pay securely with your card"
+    }
   },
   "Footer": {
     "discover": "Discover our website",
@@ -221,6 +243,7 @@
     "sidebar": {
       "profile": "Profile",
       "changePassword": "Change Password",
+      "password": "Password",
       "logout": "Logout"
     },
     "Profile": {
@@ -451,7 +474,6 @@
     "chooseSecurePassword": "Choose a secure password to protect your account",
     "password": "Password",
     "confirmPassword": "Confirm Password",
-    "passwordPlaceholder": "********",
     "confirmRequired": "Please confirm your password",
     "passwordsMismatch": "Passwords do not match",
     "passwordRules": "Use at least 8 characters, with uppercase and lowercase letters, a number and a special character",
@@ -497,7 +519,7 @@
       "text": "What Everyone’s",
       "now": "Right Now"
     },
-    "description": "Not sure what to choose? Start with our best sellers, these are the gifts our customers keep coming back for. Whether you're celebrating a birthday, anniversary or wedding, our top picks are guaranteed to leave a lasting impression.",
+    "description": "Not sure what to choose?\nStart with our best sellers, these are the gifts our customers keep coming back for. Whether you're celebrating a birthday, anniversary or wedding, our top picks are guaranteed to leave a lasting impression.",
     "exploreGift": "Explore gifts"
   },
   "mostPopular": {
@@ -505,7 +527,8 @@
   },
   "Gallery": {
     "label": "Gallery",
-    "text": "Check Out our Wonderful Gallery"
+    "text": "Check Out our Wonderful Gallery",
+    "imageAlt": "Gallery photo {number}"
   },
   "Testimonials": {
     "label": "Testimonials",
@@ -573,6 +596,7 @@
     "addToCart": "Add To Cart",
     "adding": "Adding",
     "error": "Failed to load cart",
+    "retry": "Try again",
     "loading": "Loading cart...",
     "no-cart": "Your cart is empty, wanna try shopping?",
     "quantity": "Quantity",
@@ -594,7 +618,8 @@
   },
   "ProductsCarousel": {
     "empty": "No products to show",
-    "error": "Something went wrong. Please try again."
+    "error": "Something went wrong. Please try again.",
+    "exploreMore": "Explore more"
   },
   "Orders": {
     "title": "Orders",
@@ -630,6 +655,47 @@
   "WishList": {
     "addToWishlist": "Add to Wishlist",
     "removeFromWishlist": "Remove from Wishlist"
+  },
+  "Metadata": {
+    "siteName": "Rose",
+    "siteTitle": "Rose — Flowers & Gift Boxes",
+    "siteDescription": "Shop curated flowers, gift boxes, and thoughtful surprises for every special occasion.",
+    "homeTitle": "Flowers & Gift Boxes",
+    "homeDescription": "Discover best-selling floral arrangements, luxury gift boxes, and curated surprises for every occasion.",
+    "productsTitle": "Products",
+    "productsDescription": "Browse flowers, gift boxes, and gifts filtered by category, occasion, rating, and price.",
+    "productFallbackTitle": "Product Details",
+    "productFallbackDescription": "Explore product details, pricing, and customer reviews on Rose.",
+    "productNotFoundTitle": "Product Not Found",
+    "productNotFoundDescription": "The requested product could not be found.",
+    "cartTitle": "Shopping Cart",
+    "cartDescription": "Review items in your shopping cart, apply coupons, and proceed to checkout.",
+    "wishlistTitle": "Wishlist",
+    "wishlistDescription": "View and manage your saved favorite flowers and gifts.",
+    "checkoutTitle": "Checkout",
+    "checkoutDescription": "Complete your Rose order and review your order summary.",
+    "accountTitle": "Account Settings",
+    "accountDescription": "Manage your Rose profile details and password settings.",
+    "contactUsTitle": "Contact Us",
+    "contactUsDescription": "Get in touch with Rose customer support.",
+    "loginTitle": "Login",
+    "loginDescription": "Sign in to your Rose account to manage your orders, cart, and wishlist.",
+    "registerTitle": "Create Account",
+    "registerDescription": "Create a Rose account for faster checkout and saved wishlists.",
+    "forgotPasswordTitle": "Forgot Password",
+    "forgotPasswordDescription": "Reset your Rose account password securely."
+  },
+  "payment": {
+    "cash": "Cash on Delivery",
+    "cashTitle": "You’ll pay in cash when your order is delivered.",
+    "creditCard": "Credit Card",
+    "creditCardTitle": "You’ll be securely redirected to Stripe to complete your payment."
+  },
+  "paymentMethod": {
+    "paymentMethod": "Payment Method"
+  },
+  "checkout": {
+    "checkout": "Check Out"
   },
   "Addresses": {
     "title": "My Addresses",
@@ -677,6 +743,53 @@
     "selectLocation": "Please select a location on the map",
     "locationError": "Unable to get your current location. Please allow location access and try again.",
     "locationNotSupported": "Your browser does not support location services."
+  },
+  "back": {
+    "back": "back"
+  },
+  "paymentVerification": {
+    "paymentLabel": "Payment Verification",
+    "loadingTitle": "Please Wait",
+    "loading": "We are verifying your payment. Please don't close this page.",
+    "successTitle": "Payment Successful!",
+    "successDescription": "Your payment has been completed and your order is confirmed.",
+    "unpaidTitle": "Payment Not Completed",
+    "unpaidDescription": "Your payment has not been confirmed yet. Please try again.",
+    "errorTitle": "Verification Failed",
+    "errorDescription": "Something went wrong while verifying your payment. Please try again or contact support."
+  },
+  "DummyNotice": {
+    "text": "This is dummy content."
+  },
+  "Contact": {
+    "title": "Contact us",
+    "subtitle": "Questions about an order or a custom gift? We're happy to help. Check our <faq>FAQs</faq> for more information.",
+    "info": {
+      "emailLabel": "Email",
+      "email": "support@rose-app.example",
+      "phoneLabel": "Phone",
+      "phone": "+20 100 000 0000",
+      "hoursLabel": "Working hours",
+      "hours": "Daily, 9:00 AM – 9:00 PM",
+      "addressLabel": "Address",
+      "address": "123 Example Street, Cairo (dummy address)"
+    },
+    "form": {
+      "title": "Send us a message",
+      "name": "Name",
+      "namePlaceholder": "Your full name",
+      "email": "Email",
+      "message": "Message",
+      "messagePlaceholder": "How can we help?",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "success": "Thanks! This is a demo form, so your message was not sent.",
+      "errors": {
+        "name": "Enter your name (at least 2 characters).",
+        "email": "Enter a valid email address.",
+        "message": "Write a message (at least 10 characters)."
+      }
+    }
   },
   "Dashboard": {
     "dashboard": "Dashboard",

@@ -29,6 +29,7 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts",
+    "src/app/[locale]/(site)/paymentpage",
     "src/shared/components/address-card"
   ],
   "exclude": ["node_modules"]

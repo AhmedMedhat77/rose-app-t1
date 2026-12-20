@@ -53,11 +53,7 @@ export async function createReviewAction(values: unknown) {
     };
   } catch (error) {
     // Only when the backend explicitly rejects a duplicate review
-    if (
-      error instanceof ApiError &&
-      error.code === 409 &&
-      error.message === "You have already reviewed this product."
-    ) {
+    if (error instanceof ApiError && error.code === 409) {
       return { success: false, message: "ALREADY_REVIEWED" };
     }
 

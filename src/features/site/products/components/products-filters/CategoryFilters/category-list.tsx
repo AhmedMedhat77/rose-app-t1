@@ -14,7 +14,7 @@ export default function CategoryList() {
   const t = useTranslations();
   // Query
   const {
-    data: categorieslist,
+    data: categoriesList,
     isPending,
     isError,
     refetch,
@@ -25,7 +25,7 @@ export default function CategoryList() {
   } = useCategories();
   // Hooks
   const { value: selectedId, select } = useFilterParam(FILTER_KEYS.CATEGORY);
-  // handell infinent scroll
+  // handle infinite scroll
   const { rootRef, sentinelRef } = useInfiniteSentinel({
     onReach: fetchNextPage,
     enabled: hasNextPage && !isFetchingNextPage && !isFetchNextPageError,
@@ -33,7 +33,7 @@ export default function CategoryList() {
   //is loading
   if (isPending) return <CategorySkeleton />;
   // is error message
-  if (isError && !categorieslist) {
+  if (isError && !categoriesList) {
     return (
       <FetchFeedback>
         {t("productFilter.filtersError")}
@@ -44,16 +44,16 @@ export default function CategoryList() {
     );
   }
   // is empty category
-  if (!categorieslist || categorieslist.length === 0) {
+  if (!categoriesList || categoriesList.length === 0) {
     return <FetchFeedback>{t("productFilter.filtersEmpty")}</FetchFeedback>;
   }
 
   return (
     <div
       ref={rootRef}
-      className="flex max-h-49.75 scrollbar-none flex-col gap-2.5 overflow-y-auto [&::-webkit-scrollbar]:hidden"
+      className="flex max-h-49.75 scrollbar-none flex-col gap-1 overflow-y-auto [&::-webkit-scrollbar]:hidden"
     >
-      {categorieslist.map((el) => {
+      {categoriesList.map((el) => {
         const isActive = selectedId === el.id;
         return (
           <button

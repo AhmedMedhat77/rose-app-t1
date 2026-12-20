@@ -9,6 +9,8 @@ import type { IGuestCartProduct } from "@/features/site/cart/types/cart.types";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";
 import { addToast } from "@/shared/ui/toast";
+import type { IProductOverview } from "@/features/site/products/types/product";
+import type { IErrorResponse } from "@/shared/lib/types/api";
 import { cn } from "cn";
 
 // types
@@ -51,8 +53,24 @@ export default function AddToCartButton({
     setIsAdding(true);
 
     try {
+      const response = await fetch(
+        `/api/products/${encodeURIComponent(product.id)}`,
+        { cache: "no-store" },
+      );
+
+      if (!response.ok) {
+        const error: IErrorResponse = await response.json();
+        throw new Error(error.message);
+      }
+
+      const latestProduct: IProductOverview = await response.json();
+
+      if (latestProduct.stock <= 0) {
+        throw new Error("Product is out of stock");
+      }
+
       await addToCart({
-        product,
+        product: latestProduct,
         quantity,
       });
     } catch (error) {
@@ -80,10 +98,10 @@ export default function AddToCartButton({
         disabled={isDisabled}
         loading={isAdding}
         onClick={handleAddToCart}
-        className={cn("relative", className)}
+        className={cn("relative max-w-full min-w-0", className)}
       >
-        <span className="relative flex items-center justify-center">
-          <ShoppingCart aria-hidden="true" size={20} />
+        <span className="relative flex shrink-0 items-center justify-center">
+          <ShoppingCart size={20} />
 
           {productQuantity > 0 && (
             <span
@@ -95,7 +113,9 @@ export default function AddToCartButton({
           )}
         </span>
 
-        {isAdding ? t("adding") : t("addToCart")}
+        <span className="min-w-0 truncate">
+          {isAdding ? t("adding") : t("addToCart")}
+        </span>
       </Button>
     );
   }

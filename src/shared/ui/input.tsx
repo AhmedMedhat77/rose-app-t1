@@ -8,7 +8,7 @@ import * as React from "react";
 const defaultInputStyle = cn(
   "rounded-lg min-h-4",
   "border border-border-soft",
-  "p-4",
+  "px-4 py-2.5",
   "gap-2",
   "opacity-100",
   "hover:ring-ring-default hover:ring-3 hover:border-border-default",
