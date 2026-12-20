@@ -1,8 +1,10 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
+
 import { Button } from "@/shared/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/shared/ui/field";
 import { PhoneNumberInput } from "@/shared/components/phone-number-input";
@@ -24,7 +26,6 @@ import type {
 } from "../lib/types/profile.types";
 import { DeleteAccountDialog } from "./delete-account-dialog";
 import { ProfilePhotoUpload } from "./profile-photo-upload";
-import { ReactNode } from "react";
 
 const INPUT_CLASS = "h-12 rounded-xl shadow-none disabled:bg-bg-muted";
 
@@ -208,11 +209,11 @@ export function ProfileForm({
           <DeleteAccountDialog />
           {extraActions}
         </div>
-
+        <hr className="border-border border-t pt-2 sm:hidden" />
         <Button
           type="submit"
           disabled={isPending}
-          className="bg-bg-primary h-11 rounded-xl sm:min-w-56"
+          className="h-11 rounded-xl sm:min-w-56"
         >
           {isPending ? t("actions.saving") : t("actions.save")}
         </Button>

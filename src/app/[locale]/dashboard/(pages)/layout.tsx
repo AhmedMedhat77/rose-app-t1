@@ -5,14 +5,18 @@ import { DashboardNavbar } from "@/features/dashboard/layout/dashboard-navbar";
 import { DashboardMobileNav } from "@/features/dashboard/layout/dashboard-navigation";
 import { DashboardSidebar } from "@/features/dashboard/layout/dashboard-sidebar";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("Dashboard");
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[locale]/dashboard">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
 
   return {
     title: {
-      template: `%s | ${t("roseDashboard")}`,
-      default: t("roseDashboard"),
+      template: `%s | ${t("dashboardTitle")}`,
+      default: t("dashboardTitle"),
     },
+    description: t("dashboardDescription"),
     robots: { index: false, follow: false },
   };
 }

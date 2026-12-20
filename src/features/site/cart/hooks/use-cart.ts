@@ -2,30 +2,14 @@
 
 import { useQuery } from "@tanstack/react-query";
 
-import type { ICartResponse } from "../lib/types/cart.types";
+import { fetchCart } from "../lib/apis/cart-query";
 
-export const cartQueryKey = ["cart"] as const;
-
-async function fetchCart(): Promise<ICartResponse> {
-  const response = await fetch("/api/cart", {
-    method: "GET",
-    credentials: "same-origin",
-    cache: "no-store",
-  });
-
-  const result = await response.json();
-
-  if (!response.ok) {
-    throw new Error(result.message || "Unable to fetch cart.");
-  }
-
-  return result;
-}
+import { cartQueryKey } from "@/shared/lib/constants/cart-query.constant";
 
 export function useCart(enabled = true) {
   return useQuery({
     queryKey: cartQueryKey,
-    queryFn: fetchCart,
+    queryFn: ({ signal }) => fetchCart(signal),
     enabled,
   });
 }

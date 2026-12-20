@@ -68,10 +68,7 @@ export default function ConfirmEmailVerificationForm({
           clearOtpSent();
           onConfirmed();
         },
-        onError: (error) => {
-          addToast(TOAST_STATE.Unsuccessful, error.message);
-          resetField("code");
-        },
+        onError: () => resetField("code"),
       },
     );
   });
@@ -85,9 +82,6 @@ export default function ConfirmEmailVerificationForm({
         onSuccess: () => {
           sync();
           addToast(TOAST_STATE.Successful, t("codeResent"));
-        },
-        onError: (error) => {
-          addToast(TOAST_STATE.Unsuccessful, error.message);
         },
       },
     );

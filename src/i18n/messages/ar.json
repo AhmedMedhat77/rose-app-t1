@@ -1,6 +1,10 @@
 {
   "welcome": "مرحبا",
   "language": "اللغة",
+  "RouteError": {
+    "message": "حدث خطأ أثناء تحميل هذه الصفحة.",
+    "retry": "حاول مرة أخرى"
+  },
   "theme": {
     "label": "السمة",
     "light": "فاتح",
@@ -20,12 +24,18 @@
   },
   "Hero": {
     "buy": "اشتري الآن!",
+    "previousSlide": "الشريحة السابقة",
+    "nextSlide": "الشريحة التالية",
+    "goToSlide": "الانتقال إلى الشريحة {number}",
     "side": {
       "badge": "تبدأ من 10.99 جنيه مصري",
       "title": "هدايا مميزة للأشخاص الذين تحبهم",
       "button": "تسوق الآن"
     },
     "slides": {
+      "goToSlide": "الانتقال إلى الشريحة {number}",
+      "previousSlide": "الشريحة السابقة",
+      "nextSlide": "الشريحة التالية",
       "flowers": {
         "title": "قلها بالورود",
         "subtitle": "هدايا أنيقة لكل لحظة مميزة."
@@ -70,12 +80,10 @@
         "title": "دعم على مدار الساعة",
         "text": "تواصل معنا في أي وقت"
       }
-    },
-    "previousSlide": "الشريحة السابقة",
-    "nextSlide": "الشريحة التالية",
-    "goToSlide": "انتقل إلى الشريحة {number}"
+    }
   },
   "Header": {
+    "deliver": "توصيل إلى",
     "searchPlaceholder": "ما هي الهدية الرائعة التي تبحث عنها؟",
     "searchLabel": "بحث",
     "login": "تسجيل الدخول",
@@ -92,12 +100,15 @@
     "pushEnabled": "تم تفعيل الإشعارات.",
     "pushDisabled": "تم إيقاف الإشعارات.",
     "pushNotEnabled": "الإشعارات غير مفعّلة.",
+    "pushRetry": "حاول مرة أخرى",
     "openMenu": "فتح القائمة",
     "menu": "القائمة",
     "menuDescription": "تصفح أقسام الموقع"
   },
   "Search": {
     "title": "منتجات قد تعجبك:",
+    "back": "رجوع",
+    "clear": "مسح البحث",
     "loading": "جاري التحميل...",
     "empty": "لا توجد منتجات",
     "error": "حدث خطأ ما، حاولي مرة أخرى",
@@ -120,7 +131,8 @@
     "exploreSimilar": "استكشف منتجات مشابهة",
     "addToCart": "أضف إلى السلة",
     "loading": "جارٍ التحميل...",
-    "error": "حدث خطأ، حاول مرة أخرى"
+    "error": "حدث خطأ، حاول مرة أخرى",
+    "retry": "حاول مرة أخرى"
   },
   "NotificationsPanel": {
     "title": "الإشعارات",
@@ -159,7 +171,17 @@
     "addressesError": "تعذر تحميل عناوينك",
     "retry": "إعادة المحاولة",
     "noAddresses": "لا توجد عناوين محفوظة",
-    "noAddressesHint": "يرجى إضافة عنوان للمتابعة"
+    "noAddressesHint": "يرجى إضافة عنوان للمتابعة",
+    "checkout": "إتمام الشراء",
+    "processing": "جارٍ المعالجة...",
+    "error": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
+    "insufficientStock": "الكمية المتاحة من المنتج {productName} غير كافية. يرجى تعديل الكمية أو حذف المنتج من السلة.",
+    "payment": {
+      "cash": "الدفع نقدًا",
+      "cashTitle": "الدفع عند الاستلام",
+      "creditCard": "بطاقة الائتمان",
+      "creditCardTitle": "ادفع بأمان باستخدام بطاقتك"
+    }
   },
   "Footer": {
     "discover": "اكتشف موقعنا",
@@ -221,6 +243,7 @@
     "sidebar": {
       "profile": "الملف الشخصي",
       "changePassword": "تغيير كلمة المرور",
+      "password": "كلمة المرور",
       "logout": "تسجيل الخروج"
     },
     "Profile": {
@@ -403,6 +426,7 @@
     "contactUs": "تواصل معنا"
   },
   "SendEmailVerification": {
+    "errorToast": "تعذر إرسال رمز التحقق. يرجى المحاولة مرة أخرى.",
     "email": "البريد الإلكتروني",
     "emailPlaceholder": "user@example.com",
     "emailInvalid": "يرجى إدخال عنوان بريد إلكتروني صالح",
@@ -411,6 +435,7 @@
     "login": "تسجيل الدخول"
   },
   "ConfirmEmailVerification": {
+    "errorToast": "تعذر التحقق من الرمز. يرجى التحقق منه والمحاولة مرة أخرى.",
     "enterOTPCode": "أدخل رمز التحقق",
     "weHaveSentCode": "أرسلنا رمزاً مكوناً من 6 أرقام إلى",
     "edit": "تعديل",
@@ -447,11 +472,11 @@
     "genderRequired": "من فضلك اختر النوع"
   },
   "CreatePassword": {
+    "errorToast": "تعذر إنشاء حسابك. يرجى التحقق من بياناتك والمحاولة مرة أخرى.",
     "createStrongPassword": "أنشئ كلمة مرور قوية",
     "chooseSecurePassword": "اختر كلمة مرور آمنة لحماية حسابك",
     "password": "كلمة المرور",
     "confirmPassword": "تأكيد كلمة المرور",
-    "passwordPlaceholder": "********",
     "confirmRequired": "يرجى تأكيد كلمة المرور",
     "passwordsMismatch": "كلمتا المرور غير متطابقتين",
     "passwordRules": "استخدم 8 أحرف على الأقل، مع حرف كبير وحرف صغير ورقم ورمز خاص",
@@ -494,7 +519,7 @@
       "text": " الجميع ",
       "now": "الآن"
     },
-    "description": "لست متأكدًا مما تختار؟ ابدأ باكتشاف منتجاتنا الأكثر مبيعًا، فهي الهدايا التي يعود عملاؤنا لاختيارها مرارًا وتكرارًا. سواء كنت تحتفل بعيد ميلاد أو ذكرى سنوية أو حفل زفاف، فإن اختياراتنا المميزة تضمن لك ترك انطباع لا يُنسى.",
+    "description": "لست متأكدًا ماذا تختار؟\nابدأ باكتشاف منتجاتنا الأكثر مبيعًا، فهي الهدايا التي يعود عملاؤنا لاختيارها مرارًا وتكرارًا. سواء كنت تحتفل بعيد ميلاد أو ذكرى سنوية أو حفل زفاف، فإن اختياراتنا المميزة تضمن لك ترك انطباع لا يُنسى.",
     "exploreGift": "استكشف الهدايا"
   },
   "mostPopular": {
@@ -502,7 +527,8 @@
   },
   "Gallery": {
     "label": "معرض الصور",
-    "text": "تصفّح معرضنا الرائع."
+    "text": "تصفّح معرضنا الرائع.",
+    "imageAlt": "صورة من المعرض {number}"
   },
   "Testimonials": {
     "label": "آراء العملاء",
@@ -534,7 +560,7 @@
     "viewImage": "عرض صورة المنتج رقم {number}",
     "previousImages": "صور المنتج السابقة",
     "nextImages": "صور المنتج التالية",
-    "quickView": "عرض سريع",
+    "quickView": "معاينة سريعة",
     "rateValue": "قيّم {rating} من 5"
   },
   "Cart": {
@@ -570,6 +596,7 @@
     "addToCart": "أضف الى السلة",
     "adding": "يتم الاضافة",
     "error": "فشل تحميل السلة",
+    "retry": "حاول مرة أخرى",
     "loading": "جارٍ تحميل السلة...",
     "no-cart": "سلتك فارغة، هل ترغب في بدء التسوق؟",
     "quantity": "الكمية",
@@ -591,7 +618,8 @@
   },
   "ProductsCarousel": {
     "empty": "لا يوجد منتجات للعرض",
-    "error": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+    "error": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "exploreMore": "اكتشف المزيد"
   },
   "Orders": {
     "title": "الطلبات",
@@ -627,6 +655,52 @@
   "WishList": {
     "addToWishlist": "إضافة إلى المفضلة",
     "removeFromWishlist": "إزالة من المفضلة"
+  },
+
+  "DummyNotice": {
+    "text": "هذا محتوى تجريبي."
+  },
+  "Contact": {
+    "title": "تواصل معنا",
+    "subtitle": "لديك سؤال عن طلب أو هدية مخصصة؟ يسعدنا مساعدتك. تحقق من <faq>قسم الأسئلة الشائعة</faq> للمزيد من المعلومات.",
+    "info": {
+      "emailLabel": "البريد الإلكتروني",
+      "email": "support@rose-app.example",
+      "phoneLabel": "الهاتف",
+      "phone": "+20 100 000 0000",
+      "hoursLabel": "ساعات العمل",
+      "hours": "يوميًا، 9:00 ص – 9:00 م",
+      "addressLabel": "العنوان",
+      "address": "123 شارع المثال، القاهرة (عنوان تجريبي)"
+    },
+    "form": {
+      "title": "أرسل لنا رسالة",
+      "name": "الاسم",
+      "namePlaceholder": "اسمك الكامل",
+      "email": "البريد الإلكتروني",
+      "message": "الرسالة",
+      "messagePlaceholder": "كيف يمكننا مساعدتك؟",
+      "submit": "إرسال الرسالة",
+      "sending": "جارٍ الإرسال…",
+      "success": "شكرًا لك! هذا نموذج تجريبي، لذلك لم يتم إرسال رسالتك.",
+      "errors": {
+        "name": "أدخل اسمك (حرفان على الأقل).",
+        "email": "أدخل بريدًا إلكترونيًا صحيحًا.",
+        "message": "اكتب رسالة (10 أحرف على الأقل)."
+      }
+    }
+  },
+  "payment": {
+    "cash": "الدفع عند الاستلام",
+    "cashTitle": "ستدفع نقدًا عند استلام طلبك.",
+    "creditCard": "الدفع باستخدام بطاقة الأتمان",
+    "creditCardTitle": "سيتم توجيهك بشكل آمن إلى Stripe لإتمام عملية الدفع."
+  },
+  "paymentMethod": {
+    "paymentMethod": "وسيلة الدفع"
+  },
+  "checkout": {
+    "checkout": "أتمام الدفع"
   },
   "Addresses": {
     "title": "عناويني",
@@ -674,6 +748,20 @@
     "selectLocation": "من فضلك حدد موقعك على الخريطة",
     "locationError": "تعذر تحديد موقعك الحالي. اسمح بالوصول إلى الموقع وحاول مرة أخرى.",
     "locationNotSupported": "المتصفح لا يدعم خدمة تحديد الموقع."
+  },
+  "back": {
+    "back": "رجوع"
+  },
+  "paymentVerification": {
+    "paymentLabel": "التحقق من الدفع",
+    "loadingTitle": "يرجى الانتظار",
+    "loading": "جاري التحقق من عملية الدفع. برجاء عدم إغلاق الصفحة.",
+    "successTitle": "تم الدفع بنجاح!",
+    "successDescription": "تم إتمام عملية الدفع وتأكيد طلبك بنجاح.",
+    "unpaidTitle": "لم تكتمل عملية الدفع",
+    "unpaidDescription": "لم يتم تأكيد عملية الدفع حتى الآن. برجاء المحاولة مرة أخرى.",
+    "errorTitle": "فشل التحقق من الدفع",
+    "errorDescription": "حدث خطأ أثناء التحقق من عملية الدفع. برجاء المحاولة مرة أخرى أو التواصل مع الدعم."
   },
   "Dashboard": {
     "dashboard": "لوحة التحكم",
@@ -801,78 +889,66 @@
   },
   "Metadata": {
     "siteName": "روز",
-    "home": {
-      "title": "روز | توصيل الورود والهدايا",
-      "description": "اطلب الورود الطازجة وباقات الزهور وصناديق الهدايا أونلاين. توصيل في نفس اليوم لأعياد الميلاد والأفراح والذكريات وكل المناسبات."
-    },
-    "products": {
-      "title": "تسوق الورود والهدايا",
-      "description": "تصفح الورود والباقات والشوكولاتة وصناديق الهدايا. صفِّ حسب الفئة والمناسبة والسعر والتقييم لتجد الهدية المثالية."
-    },
-    "categories": {
-      "title": "الفئات",
-      "description": "اكتشف فئات هدايا روز: ورود وشوكولاتة وخواتم وصناديق هدايا والمزيد."
-    },
-    "occasions": {
-      "title": "المناسبات",
-      "description": "اعثر على هدايا للأفراح وأعياد الميلاد والتخرج والذكريات وكل مناسبة مميزة."
-    },
-    "about": {
-      "title": "من نحن",
-      "description": "تعرّف على روز وقصتنا وكيف نصنع ونوصل تجارب ورود وهدايا لا تُنسى."
-    },
-    "contact": {
-      "title": "تواصل معنا",
-      "description": "تواصل مع فريق روز بخصوص الطلبات والتوصيل والدعم."
-    },
-    "faqs": {
-      "title": "الأسئلة الشائعة",
-      "description": "إجابات عن الأسئلة الشائعة حول طلبات روز والتوصيل والدفع والاسترجاع."
-    },
-    "privacy": {
-      "title": "سياسة الخصوصية",
-      "description": "كيف تجمع روز بياناتك الشخصية وتستخدمها وتحميها."
-    },
-    "terms": {
-      "title": "الشروط والأحكام",
-      "description": "الشروط التي تنطبق عند التسوق من روز."
-    },
-    "cart": {
-      "title": "السلة",
-      "description": "راجع المنتجات في سلة روز."
-    },
-    "wishlist": {
-      "title": "المفضلة",
-      "description": "منتجاتك المحفوظة في روز."
-    },
-    "checkout": {
-      "title": "إتمام الطلب",
-      "description": "أكمل طلبك من روز."
-    },
-    "orders": {
-      "title": "طلباتي",
-      "description": "تابع طلباتك من روز."
-    },
-    "account": {
-      "title": "إعدادات الحساب",
-      "description": "أدر ملفك الشخصي وكلمة المرور في روز."
-    },
-    "login": {
-      "title": "تسجيل الدخول",
-      "description": "سجّل الدخول إلى حسابك في روز."
-    },
-    "register": {
-      "title": "إنشاء حساب",
-      "description": "أنشئ حسابًا في روز لطلب الهدايا بسرعة أكبر."
-    },
-    "forgotPassword": {
-      "title": "إعادة تعيين كلمة المرور",
-      "description": "أعد تعيين كلمة مرور حسابك في روز."
-    },
-    "productFallback": {
-      "title": "منتج",
-      "description": "تسوق هذا المنتج من روز مع توصيل سريع."
-    }
+    "homeTitle": "روز | توصيل الورود والهدايا",
+    "homeDescription": "اطلب الورود الطازجة وباقات الزهور وصناديق الهدايا أونلاين. توصيل في نفس اليوم لأعياد الميلاد والأفراح والذكريات وكل المناسبات.",
+    "productsTitle": "تسوق الورود والهدايا",
+    "productsDescription": "تصفح الورود والباقات والشوكولاتة وصناديق الهدايا. صفِّ حسب الفئة والمناسبة والسعر والتقييم لتجد الهدية المثالية.",
+    "categoriesTitle": "الفئات",
+    "categoriesDescription": "اكتشف فئات هدايا روز: ورود وشوكولاتة وخواتم وصناديق هدايا والمزيد.",
+    "occasionsTitle": "المناسبات",
+    "occasionsDescription": "اعثر على هدايا للأفراح وأعياد الميلاد والتخرج والذكريات وكل مناسبة مميزة.",
+    "aboutTitle": "من نحن",
+    "aboutDescription": "تعرّف على روز وقصتنا وكيف نصنع ونوصل تجارب ورود وهدايا لا تُنسى.",
+    "contactTitle": "تواصل معنا",
+    "contactDescription": "تواصل مع فريق روز بخصوص الطلبات والتوصيل والدعم.",
+    "faqsTitle": "الأسئلة الشائعة",
+    "faqsDescription": "إجابات عن الأسئلة الشائعة حول طلبات روز والتوصيل والدفع والاسترجاع.",
+    "privacyTitle": "سياسة الخصوصية",
+    "privacyDescription": "كيف تجمع روز بياناتك الشخصية وتستخدمها وتحميها.",
+    "termsTitle": "الشروط والأحكام",
+    "termsDescription": "الشروط التي تنطبق عند التسوق من روز.",
+    "cartTitle": "السلة",
+    "cartDescription": "راجع المنتجات في سلة روز.",
+    "wishlistTitle": "المفضلة",
+    "wishlistDescription": "منتجاتك المحفوظة في روز.",
+    "checkoutTitle": "إتمام الطلب",
+    "checkoutDescription": "أكمل طلبك من روز.",
+    "ordersTitle": "طلباتي",
+    "ordersDescription": "تابع طلباتك من روز.",
+    "accountTitle": "إعدادات الحساب",
+    "accountDescription": "أدر ملفك الشخصي وكلمة المرور في روز.",
+    "loginTitle": "تسجيل الدخول",
+    "loginDescription": "سجّل الدخول إلى حسابك في روز.",
+    "registerTitle": "إنشاء حساب",
+    "registerDescription": "أنشئ حسابًا في روز لطلب الهدايا بسرعة أكبر.",
+    "forgotPasswordTitle": "إعادة تعيين كلمة المرور",
+    "forgotPasswordDescription": "أعد تعيين كلمة مرور حسابك في روز.",
+    "productFallbackTitle": "منتج",
+    "productFallbackDescription": "تسوق هذا المنتج من روز مع توصيل سريع.",
+    "paymentVerificationTitle": "التحقق من الدفع",
+    "paymentVerificationDescription": "تحقق من حالة الدفع لطلبك من روز.",
+    "unauthorizedTitle": "غير مصرح بالدخول",
+    "unauthorizedDescription": "ليس لديك صلاحية الوصول إلى هذه الصفحة.",
+    "dashboardTitle": "لوحة تحكم روز",
+    "dashboardDescription": "أدر متجر روز وتابع نشاطه.",
+    "dashboardOverviewTitle": "نظرة عامة على المتجر",
+    "dashboardOverviewDescription": "تابع أداء المتجر والمبيعات والطلبات الأخيرة.",
+    "dashboardProductsTitle": "إدارة المنتجات",
+    "dashboardProductsDescription": "اعرض منتجات متجر روز وأدرها.",
+    "dashboardCategoriesTitle": "إدارة الفئات",
+    "dashboardCategoriesDescription": "اعرض فئات منتجات متجر روز وأدرها.",
+    "dashboardCategoryAddTitle": "إضافة فئة",
+    "dashboardCategoryAddDescription": "أنشئ فئة منتجات جديدة لمتجر روز.",
+    "dashboardCategoryEditTitle": "تعديل الفئة",
+    "dashboardCategoryEditDescription": "حدّث فئة منتجات موجودة في متجر روز.",
+    "dashboardOccasionsTitle": "إدارة المناسبات",
+    "dashboardOccasionsDescription": "اعرض مناسبات الهدايا في متجر روز وأدرها.",
+    "dashboardAccountTitle": "إعدادات الحساب",
+    "dashboardAccountDescription": "أدر بيانات حساب المسؤول في روز.",
+    "dashboardChangePasswordTitle": "تغيير كلمة المرور",
+    "dashboardChangePasswordDescription": "حدّث كلمة مرور حساب المسؤول في روز.",
+    "notFoundTitle": "الصفحة غير موجودة",
+    "notFoundDescription": "لم يتم العثور على الصفحة المطلوبة."
   },
   "AboutPage": {
     "label": "قصتنا",

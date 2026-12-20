@@ -97,6 +97,8 @@
   --color-zinc-900: #18181b;
   --color-zinc-950: #09090b;
   --color-amber-500: #fba707;
+  --color-product-overlay: #e7969f;
+  --color-rating-star: #f9a825;
   --color-overview-category: #753cbf;
   --color-overview-rank-gold: #dfac16;
   --color-overview-rank-silver: #757f95;
@@ -572,6 +574,7 @@
   --font-mono: var(--font-geist-mono);
   --font-monsieur: var(--font-monsieur);
   --font-great-vibes: var(--font-great-vibes);
+  --font-aref-ruqaa: var(--font-aref-ruqaa);
   --radius-sm: 4px;
   --radius-md: var(--radius);
   --radius-lg: 8px;
@@ -703,4 +706,9 @@
 .container {
   width: max(90vw, 90%);
   margin-inline: auto;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
 }

@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 import type { TPaymentMethod } from "@/shared/lib/types/payment.types";
-import type { TOrderStatus } from "../types/order.types";
+import type { TOrderStatus } from "@/shared/lib/types/order.types";
 
 interface IStatusDisplay {
   labelKey: string;

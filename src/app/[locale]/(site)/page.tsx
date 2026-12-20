@@ -1,18 +1,17 @@
-import { FeaturesStrip } from "@/features/site/home/components/hero-section/features-strip";
-import MostPopular from "@/features/site/most-popular/components/most-popular";
-import AboutSection from "@/features/site/home/components/about-section/about-section";
-import Gallery from "@/features/site/gallery/components/gallery-section";
-import Testimonials from "@/features/site/testimonials/components/testimonials-section";
-import Companies from "@/features/site/companies/components/companies";
-import { Hero } from "@/features/site/home/components/hero-section/hero";
+import { Suspense } from "react";
+
 import BestSelling from "@/features/site/best-selling/components/best-selling";
+import Companies from "@/features/site/companies/components/companies";
+import Gallery from "@/features/site/gallery/components/gallery-section";
+import AboutSection from "@/features/site/home/components/about-section/about-section";
+import { FeaturesStrip } from "@/features/site/home/components/hero-section/features-strip";
+import { Hero } from "@/features/site/home/components/hero-section/hero";
+import MostPopular from "@/features/site/most-popular/components/most-popular";
+import Testimonials from "@/features/site/testimonials/components/testimonials-section";
+import { TestimonialsSkeleton } from "@/features/site/testimonials/skeletons/testimonials.skeleton";
 import { JsonLd } from "@/shared/components/json-ld";
 import { SITE_NAME, SITE_URL } from "@/shared/lib/constants/site.constant";
 import { pageMetadata } from "@/shared/lib/utils/seo.util";
-
-export const generateMetadata = pageMetadata("home", "/", {
-  absoluteTitle: true,
-});
 
 const HOME_JSON_LD = [
   {
@@ -34,12 +33,17 @@ const HOME_JSON_LD = [
 ];
 
 type Props = {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{
     occasionId?: string;
   }>;
 };
 
-export default function HomePage({ searchParams }: Props) {
+export const generateMetadata = pageMetadata("home", "/", {
+  absoluteTitle: true,
+});
+
+export default async function HomePage({ searchParams }: Props) {
   return (
     <div>
       <JsonLd data={HOME_JSON_LD} />
@@ -47,9 +51,10 @@ export default function HomePage({ searchParams }: Props) {
 
       <FeaturesStrip />
 
-      <div className="container mx-auto">
+      <div className="w-full">
         <BestSelling />
 
+        <MostPopular searchParams={searchParams} />
         <MostPopular searchParams={searchParams} />
 
         <AboutSection />
@@ -57,9 +62,11 @@ export default function HomePage({ searchParams }: Props) {
         <Gallery />
       </div>
 
-      <Testimonials />
+      <Suspense fallback={<TestimonialsSkeleton />}>
+        <Testimonials />
+      </Suspense>
 
-      <div className="container mx-auto">
+      <div className="w-full">
         <Companies />
       </div>
     </div>

@@ -10,7 +10,7 @@ export default function NoItemsFound() {
         <PackageSearch className="text-text-muted size-8" />
       </div>
 
-      <h3 className="text-text-primary text-lg font-semibold">{t("title")}</h3>
+      <h2 className="text-text-primary text-lg font-semibold">{t("title")}</h2>
 
       <p className="text-text-muted max-w-sm text-sm">{t("description")}</p>
     </div>

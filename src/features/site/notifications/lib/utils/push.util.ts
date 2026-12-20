@@ -24,7 +24,7 @@ export function isPushSupported() {
 
 export async function enablePush(): Promise<"subscribed" | "denied"> {
   const publicKey = await getVapidPublicKey();
-  if (!publicKey) throw new Error("Push is not available");
+  if (!publicKey) throw new Error("Push is not configured");
 
   const permission = await Notification.requestPermission();
   if (permission !== "granted") return "denied";

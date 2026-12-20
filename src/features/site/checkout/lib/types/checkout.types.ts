@@ -1,5 +1,6 @@
-import z from "zod";
-import { createCheckoutSchema } from "../schemas/checkout.schema";
+import type { z } from "zod";
+
+import type { createCheckoutSchema } from "../schemas/checkout.schema";
 
 export interface ICheckoutStepProps {
   onNext: () => void;

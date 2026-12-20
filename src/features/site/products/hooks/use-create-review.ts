@@ -1,12 +1,12 @@
 "use client";
 
+import { productQueryKeys } from "@/shared/lib/constants/product-query.constant";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { addToast } from "@/shared/ui/toast";
 import { createReviewAction } from "../lib/actions/review.action";
 import type { IReviewFormValues } from "../lib/schemas/review.schema";
-import { productOverviewQueryKey } from "./use-product-overview";
 
 type CreateReviewInput = IReviewFormValues & { productId: string };
 
@@ -26,7 +26,7 @@ export function useCreateReview() {
     },
     onSuccess: (_result, { productId }) => {
       void queryClient.invalidateQueries({
-        queryKey: productOverviewQueryKey(productId),
+        queryKey: productQueryKeys.detail(productId),
       });
       addToast(TOAST_STATE.Successful, t("REVIEW_CREATED"));
     },

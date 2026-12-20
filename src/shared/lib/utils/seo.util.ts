@@ -30,7 +30,19 @@ export type SeoPageKey =
   | "account"
   | "login"
   | "register"
-  | "forgotPassword";
+  | "forgotPassword"
+  | "paymentVerification"
+  | "unauthorized"
+  | "dashboard"
+  | "dashboardOverview"
+  | "dashboardProducts"
+  | "dashboardCategories"
+  | "dashboardCategoryAdd"
+  | "dashboardCategoryEdit"
+  | "dashboardOccasions"
+  | "dashboardAccount"
+  | "dashboardChangePassword"
+  | "notFound";
 
 type MetadataParams = { params: Promise<{ locale: string }> };
 
@@ -41,6 +53,8 @@ type BuildMetadataInput = {
   description: string;
   /** Pages behind auth or with per-user content set this to false. */
   index?: boolean;
+  follow?: boolean;
+  siteName?: string;
   /** Use the title as-is, without the "%s | Rose" template. */
   absoluteTitle?: boolean;
   image?: { url: string; alt: string; width?: number; height?: number };
@@ -81,6 +95,8 @@ export function buildMetadata({
   title,
   description,
   index = true,
+  follow = true,
+  siteName = SITE_NAME,
   absoluteTitle = false,
   image,
 }: BuildMetadataInput): Metadata {
@@ -93,12 +109,10 @@ export function buildMetadata({
     title: absoluteTitle ? { absolute: title } : title,
     description: safeDescription,
     alternates: { canonical: url, languages: languageAlternates(href) },
-    robots: index
-      ? { index: true, follow: true }
-      : { index: false, follow: true },
+    robots: { index, follow },
     openGraph: {
       type: "website",
-      siteName: SITE_NAME,
+      siteName,
       title,
       description: safeDescription,
       url,
@@ -124,7 +138,7 @@ export function buildMetadata({
 export function pageMetadata(
   key: SeoPageKey,
   href: string,
-  options: Pick<BuildMetadataInput, "index" | "absoluteTitle"> = {},
+  options: Pick<BuildMetadataInput, "index" | "follow" | "absoluteTitle"> = {},
 ) {
   return async function generateMetadata({
     params,
@@ -135,8 +149,9 @@ export function pageMetadata(
     return buildMetadata({
       locale,
       href,
-      title: t(`${key}.title`),
-      description: t(`${key}.description`),
+      title: t(`${key}Title`),
+      description: t(`${key}Description`),
+      siteName: t("siteName"),
       ...options,
     });
   };

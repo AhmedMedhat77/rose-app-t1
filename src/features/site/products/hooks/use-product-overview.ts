@@ -1,12 +1,10 @@
 "use client";
 
+import { productQueryKeys } from "@/shared/lib/constants/product-query.constant";
 import { useQuery } from "@tanstack/react-query";
 
-import { fetchProduct } from "@/shared/lib/apis/fetch-product";
+import { fetchProduct } from "@/shared/lib/apis/product-query";
 import type { IProductOverview } from "@/shared/lib/types/product";
-
-export const productOverviewQueryKey = (productId: string) =>
-  ["products", "detail", productId] as const;
 
 /** `initialProduct` comes from the server render. `undefined` means fetch on the client. */
 export function useProductOverview(
@@ -14,7 +12,7 @@ export function useProductOverview(
   initialProduct?: IProductOverview | null,
 ) {
   return useQuery({
-    queryKey: productOverviewQueryKey(productId),
+    queryKey: productQueryKeys.detail(productId),
     queryFn: ({ signal }) => fetchProduct(productId, signal),
     initialData: initialProduct,
   });

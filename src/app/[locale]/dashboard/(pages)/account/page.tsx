@@ -1,21 +1,21 @@
-import type { Metadata } from "next";
 import { getServerSession } from "next-auth";
 import { getTranslations } from "next-intl/server";
 
 import { authOptions } from "@/auth";
+import { DASHBOARD_CHANGE_PASSWORD_PATH } from "@/features/dashboard/lib/constants/dashboard-navigation.constant";
 import { ProfileForm } from "@/features/site/account-settings/components/profile-form";
 import { ProfileLoadError } from "@/features/site/account-settings/components/profile-load-error";
 import { ProfileFormSkeleton } from "@/features/site/account-settings/skeletons/profile-form.skeleton";
 import { Link, redirect } from "@/i18n/navigation";
-import { getProfile } from "@/shared/lib/apis/profile.api";
-import { DASHBOARD_CHANGE_PASSWORD_PATH } from "@/features/dashboard/lib/constants/dashboard-navigation.constant";
 import { SuspenseReveal } from "@/shared/components/suspense-reveal";
+import { getProfile } from "@/shared/lib/apis/profile.api";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("accountSettings");
-
-  return { title: t("title") };
-}
+export const generateMetadata = pageMetadata(
+  "dashboardAccount",
+  "/dashboard/account",
+  { index: false, follow: false },
+);
 
 export default async function AdminAccountSettingsPage({
   params,

@@ -1,6 +1,9 @@
 import { isDiscountType } from "@/shared/lib/types/discount.types";
 
-import type { IGuestCartProduct, IGuestCartItem } from "../types/cart.types";
+import type {
+  IGuestCartProduct,
+  IGuestCartItem,
+} from "@/shared/lib/types/cart.types";
 
 const CART_STORAGE_KEY = "rose-guest-cart";
 const CART_OWNER_KEY = "rose-guest-cart-owner";

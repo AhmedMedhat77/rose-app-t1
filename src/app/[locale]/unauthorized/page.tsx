@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import shieldLock from "@/assets/shieldLock.png";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
-export const metadata: Metadata = { robots: { index: false, follow: false } };
+export const generateMetadata = pageMetadata("unauthorized", "/unauthorized", {
+  index: false,
+  follow: false,
+});
 
 export default function UnauthorizedPage() {
   const t = useTranslations("Unauthorized");

@@ -1,0 +1,70 @@
+"use client";
+
+import { cn } from "cn";
+import { HeartMinus, HeartPlus } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { ReactNode, type MouseEvent } from "react";
+
+import { Button } from "@/shared/ui/button";
+
+import { useWishlistToggle } from "@/features/site/wishlist/hooks/use-wishlist-toggle";
+
+type WishlistButtonProps = {
+  productId: string;
+  className?: string;
+  showLabel?: boolean;
+  children?: ReactNode;
+};
+
+export function WishlistButton({
+  productId,
+  className,
+  showLabel = true,
+  children,
+}: WishlistButtonProps) {
+  const t = useTranslations("Wishlist");
+  const { isActive, isDisabled, toggle } = useWishlistToggle(productId);
+  const label = isActive ? t("remove") : t("add");
+  const Icon = isActive ? HeartMinus : HeartPlus;
+
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    toggle();
+  };
+
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      aria-label={label}
+      aria-disabled={isDisabled || undefined}
+      title={showLabel ? undefined : label}
+      onClick={handleClick}
+      className={cn(
+        "gap-0 rounded-full transition-all duration-200",
+        showLabel
+          ? "min-h-11 px-2.5 hover:pe-4 focus-visible:pe-4"
+          : "size-11 shrink-0 p-0",
+        isActive
+          ? "text-text-inverse dark:text-text-plain bg-bg-zinc-900"
+          : "bg-bg-plain text-text-maroon hover:text-text-maroon dark:bg-secondary-foreground dark:text-maroon-700 dark:hover:bg-bg-inverse dark:hover:text-maroon-700",
+        className,
+      )}
+    >
+      <Icon aria-hidden="true" className="size-5 shrink-0" />
+      {showLabel && (
+        <span
+          className={cn(
+            "max-w-0 overflow-hidden text-base font-medium whitespace-nowrap opacity-0 transition-all duration-200",
+            "group-hover/button:ms-2 group-hover/button:max-w-56 group-hover/button:opacity-100",
+            "group-focus-visible/button:ms-2 group-focus-visible/button:max-w-56 group-focus-visible/button:opacity-100",
+          )}
+        >
+          {label}
+        </span>
+      )}
+      {children}
+    </Button>
+  );
+}

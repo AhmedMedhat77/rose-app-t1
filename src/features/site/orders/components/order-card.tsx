@@ -8,7 +8,7 @@ import {
   ORDER_STATUS_DISPLAY,
   PAYMENT_METHOD_DISPLAY,
 } from "../lib/constants/order-status.constant";
-import type { IOrder } from "../lib/types/order.types";
+import type { IOrder } from "@/shared/lib/types/order.types";
 import { getOrderNumber } from "../lib/utils/order.util";
 import { OrderItems } from "./order-items";
 

@@ -7,7 +7,7 @@ import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { addToast } from "@/shared/ui/toast";
 
 import { updateAddressAction } from "../lib/actions/update-address.action";
-import { addressesKeys } from "../lib/constants/addresses-keys.constant";
+import { addressesKeys } from "@/shared/lib/constants/addresses-keys.constant";
 import type { TUpdateAddressPayload } from "../lib/types/addresses.types";
 
 interface IUpdateAddressVariables {

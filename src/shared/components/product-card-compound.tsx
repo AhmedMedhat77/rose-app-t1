@@ -1,23 +1,26 @@
+import Image from "next/image";
 import type { ComponentProps, ReactNode } from "react";
+
 import { Eye } from "lucide-react";
-import { cn } from "cn";
-import type { IProduct } from "@/shared/lib/types/product";
-import { WishlistButton } from "@/features/site/wishlist/components/wishlist-button";
+import { useTranslations } from "next-intl";
+
+import { WishlistButton } from "@/shared/components/wishlist-button";
 import { Link } from "@/i18n/navigation";
 import { RatingStars } from "@/shared/components/rating-stars";
+import { cn } from "@/shared/lib/utils/cn.util";
 import { Badge } from "@/shared/ui/badge";
-import AddToCartButton from "./add-to-cart-button";
-import { ProductImage } from "./product-image";
-import { useTranslations } from "next-intl";
-import { NewBadge } from "./new-badge";
+
+import { mapToGuestCartProduct } from "@/shared/lib/utils/cart-mapper.util";
+import { IProduct } from "../lib/types/product";
 import { getDiscountedPrice } from "../lib/utils/price.util";
-import { mapToGuestCartProduct } from "@/features/site/cart/lib/utils/cart-mapper.util";
+import AddToCartButton from "./add-to-cart-button";
+import { NewBadge } from "./new-badge";
 
 function Root({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "group relative isolate flex w-full flex-col gap-3",
+        "group @container relative isolate flex w-full flex-col gap-3",
         className,
       )}
       {...props}
@@ -29,18 +32,25 @@ function Root({ className, ...props }: ComponentProps<"div">) {
 function Media({
   product,
   children,
+  priority = false,
 }: {
   product: IProduct;
   children?: ReactNode;
+  priority?: boolean;
 }) {
   return (
-    <div className="relative h-68 w-full overflow-hidden rounded-xl">
-      <ProductImage
-        src={product.cover}
-        alt={product.title}
-        sizes="320px"
-        className="object-cover transition-transform duration-300 group-hover:scale-105"
-      />
+    <div className="relative aspect-7/6 w-full overflow-hidden rounded-xl">
+      {product.cover && (
+        <Image
+          src={product.cover}
+          alt={product.title}
+          fill
+          quality={65}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          priority={priority}
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+      )}
       {children}
     </div>
   );
@@ -61,14 +71,14 @@ function HoverActions({ productId }: { productId: string }) {
   const t = useTranslations("Product");
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 bg-[#E7969F]/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-within:opacity-100">
-      <Link
-        href={`/products/${productId}`}
+    <div className="bg-product-overlay/50 pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-within:opacity-100">
+      <button
+        type="button"
         aria-label={t("quickView")}
         className="bg-bg-plain text-text-primary pointer-events-auto flex size-7.5 items-center justify-center rounded-full"
       >
         <Eye aria-hidden="true" className="size-5" />
-      </Link>
+      </button>
 
       <WishlistButton productId={productId} className="pointer-events-auto" />
     </div>
@@ -95,7 +105,7 @@ function Badges({ product }: { product: IProduct }) {
       {isHot && (
         <Badge
           variant="secondary"
-          className="bg-bg-primary-fade text-text-maroon dark:bg-bg-maroon-secondary dark:text-maroon-700"
+          className="bg-bg-primary-fade text-text-maroon dark:bg-bg-maroon-secondary dark:text-text-secondary"
         >
           <span>{t("Product.hot")}</span>
         </Badge>
@@ -106,14 +116,13 @@ function Badges({ product }: { product: IProduct }) {
 
 // title, rating, add to cart and price (same in every version)
 function Details({ product }: { product: IProduct }) {
-  // const t = await getTranslations();
   const t = useTranslations();
   const discountedPrice = getDiscountedPrice(product);
   const hasDiscount = discountedPrice < Number(product.price);
 
   return (
     <div className="space-y-2">
-      <p className="font-primary text-text-primary truncate text-base leading-none font-semibold">
+      <p className="font-primary text-text-primary truncate text-sm leading-snug font-semibold @3xs:text-base">
         <Link
           href={`/products/${product.id}`}
           className="focus-visible:after:outline-ring after:absolute after:inset-0 after:z-10 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2"
@@ -138,7 +147,7 @@ function Details({ product }: { product: IProduct }) {
       <div className="flex flex-wrap items-center gap-2">
         {hasDiscount && (
           <span className="text-text-maroon-700 align-bottom leading-none font-medium">
-            {discountedPrice} {t("Product.currency")}
+            {discountedPrice.toFixed(2)} {t("Product.currency")}
           </span>
         )}
 
@@ -150,7 +159,7 @@ function Details({ product }: { product: IProduct }) {
               : "text-text-maroon-700",
           )}
         >
-          {product.price} {t("Product.currency")}
+          {Number(product.price).toFixed(2)} {t("Product.currency")}
         </span>
       </div>
     </div>

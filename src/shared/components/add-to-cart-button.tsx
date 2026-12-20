@@ -4,12 +4,13 @@ import { useState } from "react";
 import { LoaderCircle, ShoppingCart } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { useCartContext } from "@/features/site/cart/context/cart-provider";
-import { CART_ERROR } from "@/features/site/cart/lib/constants/cart-errors.constant";
-import type { IGuestCartProduct } from "@/features/site/cart/lib/types/cart.types";
+import { useCartContext } from "@/shared/providers/cart.provider";
+import { CART_ERROR } from "@/shared/lib/constants/cart-errors.constant";
+import type { IGuestCartProduct } from "@/shared/lib/types/cart.types";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";
 import { addToast } from "@/shared/ui/toast";
+import { fetchProduct } from "@/shared/lib/apis/product-query";
 import { cn } from "cn";
 
 // types
@@ -79,8 +80,14 @@ export default function AddToCartButton({
     setIsAdding(true);
 
     try {
+      const latestProduct = await fetchProduct(product.id);
+
+      if (!latestProduct || latestProduct.stock <= 0) {
+        throw new Error(CART_ERROR.OUT_OF_STOCK);
+      }
+
       await addToCart({
-        product,
+        product: latestProduct,
         quantity,
       });
     } catch (error) {
@@ -116,7 +123,9 @@ export default function AddToCartButton({
       >
         <CartIcon isAdding={isAdding} productQuantity={productQuantity} />
 
-        {isAdding ? t("adding") : t("addToCart")}
+        <span className="min-w-0 truncate">
+          {isAdding ? t("adding") : t("addToCart")}
+        </span>
       </Button>
     );
   }

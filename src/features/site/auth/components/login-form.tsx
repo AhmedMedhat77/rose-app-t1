@@ -13,8 +13,6 @@ import { Input } from "@/shared/ui/input";
 import { TLoginFormValues } from "../lib/types";
 import FormTitle from "./shared/form-title";
 import FormDivider from "./shared/form-divider";
-import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
-import { addToast } from "@/shared/ui/toast";
 
 interface LoginFormProps {
   variant?: "page" | "popover";
@@ -49,9 +47,6 @@ export default function LoginForm({ variant = "page" }: LoginFormProps) {
         if (response.url) {
           window.location.assign(response.url);
         }
-      },
-      onError: () => {
-        addToast(TOAST_STATE.Unsuccessful, t("invalidCredentials"));
       },
     });
   });

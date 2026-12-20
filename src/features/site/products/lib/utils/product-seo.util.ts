@@ -35,15 +35,15 @@ export async function generateProductMetadata({
   const { locale, id } = await params;
   const href = `/products/${id}`;
   const product = await getProductOverviewSafe(id);
+  const t = await getTranslations({ locale, namespace: "Metadata" });
 
   if (!product) {
-    const t = await getTranslations({ locale, namespace: "Metadata" });
-
     return buildMetadata({
       locale,
       href,
-      title: t("productFallback.title"),
-      description: t("productFallback.description"),
+      siteName: t("siteName"),
+      title: t("productFallbackTitle"),
+      description: t("productFallbackDescription"),
       // Missing product: keep it out of the index. API error: same, until it recovers.
       index: false,
     });
@@ -52,6 +52,7 @@ export async function generateProductMetadata({
   return buildMetadata({
     locale,
     href,
+    siteName: t("siteName"),
     title: product.title,
     description: product.description,
     image: { url: absoluteUrl(product.cover), alt: product.title },

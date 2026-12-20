@@ -11,8 +11,7 @@ export default function PriceFilter() {
   const t = useTranslations();
 
   // Hooks
-  const { min, max, setField, onBlur, reset, isActive, errorField } =
-    usePriceFilter();
+  const { min, max, setField, reset, isActive, errorField } = usePriceFilter();
 
   // Variables
   const errorId = useId();
@@ -30,12 +29,12 @@ export default function PriceFilter() {
             {t("productFilter.filtersPriceFrom")}
           </span>
           <Input
-            className={`w-full shadow-none ${min === "0" ? "text-zinc-400" : "text-zinc-900"}`}
+            className="text text-text-plain w-33.75"
             type="text"
             inputMode="numeric"
+            placeholder="0"
             value={min}
             onChange={(e) => setField("min", e.target.value)}
-            onBlur={() => onBlur("min")}
             aria-invalid={errorField === "min"}
             aria-describedby={errorField === "min" ? errorId : undefined}
           />
@@ -46,12 +45,12 @@ export default function PriceFilter() {
             {t("productFilter.filtersPriceTo")}
           </span>
           <Input
-            className={`w-full shadow-none ${max === "1000000" ? "text-zinc-400" : "text-zinc-900"}`}
+            className="text-text-plain w-33.75"
             type="text"
             inputMode="numeric"
             value={max}
+            placeholder="1000000"
             onChange={(e) => setField("max", e.target.value)}
-            onBlur={() => onBlur("max")}
             aria-invalid={errorField === "max"}
             aria-describedby={errorField === "max" ? errorId : undefined}
           />

@@ -20,21 +20,20 @@ import { notFound } from "next/navigation";
 import { routing } from "../../i18n/routing";
 import "../globals.css";
 
-import NextAuthProvider from "@/shared/providers/next-auth.provider";
-import { ThemeProvider } from "@/shared/providers/theme.context";
-import { QueryProvider } from "@/shared/providers/query-provider";
-import { CartProvider } from "@/features/site/cart/context/cart-provider";
+import { DeliveryLocationProvider } from "@/shared/providers/delivery-location.context";
+import { CartProvider } from "@/shared/providers/cart.provider";
 import { CouponProvider } from "@/features/site/summary/context/coupon-provider";
-import { Toaster } from "@/shared/ui/toast";
 import { GuestWishlistMerger } from "@/features/site/wishlist/components/guest-wishlist-merger";
-import { DeliveryLocationProvider } from "@/features/site/addresses/context/delivery-location-context";
 import {
   OG_LOCALE,
-  SITE_NAME,
   SITE_URL,
   THEME_COLOR,
 } from "@/shared/lib/constants/site.constant";
 import { toLocale } from "@/shared/lib/utils/seo.util";
+import NextAuthProvider from "@/shared/providers/next-auth.provider";
+import { QueryProvider } from "@/shared/providers/query-provider";
+import { ThemeProvider } from "@/shared/providers/theme.context";
+import { Toaster } from "@/shared/ui/toast";
 
 export async function generateMetadata({
   params,
@@ -45,9 +44,9 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(SITE_URL),
-    applicationName: SITE_NAME,
-    title: { template: `%s | ${siteName}`, default: t("home.title") },
-    description: t("home.description"),
+    applicationName: siteName,
+    title: { template: `%s | ${siteName}`, default: t("homeTitle") },
+    description: t("homeDescription"),
     formatDetection: { telephone: false, email: false, address: false },
     openGraph: {
       type: "website",

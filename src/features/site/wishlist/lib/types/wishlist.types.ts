@@ -27,5 +27,5 @@ export type WishlistViewItem = {
   discountType: TDiscountType | null;
   discountValue: number | null;
   stock: number;
-  categoryName: string;
+  categoryId: string;
 };

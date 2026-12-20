@@ -4,6 +4,7 @@ import {
   Tajawal,
   Monsieur_La_Doulaise,
   Great_Vibes,
+  Aref_Ruqaa,
 } from "next/font/google";
 
 export const sarabun = Sarabun({
@@ -42,4 +43,10 @@ export const greatVibes = Great_Vibes({
   weight: "400",
   display: "swap",
   preload: false,
+});
+export const arefRuqaa = Aref_Ruqaa({
+  variable: "--font-aref-ruqaa",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "700"],
+  display: "swap",
 });

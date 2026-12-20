@@ -3,7 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { clearCartAction } from "../lib/actions/clear-cart.action";
-import { cartQueryKey } from "./use-cart";
+import { cartQueryKey } from "@/shared/lib/constants/cart-query.constant";
 
 export function useClearCart() {
   const queryClient = useQueryClient();
@@ -12,10 +12,7 @@ export function useClearCart() {
     mutationFn: () => {
       return clearCartAction();
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: cartQueryKey,
-      });
-    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: cartQueryKey }),
+    onError: () => queryClient.invalidateQueries({ queryKey: cartQueryKey }),
   });
 }

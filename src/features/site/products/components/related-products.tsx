@@ -1,15 +1,14 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 
-import SectionsTitle from "@/shared/components/sections-title";
 import ProductsCarousel from "@/shared/components/products-carousel";
+import SectionsTitle from "@/shared/components/sections-title";
 import { ProductsCarouselSkeleton } from "@/shared/skeletons/products-carousel.skeleton";
 
-import { getAllProducts } from "../lib/apis/all-products-query";
+import { Button } from "@/shared/ui/button";
 
-const RELATED_PRODUCTS_LIMIT = 9;
+import { useRelatedProducts } from "../hooks/use-related-products";
 
 interface RelatedProductsProps {
   productId: string;
@@ -24,27 +23,26 @@ export function RelatedProducts({
   const t = useTranslations();
 
   // Query
-  const { data, isPending } = useQuery({
-    queryKey: ["products", "related", categoryId],
-    queryFn: ({ signal }) =>
-      getAllProducts(
-        { category: categoryId, limit: RELATED_PRODUCTS_LIMIT },
-        signal,
-      ),
-  });
+  const { data, isPending, isError, isFetching, refetch } =
+    useRelatedProducts(categoryId);
 
   return (
-    <section className="mt-42 mb-72 flex flex-col">
+    <section className="mt-16 mb-24 flex flex-col">
       <div className="mb-4 flex justify-start">
         <SectionsTitle mainTitle={t("Product.relatedProducts")} />
       </div>
       {isPending && <ProductsCarouselSkeleton />}
-      {!isPending && !data && <p>{t("ProductsCarousel.error")}</p>}
+      {isError && (
+        <div className="flex flex-col items-center gap-2">
+          <p>{t("ProductsCarousel.error")}</p>
+          <Button disabled={isFetching} onClick={() => void refetch()}>
+            {t("RouteError.retry")}
+          </Button>
+        </div>
+      )}
       {data && (
         <ProductsCarousel
-          productsList={data.payload.data.filter(
-            (product) => product.id !== productId,
-          )}
+          productsList={data.filter((product) => product.id !== productId)}
         />
       )}
     </section>

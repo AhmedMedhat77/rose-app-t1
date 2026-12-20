@@ -2,7 +2,10 @@ import "server-only";
 
 import { apiFetch, type ApiFetchOptions } from "@/shared/lib/apis/fetch.api";
 
-import type { IAddToCartPayload, ICartResponse } from "../types/cart.types";
+import type {
+  IAddToCartPayload,
+  ICartResponse,
+} from "@/shared/lib/types/cart.types";
 
 async function cartRequest<T>(path: string, options?: ApiFetchOptions) {
   const result = await apiFetch<T>(path, {

@@ -8,7 +8,9 @@ export default async function Testimonials() {
 
   return (
     <>
-      <TestimonialsTitle />
+      <div className="container">
+        <TestimonialsTitle />
+      </div>
       <TestimonialsClient allTestimonials={allTestimonials} />
     </>
   );

@@ -53,7 +53,6 @@ export default function CreateNewPasswordForm({ token }: { token: string }) {
             router.push("/login");
           });
         },
-        onError: () => addToast(TOAST_STATE.Unsuccessful, t("errorToast")),
       },
     );
   });
