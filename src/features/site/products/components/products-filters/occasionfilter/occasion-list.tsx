@@ -27,7 +27,7 @@ export default function OccasionList() {
   // Hooks
   const { value: selectedId, select } = useFilterParam(FILTER_KEYS.OCCASION);
 
-  // Hook handell infinent scroll
+  // Hook handle infinite scroll
   const { rootRef, sentinelRef } = useInfiniteSentinel({
     onReach: fetchNextPage,
     enabled: !!hasNextPage && !isFetchingNextPage && !isFetchNextPageError,
@@ -46,7 +46,7 @@ export default function OccasionList() {
       </FetchFeedback>
     );
   }
-  // is empty occauios
+  // is empty occasion
   if (!occasions || occasions.length === 0) {
     return <FetchFeedback>{t("productFilter.filtersEmpty")}</FetchFeedback>;
   }
@@ -54,10 +54,10 @@ export default function OccasionList() {
   return (
     <div
       ref={rootRef}
-      className="grid max-h-60.5 scrollbar-none grid-cols-2 gap-2.5 overflow-y-auto [&::-webkit-scrollbar]:hidden"
+      className="flex scrollbar-none flex-row flex-wrap gap-2.5 overflow-y-auto lg:w-69.25 [&::-webkit-scrollbar]:hidden"
     >
       {occasions.map((el) => {
-        const isActive = selectedId === el.title;
+        const isActive = selectedId === el.id;
 
         return (
           <button

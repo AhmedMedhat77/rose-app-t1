@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-
 import ProductOverviewContent from "../components/product-overview-content";
 import ReviewsSection from "../components/product-reviews/reviews-section";
 import ReviewsListSkeleton from "../skeletons/reviews-list.skeleton";

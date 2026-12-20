@@ -22,20 +22,56 @@ type State =
   | "busy"
   | "error";
 
-export function NotificationToggle() {
-  //Translations
-  const t = useTranslations("Header");
-  //States
-  const [state, setState] = useState<State>("loading");
+async function resolvePushState(): Promise<State> {
+  if (!isPushSupported()) {
+    return "unsupported";
+  }
 
+  const publicKey = await getVapidPublicKey();
+  if (!publicKey) return "hidden";
+  if (Notification.permission === "denied") {
+    return "denied";
+  }
+
+  return (await hasActiveSubscription()) ? "on" : "off";
+}
+
+export function NotificationToggle() {
+  // Translation
+  const t = useTranslations("Header");
+
+  // State
+  const [state, setState] = useState<State>("loading");
+  const [isRetrying, setIsRetrying] = useState(false);
+
+  // Functions
+  const loadPushState = async () => {
+    setIsRetrying(true);
+    try {
+      setState(await resolvePushState());
+    } catch {
+      setState("error");
+    } finally {
+      setIsRetrying(false);
+    }
+  };
+
+  // Effects
   useEffect(() => {
-    (async () => {
-      if (!isPushSupported()) return setState("unsupported");
-      const key = await getVapidPublicKey();
-      if (!key) return setState("hidden");
-      if (Notification.permission === "denied") return setState("denied");
-      setState((await hasActiveSubscription()) ? "on" : "off");
+    let isCancelled = false;
+
+    void (async () => {
+      try {
+        const nextState = await resolvePushState();
+        if (!isCancelled) setState(nextState);
+      } catch {
+        if (!isCancelled) setState("error");
+      }
     })();
+
+    return () => {
+      isCancelled = true;
+    };
   }, []);
 
   const handleEnable = async () => {
@@ -75,6 +111,24 @@ export function NotificationToggle() {
   if (state === "denied")
     return <p className="text-text-soft text-sm">{t("pushDenied")}</p>;
 
+  if (state === "error") {
+    return (
+      <div className="flex flex-col items-start gap-1">
+        <p role="alert" className="text-text-danger text-xs">
+          {t("pushError")}
+        </p>
+        <Button
+          variant="outline"
+          size="sm"
+          loading={isRetrying}
+          onClick={() => void loadPushState()}
+        >
+          {t("pushRetry")}
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col items-start gap-1">
       {state === "on" ? (
@@ -91,13 +145,8 @@ export function NotificationToggle() {
           {state === "busy" ? t("pushBusy") : t("pushEnable")}
         </Button>
       )}
-      {(state === "off" || state === "error") && (
+      {state === "off" && (
         <p className="text-text-soft text-xs">{t("pushNotEnabled")}</p>
-      )}
-      {state === "error" && (
-        <p role="alert" className="text-text-danger text-xs">
-          {t("pushError")}
-        </p>
       )}
     </div>
   );

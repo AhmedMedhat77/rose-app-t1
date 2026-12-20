@@ -72,10 +72,13 @@ export default function WishlistSide({ initialItems }: WishlistSideProps) {
 
   return (
     <ProductCollection>
-      <ProductCollection.Header>
+      <ProductCollection.Header className="flex-wrap">
         <ProductCollection.Heading>
-          <ProductCollection.Title className="flex items-center gap-2.5 text-5xl">
-            <FolderHeart aria-hidden="true" className="size-15 shrink-0" />
+          <ProductCollection.Title className="flex items-center gap-2 text-3xl sm:gap-2.5 sm:text-4xl lg:text-5xl">
+            <FolderHeart
+              aria-hidden="true"
+              className="size-8 shrink-0 sm:size-10 lg:size-15"
+            />
             {t("title")}
           </ProductCollection.Title>
           <ProductCollection.Count>
@@ -85,6 +88,7 @@ export default function WishlistSide({ initialItems }: WishlistSideProps) {
 
         <ProductCollection.ClearButton
           variant="destructive"
+          className="ms-auto"
           label={t("clear")}
           pendingLabel={t("clearing")}
           isPending={clearWishlist.isPending}
