@@ -24,6 +24,9 @@
   },
   "Hero": {
     "buy": "I'm buying!",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "goToSlide": "Go to slide {number}",
     "side": {
       "badge": "Staring from 10.99 EGP",
       "title": "Special Gifts For The People You Love",
@@ -49,15 +52,15 @@
     "cards": {
       "wedding": {
         "title": "Celebrate Her Forever with a Gift She'll Always Remember",
-        "badge": "wedding"
+        "badge": "Wedding"
       },
       "engagement": {
         "title": "Start Your Engagement Journey with a Gift She'll Love",
-        "badge": "engagement"
+        "badge": "Engagement"
       },
       "anniversary": {
         "title": "Celebrate Your Anniversary with a Gift She'll Always Remember",
-        "badge": "anniversary"
+        "badge": "Anniversary"
       }
     },
     "features": {
@@ -77,12 +80,10 @@
         "title": "24/7 Support",
         "text": "Contact us at any time"
       }
-    },
-    "previousSlide": "Previous slide",
-    "nextSlide": "Next slide",
-    "goToSlide": "Go to slide {number}"
+    }
   },
   "Header": {
+    "deliver": "Deliver to",
     "searchPlaceholder": "What awesome gift are you looking for?",
     "searchLabel": "Search",
     "login": "Login",
@@ -106,6 +107,8 @@
   },
   "Search": {
     "title": "Products you may like:",
+    "back": "Back",
+    "clear": "Clear search",
     "loading": "Loading...",
     "empty": "No products found",
     "error": "Something went wrong, please try again",
@@ -240,6 +243,7 @@
     "sidebar": {
       "profile": "Profile",
       "changePassword": "Change Password",
+      "password": "Password",
       "logout": "Logout"
     },
     "Profile": {
@@ -470,7 +474,6 @@
     "chooseSecurePassword": "Choose a secure password to protect your account",
     "password": "Password",
     "confirmPassword": "Confirm Password",
-    "passwordPlaceholder": "********",
     "confirmRequired": "Please confirm your password",
     "passwordsMismatch": "Passwords do not match",
     "passwordRules": "Use at least 8 characters, with uppercase and lowercase letters, a number and a special character",
@@ -516,7 +519,7 @@
       "text": "What Everyone’s",
       "now": "Right Now"
     },
-    "description": "Not sure what to choose? Start with our best sellers, these are the gifts our customers keep coming back for. Whether you're celebrating a birthday, anniversary or wedding, our top picks are guaranteed to leave a lasting impression.",
+    "description": "Not sure what to choose?\nStart with our best sellers, these are the gifts our customers keep coming back for. Whether you're celebrating a birthday, anniversary or wedding, our top picks are guaranteed to leave a lasting impression.",
     "exploreGift": "Explore gifts"
   },
   "mostPopular": {
@@ -524,7 +527,8 @@
   },
   "Gallery": {
     "label": "Gallery",
-    "text": "Check Out our Wonderful Gallery"
+    "text": "Check Out our Wonderful Gallery",
+    "imageAlt": "Gallery photo {number}"
   },
   "Testimonials": {
     "label": "Testimonials",
@@ -614,7 +618,8 @@
   },
   "ProductsCarousel": {
     "empty": "No products to show",
-    "error": "Something went wrong. Please try again."
+    "error": "Something went wrong. Please try again.",
+    "exploreMore": "Explore more"
   },
   "Orders": {
     "title": "Orders",
@@ -752,5 +757,38 @@
     "unpaidDescription": "Your payment has not been confirmed yet. Please try again.",
     "errorTitle": "Verification Failed",
     "errorDescription": "Something went wrong while verifying your payment. Please try again or contact support."
+  },
+  "DummyNotice": {
+    "text": "This is dummy content."
+  },
+  "Contact": {
+    "title": "Contact us",
+    "subtitle": "Questions about an order or a custom gift? We're happy to help. Check our <faq>FAQs</faq> for more information.",
+    "info": {
+      "emailLabel": "Email",
+      "email": "support@rose-app.example",
+      "phoneLabel": "Phone",
+      "phone": "+20 100 000 0000",
+      "hoursLabel": "Working hours",
+      "hours": "Daily, 9:00 AM – 9:00 PM",
+      "addressLabel": "Address",
+      "address": "123 Example Street, Cairo (dummy address)"
+    },
+    "form": {
+      "title": "Send us a message",
+      "name": "Name",
+      "namePlaceholder": "Your full name",
+      "email": "Email",
+      "message": "Message",
+      "messagePlaceholder": "How can we help?",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "success": "Thanks! This is a demo form, so your message was not sent.",
+      "errors": {
+        "name": "Enter your name (at least 2 characters).",
+        "email": "Enter a valid email address.",
+        "message": "Write a message (at least 10 characters)."
+      }
+    }
   }
 }

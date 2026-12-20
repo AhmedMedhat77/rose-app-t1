@@ -57,7 +57,7 @@ export function RelatedProducts({
   });
 
   return (
-    <section className="mt-42 mb-72 flex flex-col">
+    <section className="mt-16 mb-24 flex flex-col">
       <div className="mb-4 flex justify-start">
         <SectionsTitle mainTitle={t("Product.relatedProducts")} />
       </div>

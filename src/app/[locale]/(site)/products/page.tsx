@@ -39,14 +39,14 @@ export default async function ProductsPage({
   const t = await getTranslations("Metadata");
 
   return (
-    <div className="container mx-auto min-h-screen">
+    <div className="container mt-18">
       <h1 className="sr-only">{t("productsTitle")}</h1>
-      <div className="flex min-h-screen justify-between gap-6.25">
-        <div className="w-75.25">
+      <div className="flex flex-col gap-6 lg:flex-row">
+        <div>
           <ProductsFilters />
         </div>
 
-        <div className="w-238.5">
+        <div className="grow">
           <Suspense fallback={<ProductsListSkeleton />}>
             <ProductsResults searchParams={searchParams} />
           </Suspense>

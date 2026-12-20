@@ -266,13 +266,13 @@ export default function Summary({ className, variant }: SummaryProps) {
             {isReadOnly ? (
               <div className="flex items-center gap-2.5">
                 <hr className="border-border-soft w-full border" />
-                <span className="text-text-plain shrink-0 text-base font-semibold">
-                  {isReady ? (
+                {isReady ? (
+                  <span className="text-text-plain shrink-0 text-base font-semibold">
                     `${discountPercentage} ${t("discount")}`
-                  ) : (
-                    <SummaryAmountSkeleton />
-                  )}
-                </span>
+                  </span>
+                ) : (
+                  <SummaryAmountSkeleton />
+                )}
                 <hr className="border-border-soft w-full border" />
               </div>
             ) : (
@@ -326,7 +326,7 @@ export default function Summary({ className, variant }: SummaryProps) {
           disabled={isCheckoutDisabled}
           render={isCheckoutDisabled ? <span /> : <Link href="/checkout" />}
           className={cn(
-            "bg-bg-maroon-secondary h-17.5 w-full rounded-xl text-xl",
+            "bg-bg-maroon-secondary h-17.5 w-full max-w-114.5 rounded-xl text-xl",
             "data-disabled:pointer-events-none data-disabled:bg-gray-200 data-disabled:text-gray-500",
           )}
         >

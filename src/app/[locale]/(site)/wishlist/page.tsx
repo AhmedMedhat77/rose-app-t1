@@ -38,7 +38,7 @@ export default async function WishlistPage() {
   const t = await getTranslations("Wishlist");
 
   return (
-    <section className="mx-auto flex w-full flex-col gap-12.5 px-20 py-30">
+    <section className="mx-auto flex w-full flex-col gap-12.5 px-4 py-8 lg:px-20 lg:py-30">
       <h1 className="sr-only">{t("title")}</h1>
       <Suspense fallback={null}>
         <WishlistContent />

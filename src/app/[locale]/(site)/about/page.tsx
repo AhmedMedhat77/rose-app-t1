@@ -1,5 +1,5 @@
-import React from "react";
+import AboutSection from "@/features/home/components/about-section/about-section";
 
 export default function AboutPage() {
-  return <div>AboutPage</div>;
+  return <AboutSection />;
 }

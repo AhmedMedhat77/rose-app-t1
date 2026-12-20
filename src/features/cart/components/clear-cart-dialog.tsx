@@ -44,7 +44,7 @@ export default function ClearCartDialog({
       <AlertDialogTrigger
         render={
           <ProductCollection.ClearButton
-            className="text-text-maroon"
+            className="text-text-maroon ms-auto"
             label={t("clear-cart")}
             pendingLabel={t("clearing")}
             isPending={isPending}

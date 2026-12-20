@@ -42,7 +42,7 @@ export default async function HomePage({ searchParams }: Props) {
 
       <FeaturesStrip />
 
-      <div className="mx-auto w-full">
+      <div className="w-full">
         <BestSelling />
 
         <MostPopular searchParams={searchParams} />
@@ -57,7 +57,7 @@ export default async function HomePage({ searchParams }: Props) {
         <Testimonials />
       </Suspense>
 
-      <div className="mx-auto w-full">
+      <div className="w-full">
         <Companies />
       </div>
     </div>

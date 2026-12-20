@@ -26,7 +26,7 @@ export default async function CartPage() {
   return (
     <section className="mx-auto flex w-full flex-col gap-12.5 px-4 py-8 lg:px-20 lg:py-30">
       <h1 className="sr-only">{t("title")}</h1>
-      <div className="flex flex-col gap-10 xl:flex-row">
+      <div className="flex flex-col gap-10 lg:flex-row">
         <div className="flex-5">
           <CartSide />
         </div>

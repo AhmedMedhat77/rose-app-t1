@@ -12,7 +12,7 @@ export default function AuthMenu({ loginLabel }: { loginLabel: string }) {
     return (
       <div
         aria-hidden="true"
-        className="bg-muted h-12 w-36 animate-pulse rounded-md"
+        className="bg-muted h-11 w-6.5 animate-pulse rounded-md sm:w-11 lg:w-22"
       />
     );
   }

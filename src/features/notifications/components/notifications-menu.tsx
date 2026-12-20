@@ -39,13 +39,13 @@ export function NotificationsMenu({ label }: { label: string }) {
         aria-label={label}
         className={cn(ICON_BUTTON, "relative")}
       >
-        <BellIcon aria-hidden="true" />
+        <BellIcon className="size-6" />
         <HeaderIconBadge count={unreadCount} />
       </PopoverTrigger>
 
       <PopoverContent
         align="end"
-        className="border-0 bg-transparent p-0 shadow-none"
+        className="w-[calc(100vw-2rem)] gap-0 overflow-hidden p-0 sm:w-96"
       >
         <NotificationsPanel
           notifications={notifications}

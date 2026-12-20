@@ -26,14 +26,12 @@ export function WishlistLink({ className }: WishlistLinkProps) {
     count > 0 ? `${t("title")} (${t("count", { count })})` : t("title");
 
   return (
-    <div className={cn("relative", className)}>
-      <Link
-        href="/wishlist"
-        aria-label={isError ? `${t("title")}: ${t("error")}` : label}
-        className="flex size-full items-center justify-center"
-      >
-        <Heart aria-hidden="true" />
-      </Link>
+    <Link
+      href="/wishlist"
+      aria-label={isError ? `${t("title")}: ${t("error")}` : label}
+      className={cn("relative", className)}
+    >
+      <Heart aria-hidden="true" className="size-6" />
 
       <HeaderIconBadge
         count={isLoading ? 0 : count}
@@ -41,6 +39,6 @@ export function WishlistLink({ className }: WishlistLinkProps) {
         errorLabel={`${t("error")}. ${t("retry")}`}
         onRetry={() => void refetch()}
       />
-    </div>
+    </Link>
   );
 }

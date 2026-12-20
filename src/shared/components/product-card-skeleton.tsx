@@ -4,7 +4,7 @@ export default function ProductCardSkeleton() {
   return (
     <div className="w-full space-y-2">
       {/* Product Image */}
-      <Skeleton className="h-[220px] w-full rounded-xl" />
+      <Skeleton className="aspect-[7/6] w-full rounded-xl" />
 
       {/* Product Title */}
       <Skeleton className="h-5 w-3/4" />

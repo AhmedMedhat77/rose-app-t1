@@ -15,8 +15,8 @@ export default async function ProductList({ filters }: ProductListProps) {
   });
 
   return (
-    <section className="mt-17 mb-10 flex w-238.5 flex-col justify-between">
-      <div className="grid grid-cols-3 gap-4">
+    <section className="mb-10 flex w-full flex-col justify-between">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {products.length > 0 ? (
           products.map((product) => (
             <ProductCard key={product.id} product={product} />

@@ -1,20 +1,19 @@
 import type { IProduct } from "@/features/products/types/product";
-
 import { ProductCardCompound } from "./product-card-compound";
 
 interface ProductCardProps {
   product: IProduct;
-  imageSizes?: string;
+  priority?: boolean;
 }
 
 /** Renders the shared product card with wishlist toggle, badges, and pricing. */
 export default function ProductCard({
   product,
-  imageSizes = "308px",
+  priority = false,
 }: ProductCardProps) {
   return (
     <ProductCardCompound>
-      <ProductCardCompound.Media product={product} sizes={imageSizes}>
+      <ProductCardCompound.Media product={product} priority={priority}>
         <ProductCardCompound.WishlistCorner productId={product.id} />
         <ProductCardCompound.Badges product={product} />
       </ProductCardCompound.Media>

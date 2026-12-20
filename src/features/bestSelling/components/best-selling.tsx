@@ -4,7 +4,7 @@ import ProductsCarousel from "@/shared/components/products-carousel";
 
 export default async function BestSelling() {
   return (
-    <div className="container mt-15 flex justify-between gap-10 align-middle">
+    <div className="container mt-8 flex flex-col gap-6 lg:mt-12 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
       <BestSellingExploreGift />
 
       <div className="relative w-full min-w-0">

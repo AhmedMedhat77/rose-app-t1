@@ -40,7 +40,7 @@ export default function LoginPopover({ label }: { label: string }) {
   const trigger = (
     <>
       <User aria-hidden="true" size={20} />
-      <span className="hidden sm:inline">{label}</span>
+      <span className="hidden lg:inline">{label}</span>
     </>
   );
 
