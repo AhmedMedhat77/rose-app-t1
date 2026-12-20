@@ -1,6 +1,6 @@
 import { use } from "react";
 import { useTranslations } from "next-intl";
-import type { IProduct } from "@/features/site/products/types/product";
+import type { IProduct } from "@/shared/lib/types/product";
 import SectionsTitle from "@/shared/components/SectionsTitle";
 import ProductCard from "@/shared/components/product-card-copy";
 import { ProductsCarouselErrorBoundary } from "@/shared/components/products-carousel-error-boundary";

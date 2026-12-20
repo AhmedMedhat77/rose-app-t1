@@ -1,8 +1,10 @@
-import { ContactScreen } from "@/features/site/contact/screens/contact.screen";
-import { pageMetadata } from "@/shared/lib/utils/seo.util";
+import { redirect } from "@/i18n/navigation";
 
-export const generateMetadata = pageMetadata("contact", "/contact");
-
-export default function ContactUsPage() {
-  return <ContactScreen />;
+export default async function ContactUsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  redirect({ href: "/contact", locale });
 }

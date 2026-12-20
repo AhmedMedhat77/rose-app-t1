@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { addToast } from "@/shared/ui/toast";
 import { createReviewAction } from "../lib/actions/review.action";
-import type { IReviewFormValues } from "../schemas/review.schema";
+import type { IReviewFormValues } from "../lib/schemas/review.schema";
 import { productOverviewQueryKey } from "./use-product-overview";
 
 type CreateReviewInput = IReviewFormValues & { productId: string };

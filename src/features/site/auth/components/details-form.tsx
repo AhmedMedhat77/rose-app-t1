@@ -4,8 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 
-import { createAccountDetailsSchema } from "@/features/site/auth/schemas";
-import { TAccountDetailsValues } from "@/features/site/auth/types";
+import { createAccountDetailsSchema } from "@/features/site/auth/lib/schemas";
+import { TAccountDetailsValues } from "@/features/site/auth/lib/types";
 import { Button } from "@/shared/ui/button";
 import { PhoneNumberInput } from "@/shared/components/phone-number-input";
 import { Input } from "@/shared/ui/input";

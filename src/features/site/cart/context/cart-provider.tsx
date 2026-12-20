@@ -23,10 +23,10 @@ import { useRemoveCartItem } from "../hooks/use-remove-cart-item";
 import { useClearCart } from "../hooks/use-clear-cart";
 import { useCart, cartQueryKey } from "../hooks/use-cart";
 
-import type { IAddToCartInput, ICartViewItem } from "../types/cart.types";
+import type { IAddToCartInput, ICartViewItem } from "../lib/types/cart.types";
 
 import { CART_ERROR } from "../lib/constants/cart-errors.constant";
-import { mapCartItems, mapGuestCartItems } from "../utils/cart-mapper";
+import { mapCartItems, mapGuestCartItems } from "../lib/utils/cart-mapper";
 
 import {
   addGuestCartItem,
@@ -39,7 +39,7 @@ import {
   setGuestCartOwner,
   subscribeGuestCart,
   updateGuestCartItem,
-} from "../utils/guest-cart";
+} from "../lib/utils/guest-cart";
 
 interface ICartContext {
   viewItems: ICartViewItem[];

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Star, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import type { TDiscountType } from "@/shared/lib/types/discount.types";
 import { getDiscountedPrice } from "@/shared/lib/utils/price";
 import { Button } from "@/shared/ui/button";
 import { cn } from "cn";
@@ -127,7 +128,7 @@ function StockStatus({ inStock }: { inStock: boolean }) {
 
 type PriceProps = {
   price: number;
-  discountType?: string | null;
+  discountType?: TDiscountType | null;
   discountValue?: number | null;
   quantity?: number;
   showOriginal?: boolean;

@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { signIn } from "next-auth/react";
 
 import { getSafeCallbackUrl } from "@/shared/lib/utils/safe-callback-url.util";
-import type { TLoginFormValues } from "../types";
+import type { TLoginFormValues } from "../lib/types";
 
 export function useLogin() {
   return useMutation({

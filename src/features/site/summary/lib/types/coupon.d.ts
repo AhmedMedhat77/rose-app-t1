@@ -1,7 +1,8 @@
+import type { TDiscountType } from "@/shared/lib/types/discount.types";
 export type Coupon = {
   id: string;
   code: string;
-  type: "PERCENT" | "FIXED";
+  type: TDiscountType;
   value: string;
   minPurchase: string;
   maxDiscount: string | null;

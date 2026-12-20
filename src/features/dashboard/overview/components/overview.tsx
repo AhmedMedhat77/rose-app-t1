@@ -18,7 +18,7 @@ import { StatisticsError } from "../lib/apis/statistics-query";
 import {
   MAX_LOW_STOCK_LIMIT,
   MAX_TOP_PRODUCTS_LIMIT,
-} from "../lib/constant/statistics.constant";
+} from "../lib/constants/statistics.constant";
 import type { IAdminStatistics } from "../lib/types/statistics.types";
 
 const OrdersStatusChart = dynamic(() => import("./orders-status-chart"), {

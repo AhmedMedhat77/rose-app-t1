@@ -2,7 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { clearCartAction } from "../actions/clear-cart.action";
+import { clearCartAction } from "../lib/actions/clear-cart.action";
 import { cartQueryKey } from "./use-cart";
 
 export function useClearCart() {

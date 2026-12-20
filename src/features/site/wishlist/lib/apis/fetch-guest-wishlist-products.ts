@@ -1,4 +1,4 @@
-import type { IProduct } from "@/features/site/products/types/product";
+import type { IProduct } from "@/shared/lib/types/product";
 
 export async function fetchGuestWishlistProducts(
   ids: string[],

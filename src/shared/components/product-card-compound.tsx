@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { Eye } from "lucide-react";
 import { cn } from "cn";
-import type { IProduct } from "@/features/site/products/types/product";
+import type { IProduct } from "@/shared/lib/types/product";
 import { WishlistButton } from "@/features/site/wishlist/components/wishlist-button";
 import { Link } from "@/i18n/navigation";
 import { RatingStars } from "@/shared/components/rating-stars";
@@ -11,7 +11,7 @@ import { ProductImage } from "./product-image";
 import { useTranslations } from "next-intl";
 import { NewBadge } from "./new-badge";
 import { getDiscountedPrice } from "../lib/utils/price";
-import { mapToGuestCartProduct } from "@/features/site/cart/utils/cart-mapper";
+import { mapToGuestCartProduct } from "@/features/site/cart/lib/utils/cart-mapper";
 
 function Root({ className, ...props }: ComponentProps<"div">) {
   return (

@@ -136,6 +136,19 @@ src/
 - A feature never imports from a sibling feature. Promote shared code to `shared/`.
 - Route files in `app/` stay thin: import the screen from `features/`.
 - Feature skeletons live in `features/<feature-name>/skeletons/`. Shared skeleton pieces live in `shared/skeletons/`. File names end in `.skeleton.tsx`.
+- Auth keeps its Server Actions in `features/site/auth/actions/`. Auth schemas and types, including the NextAuth augmentation, live in `features/site/auth/lib/schemas/` and `features/site/auth/lib/types/`.
+
+---
+
+## Duplicate code prevention
+
+- Before adding or changing a component, hook, utility, schema, type, constant, API wrapper, or feature folder, search `src/` with `rg` and `rg --files` for existing implementations and equivalent behavior.
+- Search API definitions by HTTP method and backend endpoint, and check existing callers before introducing a new wrapper. Extend or reuse the existing API when its contract supports the use case.
+- Reuse feature-local code within its feature. When multiple features need the same implementation, move it to the appropriate `shared/` location and update callers.
+- Preserve behavior, caching, authorization, response shapes, and error handling when consolidating code. Keep separate implementations when they represent genuinely different contracts or behavior.
+- Shared domain contracts belong in `src/shared/lib/types/`, including products, categories, occasions, payment methods, and `TDiscountType`. Use `TDiscountType.PERCENT` and `TDiscountType.FIXED` for discount comparisons and use the shared enum for discount fields. Keep serialized enum values compatible with the backend and existing stored data.
+- A feature owns its feature-specific form values, action results, queries, mutations, and UI. The shared module owns API operations and domain types used by multiple features. Extend that shared contract rather than reintroducing a feature-local copy during a merge.
+- Before finishing, check the changed files for repeated implementations, obsolete imports, unused duplicate files, and parallel folder structures. Use the established folder and naming conventions.
 
 ---
 
@@ -179,7 +192,7 @@ import { useTranslations } from "next-intl";
 
 // 3. Internal aliases
 import { Button } from "@/shared/ui/button";
-import { createLoginSchema } from "@/features/auth/schemas";
+import { createLoginSchema } from "@/features/site/auth/lib/schemas/login.schema";
 
 // 4. Relative
 import { ProductCard } from "./product-card";

@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { useProductOverview } from "../hooks/use-product-overview";
 import { getGalleryImages } from "../lib/utils/product-gallery.util";
-import type { IProductOverview } from "../types/product";
+import type { IProductOverview } from "../../../../shared/lib/types/product";
 import { ProductOverviewSkeleton } from "../skeletons/product-overview.skeleton";
 import { ProductDetails } from "./product-description";
 import ProductGallery from "./product-gallery/product-gallery";

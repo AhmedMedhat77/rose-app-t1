@@ -1,11 +1,11 @@
 import { FeaturesStrip } from "@/features/site/home/components/hero-section/features-strip";
-import MostPopular from "@/features/site/mostPopular/components/most-popular";
+import MostPopular from "@/features/site/most-popular/components/most-popular";
 import AboutSection from "@/features/site/home/components/about-section/about-section";
 import Gallery from "@/features/site/gallery/components/Gallery";
 import Testimonials from "@/features/site/testimonials/components/Testimonials";
 import Companies from "@/features/site/companies/Companies";
 import { Hero } from "@/features/site/home/components/hero-section/hero";
-import BestSelling from "@/features/site/bestSelling/components/best-selling";
+import BestSelling from "@/features/site/best-selling/components/best-selling";
 import { JsonLd } from "@/shared/components/json-ld";
 import { SITE_NAME, SITE_URL } from "@/shared/lib/constants/site.constant";
 import { pageMetadata } from "@/shared/lib/utils/seo.util";

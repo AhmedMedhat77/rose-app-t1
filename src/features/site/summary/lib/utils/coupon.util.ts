@@ -1,3 +1,4 @@
+import { TDiscountType } from "@/shared/lib/types/discount.types";
 import { getDiscount } from "@/shared/lib/utils/price";
 
 import type { Coupon } from "@/features/site/summary/lib/types/coupon";
@@ -52,7 +53,7 @@ export function getCouponsDiscount(coupons: Coupon[], subtotal: number) {
         discountValue: Number(coupon.value),
       });
       const cappedDiscount =
-        coupon.type === "PERCENT" && coupon.maxDiscount !== null
+        coupon.type === TDiscountType.PERCENT && coupon.maxDiscount !== null
           ? Math.min(amount, Number(coupon.maxDiscount))
           : amount;
       const couponDiscount = Math.min(cappedDiscount, result.remaining);

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import ProductsFilters from "@/features/site/products/components/products-filters/products-filters";
 import ProductList from "@/features/site/products/components/products-list";
 import { ProductsListSkeleton } from "@/features/site/products/skeletons/products-list.skeleton";
-import { GetAllProductsParams } from "@/features/site/products/types/allProducts";
+import { GetAllProductsParams } from "@/features/site/products/lib/types/all-products";
 import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
 export const generateMetadata = pageMetadata("products", "/products");

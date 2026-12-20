@@ -1,4 +1,4 @@
-import type { IProductOverview } from "@/features/site/products/types/product";
+import type { IProductOverview } from "@/shared/lib/types/product";
 
 export async function fetchProduct(
   productId: string,

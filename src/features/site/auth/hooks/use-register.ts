@@ -3,7 +3,7 @@
 import { useMutation } from "@tanstack/react-query";
 
 import { registerAction } from "@/features/site/auth/actions/register.action";
-import type { TRegisterFormValues } from "@/features/site/auth/types";
+import type { TRegisterFormValues } from "@/features/site/auth/lib/types";
 
 export function useRegister() {
   return useMutation({

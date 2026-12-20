@@ -1,3 +1,5 @@
+import type { TPaymentMethod } from "@/shared/lib/types/payment.types";
+
 export type TOrderStatus =
   | "PENDING"
   | "CONFIRMED"
@@ -9,8 +11,6 @@ export type TOrderStatus =
 
 export type TPaymentStatus =
   "PENDING" | "PROCESSING" | "SUCCEEDED" | "FAILED" | "REFUNDED" | "CANCELLED";
-
-export type TPaymentMethod = "CASH_ON_DELIVERY" | "CREDIT_CARD";
 
 // TODO: GET /orders returns only id, title, and cover. Add rating and ratings
 // (and show ProductRow.Rating) once the backend includes them in the list.

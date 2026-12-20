@@ -2,7 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { forgotPasswordAction } from "../actions/forgot-password.action";
-import type { TForgotPasswordPayload } from "../types";
+import type { TForgotPasswordPayload } from "../lib/types";
 
 export function useForgotPassword() {
   return useMutation({

@@ -2,7 +2,7 @@
 
 // import { useMutation } from "@tanstack/react-query";
 // import { sendEmailVerificationAction } from "../actions/send-email-verification.action";
-// import type { TSendEmailVerificationValues } from "../types/register.types";
+// import type { TSendEmailVerificationValues } from "../lib/types/register.types";
 
 // export function useSendEmailVerification() {
 //   return useMutation({
@@ -22,7 +22,7 @@
 import { useMutation } from "@tanstack/react-query";
 
 import { sendEmailVerificationAction } from "@/features/site/auth/actions/send-email-verification.action";
-import type { TSendEmailVerificationValues } from "@/features/site/auth/types";
+import type { TSendEmailVerificationValues } from "@/features/site/auth/lib/types";
 
 import { markOtpSent } from "../lib/otp-cooldown";
 

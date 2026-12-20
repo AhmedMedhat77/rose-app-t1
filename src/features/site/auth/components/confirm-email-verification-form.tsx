@@ -12,8 +12,8 @@ import {
   clearOtpSent,
   getRemainingSeconds,
 } from "@/features/site/auth/lib/otp-cooldown";
-import { createConfirmEmailSchema } from "@/features/site/auth/schemas/confirm-email.schema";
-import { TConfirmEmailFormValues } from "@/features/site/auth/types/confirm-email.types";
+import { createConfirmEmailSchema } from "@/features/site/auth/lib/schemas/confirm-email.schema";
+import { TConfirmEmailFormValues } from "@/features/site/auth/lib/types/confirm-email.types";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/shared/ui/input-otp";

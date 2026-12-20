@@ -9,7 +9,7 @@ import { CategoriesPagination } from "../components/categories-pagination";
 import { CategoriesSearch } from "../components/categories-search";
 import { CategoriesSection } from "../components/categories-section";
 import { CategoriesSearchSkeleton } from "../skeletons/categories-search.skeleton";
-import type { CategoriesQueryProps } from "../types/categories.types";
+import type { CategoriesQueryProps } from "../lib/types/category-management.types";
 
 export default async function CategoriesScreen({
   searchParams,

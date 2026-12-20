@@ -4,8 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 
-import { createForgotPasswordSchema } from "@/features/site/auth/schemas";
-import { TForgotPasswordFormValues } from "@/features/site/auth/types";
+import { createForgotPasswordSchema } from "@/features/site/auth/lib/schemas";
+import { TForgotPasswordFormValues } from "@/features/site/auth/lib/types";
 import { useForgotPassword } from "../hooks/use-forgot-password";
 import { Link } from "@/i18n/navigation";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";

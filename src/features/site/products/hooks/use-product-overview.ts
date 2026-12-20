@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { fetchProduct } from "@/shared/lib/apis/fetch-product";
-import type { IProductOverview } from "@/features/site/products/types/product";
+import type { IProductOverview } from "@/shared/lib/types/product";
 
 export const productOverviewQueryKey = (productId: string) =>
   ["products", "detail", productId] as const;

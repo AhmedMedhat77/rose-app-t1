@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-import { getCategory } from "@/features/dashboard/categories/lib/apis/categories.api";
+import { getCategory } from "@/features/dashboard/categories/lib/apis/category-management.api";
 import { EditCategoryForm } from "@/features/dashboard/categories/components/edit-category-form";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 

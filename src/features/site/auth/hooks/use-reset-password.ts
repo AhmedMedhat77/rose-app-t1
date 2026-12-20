@@ -2,7 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { resetPasswordAction } from "../actions/reset-password.action";
-import type { TResetPasswordPayload } from "../types";
+import type { TResetPasswordPayload } from "../lib/types";
 
 export function useResetPassword() {
   return useMutation({

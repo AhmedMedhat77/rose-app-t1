@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 
 import { useCartContext } from "@/features/site/cart/context/cart-provider";
-import { getCartSubtotal } from "@/features/site/cart/utils/cart-subtotal.util";
+import { getCartSubtotal } from "@/features/site/cart/lib/utils/cart-subtotal.util";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/shared/lib/utils/cn.util";
 import { Button } from "@/shared/ui/button";

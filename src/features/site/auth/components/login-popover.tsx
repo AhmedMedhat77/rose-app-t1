@@ -10,7 +10,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 
 // The form (react-hook-form + zod) renders only when the popover opens.
 // Loading it on demand keeps it out of every page's initial JavaScript.
-const LoginPopoverForm = dynamic(() => import("./login-popover-form"), {
+const LoginPopoverForm = dynamic(() => import("./login-form"), {
   ssr: false,
 });
 
@@ -121,7 +121,7 @@ export default function LoginPopover({ label }: { label: string }) {
           </Link>
         </nav>
 
-        <LoginPopoverForm />
+        <LoginPopoverForm variant="popover" />
       </PopoverContent>
     </Popover>
   );

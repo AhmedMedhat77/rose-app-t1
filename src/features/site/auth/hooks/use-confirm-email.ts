@@ -2,7 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { confirmEmailAction } from "../actions/confirm-email.action";
-import type { TConfirmEmailFormValues } from "../types";
+import type { TConfirmEmailFormValues } from "../lib/types";
 
 export function useConfirmEmail() {
   return useMutation({

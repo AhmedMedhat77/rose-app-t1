@@ -1,4 +1,4 @@
-import { IProduct } from "@/features/site/products/types/product";
+import { IProduct } from "@/shared/lib/types/product";
 import type { WishlistItem, WishlistViewItem } from "../types/wishlist.types";
 
 function toViewItem(id: string, product: IProduct): WishlistViewItem {

@@ -2,7 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { updateCartItemAction } from "../actions/update-cart-item.action";
+import { updateCartItemAction } from "../lib/actions/update-cart-item.action";
 import { cartQueryKey } from "./use-cart";
 
 interface IUpdateVariables {

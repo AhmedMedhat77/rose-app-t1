@@ -8,7 +8,7 @@ import { Button } from "@/shared/ui/button";
 import { WishlistViewItem } from "../lib/types/wishlist.types";
 import { FILTER_KEYS } from "@/features/site/products/lib/constants/filters.constant";
 import AddToCartButton from "@/shared/components/add-to-cart-button";
-import { mapToGuestCartProduct } from "@/features/site/cart/utils/cart-mapper";
+import { mapToGuestCartProduct } from "@/features/site/cart/lib/utils/cart-mapper";
 
 // types
 type WishlistRowProps = {

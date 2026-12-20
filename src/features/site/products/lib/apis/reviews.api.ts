@@ -2,8 +2,8 @@ import "server-only";
 
 import { apiFetch } from "@/shared/lib/apis/fetch.api";
 
-import type { IReviewFormValues } from "../../schemas/review.schema";
-import type { IProductReview } from "../../types/product";
+import type { IReviewFormValues } from "../schemas/review.schema";
+import type { IProductReview } from "../../../../../shared/lib/types/product";
 import { REVIEWS_LIMIT } from "../constants/product.constants";
 import type { IPaginatedPayload } from "@/shared/lib/types/api";
 

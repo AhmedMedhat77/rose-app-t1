@@ -17,7 +17,7 @@ import {
 } from "@/shared/ui/dropdown-menu";
 
 import { HighlightedText } from "./HighlightedText";
-import { useProductsSearch } from "../lib/hooks/use-products-search";
+import { useProductsSearch } from "../hooks/use-products-search";
 
 export function SearchBar() {
   const t = useTranslations("Header");

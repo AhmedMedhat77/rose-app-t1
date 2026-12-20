@@ -4,7 +4,7 @@ import { updateTag } from "next/cache";
 import z from "zod";
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
-import { reviewSchema } from "../../schemas/review.schema";
+import { reviewSchema } from "../schemas/review.schema";
 import { createReviewApi } from "../apis/reviews.api";
 import { REVIEWS_TAG } from "../constants/product.constants";
 

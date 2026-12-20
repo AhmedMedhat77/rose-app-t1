@@ -1,6 +1,8 @@
+import { TDiscountType } from "@/shared/lib/types/discount.types";
+
 type TDiscountInput = {
   price: number | string;
-  discountType?: string | null;
+  discountType?: TDiscountType | null;
   discountValue?: number | string | null;
 };
 
@@ -15,10 +17,10 @@ export function getDiscount({
   if (!Number.isFinite(discountValue) || discountValue <= 0) return 0;
 
   const price = Number(originalPrice);
-  if (discountType === "PERCENT") {
+  if (discountType === TDiscountType.PERCENT) {
     return round(price * (Math.min(discountValue, 100) / 100));
   }
-  if (discountType === "FIXED") {
+  if (discountType === TDiscountType.FIXED) {
     return round(Math.min(price, discountValue));
   }
 

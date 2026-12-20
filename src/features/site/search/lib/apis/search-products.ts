@@ -1,4 +1,4 @@
-import type { IProduct } from "@/features/site/products/types/product";
+import type { IProduct } from "@/shared/lib/types/product";
 import { IPaginatedPayload, ISuccessResponse } from "@/shared/lib/types/api";
 
 export async function searchProducts(query: string): Promise<IProduct[]> {

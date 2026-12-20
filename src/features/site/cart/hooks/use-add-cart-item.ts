@@ -1,9 +1,9 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { addCartItemAction } from "../actions/add-cart-item.action";
+import { addCartItemAction } from "../lib/actions/add-cart-item.action";
 
-import type { IAddToCartPayload } from "../types/cart.types";
+import type { IAddToCartPayload } from "../lib/types/cart.types";
 import { cartQueryKey } from "./use-cart";
 
 export function useAddCartItem() {

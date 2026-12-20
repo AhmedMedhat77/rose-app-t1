@@ -1,7 +1,7 @@
 "use client";
 import { RatingStars } from "@/shared/components/rating-stars";
 import { useLocale, useTranslations } from "next-intl";
-import { IProductReview } from "../../types/product";
+import { IProductReview } from "../../../../../shared/lib/types/product";
 
 interface ReviewsListProps {
   reviews: IProductReview[];

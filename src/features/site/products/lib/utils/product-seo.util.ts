@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 
 import { getProductOverview } from "@/features/site/products/lib/apis/product.api";
 import { getGalleryImages } from "@/features/site/products/lib/utils/product-gallery.util";
-import type { IProductOverview } from "@/features/site/products/types/product";
+import type { IProductOverview } from "@/shared/lib/types/product";
 import { SITE_NAME, SITE_URL } from "@/shared/lib/constants/site.constant";
 import {
   buildMetadata,

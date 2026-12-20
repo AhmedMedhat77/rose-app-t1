@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import Overview from "../components/overview";
 import { getAdminStatistics } from "../lib/apis/statistics.api";
-import { DEFAULT_STATISTICS_PARAMS } from "../lib/constant/statistics.constant";
+import { DEFAULT_STATISTICS_PARAMS } from "../lib/constants/statistics.constant";
 import { OverviewPageSkeleton } from "../skeletons/overview-page.skeleton";
 import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 

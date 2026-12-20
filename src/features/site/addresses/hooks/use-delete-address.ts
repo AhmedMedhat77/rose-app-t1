@@ -7,7 +7,7 @@ import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { addToast } from "@/shared/ui/toast";
 
 import { deleteAddressAction } from "../lib/actions/delete-address.action";
-import { addressesKeys } from "../lib/constant/addresses.keys";
+import { addressesKeys } from "../lib/constants/addresses.keys";
 
 export function useDeleteAddress() {
   const queryClient = useQueryClient();

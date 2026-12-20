@@ -4,8 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 
-import { createSendEmailVerificationSchema } from "@/features/site/auth/schemas";
-import { TSendEmailVerificationValues } from "@/features/site/auth/types";
+import { createSendEmailVerificationSchema } from "@/features/site/auth/lib/schemas";
+import { TSendEmailVerificationValues } from "@/features/site/auth/lib/types";
 import { Link } from "@/i18n/navigation";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";

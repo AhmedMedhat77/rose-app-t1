@@ -1,5 +1,5 @@
-import CategoryFilter from "./CategoryFilters/category-filter";
-import OccasionFilter from "./occasionfilter/occasion-filter";
+import CategoryFilter from "./category-filters/category-filter";
+import OccasionFilter from "./occasion-filter/occasion-filter";
 import PriceFilter from "./price-filter";
 import RatingFilter from "./rating-filter";
 import ResetBtn from "./reset-btn";

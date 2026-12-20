@@ -1,5 +1,6 @@
 "use client";
 import { Link } from "@/i18n/navigation";
+import type { ProductCardProduct } from "@/shared/lib/types/product";
 import { getDiscountedPrice } from "@/shared/lib/utils/price";
 import { Badge } from "@/shared/ui/badge";
 import { cn } from "cn";
@@ -8,20 +9,7 @@ import { useTranslations } from "next-intl";
 import AddToCartButton from "./add-to-cart-button";
 import { WishlistButton } from "@/features/site/wishlist/components/wishlist-button";
 import { ProductImage } from "./product-image";
-import { mapToGuestCartProduct } from "@/features/site/cart/utils/cart-mapper";
-
-export interface ProductCardProduct {
-  id: string | number;
-  title: string;
-  cover?: string | null;
-  stock: number;
-  rating?: number | null;
-  ratings?: number | null;
-  price: number | string;
-  discountType?: string | null;
-  discountValue?: number | string | null;
-  createdAt?: string | Date | null;
-}
+import { mapToGuestCartProduct } from "@/features/site/cart/lib/utils/cart-mapper";
 
 interface ProductCardProps {
   product: ProductCardProduct;

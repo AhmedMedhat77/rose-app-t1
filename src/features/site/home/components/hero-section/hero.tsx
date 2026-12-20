@@ -6,7 +6,7 @@ import { Button } from "@/shared/ui/button";
 import { cn } from "cn";
 import { HeroBadge } from "./hero-badge";
 import { HeroSlider } from "./hero-slider";
-import { CARDS } from "../../constants/hero";
+import { CARDS } from "../../lib/constants/hero";
 
 const OVERLAY =
   "absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent";

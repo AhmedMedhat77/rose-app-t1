@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 
-import type { ICartResponse } from "../types/cart.types";
+import type { ICartResponse } from "../lib/types/cart.types";
 
 export const cartQueryKey = ["cart"] as const;
 

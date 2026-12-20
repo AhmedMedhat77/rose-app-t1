@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { useCartContext } from "@/features/site/cart/context/cart-provider";
 import { CART_ERROR } from "@/features/site/cart/lib/constants/cart-errors.constant";
-import type { IGuestCartProduct } from "@/features/site/cart/types/cart.types";
+import type { IGuestCartProduct } from "@/features/site/cart/lib/types/cart.types";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";
 import { addToast } from "@/shared/ui/toast";

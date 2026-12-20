@@ -4,7 +4,7 @@ import type { RefObject } from "react";
 import { useTranslations } from "next-intl";
 
 import { ILowStockProduct } from "../lib/types/statistics.types";
-import { LOW_STOCK_DANGER_LIMIT } from "../lib/constant/statistics.constant";
+import { LOW_STOCK_DANGER_LIMIT } from "../lib/constants/statistics.constant";
 interface Props {
   products: ILowStockProduct[];
   sentinelRef: RefObject<HTMLDivElement | null>;

@@ -7,7 +7,7 @@ import SectionsTitle from "@/shared/components/SectionsTitle";
 import ProductsCarousel from "@/shared/components/products-carousel";
 import { ProductsCarouselSkeleton } from "@/shared/skeletons/products-carousel.skeleton";
 
-import { getAllProducts } from "../lib/apis/api-allProducts";
+import { getAllProducts } from "../lib/apis/all-products-query";
 
 const RELATED_PRODUCTS_LIMIT = 9;
 

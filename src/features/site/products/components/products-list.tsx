@@ -5,8 +5,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Pagination } from "@/shared/ui/pagination";
 import ProductCard from "@/shared/components/product-card";
 
-import { GetAllProductsParams } from "../types/allProducts";
-import { getAllProducts } from "../lib/apis/api-allProducts";
+import { GetAllProductsParams } from "../lib/types/all-products";
+import { getAllProducts } from "../lib/apis/all-products-query";
 import { ProductsListSkeleton } from "../skeletons/products-list.skeleton";
 
 import NoItemsFound from "./not-found-items";

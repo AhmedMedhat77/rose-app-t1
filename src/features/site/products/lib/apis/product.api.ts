@@ -4,7 +4,7 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import { getProductById } from "@/shared/lib/apis/products.api";
 import { PRODUCTS_TAG } from "@/shared/lib/constants/tags.constant";
-import type { IProductOverview } from "@/features/site/products/types/product";
+import type { IProductOverview } from "@/shared/lib/types/product";
 
 /**
  * Server copy of the product for metadata, JSON-LD and the first paint.

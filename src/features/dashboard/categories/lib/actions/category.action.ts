@@ -12,12 +12,12 @@ import { createCategorySchema } from "../schemas/category.schema";
 import type {
   TCategoryActionErrorKey,
   TCategoryActionResult,
-} from "../../types/categories.types";
+} from "../types/category-management.types";
 import {
   addCategory,
   deleteCategory,
   updateCategory,
-} from "../apis/categories.api";
+} from "../apis/category-management.api";
 
 function toErrorKey(error: unknown): TCategoryActionErrorKey {
   if (!(error instanceof ApiError)) return "request-failed";

@@ -4,7 +4,7 @@ import { authOptions } from "@/auth";
 import { ChangePasswordForm } from "@/features/site/account-settings/components/change-password-form";
 import { ProfileForm } from "@/features/site/account-settings/components/profile-form";
 import { ProfileLoadError } from "@/features/site/account-settings/components/profile-load-error";
-import { getProfile } from "@/features/site/account-settings/lib/apis/profile.api";
+import { getProfile } from "@/shared/lib/apis/profile.api";
 import { ChangePasswordSkeleton } from "@/features/site/account-settings/skeletons/change-password-skeleton";
 import { ProfileFormSkeleton } from "@/features/site/account-settings/skeletons/profile-form-skeleton";
 import { redirect } from "@/i18n/navigation";

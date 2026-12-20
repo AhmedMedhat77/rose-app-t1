@@ -1,16 +1,16 @@
 import { Pagination } from "@/shared/ui/pagination";
 import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 
-import { getCategories } from "../lib/apis/categories.api";
+import { getDashboardCategories } from "../lib/apis/category-management.api";
 import { getCategoriesQuery } from "../lib/utils/categories-query.util";
 import { CategoriesPaginationSkeleton } from "../skeletons/categories-pagination.skeleton";
-import type { CategoriesQueryProps } from "../types/categories.types";
+import type { CategoriesQueryProps } from "../lib/types/category-management.types";
 
 async function CategoriesPaginationContent({
   searchParams,
 }: CategoriesQueryProps) {
   const query = getCategoriesQuery(await searchParams);
-  const result = await getCategories(query).catch(() => null);
+  const result = await getDashboardCategories(query).catch(() => null);
 
   if (!result || result.metadata.total <= 0) {
     return null;
