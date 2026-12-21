@@ -14,7 +14,7 @@ export default async function AuthLayout({
   return (
     <section className="grid min-h-screen w-full grid-cols-1 md:grid-cols-2">
       {/* Left Column */}
-      <section className="relative flex min-h-screen flex-col justify-between px-6 py-6 sm:px-12 md:px-14 lg:px-20">
+      <main className="relative flex min-h-screen flex-col justify-between px-6 py-6 sm:px-12 md:px-14 lg:px-20">
         {/* Center content container */}
         <div className="mx-auto my-auto flex w-full max-w-lg flex-col items-center justify-center py-6">
           <div className="flex w-full justify-end pb-10">
@@ -44,7 +44,7 @@ export default async function AuthLayout({
 
         {/* Bottom placeholder to balance top bar */}
         <div className="h-6" aria-hidden="true" />
-      </section>
+      </main>
 
       {/* Right Column (Hero image) */}
       <aside className="relative hidden min-h-screen w-full overflow-hidden md:block">

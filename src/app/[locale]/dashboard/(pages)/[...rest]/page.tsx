@@ -1,5 +1,5 @@
-import DashboardNotFound from "../not-found";
+import { notFound } from "next/navigation";
 
-export default function page() {
-  return DashboardNotFound();
+export default function DashboardCatchAllPage() {
+  notFound();
 }

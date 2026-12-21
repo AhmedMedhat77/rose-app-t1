@@ -113,7 +113,7 @@ export default async function RootLayout({
                   <CouponProvider>
                     <GuestWishlistMerger />
                     <DeliveryLocationProvider>
-                      <main className="flex-1">{children}</main>
+                      <div className="flex-1">{children}</div>
                     </DeliveryLocationProvider>
                   </CouponProvider>
                 </CartProvider>

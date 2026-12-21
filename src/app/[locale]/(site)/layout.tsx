@@ -7,7 +7,7 @@ export default async function RootLayout({
   return (
     <section className="flex-1">
       <Header />
-      <section className="flex-1">{children}</section>
+      <main className="flex-1">{children}</main>
       <Footer />
     </section>
   );

@@ -857,6 +857,14 @@
     "saving-update": "update category...",
     "category-deleted": "Category deleted successfully.",
     "deleting": "Deleting...",
+    "skipToContent": "Skip to content",
+    "forbidden": "You do not have permission to do this.",
+    "actions": "Actions",
+    "edit-category-named": "Edit {name}",
+    "delete-category-named": "Delete {name}",
+    "edit-category-title": "Update Category",
+    "retry": "Try again",
+    "loading": "Loading...",
     "AllProducts": "All Products",
     "search-products": "Search products...",
     "col-price": "Price",
@@ -864,7 +872,6 @@
     "col-sales": "Sales",
     "col-ratings": "Ratings",
     "edit": "Edit",
-    "actions": "Actions",
     "no-products": "No products found",
     "loading-products": "Loading products...",
     "products-error": "Couldn't load products. Please try again.",
@@ -872,7 +879,6 @@
     "delete-product-title": "Delete Product",
     "delete-product-confirm": "Are you sure you want to delete {name}?",
     "delete-product-failed": "Failed to delete product.",
-
     "delete-category-failed": "Failed to delete category."
   },
   "Unauthorized": {
@@ -918,6 +924,9 @@
     "noData": "No data available",
     "loading": "Loading overview...",
     "loadingMore": "Loading more...",
-    "fetchError": "Unable to fetch statistics"
+    "fetchError": "Unable to fetch statistics",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "forbidden": "You do not have permission to view these statistics.",
+    "retry": "Try again"
   }
 }

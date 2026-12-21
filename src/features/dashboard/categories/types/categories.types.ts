@@ -8,7 +8,8 @@ export interface CategoriesQueryProps {
 export type TCategoryFormValues = z.infer<
   ReturnType<typeof createCategorySchema>
 >;
-export type TCategoryActionErrorKey = "unauthorized" | "request-failed";
+export type TCategoryActionErrorKey =
+  "unauthorized" | "forbidden" | "request-failed";
 export type TCategoryActionError = { key: TCategoryActionErrorKey };
 export type TCategoryActionResult =
   { success: true } | { success: false; error: TCategoryActionError };

@@ -40,6 +40,7 @@ export function CategoriesTable({ categories }: CategoriesTableProps) {
         data={categories}
         columns={columns}
         emptyMessage={t("no-categories")}
+        label={t("AllCategories")}
       />
 
       <DeleteConfirmationDialog
