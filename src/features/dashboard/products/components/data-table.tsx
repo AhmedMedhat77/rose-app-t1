@@ -11,7 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/shared/ui/table";
-import { dataTableFeatures } from "../../categories/components/data-table-features";
+import { dataTableFeatures } from "../../shared/components/data-table-features";
 
 interface DataTableProps<TData extends RowData> {
   data: TData[];
@@ -34,17 +34,14 @@ export function DataTable<TData extends RowData>({
   const headerGroups = table.getHeaderGroups();
 
   return (
-    <Table
-      containerClassName="max-h-[60vh] overflow-y-auto [&::-webkit-scrollbar]:hidden"
-      className="w-full table-fixed"
-    >
-      <TableHeader className="bg-muted sticky top-0 z-10">
+    <Table className="w-full table-fixed">
+      <TableHeader className="bg-bg-muted">
         {headerGroups.map((headerGroup) => (
           <TableRow key={headerGroup.id} className="hover:bg-transparent">
             {headerGroup.headers.map((header) => (
               <TableHead
                 key={header.id}
-                className={`text-muted-foreground text-xs font-medium ${
+                className={`text-text-plain text-xs font-medium ${
                   header.column.columnDef.meta?.headClassName ?? ""
                 }`}
               >
@@ -62,7 +59,7 @@ export function DataTable<TData extends RowData>({
           rows.map((row) => (
             <TableRow
               key={row.id}
-              className="hover:bg-soft-pink/40 h-15 border-b"
+              className="hover:bg-bg-secondary-fade h-15 border-b hover:border-none"
             >
               {row.getAllCells().map((cell) => (
                 <TableCell

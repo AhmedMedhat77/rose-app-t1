@@ -867,7 +867,13 @@
     "actions": "Actions",
     "no-products": "No products found",
     "loading-products": "Loading products...",
-    "products-error": "Couldn't load products. Please try again."
+    "products-error": "Couldn't load products. Please try again.",
+    "product-deleted": "Product deleted successfully.",
+    "delete-product-title": "Delete Product",
+    "delete-product-confirm": "Are you sure you want to delete {name}?",
+    "delete-product-failed": "Failed to delete product.",
+
+    "delete-category-failed": "Failed to delete category."
   },
   "Unauthorized": {
     "title": "You are not authorized to access this page.",

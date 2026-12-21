@@ -5,8 +5,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 
 import { RowActions } from "@/shared/components/table-row-actions";
 import type { ICategoriesItem } from "@/shared/lib/types/category.types";
-
-import { dataTableFeatures } from "../components/data-table-features";
+import { dataTableFeatures } from "../../shared/components/data-table-features";
 
 interface UseCategoryColumnsOptions {
   onDelete: (category: ICategoriesItem) => void;

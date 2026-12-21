@@ -1,13 +1,14 @@
 "use client";
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { GetAllProductsParams } from "../lib/types/allProducts";
-import { getAllProducts } from "../lib/apis/allProducts.api";
 
-export default function useAllProducts(params: GetAllProductsParams) {
+import type { IProductListParams } from "@/features/site/products/types/product";
+import { getProductsAction } from "../lib/actions/products.actions";
+
+export default function useAllProducts(params: IProductListParams = {}) {
   return useQuery({
     queryKey: ["allProducts", params],
-    queryFn: ({ signal }) => getAllProducts(params, signal),
+    queryFn: () => getProductsAction(params),
     placeholderData: keepPreviousData,
   });
 }

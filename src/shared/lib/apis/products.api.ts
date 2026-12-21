@@ -47,6 +47,7 @@ function toProductsQuery(
     minRating: params.rating,
     minPrice: params.minPrice,
     maxPrice: params.maxPrice,
+    search: params.search,
   };
 }
 
@@ -60,4 +61,14 @@ export async function getProductsPage(
   });
 
   return response.payload;
+}
+
+export async function deleteProduct(
+  accessToken: string,
+  id: string,
+): Promise<void> {
+  await apiFetch<unknown>(`/products/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    auth: accessToken,
+  });
 }

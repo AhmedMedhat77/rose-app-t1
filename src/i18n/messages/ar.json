@@ -868,7 +868,14 @@
     "actions": "الإجراءات",
     "no-products": "لا توجد منتجات",
     "loading-products": "جارٍ تحميل المنتجات...",
-    "products-error": "تعذّر تحميل المنتجات. حاول مرة أخرى."
+    "products-error": "تعذّر تحميل المنتجات. حاول مرة أخرى.",
+
+    "delete-product-title": "حذف المنتج",
+    "delete-product-confirm": "هل أنت متأكد أنك تريد حذف المنتج {name}؟",
+    "delete-product-failed": "فشل حذف المنتج.",
+    "product-deleted": "تم حذف المنتج بنجاح.",
+
+    "delete-category-failed": "فشل حذف الفئة."
   },
   "Unauthorized": {
     "title": "غير مصرح لك بالوصول إلى هذه الصفحة.",

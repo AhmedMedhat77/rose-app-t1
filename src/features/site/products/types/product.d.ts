@@ -31,6 +31,7 @@ export type IProductListParams = Partial<Pick<IMetaData, "page" | "limit">> & {
   rating?: number;
   minPrice?: number;
   maxPrice?: number;
+  search?: string;
 };
 
 // Types for product overview

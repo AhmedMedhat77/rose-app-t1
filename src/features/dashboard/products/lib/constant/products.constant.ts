@@ -1,2 +1,4 @@
 export const PRODUCT_SEARCH_DEBOUNCE_MS = 500;
 export const PRODUCT_SEARCH_MAX_LENGTH = 100;
+
+export const LOW_STOCK_THRESHOLD = 5;

@@ -11,8 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/shared/ui/table";
-
-import { dataTableFeatures } from "./data-table-features";
+import { dataTableFeatures } from "../../shared/components/data-table-features";
 
 interface DataTableProps<TData extends RowData> {
   data: TData[];
