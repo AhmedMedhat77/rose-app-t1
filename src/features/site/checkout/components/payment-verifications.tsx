@@ -66,7 +66,7 @@ export default function PaymentVerification({ sessionId }: Props) {
   const StatusIcon = currentStatus.icon;
 
   return (
-    <main className="flex min-h-[70vh] items-center justify-center px-4 py-12">
+    <div className="flex min-h-[70vh] items-center justify-center px-4 py-12">
       <section className="border-border bg-bg-primary w-full max-w-[480px] rounded-2xl border p-6 text-center shadow-sm sm:p-10">
         <div className="mb-6 flex justify-center">
           <div
@@ -102,6 +102,6 @@ export default function PaymentVerification({ sessionId }: Props) {
           </Button>
         )}
       </section>
-    </main>
+    </div>
   );
 }
