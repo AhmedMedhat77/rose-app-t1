@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { statisticsQuerySchema } from "@/features/dashboard/overview/lib/schemas/statistics.schema";
 import { ApiError } from "@/shared/lib/apis/fetch.api";
-import { ADMIN_ROLES, can } from "@/shared/lib/utils/role.util";
+import { ADMIN_ROLES } from "@/shared/lib/constants/role.constant";
+import { can } from "@/shared/lib/utils/role.util";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 import { getAdminStatistics } from "@/features/dashboard/overview/lib/apis/statistics.api";
 
