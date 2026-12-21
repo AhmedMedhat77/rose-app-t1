@@ -3,17 +3,44 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 
+import type { IProduct } from "@/features/site/products/types/product";
+import type { IApiResponse, IPaginatedPayload } from "@/shared/lib/types/api";
 import SectionsTitle from "@/shared/components/SectionsTitle";
 import ProductsCarousel from "@/shared/components/products-carousel";
 import { ProductsCarouselSkeleton } from "@/shared/skeletons/products-carousel.skeleton";
-
-import { getAllProducts } from "../lib/apis/api-allProducts";
 
 const RELATED_PRODUCTS_LIMIT = 9;
 
 interface RelatedProductsProps {
   productId: string;
   categoryId: string;
+}
+
+async function fetchRelatedProducts(
+  categoryId: string,
+  signal: AbortSignal,
+): Promise<IProduct[]> {
+  const params = new URLSearchParams({
+    categoryId,
+    limit: String(RELATED_PRODUCTS_LIMIT),
+  });
+  const response = await fetch(`/api/products/search?${params}`, {
+    cache: "no-store",
+    signal,
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to load related products (${response.status})`);
+  }
+
+  const result: IApiResponse<IPaginatedPayload<IProduct>> =
+    await response.json();
+
+  if (!result.status) {
+    throw new Error(result.message || "Failed to load related products");
+  }
+
+  return result.payload.data;
 }
 
 export function RelatedProducts({
@@ -26,15 +53,11 @@ export function RelatedProducts({
   // Query
   const { data, isPending } = useQuery({
     queryKey: ["products", "related", categoryId],
-    queryFn: ({ signal }) =>
-      getAllProducts(
-        { category: categoryId, limit: RELATED_PRODUCTS_LIMIT },
-        signal,
-      ),
+    queryFn: ({ signal }) => fetchRelatedProducts(categoryId, signal),
   });
 
   return (
-    <section className="mt-42 mb-72 flex flex-col">
+    <section className="mt-16 mb-24 flex flex-col">
       <div className="mb-4 flex justify-start">
         <SectionsTitle mainTitle={t("Product.relatedProducts")} />
       </div>
@@ -42,9 +65,7 @@ export function RelatedProducts({
       {!isPending && !data && <p>{t("ProductsCarousel.error")}</p>}
       {data && (
         <ProductsCarousel
-          productsList={data.payload.data.filter(
-            (product) => product.id !== productId,
-          )}
+          productsList={data.filter((product) => product.id !== productId)}
         />
       )}
     </section>

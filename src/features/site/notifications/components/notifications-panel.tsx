@@ -9,11 +9,13 @@ import {
   Trash2,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+
+import { cn } from "@/shared/lib/utils/cn.util";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
-import { cn } from "cn";
-import { INotificationItem } from "../lib/types/notification";
+
+import type { INotificationItem } from "../lib/types/notification";
 
 interface NotificationsPanelProps {
   notifications?: INotificationItem[];
@@ -25,7 +27,7 @@ interface NotificationsPanelProps {
 }
 
 const actionClass =
-  "h-auto gap-2 px-1 py-1 dark:text-text-plain   text-text-muted hover:bg-transparent hover:text-zinc-600";
+  "h-auto gap-2 px-1 py-1 text-text-plain bg-transparent hover:bg-transparent hover:text-text-default";
 
 export default function NotificationsPanel({
   notifications = [],
@@ -47,17 +49,17 @@ export default function NotificationsPanel({
       )}
     >
       {/* Header */}
-      <header className="bg-bg-primary-saturated dark:bg-bg-primary-saturated px-4 py-4">
-        <h2 className="dark:text-text-inverse text-xl leading-tight font-bold text-white">
+      <header className="bg-bg-primary-saturated px-4 py-4">
+        <h2 className="text-text-inverse text-xl leading-tight font-bold">
           {t("title")}
           {!isEmpty && ` (${notifications.length})`}
         </h2>
       </header>
 
       {/* Actions */}
-      <div className="flex items-center justify-between border-b border-white px-5 py-3 dark:border-zinc-600 dark:bg-zinc-700">
+      <div className="bg-bg-plain border-border-soft flex items-center justify-between border-b px-5 py-3">
         <Button variant="ghost" className={actionClass} onClick={onClearAll}>
-          <BrushCleaning className="dark:text-text-muted" />
+          <BrushCleaning className="size-4" />
           {t("clearAll")}
         </Button>
 
@@ -66,7 +68,7 @@ export default function NotificationsPanel({
           className={actionClass}
           onClick={onMarkAllAsRead}
         >
-          <CheckCheck className="dark:text-text-muted" />
+          <CheckCheck className="size-4" />
           {t("markAllAsRead")}
         </Button>
       </div>
@@ -89,20 +91,15 @@ export default function NotificationsPanel({
               <li
                 key={n.id}
                 className={cn(
-                  "flex items-start gap-2 border-b border-white px-4 py-3 dark:border-zinc-600",
-                  n.isRead && "bg-bg-subtle",
+                  "border-border-soft flex items-start gap-2 border-b px-4 py-3",
+                  n.isRead ? "bg-bg-soft" : "bg-bg-plain dark:bg-bg-subtle",
                 )}
               >
                 <div className="flex-1">
-                  <p
-                    className={cn(
-                      "text-sm",
-                      n.isRead ? "text-text-soft font-normal" : "font-bold",
-                    )}
-                  >
+                  <p className={cn("text-text-plain font-semibold")}>
                     {n.title}
                   </p>
-                  <p className="text-text-soft line-clamp-2 text-xs">
+                  <p className="text-text-soft line-clamp-3 truncate text-sm text-wrap">
                     {n.message}
                   </p>
                 </div>
@@ -112,7 +109,7 @@ export default function NotificationsPanel({
                     aria-label={t("options")}
                     className="text-text-soft hover:text-zinc-700"
                   >
-                    <EllipsisVertical aria-hidden="true" className="size-4" />
+                    <EllipsisVertical className="size-5" />
                   </PopoverTrigger>
                   <PopoverContent align="end" className="gap-1 p-1">
                     <button

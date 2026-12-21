@@ -34,7 +34,10 @@ function Heading({ className, ...props }: ComponentProps<"div">) {
 function Title({ className, ...props }: ComponentProps<"h2">) {
   return (
     <h2
-      className={cn("text-text-plain text-5xl font-bold", className)}
+      className={cn(
+        "text-text-plain text-3xl font-bold sm:text-4xl lg:text-5xl",
+        className,
+      )}
       {...props}
     />
   );
