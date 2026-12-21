@@ -857,7 +857,15 @@
     "update-category-toast": "تم تعديل الفئة بنجاح.",
     "saving-update": "تعديل الفئة ....",
     "category-deleted": "تم حذف الفئة بنجاح",
-    "deleting": "جاري الحذف..."
+    "deleting": "جاري الحذف...",
+    "skipToContent": "تخطَّ إلى المحتوى",
+    "forbidden": "ليس لديك صلاحية لتنفيذ هذا الإجراء.",
+    "actions": "الإجراءات",
+    "edit-category-named": "تعديل {name}",
+    "delete-category-named": "حذف {name}",
+    "edit-category-title": "تحديث الفئة",
+    "retry": "حاول مرة أخرى",
+    "loading": "جارٍ التحميل..."
   },
   "Unauthorized": {
     "title": "غير مصرح لك بالوصول إلى هذه الصفحة.",
@@ -902,6 +910,9 @@
     "noData": "لا توجد بيانات",
     "loading": "جاري تحميل الإحصائيات...",
     "loadingMore": "جاري تحميل المزيد...",
-    "fetchError": "تعذر تحميل الإحصائيات"
+    "fetchError": "تعذر تحميل الإحصائيات",
+    "sessionExpired": "انتهت جلستك. يرجى تسجيل الدخول مرة أخرى.",
+    "forbidden": "ليس لديك صلاحية لعرض هذه الإحصائيات.",
+    "retry": "حاول مرة أخرى"
   }
 }

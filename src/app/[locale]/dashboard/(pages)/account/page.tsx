@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getServerSession } from "next-auth";
 import { getTranslations } from "next-intl/server";
@@ -10,6 +11,12 @@ import { Link, redirect } from "@/i18n/navigation";
 import { getProfile } from "@/shared/lib/apis/profile.api";
 import { DASHBOARD_CHANGE_PASSWORD_PATH } from "@/features/dashboard/lib/constants/dashboard-navigation.constant";
 
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("accountSettings");
+
+  return { title: t("title") };
+}
+
 export default async function AdminAccountSettingsPage({
   params,
 }: {
@@ -20,7 +27,7 @@ export default async function AdminAccountSettingsPage({
   return (
     <div>
       <h1 className="text-text-plain text-2xl font-bold">{t("title")}</h1>
-      <section className="mt-6 rounded-2xl bg-white p-6">
+      <section className="bg-bg-plain mt-6 rounded-2xl p-6">
         <Suspense fallback={<ProfileFormSkeleton />}>
           <AdminProfileContent params={params} />
         </Suspense>
@@ -37,14 +44,13 @@ async function AdminProfileContent({
   const { locale } = await params;
   const t = await getTranslations("accountSettings.sidebar");
   const session = await getServerSession(authOptions);
-  const userId = session?.user?.id;
 
-  if (!userId) {
+  if (!session?.user?.id) {
     redirect({ href: "/login", locale });
     return null;
   }
 
-  const profile = await getProfile(userId).catch(() => null);
+  const profile = await getProfile().catch(() => null);
   if (!profile) return <ProfileLoadError />;
 
   return (

@@ -26,6 +26,7 @@ import {
 } from "@/shared/ui/dropdown-menu";
 import FormDivider from "@/features/site/auth/components/shared/form-divider";
 import { useRole } from "@/features/site/auth/hooks/use-role";
+import { ADMIN_ROLES } from "@/shared/lib/constants/role.constant";
 
 const AddressesDialog = dynamic(
   () => import("@/features/site/addresses/components/addresses-dialog"),
@@ -116,7 +117,7 @@ export default function UserDropdown() {
             </DropdownMenuItem>
           </DropdownMenuGroup>
 
-          {can(["ADMIN", "SUPER_ADMIN"]) && (
+          {can(ADMIN_ROLES) && (
             <>
               <FormDivider />
               <DropdownMenuGroup className="p-1.25">

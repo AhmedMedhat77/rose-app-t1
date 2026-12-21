@@ -1,4 +1,5 @@
 import {
+  CATEGORIES_MAX_PAGE_SIZE,
   CATEGORIES_PAGE_SIZE,
   CATEGORY_SEARCH_MAX_LENGTH,
 } from "../constants/categories.constant";
@@ -26,7 +27,10 @@ export function getCategoriesQuery(
 ) {
   return {
     page: parsePositiveInteger(searchParams.page) ?? FIRST_PAGE,
-    limit: parsePositiveInteger(searchParams.limit) ?? CATEGORIES_PAGE_SIZE,
+    limit: Math.min(
+      parsePositiveInteger(searchParams.limit) ?? CATEGORIES_PAGE_SIZE,
+      CATEGORIES_MAX_PAGE_SIZE,
+    ),
     search: readSearchQuery(searchParams.search),
   };
 }

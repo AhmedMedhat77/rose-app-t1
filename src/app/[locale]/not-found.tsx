@@ -2,10 +2,10 @@ import { Link } from "@/i18n/navigation";
 
 export default function NotFound() {
   return (
-    <div>
+    <main>
       <h1>Not Found</h1>
       <p>Could not find requested resource</p>
       <Link href="/">Return Home</Link>
-    </div>
+    </main>
   );
 }
