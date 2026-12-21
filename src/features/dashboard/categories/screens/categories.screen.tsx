@@ -8,7 +8,7 @@ import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 import { CategoriesPagination } from "../components/categories-pagination";
 import { CategoriesSearch } from "../components/categories-search";
 import { CategoriesSection } from "../components/categories-section";
-import { CategoriesSearchSkeleton } from "../skeletons/categories-search.skeleton";
+import { TableSearchSkeleton } from "@/shared/skeletons/table-search.skeleton";
 import type { CategoriesQueryProps } from "../lib/types/category-management.types";
 
 export default async function CategoriesScreen({
@@ -31,7 +31,7 @@ export default async function CategoriesScreen({
           </Button>
         </header>
 
-        <SuspenseReveal fallback={<CategoriesSearchSkeleton />}>
+        <SuspenseReveal fallback={<TableSearchSkeleton />}>
           <CategoriesSearch />
         </SuspenseReveal>
 

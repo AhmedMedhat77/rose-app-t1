@@ -5,7 +5,7 @@ import {
   getCategoriesQuery,
   getDashboardCategories,
 } from "../lib/utils/categories-query.util";
-import { CategoriesPaginationSkeleton } from "../skeletons/categories-pagination.skeleton";
+import { PaginationSkeleton } from "@/shared/skeletons/pagination.skeleton";
 import type { CategoriesQueryProps } from "../lib/types/category-management.types";
 
 async function CategoriesPaginationContent({
@@ -31,7 +31,7 @@ async function CategoriesPaginationContent({
 
 export function CategoriesPagination({ searchParams }: CategoriesQueryProps) {
   return (
-    <SuspenseReveal fallback={<CategoriesPaginationSkeleton />}>
+    <SuspenseReveal fallback={<PaginationSkeleton />}>
       <CategoriesPaginationContent searchParams={searchParams} />
     </SuspenseReveal>
   );

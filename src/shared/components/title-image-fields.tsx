@@ -5,14 +5,16 @@ import type { Control } from "react-hook-form";
 
 import { Field, FieldError, FieldLabel } from "@/shared/ui/field";
 import { Input } from "@/shared/ui/input";
+import { IMAGE_TYPES } from "@/shared/lib/constants/image.constant";
 
-import { IMAGE_TYPES } from "../lib/schemas/category.schema";
-
-import type { TCategoryFormValues } from "../lib/types/category-management.types";
+interface TitleImageFormValues {
+  title: string;
+  img?: File;
+}
 
 interface TitleImageFieldsProps {
   mode: "add" | "edit";
-  control: Control<TCategoryFormValues>;
+  control: Control<TitleImageFormValues>;
   titleLabel: string;
   imageLabel: string;
   placeholder?: string;
@@ -46,7 +48,6 @@ export function TitleImageFields({
               {titleLabel}
               <RequiredMark />
             </FieldLabel>
-
             <Input
               {...field}
               id={field.name}
@@ -59,7 +60,6 @@ export function TitleImageFields({
               placeholder={placeholder}
               autoComplete="off"
             />
-
             {fieldState.invalid && (
               <FieldError
                 id={`${field.name}-error`}
@@ -84,7 +84,6 @@ export function TitleImageFields({
                 {imageLabel}
                 <RequiredMark />
               </FieldLabel>
-
               <Input
                 variant="upload"
                 id={field.name}
@@ -97,7 +96,6 @@ export function TitleImageFields({
                 isError={fieldState.invalid}
                 onFileChange={field.onChange}
               />
-
               {fieldState.invalid && (
                 <FieldError
                   id={`${field.name}-error`}
