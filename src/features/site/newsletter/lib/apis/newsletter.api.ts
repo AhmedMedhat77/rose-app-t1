@@ -7,7 +7,7 @@ export async function subscribeToNewsletter(
   email: string,
 ): Promise<SubscribeResult> {
   try {
-    await apiFetch<void>("/subscriptions", {
+    await apiFetch<unknown>("/subscriptions", {
       method: "POST",
       body: { email },
     });

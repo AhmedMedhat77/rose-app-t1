@@ -26,6 +26,7 @@ export function useWishlist(initialItems?: WishlistItem[]) {
     isLoading:
       initialItems === undefined && (status === "loading" || query.isLoading),
     isError: query.isError,
+    refetch: query.refetch,
     isInWishlist: (productId: string) =>
       items.some((item) => item.productId === productId),
     getItemId: (productId: string) =>
