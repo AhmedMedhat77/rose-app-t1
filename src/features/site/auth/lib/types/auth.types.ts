@@ -1,8 +1,4 @@
-export enum ROLE {
-  USER = "USER",
-  ADMIN = "ADMIN",
-  SUPER_ADMIN = "SUPER_ADMIN",
-}
+import type { ROLE } from "@/shared/lib/constants/role.constant";
 
 export enum GENDER {
   MALE = "MALE",

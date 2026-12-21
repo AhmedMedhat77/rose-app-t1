@@ -89,9 +89,9 @@ Delete dialogs use Base UI `AlertDialog`, which provides the focus trap and Esca
 
 ## Found outside the dashboard
 
-| ID  | Where                    | Problem                                                              | Result                              |
-| --- | ------------------------ | -------------------------------------------------------------------- | ----------------------------------- |
-| O1  | `app/[locale]/error.tsx` | Renders its missing `children` after an error, so the page is blank. | Not fixed: storefront, out of scope |
+| ID  | Where                    | Problem                                                              | Result                                                                                                        |
+| --- | ------------------------ | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| O1  | `app/[locale]/error.tsx` | Renders its missing `children` after an error, so the page is blank. | Not fixed: storefront, out of scope. Tracked in [#53](https://github.com/AhmedMedhat77/rose-app-t1/issues/53) |
 
 ## Public pages
 

@@ -3,8 +3,9 @@
 import { revalidatePath, updateTag } from "next/cache";
 
 import { ApiError } from "@/shared/lib/apis/fetch.api";
+import { ADMIN_ROLES } from "@/shared/lib/constants/role.constant";
 import { CATEGORIES_TAG } from "@/shared/lib/constants/tags.constant";
-import { ADMIN_ROLES, can } from "@/shared/lib/utils/role.util";
+import { can } from "@/shared/lib/utils/role.util";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
 import { createCategorySchema } from "../schemas/category.schema";
@@ -27,12 +28,7 @@ function toErrorKey(error: unknown): TCategoryActionErrorKey {
 }
 
 function assertValidCategory(formData: FormData, mode: "add" | "edit") {
-  // Messages stay on the server: the client only receives an error key.
-  const schema = createCategorySchema(
-    { titleRequired: "", imgRequired: "", imgSize: "", imgType: "" },
-    { mode },
-  );
-  const { success } = schema.safeParse({
+  const { success } = createCategorySchema({ mode }).safeParse({
     title: formData.get("title"),
     img: formData.get("image") ?? undefined,
   });

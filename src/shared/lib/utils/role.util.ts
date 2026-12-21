@@ -1,5 +1,8 @@
-export const ADMIN_ROLES = ["ADMIN", "SUPER_ADMIN"];
+import type { ROLE } from "@/shared/lib/constants/role.constant";
 
-export function can(role: string | undefined, allowedRoles: string[]): boolean {
-  return allowedRoles.includes(role ?? "");
+export function can(
+  role: ROLE | undefined,
+  allowedRoles: readonly ROLE[],
+): boolean {
+  return role !== undefined && allowedRoles.includes(role);
 }
