@@ -55,7 +55,7 @@ export function ThemeMode({ variant = "header" }: ThemeModeProps) {
               variant="ghost"
               size="icon-xs"
               aria-label={t("label")}
-              className="dark:text-text-plain ms-1 hidden shrink-0 items-center justify-center rounded-md bg-transparent text-zinc-700 transition-colors sm:inline-flex lg:hidden"
+              className="dark:text-text-plain hover:text-text-soft ms-1 hidden shrink-0 items-center justify-center rounded-md bg-transparent text-zinc-700 transition-colors hover:bg-transparent sm:inline-flex lg:hidden"
             >
               {icon}
             </Button>
@@ -107,7 +107,7 @@ export function ThemeMode({ variant = "header" }: ThemeModeProps) {
               title={t(mode)}
               className={cn(
                 "text-text-plain size-7 min-w-0 flex-1 rounded-full px-0 sm:size-8.5",
-                "hover:bg-transparent",
+                "cursor-pointer hover:bg-transparent",
                 "focus-visible:ring-ring focus-visible:ring-2",
                 "focus-visible:ring-offset-background focus-visible:ring-offset-1",
                 "data-pressed:bg-bg-soft dark:data-pressed:bg-bg-muted data-pressed:shadow-sm",
