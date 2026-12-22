@@ -57,7 +57,7 @@ export default function NotificationsPanel({
       )}
     >
       {/* Header */}
-      <header className="bg-maroon-700 px-4 py-4">
+      <header className="bg-maroon-700 dark:bg-soft-pink-200 px-4 py-4">
         <h2 className="text-text-inverse text-xl leading-tight font-bold">
           {t("title")}
           {!isEmpty && ` (${total})`}
@@ -72,7 +72,7 @@ export default function NotificationsPanel({
           disabled={isPending || isEmpty}
           onClick={onClearAll}
         >
-          <BrushCleaning />
+          <BrushCleaning className="size-4 dark:text-zinc-400" />
           {t("clearAll")}
         </Button>
 
@@ -82,7 +82,7 @@ export default function NotificationsPanel({
           disabled={isPending || isEmpty}
           onClick={onMarkAllAsRead}
         >
-          <CheckCheck className="size-4" />
+          <CheckCheck className="size-4 dark:text-zinc-400" />
           {t("markAllAsRead")}
         </Button>
       </div>
@@ -90,7 +90,7 @@ export default function NotificationsPanel({
       {/* Body */}
       <div
         className={cn(
-          "flex flex-1 flex-col items-center",
+          "flex flex-1 flex-col items-center dark:bg-zinc-900",
           isEmpty ? "justify-center gap-4 p-6" : "max-h-80 overflow-y-auto",
         )}
       >
@@ -103,29 +103,31 @@ export default function NotificationsPanel({
           </>
         ) : (
           <ul className="w-full">
-            {notifications.map((n) => (
+            {notifications.map((notification) => (
               <li
-                key={n.id}
+                key={notification.id}
                 className={cn(
                   "border-border-inverse flex items-start gap-2 border-b px-4 py-3",
-                  n.isRead && "bg-zinc-300",
+                  notification.isRead && "bg-zinc-300 dark:bg-zinc-800",
                 )}
               >
                 <button
                   type="button"
-                  onClick={() => onSelect?.(n)}
+                  onClick={() => onSelect?.(notification)}
                   className="flex-1 text-start"
                 >
                   <span
                     className={cn(
                       "block text-sm",
-                      n.isRead ? "text-text-soft font-normal" : "font-bold",
+                      notification.isRead
+                        ? "text-text-soft font-normal dark:text-zinc-50"
+                        : "font-bold",
                     )}
                   >
-                    {n.title}
+                    {notification.title}
                   </span>
-                  <span className="text-text-soft line-clamp-2 block text-xs">
-                    {n.message}
+                  <span className="text-text-soft line-clamp-2 block text-xs dark:text-zinc-400">
+                    {notification.message}
                   </span>
                 </button>
 
@@ -139,8 +141,8 @@ export default function NotificationsPanel({
                   <PopoverContent align="end" className="gap-1 p-1">
                     <button
                       type="button"
-                      disabled={n.isRead || isPending}
-                      onClick={() => onMarkAsRead?.(n.id)}
+                      disabled={notification.isRead || isPending}
+                      onClick={() => onMarkAsRead?.(notification.id)}
                       className="hover:bg-bg-muted flex items-center gap-2 rounded-md px-2 py-1.5 text-sm disabled:cursor-not-allowed disabled:text-zinc-400 disabled:hover:bg-transparent"
                     >
                       <Check className="size-4" />
@@ -149,7 +151,7 @@ export default function NotificationsPanel({
                     <Button
                       type="button"
                       disabled={isPending}
-                      onClick={() => onDelete?.(n.id)}
+                      onClick={() => onDelete?.(notification.id)}
                       className="text-text-danger flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-zinc-100 disabled:opacity-50"
                     >
                       <Trash2 className="size-4" />
