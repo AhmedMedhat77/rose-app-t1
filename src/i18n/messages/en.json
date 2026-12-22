@@ -523,7 +523,8 @@
     "exploreGift": "Explore gifts"
   },
   "mostPopular": {
-    "label": "Most Popular"
+    "label": "Most Popular",
+    "noProducts": "This occasion doesn't have products yet. Stay tuned!"
   },
   "Gallery": {
     "label": "Gallery",

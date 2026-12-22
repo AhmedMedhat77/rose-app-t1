@@ -97,7 +97,7 @@ export default function WishlistSide({ initialItems }: WishlistSideProps) {
 
         <ProductCollection.ClearButton
           variant="destructive"
-          className="ms-auto"
+          className="dark:text-text-plain ms-auto dark:hover:bg-red-700"
           label={t("clear")}
           pendingLabel={t("clearing")}
           isPending={clearWishlist.isPending}
