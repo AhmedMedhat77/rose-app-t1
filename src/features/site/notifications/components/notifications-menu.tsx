@@ -1,46 +1,82 @@
 "use client";
 
-import { useState } from "react";
-
 import { BellIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { cn } from "cn";
 
-import { HeaderIconBadge } from "@/shared/components/header-icon-badge";
-import { cn } from "@/shared/lib/utils/cn.util";
+import { useRouter } from "@/i18n/navigation";
+import { Badge } from "@/shared/ui/badge";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 
 import type { INotificationItem } from "../lib/types/notification";
+import { syncPushSubscription } from "../lib/utils/push.util";
 import NotificationsPanel from "./notifications-panel";
+import { useSession } from "next-auth/react";
+import { getSafeLink } from "../lib/utils/safe-link.util";
+import {
+  useNotificationsList,
+  useUnreadCount,
+} from "@/features/site/notifications/lib/hooks/use-notifications";
+import {
+  useClearAll,
+  useDeleteNotification,
+  useMarkAllRead,
+  useMarkNotificationRead,
+} from "@/features/site/notifications/lib/hooks/use-notification-mutations";
 
 const ICON_BUTTON =
   "text-zinc-700 dark:text-text-plain flex size-9 items-center justify-center transition-colors";
 
 export function NotificationsMenu({ label }: { label: string }) {
-  // State
-  const [notifications, setNotifications] = useState<INotificationItem[]>([]);
+  const { status } = useSession();
+  console.log("session status:", status);
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
 
-  // Variables
-  const unreadCount = notifications.filter((n) => !n.isRead).length;
+  const { data: unreadCount = 0 } = useUnreadCount();
+  const { data, isLoading } = useNotificationsList(open);
 
-  // Functions
-  const markAllAsRead = () =>
-    setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+  const markRead = useMarkNotificationRead();
+  const remove = useDeleteNotification();
+  const markAllRead = useMarkAllRead();
+  const clearAll = useClearAll();
 
-  const markAsRead = (id: string) =>
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)),
-    );
+  const isPending =
+    markRead.isPending ||
+    remove.isPending ||
+    markAllRead.isPending ||
+    clearAll.isPending;
 
-  const deleteOne = (id: string) =>
-    setNotifications((prev) => prev.filter((n) => n.id !== id));
+  const notifications = data?.data ?? [];
+  const total = data?.metadata.total ?? notifications.length;
+
+  useEffect(() => {
+    syncPushSubscription().catch(() => {});
+  }, []);
+
+  const handleSelect = (n: INotificationItem) => {
+    if (!n.isRead) markRead.mutate(n.id);
+
+    const target = getSafeLink(n.link);
+    if (!target) return;
+
+    setOpen(false);
+    if (target.internal) router.push(target.href);
+    else window.location.assign(target.href);
+  };
 
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         aria-label={label}
         className={cn(ICON_BUTTON, "relative")}
       >
-        <BellIcon className="size-6" />
-        <HeaderIconBadge count={unreadCount} />
+        <BellIcon />
+        {unreadCount > 0 && (
+          <Badge className="bg-bg-danger dark:bg-bg-danger text-text-inverse dark:text-secondary-foreground absolute inset-e-0 -top-1 flex size-3.5 items-center justify-center rounded-full">
+            {unreadCount > 9 ? "9+" : unreadCount}
+          </Badge>
+        )}
       </PopoverTrigger>
 
       <PopoverContent
@@ -49,10 +85,14 @@ export function NotificationsMenu({ label }: { label: string }) {
       >
         <NotificationsPanel
           notifications={notifications}
-          onClearAll={() => setNotifications([])}
-          onMarkAllAsRead={markAllAsRead}
-          onMarkAsRead={markAsRead}
-          onDelete={deleteOne}
+          total={total}
+          isLoading={isLoading}
+          isPending={isPending}
+          onClearAll={() => clearAll.mutate()}
+          onMarkAllAsRead={() => markAllRead.mutate()}
+          onMarkAsRead={(id) => markRead.mutate(id)}
+          onDelete={(id) => remove.mutate(id)}
+          onSelect={handleSelect}
         />
       </PopoverContent>
     </Popover>

@@ -1,6 +1,6 @@
 import "server-only";
 
-import { ApiError, apiFetch } from "@/shared/lib/apis/fetch.api";
+import { apiFetch } from "@/shared/lib/apis/fetch.api";
 
 const baseUrl =
   process.env.NOTIFICATIONS_API_URL ??
@@ -9,27 +9,6 @@ const baseUrl =
 
 function normalizeNotificationResponse(payload: unknown, code: number) {
   return { status: true, code, payload };
-}
-
-export async function getVapidPublicKey() {
-  try {
-    const result = await apiFetch<{
-      pushConfigured?: boolean;
-      publicKey?: string;
-    }>("/api/notifications/vapid-public-key", {
-      baseUrl,
-      cache: "no-store",
-      normalizeSuccess: normalizeNotificationResponse,
-    });
-
-    const config = result.payload;
-    return config?.pushConfigured && typeof config.publicKey === "string"
-      ? config.publicKey
-      : null;
-  } catch (error) {
-    if (error instanceof ApiError && error.code === 404) return null;
-    throw error;
-  }
 }
 
 export async function saveSubscription(body: PushSubscriptionJSON) {
