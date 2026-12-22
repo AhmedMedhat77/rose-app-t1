@@ -1,11 +1,19 @@
 import { NextResponse } from "next/server";
 
-import { getVapidPublicKey } from "@/features/site/notifications/lib/apis/notifications.api";
+import { ApiError } from "@/shared/lib/apis/fetch.api";
+import { getVapidPublicKeyApi } from "@/features/site/notifications/lib/apis/notification-vapid-public-key.api";
 
 export async function GET() {
   try {
-    return NextResponse.json({ publicKey: await getVapidPublicKey() });
-  } catch {
-    return NextResponse.json({ publicKey: null }, { status: 502 });
+    const result = await getVapidPublicKeyApi();
+    return NextResponse.json(result);
+  } catch (error) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Push notifications are not available.";
+    const status = error instanceof ApiError ? (error.code ?? 500) : 500;
+
+    return NextResponse.json({ message }, { status });
   }
 }

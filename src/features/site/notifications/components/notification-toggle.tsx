@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
 import { addToast } from "@/shared/ui/toast";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
-import { getVapidPublicKey } from "../lib/apis/vapid-public-key-query";
 import { useTranslations } from "next-intl";
 import {
   disablePush,
   enablePush,
+  getVapidPublicKey,
   hasActiveSubscription,
   isPushSupported,
 } from "../lib/utils/push.util";
 import { Button } from "@/shared/ui/button";
+
 type State =
   | "loading"
   | "hidden"
@@ -22,17 +24,12 @@ type State =
   | "busy"
   | "error";
 
-async function resolvePushState(): Promise<State> {
-  if (!isPushSupported()) {
-    return "unsupported";
-  }
-
-  const publicKey = await getVapidPublicKey();
-  if (!publicKey) return "hidden";
-  if (Notification.permission === "denied") {
-    return "denied";
-  }
-
+// Reads the current push state without touching React state
+async function readPushState(): Promise<State> {
+  if (!isPushSupported()) return "unsupported";
+  const key = await getVapidPublicKey();
+  if (!key) return "hidden";
+  if (Notification.permission === "denied") return "denied";
   return (await hasActiveSubscription()) ? "on" : "off";
 }
 
@@ -40,39 +37,37 @@ export function NotificationToggle() {
   // Translation
   const t = useTranslations("Header");
 
+  // Session
+  const { status } = useSession();
+
   // State
   const [state, setState] = useState<State>("loading");
   const [isRetrying, setIsRetrying] = useState(false);
 
-  // Functions
-  const loadPushState = async () => {
+  useEffect(() => {
+    let cancelled = false;
+
+    readPushState()
+      .catch((): State => "error")
+      .then((next) => {
+        if (!cancelled) setState(next);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleRetry = async () => {
     setIsRetrying(true);
     try {
-      setState(await resolvePushState());
+      setState(await readPushState());
     } catch {
       setState("error");
     } finally {
       setIsRetrying(false);
     }
   };
-
-  // Effects
-  useEffect(() => {
-    let isCancelled = false;
-
-    void (async () => {
-      try {
-        const nextState = await resolvePushState();
-        if (!isCancelled) setState(nextState);
-      } catch {
-        if (!isCancelled) setState("error");
-      }
-    })();
-
-    return () => {
-      isCancelled = true;
-    };
-  }, []);
 
   const handleEnable = async () => {
     setState("busy");
@@ -103,6 +98,7 @@ export function NotificationToggle() {
     }
   };
 
+  if (status !== "authenticated") return null;
   if (state === "loading" || state === "hidden") return null;
 
   if (state === "unsupported")
@@ -121,7 +117,7 @@ export function NotificationToggle() {
           variant="outline"
           size="sm"
           loading={isRetrying}
-          onClick={() => void loadPushState()}
+          onClick={() => void handleRetry()}
         >
           {t("pushRetry")}
         </Button>

@@ -23,10 +23,16 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const url = new URL(
-    event.notification.data?.link || "/",
-    self.location.origin,
-  ).href;
+  const raw = event.notification.data?.link || "/";
+  let parsed;
+  try {
+    parsed = new URL(raw, self.location.origin);
+  } catch {
+    parsed = new URL("/", self.location.origin);
+  }
+  const url = /^https?:$/.test(parsed.protocol)
+    ? parsed.href
+    : self.location.origin + "/";
 
   event.waitUntil(
     (async () => {
