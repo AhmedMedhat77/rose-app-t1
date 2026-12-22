@@ -5,7 +5,6 @@ import type {
   createAddProductSchema,
   createBaseProductSchema,
   createEditProductSchema,
-  createProductSchema,
 } from "../schemas/product.schema";
 
 /** Shared product fields parsed by the add and edit schemas. */
@@ -23,19 +22,20 @@ export type TEditProductFormValues = z.infer<
   ReturnType<typeof createEditProductSchema>
 >;
 
-/** Backward-compatible add-mode alias used by the existing add mutation. */
-export type TProductFormValues = TAddProductFormValues;
-
 /** Internal field shape used while React Hook Form combines either mode. */
 export type TProductFormFields = TBaseProductFormValues & {
   cover?: File;
   gallery?: File[];
 };
 
-/** Legacy inferred alias kept for callers of the original schema factory. */
-export type TProductFormSchemaValues = z.infer<
-  ReturnType<typeof createProductSchema>
->;
+/** React Hook Form field names shared by server field error mapping. */
+export type TProductFormFieldName = keyof TProductFormFields;
+
+/** Sets a server-side validation message on a product form field. */
+export type TProductFieldErrorSetter = (
+  fieldName: TProductFormFieldName,
+  message: string,
+) => void;
 
 /** Select option shape; value must match the form category or occasion ID. */
 export interface TProductSelectOption {

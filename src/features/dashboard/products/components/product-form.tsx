@@ -42,9 +42,12 @@ import type {
   TAddProductFormValues,
   TBaseProductFormValues,
   TEditProductFormValues,
+  TProductFieldErrorSetter,
+  TProductFormFieldName,
   TProductFormFields,
   TProductSelectState,
-} from "../lib/types/product.types";
+} from "../lib/types/product-form.types";
+import { getProductDiscountError } from "../lib/utils/product-discount.util";
 import { ImageUploadField } from "./image-upload-field";
 import { ProductSelectField } from "./product-select-field";
 
@@ -70,8 +73,11 @@ export interface TAddProductFormProps extends TProductFormBaseProps {
   /** Existing add-mode preview URLs; these do not become edit-mode form values. */
   existingCoverUrl?: string | null;
   existingGalleryUrls?: string[];
-  /** Receives validated add values, including cover and gallery files. */
-  onSubmit: (values: TAddProductFormValues) => void;
+  /** Receives validated add values and a callback for server field errors. */
+  onSubmit: (
+    values: TAddProductFormValues,
+    setFieldError: TProductFieldErrorSetter,
+  ) => void;
   cover?: never;
   gallery?: never;
 }
@@ -299,40 +305,50 @@ export function ProductForm(props: TProductFormProps) {
   });
 
   const numericPrice = typeof price === "number" ? price : Number(price);
-  const numericDiscount =
-    typeof discount === "number" ? discount : discount ? Number(discount) : 0;
+  const numericDiscount = discount === undefined ? undefined : Number(discount);
+  const resolvedDiscountType = discountType ?? TDiscountType.PERCENT;
+  const discountError =
+    numericDiscount === undefined
+      ? null
+      : getProductDiscountError({
+          price: numericPrice,
+          discount: numericDiscount,
+          discountType: resolvedDiscountType,
+        });
   const canDisplayDiscountedPrice =
-    Number.isFinite(numericPrice) &&
-    numericPrice > 0 &&
-    (discount === undefined ||
-      discount === null ||
-      (Number.isFinite(numericDiscount) &&
-        numericDiscount >= 0 &&
-        (discountType === TDiscountType.FIXED
-          ? numericDiscount <= numericPrice
-          : numericDiscount <= 100)));
+    Number.isFinite(numericPrice) && numericPrice > 0 && discountError === null;
   const discountedPrice = canDisplayDiscountedPrice
     ? getDiscountedPrice({
         price: numericPrice,
-        discountType: discountType ?? TDiscountType.PERCENT,
-        discountValue: numericDiscount,
+        discountType: resolvedDiscountType,
+        discountValue: numericDiscount ?? 0,
       })
     : "";
 
+  function handleServerFieldError(
+    fieldName: TProductFormFieldName,
+    message: string,
+  ) {
+    form.setError(fieldName, { type: "server", message });
+  }
+
   function handleSubmit(values: TProductFormFields) {
     if (mode === "add") {
-      onSubmit({
-        title: values.title,
-        description: values.description,
-        price: values.price,
-        discount: values.discount,
-        discountType: values.discountType,
-        stock: values.stock,
-        categoryId: values.categoryId,
-        occasionId: values.occasionId,
-        cover: values.cover,
-        gallery: values.gallery ?? [],
-      });
+      onSubmit(
+        {
+          title: values.title,
+          description: values.description,
+          price: values.price,
+          discount: values.discount,
+          discountType: values.discountType,
+          stock: values.stock,
+          categoryId: values.categoryId,
+          occasionId: values.occasionId,
+          cover: values.cover,
+          gallery: values.gallery ?? [],
+        },
+        handleServerFieldError,
+      );
       return;
     }
 

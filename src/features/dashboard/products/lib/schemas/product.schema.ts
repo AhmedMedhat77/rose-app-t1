@@ -1,10 +1,11 @@
 import { z } from "zod";
+import { TDiscountType } from "@/shared/lib/types/discount.types";
+
 import {
   PRODUCT_IMAGE_MAX_SIZE,
   PRODUCT_IMAGE_TYPES,
-  PRODUCT_MAX_DISCOUNT,
 } from "../constants/product.constant";
-import { TDiscountType } from "@/shared/lib/types/discount.types";
+import { getProductDiscountError } from "../utils/product-discount.util";
 
 /** Localized validation messages used by product schema factories. */
 export interface TProductSchemaMessages {
@@ -23,13 +24,6 @@ export interface TProductSchemaMessages {
   /** Localized image-size validation message. */
   imageSize: string;
   imageType: string;
-}
-
-/** Options retained by the legacy schema factory. */
-export interface TProductSchemaOptions {
-  mode?: "add" | "edit";
-  hasExistingCover?: boolean;
-  hasExistingGallery?: boolean;
 }
 
 /** Creates validation for shared add and edit product fields. */
@@ -90,25 +84,25 @@ export function createBaseProductSchema(messages: TProductSchemaMessages) {
       }
 
       if (values.discount !== undefined) {
-        if (!Number.isFinite(values.discount) || values.discount < 0) {
+        const discountError = getProductDiscountError({
+          price: values.price,
+          discount: values.discount,
+          discountType: values.discountType,
+        });
+
+        if (discountError === "invalid") {
           context.addIssue({
             code: "custom",
             path: ["discount"],
             message: messages.discountInvalid,
           });
-        } else if (
-          values.discountType === "PERCENT" &&
-          values.discount > PRODUCT_MAX_DISCOUNT
-        ) {
+        } else if (discountError === "range") {
           context.addIssue({
             code: "custom",
             path: ["discount"],
             message: messages.discountRange,
           });
-        } else if (
-          values.discountType === "FIXED" &&
-          values.discount > values.price
-        ) {
+        } else if (discountError === "exceeds-price") {
           context.addIssue({
             code: "custom",
             path: ["discount"],
@@ -162,21 +156,4 @@ export function createAddProductSchema(messages: TProductSchemaMessages) {
 /** Creates validation for edit mode without image fields. */
 export function createEditProductSchema(messages: TProductSchemaMessages) {
   return createBaseProductSchema(messages);
-}
-
-/** Backward-compatible name for the shared product schema factory. */
-export const createProductBaseSchema = createBaseProductSchema;
-/** Backward-compatible name for the add product schema factory. */
-export const createProductAddSchema = createAddProductSchema;
-/** Backward-compatible name for the edit product schema factory. */
-export const createProductEditSchema = createEditProductSchema;
-
-/** Creates the schema for add or edit mode. */
-export function createProductSchema(
-  messages: TProductSchemaMessages,
-  options: TProductSchemaOptions = {},
-) {
-  return options.mode === "edit"
-    ? createEditProductSchema(messages)
-    : createAddProductSchema(messages);
 }

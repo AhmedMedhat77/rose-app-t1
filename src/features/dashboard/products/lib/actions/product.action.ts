@@ -4,10 +4,12 @@ import { revalidatePath } from "next/cache";
 
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { addProduct, uploadProductImage } from "@/shared/lib/apis/products.api";
+import { ADMIN_ROLES } from "@/shared/lib/constants/role.constant";
+import { can } from "@/shared/lib/utils/role.util";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
 import { createAddProductSchema } from "../schemas/product.schema";
-import type { TProductActionResult } from "../types/product.types";
+import type { TProductActionResult } from "../types/product-form.types";
 
 const serverMessages = {
   titleRequired: "Product title is required",
@@ -34,6 +36,15 @@ function getTextField(formData: FormData, name: string) {
 export async function addProductAction(
   formData: FormData,
 ): Promise<TProductActionResult> {
+  const session = await getSessionToken();
+  const accessToken = session?.accessToken;
+  if (!accessToken) {
+    return { success: false, error: { key: "unauthorized" } };
+  }
+  if (!can(session.role ?? session.user?.role, ADMIN_ROLES)) {
+    return { success: false, error: { key: "forbidden" } };
+  }
+
   const cover = formData.get("cover");
   const gallery = formData
     .getAll("gallery")
@@ -64,12 +75,6 @@ export async function addProductAction(
         fieldPaths: result.error.issues.map((issue) => issue.path.join(".")),
       },
     };
-  }
-
-  const session = await getSessionToken();
-  const accessToken = session?.accessToken;
-  if (!accessToken) {
-    return { success: false, error: { key: "unauthorized" } };
   }
 
   try {

@@ -15,7 +15,7 @@ import {
 import type {
   TProductFormFields,
   TProductSelectState,
-} from "../lib/types/product.types";
+} from "../lib/types/product-form.types";
 
 interface ProductSelectFieldProps {
   control: Control<TProductFormFields>;
