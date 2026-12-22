@@ -1,16 +1,11 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import Payment from "@/features/site/checkout/components/payment";
 
-import { Button } from "@/shared/ui/button";
-import { ICheckoutStepProps } from "../lib/types/checkout.types";
-
-export default function PaymentStep({ onBack }: ICheckoutStepProps) {
-  const t = useTranslations("Checkout");
-
+export default function PaymentStep() {
   return (
-    <Button type="button" variant="outline" className="w-fit" onClick={onBack}>
-      {t("back")}
-    </Button>
+    <div className="flex flex-col gap-6">
+      <Payment />
+    </div>
   );
 }

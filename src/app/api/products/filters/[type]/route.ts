@@ -1,8 +1,8 @@
 import "server-only";
 import { NextRequest, NextResponse } from "next/server";
 
-import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { getCategories } from "@/shared/lib/apis/categories.api";
+import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { getOccasions } from "@/shared/lib/apis/occasions.api";
 
 const FILTER_LOADERS = {

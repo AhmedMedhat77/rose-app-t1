@@ -1,14 +1,13 @@
 "use server";
-
+import { addProduct } from "@/shared/lib/apis/products.api";
 import { revalidatePath } from "next/cache";
-
+import { uploadProductImage } from "@/shared/lib/apis/products.api";
 import { ApiError } from "@/shared/lib/apis/fetch.api";
-import { addProduct, uploadProductImage } from "@/shared/lib/apis/products.api";
-import { getSessionToken } from "@/shared/lib/utils/session-token.util";
-
 import { serverMessages } from "../constants/server-messages.constant";
 import { createAddProductSchema } from "../schemas/product.schema";
 import type { TProductActionResult } from "../types/product.types";
+import { getSessionToken } from "@/shared/lib/utils/session-token.util";
+import { TDiscountType } from "@/shared/lib/types/discount.types";
 
 function getTextField(formData: FormData, name: string) {
   const value = formData.get(name);
@@ -83,7 +82,7 @@ export async function addProductAction(
         gallery: galleryUrls,
         ...(discount !== undefined
           ? {
-              discountType: result.data.discountType,
+              discountType: result.data.discountType as TDiscountType,
               discountValue: discount,
             }
           : {}),

@@ -2,7 +2,7 @@
 
 import { confirmEmailMutation } from "../lib/apis/auth.api";
 import { toActionError, TAuthActionResult } from "./action-result";
-import { TConfirmEmailFormValues } from "../types/confirm-email.types";
+import { TConfirmEmailFormValues } from "../lib/types/confirm-email.types";
 
 export async function confirmEmailAction(
   values: TConfirmEmailFormValues,

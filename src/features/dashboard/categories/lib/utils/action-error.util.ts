@@ -1,7 +1,7 @@
 import type {
   TCategoryActionError,
   TCategoryActionErrorKey,
-} from "../../types/categories.types";
+} from "../types/category-management.types";
 
 export class ActionError extends Error {
   constructor(readonly actionError: TCategoryActionError) {
@@ -17,6 +17,5 @@ export function getErrorMessage(
   if (error instanceof ActionError) {
     return translate(error.actionError.key);
   }
-  if (error instanceof Error && error.message) return error.message;
   return fallback;
 }

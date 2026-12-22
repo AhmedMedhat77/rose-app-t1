@@ -3,7 +3,8 @@ import Image from "next/image";
 import { Star, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { getDiscountedPrice } from "@/shared/lib/utils/price";
+import type { TDiscountType } from "@/shared/lib/types/discount.types";
+import { getDiscountedPrice } from "@/shared/lib/utils/price.util";
 import { Button } from "@/shared/ui/button";
 import { cn } from "cn";
 import { Skeleton } from "../ui/skeleton";
@@ -28,16 +29,26 @@ type ImageProps = {
   src: string;
   alt: string;
   dimmed?: boolean;
+  width?: number;
+  height?: number;
   className?: string;
 };
 
-function ProductImage({ src, alt, dimmed = false, className }: ImageProps) {
+function ProductImage({
+  src,
+  alt,
+  dimmed = false,
+  width = 117,
+  height = 140,
+  className,
+}: ImageProps) {
+  if (!src) return <></>;
   return (
     <Image
       src={src}
       alt={alt}
-      width={117}
-      height={140}
+      width={width}
+      height={height}
       className={cn(
         "h-24 w-20 shrink-0 rounded-lg object-cover sm:h-28 sm:w-24 lg:h-35 lg:w-29.25",
         dimmed && "opacity-50",
@@ -69,7 +80,10 @@ function Info({ className, ...props }: ComponentProps<"div">) {
 function Title({ className, ...props }: ComponentProps<"h3">) {
   return (
     <h3
-      className={cn("text-text-maroon-700 text-lg font-semibold", className)}
+      className={cn(
+        "text-text-maroon-700 text-base font-semibold md:text-lg",
+        className,
+      )}
       {...props}
     />
   );
@@ -85,7 +99,7 @@ function Rating({ rating, ratings, variant = "default" }: RatingProps) {
   const t = useTranslations("ProductRow");
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex flex-wrap items-center gap-1.5">
       {variant === "badge" ? (
         <span className="bg-bg-warning flex items-center gap-1 rounded-md px-2 py-0.5 text-sm font-medium text-zinc-900">
           <Star aria-hidden="true" size={16} className="fill-current" />
@@ -127,7 +141,7 @@ function StockStatus({ inStock }: { inStock: boolean }) {
 
 type PriceProps = {
   price: number;
-  discountType?: string | null;
+  discountType?: TDiscountType | null;
   discountValue?: number | null;
   quantity?: number;
   showOriginal?: boolean;
@@ -147,11 +161,11 @@ function Price({
   const hasDiscount = unitPrice < price;
 
   return (
-    <div className="flex items-end gap-1.5">
+    <div className="flex flex-wrap items-end gap-1.5">
       {quantity !== undefined && (
         <p className="text-text-maroon text-sm font-medium">(×{quantity})</p>
       )}
-      <span className="text-text-plain text-2xl font-bold">
+      <span className="text-text-plain text-xl font-bold sm:text-2xl">
         {(unitPrice * multiplier).toFixed(2)}
       </span>
       <p className="text-text-plain text-base font-medium">{t("currency")}</p>

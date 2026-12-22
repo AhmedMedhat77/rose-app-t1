@@ -1,9 +1,7 @@
 "use server";
 
-import { getSessionToken } from "@/shared/lib/utils/session-token.util";
-import { ApiError } from "@/shared/lib/apis/fetch.api";
-
 import { deleteAddress } from "../apis/addresses.api";
+import { runAddressAction } from "../utils/address-action.util";
 import type { TAddressActionResult } from "../types/addresses.types";
 
 export async function deleteAddressAction(
@@ -17,36 +15,9 @@ export async function deleteAddressAction(
     };
   }
 
-  const session = await getSessionToken();
-  const accessToken = session?.accessToken;
-
-  if (!accessToken) {
-    return {
-      success: false,
-      message: "Unauthorized",
-      code: 401,
-    };
-  }
-
-  try {
-    await deleteAddress(accessToken, id);
-
-    return {
-      success: true,
-      message: "Address deleted successfully",
-    };
-  } catch (error) {
-    if (error instanceof ApiError) {
-      return {
-        success: false,
-        message: error.message,
-        code: error.code,
-      };
-    }
-
-    return {
-      success: false,
-      message: "Failed to delete address",
-    };
-  }
+  return runAddressAction({
+    mutate: (accessToken) => deleteAddress(accessToken, id),
+    successMessage: "Address deleted successfully",
+    failureMessage: "Failed to delete address",
+  });
 }

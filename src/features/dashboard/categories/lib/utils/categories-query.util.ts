@@ -1,4 +1,11 @@
+import "server-only";
+
+import { cache } from "react";
+
+import { getCategories } from "@/shared/lib/apis/categories.api";
+
 import {
+  CATEGORIES_MAX_PAGE_SIZE,
   CATEGORIES_PAGE_SIZE,
   CATEGORY_SEARCH_MAX_LENGTH,
 } from "../constants/categories.constant";
@@ -26,7 +33,36 @@ export function getCategoriesQuery(
 ) {
   return {
     page: parsePositiveInteger(searchParams.page) ?? FIRST_PAGE,
-    limit: parsePositiveInteger(searchParams.limit) ?? CATEGORIES_PAGE_SIZE,
+    limit: Math.min(
+      parsePositiveInteger(searchParams.limit) ?? CATEGORIES_PAGE_SIZE,
+      CATEGORIES_MAX_PAGE_SIZE,
+    ),
     search: readSearchQuery(searchParams.search),
   };
+}
+
+interface GetCategoriesParams {
+  page: number;
+  limit: number;
+  search?: string;
+}
+
+const fetchDashboardCategories = cache(
+  async (page: number, limit: number, search: string) => {
+    const result = await getCategories({
+      page,
+      limit,
+      search: search || undefined,
+    });
+
+    return result.payload;
+  },
+);
+
+export function getDashboardCategories({
+  page,
+  limit,
+  search,
+}: GetCategoriesParams) {
+  return fetchDashboardCategories(page, limit, search ?? "");
 }

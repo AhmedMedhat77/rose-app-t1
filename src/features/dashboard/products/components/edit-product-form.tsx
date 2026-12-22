@@ -2,11 +2,11 @@
 
 import { useTranslations } from "next-intl";
 
-import type { IProduct } from "@/shared/lib/types/product.types";
+import type { IProduct } from "@/shared/lib/types/product";
 import { useUpdateProduct } from "../hooks/use-update-product";
 import type { TProductSelectState } from "../lib/types/product.types";
 import { ProductForm } from "./product-form";
-import { parseProductGallery } from "../lib/utils/product-gallery.util";
+import { parseProductGallery } from "../../../../shared/lib/utils/product-gallery.util";
 
 interface EditProductFormProps {
   product: IProduct;
@@ -22,6 +22,11 @@ export function EditProductForm({
   const t = useTranslations("Dashboard");
   const { isPending, updateProduct } = useUpdateProduct(product.id);
 
+  const discountValue =
+    product.discountValue !== null && Number(product.discountValue) > 0
+      ? Number(product.discountValue)
+      : undefined;
+
   return (
     <ProductForm
       mode="edit"
@@ -29,10 +34,7 @@ export function EditProductForm({
         title: product.title,
         description: product.description,
         price: Number(product.price),
-        discount:
-          product.discountValue !== null
-            ? Number(product.discountValue)
-            : undefined,
+        discount: discountValue,
         discountType: product.discountType ?? "PERCENT",
         stock: product.stock,
         categoryId: product.categoryId,

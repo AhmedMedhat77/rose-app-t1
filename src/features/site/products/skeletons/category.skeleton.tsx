@@ -1,7 +1,7 @@
 export default function CategorySkeleton() {
   return (
     <div className="flex max-h-49.75 flex-col gap-2.5 overflow-hidden">
-      {Array.from({ length: 5 }).map((_, index) => (
+      {Array.from({ length: 7 }).map((_, index) => (
         <div
           key={index}
           className="bg-bg-soft flex h-7 shrink-0 animate-pulse items-center gap-2.5 rounded-sm"

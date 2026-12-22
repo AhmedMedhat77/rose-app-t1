@@ -1,12 +1,12 @@
 import type { z } from "zod";
 
-import type { IProduct } from "@/shared/lib/types/product.types";
 import type {
   createAddProductSchema,
   createBaseProductSchema,
   createEditProductSchema,
   createProductSchema,
 } from "../schemas/product.schema";
+import { IProduct } from "@/shared/lib/types/product";
 
 /** Shared product fields parsed by the add and edit schemas. */
 export type TBaseProductFormValues = z.infer<

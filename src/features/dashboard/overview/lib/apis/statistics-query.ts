@@ -2,6 +2,13 @@ import type { IApiResponse } from "@/shared/lib/types/api";
 import type { TStatisticsQuery } from "../schemas/statistics.schema";
 import type { IAdminStatistics } from "../types/statistics.types";
 
+export class StatisticsError extends Error {
+  constructor(readonly code: number) {
+    super("Unable to fetch statistics");
+    this.name = "StatisticsError";
+  }
+}
+
 export async function fetchAdminStatistics(
   params: TStatisticsQuery,
 ): Promise<IAdminStatistics> {
@@ -19,7 +26,7 @@ export async function fetchAdminStatistics(
   const result: IApiResponse<IAdminStatistics> = await response.json();
 
   if (!response.ok || !result.status || !result.payload) {
-    throw new Error(result.message || "Unable to fetch statistics");
+    throw new StatisticsError(response.status);
   }
 
   return result.payload;

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import type { TAccountDetailsValues } from "@/features/site/auth/types";
+import type { TAccountDetailsValues } from "@/features/site/auth/lib/types";
 
 export type Step = "email" | "otp" | "details" | "password";
 

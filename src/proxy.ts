@@ -7,7 +7,7 @@ import {
   SESSION_COOKIE,
   SESSION_SECRET,
 } from "@/shared/lib/constants/session-token.constant";
-import { ROLE } from "./features/site/auth/types/auth.types";
+import { ADMIN_ROLES, can } from "@/shared/lib/utils/role.util";
 const intlMiddleware = createMiddleware(routing);
 
 const localePrefix = new RegExp(`^/(${routing.locales.join("|")})(?=/|$)`);
@@ -67,9 +67,7 @@ export default async function proxy(request: NextRequest) {
   if (token && isDashboardRoute(pathname)) {
     const userRole = token.role ?? token.user?.role;
 
-    const isAdmin = userRole === ROLE.ADMIN || userRole === ROLE.SUPER_ADMIN;
-
-    if (!isAdmin) {
+    if (!can(userRole, ADMIN_ROLES)) {
       const unauthorizedUrl = new URL(
         `/${locale}/unauthorized`,
         request.nextUrl.origin,

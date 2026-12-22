@@ -7,6 +7,7 @@ import { Pie, PieChart, type PieLabelRenderProps } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import { ChartContainer, type ChartConfig } from "@/shared/ui/chart";
 import type { IAdminStatistics } from "../lib/types/statistics.types";
+import { toPercentages } from "../lib/utils/percent.util";
 
 const ORDER_STATUSES = ["completed", "inProgress", "canceled"] as const;
 type OrderStatus = (typeof ORDER_STATUSES)[number];
@@ -24,16 +25,15 @@ function getOrderStatusChartData(
     (total, status) => total + ordersStatus[status].count,
     0,
   );
-  const chartData = ORDER_STATUSES.map((status) => {
-    const count = ordersStatus[status].count;
-
-    return {
-      status,
-      count,
-      percent: totalOrders === 0 ? 0 : Math.round((count / totalOrders) * 100),
-      fill: chartConfig[status].color,
-    };
-  });
+  const percentages = toPercentages(
+    ORDER_STATUSES.map((status) => ordersStatus[status].count),
+  );
+  const chartData = ORDER_STATUSES.map((status, index) => ({
+    status,
+    count: ordersStatus[status].count,
+    percent: percentages[index],
+    fill: chartConfig[status].color,
+  }));
 
   return { chartData, totalOrders };
 }
@@ -123,7 +123,7 @@ export default function OrdersStatusChart({
     >
       <CardHeader className="items-center pb-0">
         <CardTitle className="text-text-plain text-center text-2xl font-semibold">
-          {t("ordersStatus")}
+          <h2>{t("ordersStatus")}</h2>
         </CardTitle>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
@@ -133,11 +133,13 @@ export default function OrdersStatusChart({
           </div>
         ) : (
           <>
+            {/* The legend below is the text equivalent of this chart. */}
             <ChartContainer
+              aria-hidden="true"
               config={chartConfig}
               className="mx-auto aspect-square h-70 w-full"
             >
-              <PieChart>
+              <PieChart accessibilityLayer={false}>
                 <Pie
                   data={chartData}
                   dataKey="count"
@@ -145,18 +147,20 @@ export default function OrdersStatusChart({
                   innerRadius={"35%"}
                   outerRadius={"70%"}
                   labelLine={false}
+                  rootTabIndex={-1}
                   label={renderOrderStatusLabel}
                 />
               </PieChart>
             </ChartContainer>
             {/* custom legend */}
-            <div className="mx-auto mt-2 grid max-w-69 gap-3">
+            <ul className="mx-auto mt-2 grid max-w-69 gap-3">
               {chartData.map((item) => (
-                <div
+                <li
                   key={item.status}
                   className="grid grid-cols-[12px_1fr_auto] items-center gap-2"
                 >
                   <span
+                    aria-hidden="true"
                     className="h-2.5 w-2.5 rounded-full"
                     style={{ backgroundColor: item.fill }}
                   />
@@ -168,9 +172,9 @@ export default function OrdersStatusChart({
                   <span className="text-sm font-semibold tabular-nums">
                     {item.count} ({item.percent}%)
                   </span>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </>
         )}
       </CardContent>

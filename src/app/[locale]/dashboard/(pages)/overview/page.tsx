@@ -1,5 +1,10 @@
-import Overview from "@/features/dashboard/overview/components/overview";
+import { OverviewScreen } from "@/features/dashboard/overview/screens/overview.screen";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
-export default async function DashboardOverviewPage() {
-  return <Overview />;
-}
+export const generateMetadata = pageMetadata(
+  "dashboardOverview",
+  "/dashboard/overview",
+  { index: false, follow: false },
+);
+
+export default OverviewScreen;

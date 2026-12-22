@@ -1,5 +1,11 @@
-import DashboardNotFound from "../not-found";
+import { notFound } from "next/navigation";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
-export default function page() {
-  return DashboardNotFound();
+export const generateMetadata = pageMetadata("notFound", "/dashboard", {
+  index: false,
+  follow: false,
+});
+
+export default function DashboardCatchAllPage() {
+  notFound();
 }

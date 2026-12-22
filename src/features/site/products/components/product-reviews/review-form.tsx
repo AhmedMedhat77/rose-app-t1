@@ -12,7 +12,10 @@ import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
 
 import { useCreateReview } from "../../hooks/use-create-review";
-import { IReviewFormValues, reviewSchema } from "../../schemas/review.schema";
+import {
+  IReviewFormValues,
+  reviewSchema,
+} from "../../lib/schemas/review.schema";
 
 interface ReviewFormProps {
   productId: string;
@@ -127,6 +130,7 @@ export default function ReviewForm({
                 {/* Field */}
                 <Textarea
                   {...field}
+                  label=""
                   id={field.name}
                   aria-invalid={fieldState.invalid}
                   placeholder={t("reviewPlaceholder")}

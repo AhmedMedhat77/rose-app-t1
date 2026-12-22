@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 import {
@@ -8,12 +8,14 @@ import {
   updateProduct,
   uploadProductImage,
 } from "@/shared/lib/apis/products.api";
+import { PRODUCTS_TAG } from "@/shared/lib/constants/tags.constant";
+import type { TDiscountType } from "@/shared/lib/types/discount.types";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
 import { serverMessages } from "../constants/server-messages.constant";
 import { createEditProductSchema } from "../schemas/product.schema";
 import type { TProductActionResult } from "../types/product.types";
-import { parseProductGallery } from "../utils/product-gallery.util";
+import { parseProductGallery } from "../../../../../shared/lib/utils/product-gallery.util";
 
 function getTextField(formData: FormData, name: string) {
   const value = formData.get(name);
@@ -31,9 +33,18 @@ export async function updateProductAction(
   const newGallery = formData
     .getAll("gallery")
     .filter((item): item is File => item instanceof File);
-  const keptGallery = formData
-    .getAll("keptGallery")
-    .filter((item): item is string => typeof item === "string");
+
+  const originalGallery = parseProductGallery(current.gallery ?? []);
+
+  const keptGallery = [
+    ...new Set(
+      formData
+        .getAll("keptGallery")
+        .filter((item): item is string => typeof item === "string")
+        .filter((url) => originalGallery.includes(url)),
+    ),
+  ];
+
   const discountText = getTextField(formData, "discount");
 
   const result = createEditProductSchema(serverMessages, {
@@ -76,10 +87,22 @@ export async function updateProductAction(
     );
 
     const finalGallery = [...keptGallery, ...uploadedUrls];
-    const originalGallery = parseProductGallery(current.gallery);
     const galleryChanged =
       finalGallery.length !== originalGallery.length ||
       finalGallery.some((url, i) => url !== originalGallery[i]);
+
+    const hadDiscount =
+      current.discountValue !== null && Number(current.discountValue) > 0;
+
+    const discountPayload =
+      data.discount !== undefined
+        ? {
+            discountType: data.discountType as TDiscountType,
+            discountValue: data.discount,
+          }
+        : hadDiscount
+          ? { discountValue: 0 }
+          : {};
 
     const product = await updateProduct(
       id,
@@ -90,9 +113,7 @@ export async function updateProductAction(
         stock: Number(data.stock),
         categoryId: data.categoryId,
         occasionIds: [data.occasionId],
-        ...(data.discount !== undefined
-          ? { discountType: data.discountType, discountValue: data.discount }
-          : {}),
+        ...discountPayload,
         ...(newCoverUrl ? { cover: newCoverUrl } : {}),
         ...(galleryChanged ? { gallery: finalGallery } : {}),
       },
@@ -100,6 +121,8 @@ export async function updateProductAction(
     );
 
     revalidatePath("/[locale]/dashboard/products", "page");
+    updateTag(PRODUCTS_TAG);
+    updateTag(`${PRODUCTS_TAG}:${id}`);
     return { success: true, product };
   } catch (error) {
     if (error instanceof ApiError) {

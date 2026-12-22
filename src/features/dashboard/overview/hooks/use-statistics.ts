@@ -4,25 +4,31 @@ import { useEffect, useRef, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import type { TStatisticsQuery } from "../lib/schemas/statistics.schema";
-import { overviewKeys } from "../lib/constant/overview.keys";
-import { fetchAdminStatistics } from "../lib/apis/statistics-query";
+import { overviewKeys } from "../lib/constants/overview-keys.constant";
 import {
-  INITIAL_LOW_STOCK_LIMIT,
-  INITIAL_TOP_PRODUCTS_LIMIT,
+  fetchAdminStatistics,
+  StatisticsError,
+} from "../lib/apis/statistics-query";
+import type { IAdminStatistics } from "../lib/types/statistics.types";
+import {
+  DEFAULT_STATISTICS_PARAMS,
   LOW_STOCK_STEP,
-  LOW_STOCK_THRESHOLD,
   MAX_LOW_STOCK_LIMIT,
   MAX_TOP_PRODUCTS_LIMIT,
+  STATISTICS_STALE_TIME_MS,
   TOP_PRODUCTS_STEP,
-} from "../lib/constant/statistics.constant";
+} from "../lib/constants/statistics.constant";
 
-export function useStatistics() {
-  const [params, setParams] = useState<TStatisticsQuery>({
-    revenuePeriod: "monthly",
-    lowStockThreshold: LOW_STOCK_THRESHOLD,
-    topProductsLimit: INITIAL_TOP_PRODUCTS_LIMIT,
-    lowStockLimit: INITIAL_LOW_STOCK_LIMIT,
-  });
+const MAX_RETRIES = 2;
+
+// A 4xx answer (signed out, forbidden, bad input) does not change on retry.
+function shouldRetry(failureCount: number, error: Error) {
+  const isClientError = error instanceof StatisticsError && error.code < 500;
+  return !isClientError && failureCount < MAX_RETRIES;
+}
+
+export function useStatistics(initialData?: IAdminStatistics) {
+  const [params, setParams] = useState(DEFAULT_STATISTICS_PARAMS);
 
   const topProductsRef = useRef<HTMLDivElement>(null);
   const lowStockRef = useRef<HTMLDivElement>(null);
@@ -32,7 +38,11 @@ export function useStatistics() {
   const { data, isPending, isFetching, isError, error, refetch } = useQuery({
     queryKey: overviewKeys.statistics(params),
     queryFn: () => fetchAdminStatistics(params),
+    // The server result belongs to the first view only.
+    initialData: params === DEFAULT_STATISTICS_PARAMS ? initialData : undefined,
     placeholderData: keepPreviousData,
+    staleTime: STATISTICS_STALE_TIME_MS,
+    retry: shouldRetry,
   });
 
   useEffect(() => {

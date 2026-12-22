@@ -1,5 +1,5 @@
-import { getDiscountedPrice } from "@/shared/lib/utils/price";
-import type { IProductOverview } from "../../types/product";
+import { getDiscountedPrice } from "@/shared/lib/utils/price.util";
+import type { IProductOverview } from "../../../../../shared/lib/types/product";
 import { ProductActions } from "./product-actions";
 import { ProductDescription } from "./product-description";
 import { ProductPrice } from "./product-price";
@@ -16,7 +16,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
   const hasDiscount = price < basePrice;
 
   return (
-    <div className="flex min-h-0 flex-col">
+    <div className="flex min-h-0 min-w-0 flex-col">
       <div className="border-border-soft border-b pb-5">
         <h1 className="text-text-plain text-3xl font-semibold lg:text-4xl">
           {product.title}

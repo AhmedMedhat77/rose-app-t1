@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
-import { getWishlist } from "@/features/site/wishlist/lib/apis/get-wishlist.api";
+import { getWishlist } from "@/features/site/wishlist/lib/apis/wishlist.api";
 
 export async function GET() {
   const session = await getSessionToken();

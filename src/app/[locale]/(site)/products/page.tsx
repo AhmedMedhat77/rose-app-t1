@@ -2,32 +2,39 @@ import { Suspense } from "react";
 
 import ProductsFilters from "@/features/site/products/components/products-filters/products-filters";
 import ProductList from "@/features/site/products/components/products-list";
+import { parseProductsSearchParams } from "@/features/site/products/lib/utils/products-search-params.util";
 import { ProductsListSkeleton } from "@/features/site/products/skeletons/products-list.skeleton";
-import { GetAllProductsParams } from "@/features/site/products/types/allProducts";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
-interface PropsFilters {
-  searchParams: Promise<GetAllProductsParams>;
+interface ProductsPageProps {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-async function ProductListContent({ searchParams }: PropsFilters) {
-  const filters = await searchParams;
-
-  return <ProductList filters={filters} />;
+interface ProductsResultsProps {
+  searchParams: ProductsPageProps["searchParams"];
 }
 
-export default function Products({ searchParams }: PropsFilters) {
+export const generateMetadata = pageMetadata("products", "/products");
+
+async function ProductsResults({ searchParams }: ProductsResultsProps) {
+  const params = await searchParams;
+  return <ProductList filters={parseProductsSearchParams(params)} />;
+}
+
+export default async function ProductsPage({
+  searchParams,
+}: ProductsPageProps) {
   return (
-    <div className="container mx-auto min-h-screen">
-      <div className="flex min-h-screen justify-between gap-6.25">
-        <div className="w-75.25">
-          <Suspense fallback={null}>
-            <ProductsFilters />
-          </Suspense>
-        </div>
+    <div className="container mx-auto px-4 py-10">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
+        <Suspense fallback={null}>
+          <ProductsFilters />
+        </Suspense>
 
-        <div className="w-238.5">
+        <div className="min-w-0 flex-1">
           <Suspense fallback={<ProductsListSkeleton />}>
-            <ProductListContent searchParams={searchParams} />
+            <ProductsResults searchParams={searchParams} />
           </Suspense>
         </div>
       </div>

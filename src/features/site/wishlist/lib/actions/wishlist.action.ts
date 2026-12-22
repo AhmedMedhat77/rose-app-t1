@@ -3,9 +3,11 @@
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
-import { addToWishlist } from "../apis/add-to-wishlist.api";
-import { clearWishlist } from "../apis/clear-wishlist.api";
-import { removeWishlistItem } from "../apis/remove-wishlist-item.api";
+import {
+  addToWishlist,
+  clearWishlist,
+  removeWishlistItem,
+} from "../apis/wishlist.api";
 import type {
   WishlistActionResult,
   WishlistItem,

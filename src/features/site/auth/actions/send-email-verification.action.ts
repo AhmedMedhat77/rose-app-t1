@@ -2,7 +2,7 @@
 
 import { sendEmailVerificationMutation } from "../lib/apis/auth.api";
 import { toActionError, TAuthActionResult } from "./action-result";
-import { TSendEmailVerificationValues } from "../types/register.types";
+import { TSendEmailVerificationValues } from "../lib/types/register.types";
 
 export async function sendEmailVerificationAction(
   values: TSendEmailVerificationValues,

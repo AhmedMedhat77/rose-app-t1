@@ -12,7 +12,7 @@ interface FetchParams {
   endpoint: string;
 }
 
-export async function fetchPaginatedListApi<T>(
+export async function fetchPaginatedFilters<T>(
   { page, limit, endpoint }: FetchParams,
   signal?: AbortSignal,
 ): Promise<IPaginatedResponse<T>> {

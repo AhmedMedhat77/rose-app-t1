@@ -68,7 +68,7 @@ export function ProfilePhotoUpload({
       <div className="relative shrink-0">
         <Avatar className="size-30">
           <AvatarImage
-            src={previewUrl ?? currentPhotoUrl ?? undefined}
+            src={previewUrl || currentPhotoUrl || undefined}
             alt=""
           />
           <AvatarFallback className="text-2xl">{initials}</AvatarFallback>

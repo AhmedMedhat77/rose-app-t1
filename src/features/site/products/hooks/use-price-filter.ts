@@ -21,17 +21,17 @@ export function usePriceFilter() {
   const { searchParams, update } = useFilterUrl();
   const writeToUrl = useDebouncedCallback((min: string, max: string) => {
     update((p) => {
-      if (min === PRICE_DEFAULTS.MIN) p.delete(FILTER_KEYS.MIN_PRICE);
+      if (!min || min === PRICE_DEFAULTS.MIN) p.delete(FILTER_KEYS.MIN_PRICE);
       else p.set(FILTER_KEYS.MIN_PRICE, min);
 
-      if (max === PRICE_DEFAULTS.MAX) p.delete(FILTER_KEYS.MAX_PRICE);
+      if (!max || max === PRICE_DEFAULTS.MAX) p.delete(FILTER_KEYS.MAX_PRICE);
       else p.set(FILTER_KEYS.MAX_PRICE, max);
     });
   }, DEBOUNCE_MS);
 
   // State
-  const urlMin = searchParams.get(FILTER_KEYS.MIN_PRICE) ?? PRICE_DEFAULTS.MIN;
-  const urlMax = searchParams.get(FILTER_KEYS.MAX_PRICE) ?? PRICE_DEFAULTS.MAX;
+  const urlMin = searchParams.get(FILTER_KEYS.MIN_PRICE) ?? "";
+  const urlMax = searchParams.get(FILTER_KEYS.MAX_PRICE) ?? "";
 
   const [values, setValues] = useState({ min: urlMin, max: urlMax });
   const [lastEdited, setLastEdited] = useState<Field>("min");
@@ -47,7 +47,7 @@ export function usePriceFilter() {
   function commit(min: string, max: string) {
     setValues({ min, max });
 
-    if (min === "" || max === "" || isRangeInvalid(min, max)) {
+    if (isRangeInvalid(min, max)) {
       writeToUrl.cancel();
     } else {
       writeToUrl(min, max);
@@ -62,18 +62,11 @@ export function usePriceFilter() {
     else commit(values.min, next);
   }
 
-  function resetField(field: Field) {
-    if (values[field] !== "") return;
-
-    if (field === "min") commit(PRICE_DEFAULTS.MIN, values.max);
-    else commit(values.min, PRICE_DEFAULTS.MAX);
-  }
-
   function reset() {
     // WHY: Prevent pending debounced updates from overwriting the reset.
     writeToUrl.cancel();
 
-    setValues({ min: PRICE_DEFAULTS.MIN, max: PRICE_DEFAULTS.MAX });
+    setValues({ min: "", max: "" });
 
     update((p) => {
       p.delete(FILTER_KEYS.MIN_PRICE);
@@ -85,10 +78,8 @@ export function usePriceFilter() {
     min: values.min,
     max: values.max,
     setField,
-    onBlur: resetField,
     reset,
-    isActive:
-      values.min !== PRICE_DEFAULTS.MIN || values.max !== PRICE_DEFAULTS.MAX,
+    isActive: values.min !== "" || values.max !== "",
     // WHY: Display the error on the last edited field only.
     errorField: isRangeInvalid(values.min, values.max) ? lastEdited : null,
   };

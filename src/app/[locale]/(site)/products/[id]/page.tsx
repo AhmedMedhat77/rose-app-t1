@@ -1,1 +1,4 @@
-export { ProductOverViewPage as default } from "@/features/site/products";
+export {
+  ProductOverViewPage as default,
+  generateProductMetadata as generateMetadata,
+} from "@/features/site/products";

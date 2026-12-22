@@ -12,8 +12,6 @@ import {
   useForm,
   useWatch,
 } from "react-hook-form";
-
-import { getDiscountedPrice } from "@/shared/lib/utils/price";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,
@@ -47,6 +45,8 @@ import type {
 } from "../lib/types/product.types";
 import { ImageUploadField } from "./image-upload-field";
 import { ProductSelectField } from "./product-select-field";
+import { getDiscountedPrice } from "@/shared/lib/utils/price.util";
+import { TDiscountType } from "@/shared/lib/types/discount.types";
 
 /** Common props for both product form modes. */
 export interface TProductFormBaseProps {
@@ -371,7 +371,7 @@ export function ProductForm(props: TProductFormProps) {
   const discountedPrice = canDisplayDiscountedPrice
     ? getDiscountedPrice({
         price: numericPrice,
-        discountType: discountType ?? "PERCENT",
+        discountType: TDiscountType.PERCENT ?? "PERCENT",
         discountValue: numericDiscount,
       })
     : "";
