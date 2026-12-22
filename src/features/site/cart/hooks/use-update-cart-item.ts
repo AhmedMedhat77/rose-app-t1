@@ -2,8 +2,8 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { updateCartItemAction } from "../actions/update-cart-item.action";
-import { cartQueryKey } from "./use-cart";
+import { updateCartItemAction } from "../lib/actions/update-cart-item.action";
+import { cartQueryKey } from "@/shared/lib/constants/cart-query.constant";
 
 interface IUpdateVariables {
   cartItemId: string;
@@ -17,10 +17,7 @@ export function useUpdateCartItem() {
     mutationFn: ({ cartItemId, quantity }: IUpdateVariables) => {
       return updateCartItemAction(cartItemId, quantity);
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: cartQueryKey,
-      });
-    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: cartQueryKey }),
+    onError: () => queryClient.invalidateQueries({ queryKey: cartQueryKey }),
   });
 }

@@ -1,13 +1,13 @@
-import { getTranslations } from "next-intl/server";
+import { redirect } from "@/i18n/navigation";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
-export default async function ContactUsPage() {
-  const t = await getTranslations("ContactUs");
+export const generateMetadata = pageMetadata("contact", "/contact");
 
-  return (
-    <section className="flex min-h-screen w-full items-center justify-center p-6">
-      <h1 className="text-3xl font-semibold text-zinc-800 dark:text-zinc-50">
-        {t("title")}
-      </h1>
-    </section>
-  );
+export default async function ContactUsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  redirect({ href: "/contact", locale });
 }

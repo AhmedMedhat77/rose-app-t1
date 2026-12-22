@@ -7,7 +7,7 @@ import { ProductCollection } from "@/shared/components/product-collection";
 import { addToast } from "@/shared/ui/toast";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 
-import { useCartContext } from "../context/cart-provider";
+import { useCartContext } from "@/shared/providers/cart.provider";
 
 import CartItem from "./cart-item";
 import ClearCartDialog from "./clear-cart-dialog";
@@ -94,7 +94,7 @@ export default function CartSide() {
 
   return (
     <ProductCollection>
-      <ProductCollection.Header>
+      <ProductCollection.Header className="flex-wrap">
         <ProductCollection.Heading>
           <ProductCollection.Title>{t("title")}</ProductCollection.Title>
 

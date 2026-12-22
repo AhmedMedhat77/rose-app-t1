@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-import type { IProduct } from "@/shared/lib/types/product.types";
+import type { ProductFormProduct } from "@/shared/lib/types/product";
 import type {
   createAddProductSchema,
   createBaseProductSchema,
@@ -62,5 +62,5 @@ export interface TProductActionError {
 
 /** Add-product action result. */
 export type TProductActionResult =
-  | { success: true; product: IProduct }
+  | { success: true; product: ProductFormProduct }
   | { success: false; error: TProductActionError };

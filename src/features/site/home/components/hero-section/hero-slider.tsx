@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import Image from "next/image";
+import { Button } from "@/shared/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { Button } from "@/shared/ui/button";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 
 import {
   Carousel,
@@ -13,7 +13,7 @@ import {
   CarouselItem,
 } from "@/shared/ui/carousel";
 import { cn } from "cn";
-import { SLIDES } from "../../constants/hero";
+import { SLIDES } from "../../lib/constants/hero.constant";
 const LIGHT_BUTTON =
   "w-fit bg-bg-danger-fade text-red-800 hover:bg-bg-danger-faint dark:bg-maroon-50";
 export function HeroSlider() {
@@ -38,31 +38,27 @@ export function HeroSlider() {
       className="relative"
     >
       <CarouselContent>
-        {SLIDES.map((slide, i) => (
+        {SLIDES.map((slide) => (
           <CarouselItem key={slide.id}>
-            <div className="text-text-inverse dark:text-secondary-foreground relative h-110 overflow-hidden rounded-2xl">
+            <div className="text-text-inverse dark:text-secondary-foreground relative h-80 overflow-hidden rounded-2xl sm:h-96 lg:h-110">
               <Image
                 src={slide.image}
                 alt={t(`slides.${slide.id}.title`)}
                 fill
-                loading={i === 0 ? "eager" : "lazy"}
-                fetchPriority={i === 0 ? "high" : "auto"}
+                loading="eager"
+                fetchPriority="high"
                 sizes="(min-width: 1024px) 70vw, 90vw"
                 className="h-[27.4rem] object-cover object-center"
               />
               <div className="absolute inset-0 bg-linear-to-r from-black/60 to-transparent rtl:bg-linear-to-l" />
-              <div className="absolute inset-y-0 inset-s-9 flex translate-y-30 flex-col justify-center gap-2">
-                <h2 className="text-4xl font-semibold">
+              <div className="absolute inset-s-4 inset-e-4 bottom-20 flex max-w-xl flex-col justify-end gap-2 sm:inset-s-8 lg:inset-e-36 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2">
+                <h2 className="text-2xl leading-snug font-semibold sm:text-3xl lg:text-4xl">
                   {t(`slides.${slide.id}.title`)}
                 </h2>
-                <p className="h-12 text-[1rem]">
+                <p className="text-sm leading-relaxed sm:text-base">
                   {t(`slides.${slide.id}.subtitle`)}
                 </p>
-                <Button
-                  size="sm"
-
-                  className={cn(LIGHT_BUTTON, "h-9 w-[8.12rem]")}
-                >
+                <Button className={cn(LIGHT_BUTTON, "min-h-11 px-4")}>
                   {t("buy")}
                 </Button>
               </div>
@@ -71,44 +67,37 @@ export function HeroSlider() {
         ))}
       </CarouselContent>
 
-      <div className="absolute inset-e-8 top-7 flex gap-2">
+      <div className="absolute inset-e-3 top-3 flex gap-2 sm:inset-e-8 sm:top-7">
         {SLIDES.map((s, i) => (
           <button
             key={s.id}
             type="button"
             onClick={() => api?.scrollTo(i)}
-            aria-label={t("goToSlide", { number: i + 1 })}
-            aria-current={i === current ? "true" : undefined}
+            aria-label={t("slides.goToSlide", { number: i + 1 })}
             className={`h-2.5 cursor-pointer rounded-full ${i === current ? "bg-bg-danger-saturated w-9" : "bg-bg-plain w-2.5"}`}
           />
         ))}
       </div>
 
-      <div className="bg-bg-primary-fade dark:bg-maroon-50 absolute inset-e-8 bottom-7 flex h-8.75 w-18.5 items-center justify-between rounded-full">
+      <div className="bg-bg-primary-fade dark:bg-maroon-50 absolute inset-e-4 bottom-4 flex h-11 items-center rounded-full sm:inset-e-8 sm:bottom-7">
         <Button
           variant="ghost"
           size="icon"
           onClick={() => api?.scrollPrev()}
-          aria-label={t("previousSlide")}
-          className="size-auto bg-transparent p-0 hover:bg-transparent"
+          aria-label={t("slides.previousSlide")}
+          className="bg-transparent hover:bg-transparent"
         >
-          <ChevronLeft
-            aria-hidden="true"
-            className="text-maroon-700 size-7.5 rtl:rotate-180"
-          />
+          <ChevronLeft className="text-maroon-700 size-6 rtl:rotate-180" />
         </Button>
 
         <Button
           variant="ghost"
           size="icon"
           onClick={() => api?.scrollNext()}
-          aria-label={t("nextSlide")}
-          className="size-auto bg-transparent p-0 hover:bg-transparent"
+          aria-label={t("slides.nextSlide")}
+          className="bg-transparent hover:bg-transparent"
         >
-          <ChevronRight
-            aria-hidden="true"
-            className="text-maroon-700 size-7.5 rtl:rotate-180"
-          />
+          <ChevronRight className="text-maroon-700 size-6 rtl:rotate-180" />
         </Button>
       </div>
     </Carousel>

@@ -5,10 +5,16 @@ import { authOptions } from "@/auth";
 import { ChangePasswordForm } from "@/features/site/account-settings/components/change-password-form";
 import { ProfileForm } from "@/features/site/account-settings/components/profile-form";
 import { ProfileLoadError } from "@/features/site/account-settings/components/profile-load-error";
-import { getProfile } from "@/features/site/account-settings/lib/apis/profile.api";
-import { ChangePasswordSkeleton } from "@/features/site/account-settings/skeletons/change-password-skeleton";
-import { ProfileFormSkeleton } from "@/features/site/account-settings/skeletons/profile-form-skeleton";
+import { ChangePasswordSkeleton } from "@/features/site/account-settings/skeletons/change-password.skeleton";
+import { ProfileFormSkeleton } from "@/features/site/account-settings/skeletons/profile-form.skeleton";
 import { redirect } from "@/i18n/navigation";
+import { SuspenseReveal } from "@/shared/components/suspense-reveal";
+import { getProfile } from "@/shared/lib/apis/profile.api";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
+
+export const generateMetadata = pageMetadata("account", "/account", {
+  index: false,
+});
 
 interface AccountSettingsPageProps {
   params: Promise<{ locale: string }>;
@@ -21,9 +27,9 @@ export default async function AccountSettingsPage({
 }: AccountSettingsPageProps) {
   return (
     <section>
-      <Suspense fallback={<ProfileFormSkeleton />}>
+      <SuspenseReveal fallback={<ProfileFormSkeleton />}>
         <AccountSettingsContent params={params} searchParams={searchParams} />
-      </Suspense>
+      </SuspenseReveal>
     </section>
   );
 }
@@ -43,11 +49,19 @@ async function AccountSettingsContent({
     return null;
   }
 
-  const profile = await getProfile().catch(() => null);
+  if (isPasswordTab) {
+    return (
+      <Suspense fallback={<ChangePasswordSkeleton />}>
+        <ChangePasswordForm />
+      </Suspense>
+    );
+  }
+
+  const profile = await getProfile(userId).catch(() => null);
   if (!profile) return <ProfileLoadError />;
 
   return (
-    <Suspense
+    <SuspenseReveal
       fallback={
         isPasswordTab ? <ChangePasswordSkeleton /> : <ProfileFormSkeleton />
       }
@@ -57,6 +71,6 @@ async function AccountSettingsContent({
       ) : (
         <ProfileForm profile={profile} />
       )}
-    </Suspense>
+    </SuspenseReveal>
   );
 }

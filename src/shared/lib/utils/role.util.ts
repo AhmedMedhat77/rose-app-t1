@@ -1,3 +1,8 @@
-export function can(role: string | undefined, allowedRoles: string[]): boolean {
-  return allowedRoles.includes(role ?? "");
+import type { ROLE } from "@/shared/lib/constants/role.constant";
+
+export function can(
+  role: ROLE | undefined,
+  allowedRoles: readonly ROLE[],
+): boolean {
+  return role !== undefined && allowedRoles.includes(role);
 }

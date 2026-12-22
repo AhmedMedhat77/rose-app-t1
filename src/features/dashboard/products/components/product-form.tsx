@@ -13,7 +13,8 @@ import {
   useWatch,
 } from "react-hook-form";
 
-import { getDiscountedPrice } from "@/shared/lib/utils/price";
+import { TDiscountType } from "@/shared/lib/types/discount.types";
+import { getDiscountedPrice } from "@/shared/lib/utils/price.util";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,
@@ -281,7 +282,7 @@ export function ProductForm(props: TProductFormProps) {
       description: "",
       price: 0,
       discount: undefined,
-      discountType: "PERCENT",
+      discountType: TDiscountType.PERCENT,
       stock: undefined,
       categoryId: "",
       occasionId: "",
@@ -307,13 +308,13 @@ export function ProductForm(props: TProductFormProps) {
       discount === null ||
       (Number.isFinite(numericDiscount) &&
         numericDiscount >= 0 &&
-        (discountType === "FIXED"
+        (discountType === TDiscountType.FIXED
           ? numericDiscount <= numericPrice
           : numericDiscount <= 100)));
   const discountedPrice = canDisplayDiscountedPrice
     ? getDiscountedPrice({
         price: numericPrice,
-        discountType: discountType ?? "PERCENT",
+        discountType: discountType ?? TDiscountType.PERCENT,
         discountValue: numericDiscount,
       })
     : "";
@@ -510,9 +511,9 @@ export function ProductForm(props: TProductFormProps) {
                     {t("product-discount-type")}
                   </FieldLabel>
                   <Select
-                    value={field.value ?? "PERCENT"}
+                    value={field.value ?? TDiscountType.PERCENT}
                     onValueChange={(value) =>
-                      field.onChange(value ?? "PERCENT")
+                      field.onChange(value ?? TDiscountType.PERCENT)
                     }
                   >
                     <SelectTrigger
@@ -529,10 +530,10 @@ export function ProductForm(props: TProductFormProps) {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="PERCENT">
+                      <SelectItem value={TDiscountType.PERCENT}>
                         {t("product-discount-percent")}
                       </SelectItem>
-                      <SelectItem value="FIXED">
+                      <SelectItem value={TDiscountType.FIXED}>
                         {t("product-discount-fixed")}
                       </SelectItem>
                     </SelectContent>

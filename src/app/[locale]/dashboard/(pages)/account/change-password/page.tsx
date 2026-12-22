@@ -1,6 +1,13 @@
 import { getTranslations } from "next-intl/server";
 
 import { ChangePasswordForm } from "@/features/site/account-settings/components/change-password-form";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
+
+export const generateMetadata = pageMetadata(
+  "dashboardChangePassword",
+  "/dashboard/account/change-password",
+  { index: false, follow: false },
+);
 
 export default async function AdminChangePasswordPage() {
   const t = await getTranslations("accountSettings.sidebar");

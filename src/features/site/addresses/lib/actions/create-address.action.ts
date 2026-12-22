@@ -1,9 +1,7 @@
 "use server";
 
-import { getSessionToken } from "@/shared/lib/utils/session-token.util";
-import { ApiError } from "@/shared/lib/apis/fetch.api";
-
 import { createAddress } from "../apis/addresses.api";
+import { runAddressAction } from "../utils/address-action.util";
 import { addressPayloadSchema } from "../schemas/addresses.schema";
 import type {
   TAddressActionResult,
@@ -23,36 +21,9 @@ export async function createAddressAction(
     };
   }
 
-  const session = await getSessionToken();
-  const accessToken = session?.accessToken;
-
-  if (!accessToken) {
-    return {
-      success: false,
-      message: "Unauthorized",
-      code: 401,
-    };
-  }
-
-  try {
-    await createAddress(accessToken, validation.data);
-
-    return {
-      success: true,
-      message: "Address created successfully",
-    };
-  } catch (error) {
-    if (error instanceof ApiError) {
-      return {
-        success: false,
-        message: error.message,
-        code: error.code,
-      };
-    }
-
-    return {
-      success: false,
-      message: "Failed to create address",
-    };
-  }
+  return runAddressAction({
+    mutate: (accessToken) => createAddress(accessToken, validation.data),
+    successMessage: "Address created successfully",
+    failureMessage: "Failed to create address",
+  });
 }

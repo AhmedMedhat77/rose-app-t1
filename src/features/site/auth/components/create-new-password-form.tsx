@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 import { startTransition } from "react";
 import { useForm } from "react-hook-form";
 
-import { createResetPasswordSchema } from "@/features/site/auth/schemas";
-import { TResetPasswordFormValues } from "@/features/site/auth/types";
+import { createResetPasswordSchema } from "@/features/site/auth/lib/schemas";
+import { TResetPasswordFormValues } from "@/features/site/auth/lib/types";
 import { useResetPassword } from "../hooks/use-reset-password";
 import { useRouter } from "@/i18n/navigation";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
@@ -53,7 +53,6 @@ export default function CreateNewPasswordForm({ token }: { token: string }) {
             router.push("/login");
           });
         },
-        onError: () => addToast(TOAST_STATE.Unsuccessful, t("errorToast")),
       },
     );
   });

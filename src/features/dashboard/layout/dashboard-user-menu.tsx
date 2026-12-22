@@ -1,8 +1,9 @@
-import { cache, Suspense } from "react";
+import { cache } from "react";
 
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { getProfile } from "@/shared/lib/apis/profile.api";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
+import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 
 import { DashboardUserMenuSkeleton } from "../skeletons/dashboard-user-menu.skeleton";
 import {
@@ -18,9 +19,8 @@ const getDashboardUser = cache(async () => {
   const session = await getSessionToken();
   if (!session?.user?.id || !session.accessToken) return null;
 
-  const user = await getProfile(session.user.id, session.accessToken).catch(
-    (error: unknown) =>
-      error instanceof ApiError && error.code === 401 ? null : session.user,
+  const user = await getProfile(session.accessToken).catch((error: unknown) =>
+    error instanceof ApiError && error.code === 401 ? null : session.user,
   );
   if (!user) return null;
 
@@ -36,8 +36,8 @@ async function DashboardUserMenuContent({ variant }: DashboardUserMenuProps) {
 
 export function DashboardUserMenu({ variant }: DashboardUserMenuProps) {
   return (
-    <Suspense fallback={<DashboardUserMenuSkeleton variant={variant} />}>
+    <SuspenseReveal fallback={<DashboardUserMenuSkeleton variant={variant} />}>
       <DashboardUserMenuContent variant={variant} />
-    </Suspense>
+    </SuspenseReveal>
   );
 }

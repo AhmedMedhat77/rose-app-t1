@@ -1,7 +1,6 @@
-import z from "zod";
-import { createCheckoutSchema } from "../schemas/checkout.schema";
+import type { z } from "zod";
 
-export type PaymentMethod = "CASH_ON_DELIVERY" | "CREDIT_CARD";
+import type { createCheckoutSchema } from "../schemas/checkout.schema";
 
 export interface ICheckoutStepProps {
   onNext: () => void;

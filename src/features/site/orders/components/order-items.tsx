@@ -9,7 +9,7 @@ import {
 } from "@/shared/ui/accordion";
 
 import { VISIBLE_ITEMS_COUNT } from "../lib/constants/order-status.constant";
-import type { IOrderItem } from "../lib/types/order.types";
+import type { IOrderItem } from "@/shared/lib/types/order.types";
 
 interface OrderItemsProps {
   items: IOrderItem[];

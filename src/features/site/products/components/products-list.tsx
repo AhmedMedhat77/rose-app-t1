@@ -1,74 +1,44 @@
-"use client";
-
-import { useQuery } from "@tanstack/react-query";
-
-import { Pagination } from "@/shared/ui/pagination";
 import ProductCard from "@/shared/components/product-card";
+import { getProducts } from "@/shared/lib/apis/products.api";
+import { Pagination } from "@/shared/ui/pagination";
 
-import { GetAllProductsParams } from "../types/allProducts";
-import { getAllProducts } from "../lib/apis/api-allProducts";
-import { ProductsListSkeleton } from "../skeletons/products-list.skeleton";
-
+import type { GetAllProductsParams } from "../lib/types/all-products";
 import NoItemsFound from "./not-found-items";
 
 interface ProductListProps {
   filters: GetAllProductsParams;
 }
 
-export default function ProductList({ filters }: ProductListProps) {
-  const { data, isLoading, isError, refetch, isRefetching } = useQuery({
-    queryKey: ["products", filters],
-    queryFn: () => getAllProducts(filters),
-  });
-
-  // Loading State
-  if (isLoading) {
-    return <ProductsListSkeleton />;
-  }
-
-  // Error State
-  if (isError) {
-    return (
-      <section className="mt-17 mb-10 flex min-h-80 flex-col items-center justify-center gap-4">
-        <p className="text-text-primary text-lg">
-          Something went wrong while loading products.
-        </p>
-
-        <button
-          onClick={() => refetch()}
-          disabled={isRefetching}
-          className="bg-primary rounded-md px-6 py-2 text-white disabled:opacity-50"
-        >
-          {isRefetching ? "Retrying..." : "Try Again"}
-        </button>
-      </section>
-    );
-  }
-
-  const products = data?.payload.data ?? [];
-  const metadata = data?.payload.metadata;
+export default async function ProductList({ filters }: ProductListProps) {
+  const { payload } = await getProducts(
+    {
+      page: filters.page,
+      limit: filters.limit,
+      categoryId: filters.category,
+      occasionId: filters.occasion,
+      minRating: filters.rating,
+      minPrice: filters.minPrice,
+      maxPrice: filters.maxPrice,
+    },
+    { next: { revalidate: 300 } },
+  );
+  const { data: products, metadata } = payload;
 
   return (
-    <section className="mt-17 mb-10 flex w-238.5 flex-col justify-between">
-      <div className="grid grid-cols-3 gap-4">
+    <section className="flex flex-col">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
         {products.length > 0 ? (
           products.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              variant="displayAllProduct"
-            />
+            <ProductCard key={product.id} product={product} />
           ))
         ) : (
           <NoItemsFound />
         )}
       </div>
 
-      {metadata && (
-        <div className="mt-10">
-          <Pagination totalItems={metadata.total} pageSize={metadata.limit} />
-        </div>
-      )}
+      <div className="mt-10">
+        <Pagination totalItems={metadata.total} pageSize={metadata.limit} />
+      </div>
     </section>
   );
 }

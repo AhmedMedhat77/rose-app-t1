@@ -192,7 +192,7 @@ To add a new feature (e.g., `newsletter`):
    "use client";
 
    import { useTranslations } from "next-intl";
-   import { Button } from "@/components/ui/button";
+   import { Button } from "@/shared/ui/button";
 
    export function NewsletterForm() {
      const t = useTranslations("newsletter");

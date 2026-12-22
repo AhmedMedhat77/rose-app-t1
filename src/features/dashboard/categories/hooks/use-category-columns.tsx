@@ -36,12 +36,18 @@ export function useCategoryColumns({ onDelete }: UseCategoryColumnsOptions) {
     },
     {
       id: "actions",
-      header: "",
+      header: () => <span className="sr-only">{t("actions")}</span>,
       meta: { headClassName: "w-1/4" },
       cell: ({ row }) => (
         <RowActions
           editLabel={t("edit-category")}
           deleteLabel={t("delete-category")}
+          editAriaLabel={t("edit-category-named", {
+            name: row.original.title,
+          })}
+          deleteAriaLabel={t("delete-category-named", {
+            name: row.original.title,
+          })}
           editHref={`/dashboard/categories/update/${row.original.id}`}
           onDelete={() => onDelete(row.original)}
         />

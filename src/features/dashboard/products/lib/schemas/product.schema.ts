@@ -1,12 +1,10 @@
 import { z } from "zod";
-
-import { PRODUCT_DISCOUNT_TYPES } from "@/shared/lib/types/product.types";
-
 import {
   PRODUCT_IMAGE_MAX_SIZE,
   PRODUCT_IMAGE_TYPES,
   PRODUCT_MAX_DISCOUNT,
 } from "../constants/product.constant";
+import { TDiscountType } from "@/shared/lib/types/discount.types";
 
 /** Localized validation messages used by product schema factories. */
 export interface TProductSchemaMessages {
@@ -71,7 +69,7 @@ export function createBaseProductSchema(messages: TProductSchemaMessages) {
             : value,
         )
         .pipe(z.number({ error: messages.discountInvalid }).optional()),
-      discountType: z.enum(PRODUCT_DISCOUNT_TYPES),
+      discountType: z.enum(TDiscountType),
       stock: optionalNumber,
       categoryId: z.string().trim().min(1, messages.categoryRequired),
       occasionId: z.string().trim().min(1, messages.occasionRequired),

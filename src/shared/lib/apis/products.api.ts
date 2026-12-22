@@ -1,4 +1,8 @@
 import "server-only";
+
+import { cacheLife, cacheTag } from "next/cache";
+
+import { PRODUCTS_TAG } from "@/shared/lib/constants/tags.constant";
 import {
   apiFetch,
   ApiError,
@@ -6,8 +10,9 @@ import {
 } from "@/shared/lib/apis/fetch.api";
 import type {
   IProduct,
+  IProductOverview,
   TAddProductPayload,
-} from "@/shared/lib/types/product.types";
+} from "@/shared/lib/types/product";
 import type { IPaginatedPayload } from "@/shared/lib/types/api";
 
 export async function getProductById<T extends IProduct = IProduct>(
@@ -34,6 +39,18 @@ export async function getProducts(
     ...options,
     query,
   });
+}
+
+/**
+ * Server copy of the product for metadata, JSON-LD and the first paint.
+ * `null` means the product does not exist. A failed request throws.
+ */
+export async function getProductOverview(id: string) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(PRODUCTS_TAG, `${PRODUCTS_TAG}:${id}`);
+
+  return getProductById<IProductOverview>(id);
 }
 
 export async function uploadProductImage(

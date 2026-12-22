@@ -14,3 +14,11 @@ export interface UserProfile {
   createdAt: string;
   updatedAt: string;
 }
+
+/** Body of PATCH /api/users/profile. `photo` is the temp path returned by POST /api/upload. */
+export interface UpdateProfilePayload {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  photo?: string;
+}

@@ -141,24 +141,28 @@ export async function GET(request: NextRequest) {
 
 type ErrorProps = {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 };
 
-export default function RouteError({ error, reset }: ErrorProps) {
+export default function RouteError({ error, retry }: ErrorProps) {
   return (
     <div>
       <p>{error.message}</p>
-      <button onClick={reset}>Try again</button>
+      <button onClick={() => retry()}>Try again</button>
     </div>
   );
 }
 ```
 
+Use `retry()` to re-fetch and re-render the segment's children. Use `reset()` only when you specifically need to clear the error state without re-fetching.
+
 ---
 
 ## Metadata
 
-Export `metadata` or `generateMetadata` from every page:
+Export `metadata` or `generateMetadata` from every page. For site pages use the `pageMetadata` and `buildMetadata` helpers: they add canonical, hreflang, Open Graph and robots. See `seo-performance.md`.
+
+Plain API shape:
 
 ```typescript
 // Static metadata
@@ -276,6 +280,8 @@ import Image from "next/image";
 // ❌ Bad
 <img src={product.imageUrl} alt={product.name} />
 ```
+
+Loading priority (`fetchPriority`, `loading`, `preload`) and `sizes` rules for LCP and CLS live in `seo-performance.md`.
 
 **Next 16 image config notes:**
 

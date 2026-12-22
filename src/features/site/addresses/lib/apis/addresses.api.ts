@@ -5,6 +5,8 @@ import { ApiError, apiFetch } from "@/shared/lib/apis/fetch.api";
 import type {
   IAddressPayload,
   IAddressesPayload,
+} from "@/shared/lib/types/address.types";
+import type {
   TCreateAddressPayload,
   TUpdateAddressPayload,
 } from "../types/addresses.types";

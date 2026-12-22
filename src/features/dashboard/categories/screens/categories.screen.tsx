@@ -1,15 +1,15 @@
-import { Suspense } from "react";
 import { Plus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/shared/ui/button";
+import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 
 import { CategoriesPagination } from "../components/categories-pagination";
 import { CategoriesSearch } from "../components/categories-search";
 import { CategoriesSection } from "../components/categories-section";
 import { CategoriesSearchSkeleton } from "../skeletons/categories-search.skeleton";
-import type { CategoriesQueryProps } from "../types/categories.types";
+import type { CategoriesQueryProps } from "../lib/types/category-management.types";
 
 export default async function CategoriesScreen({
   searchParams,
@@ -31,9 +31,9 @@ export default async function CategoriesScreen({
           </Button>
         </header>
 
-        <Suspense fallback={<CategoriesSearchSkeleton />}>
+        <SuspenseReveal fallback={<CategoriesSearchSkeleton />}>
           <CategoriesSearch />
-        </Suspense>
+        </SuspenseReveal>
 
         <CategoriesSection searchParams={searchParams} />
       </section>

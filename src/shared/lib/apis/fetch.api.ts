@@ -1,6 +1,6 @@
 import "server-only";
 
-import { API_URL } from "@/shared/lib/constants/config";
+import { API_URL } from "@/shared/lib/constants/config.constant";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 import type { ISuccessResponse } from "@/shared/lib/types/api";
 

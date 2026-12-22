@@ -1,11 +1,16 @@
-import Summary from "@/features/site/summary/components/summary";
-import ProductsYouMayLike from "@/features/site/products/components/products-you-may-like";
 import CheckoutFlow from "@/features/site/checkout/components/checkout-flow";
+import ProductsYouMayLike from "@/features/site/products/components/products-you-may-like";
+import Summary from "@/features/site/summary/components/summary";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
+
+export const generateMetadata = pageMetadata("checkout", "/checkout", {
+  index: false,
+});
 
 export default async function CheckoutPage() {
   return (
-    <section className="mx-auto flex w-full flex-col gap-12.5 px-20 py-30">
-      <div className="flex gap-10">
+    <section className="mx-auto flex w-full flex-col gap-12.5 px-4 py-8 sm:px-8 lg:px-20 lg:py-30">
+      <div className="flex flex-col gap-10 lg:flex-row">
         <div className="flex-5">
           {/* Checkout Stepper */}
           <CheckoutFlow />

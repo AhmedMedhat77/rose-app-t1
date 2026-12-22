@@ -1,5 +1,5 @@
 import { RatingStars } from "@/shared/components/rating-stars";
-import SectionsTitle from "@/shared/components/SectionsTitle";
+import SectionsTitle from "@/shared/components/sections-title";
 import { useTranslations } from "next-intl";
 interface ReviewTitleProps {
   averageRating: number;
@@ -19,9 +19,9 @@ export default function ReviewTitle({
         <SectionsTitle mainTitle={`${t("productReview.title")}`} />
         {/*general rating */}
         <div className="flex flex-col gap-1">
-          <h4 className="text-text-plain text-xl font-semibold">
+          <h2 className="text-text-plain text-xl font-semibold">
             {`${t("productReview.generalRating")}`}:
-          </h4>
+          </h2>
           <p className="text-text-plain text-2xl font-bold">
             {averageRating.toFixed(1)}{" "}
             <span className="text-text-soft text-sm font-medium">

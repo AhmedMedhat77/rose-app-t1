@@ -1,5 +1,6 @@
 "use client";
 
+import type { ROLE } from "@/shared/lib/constants/role.constant";
 import { can } from "@/shared/lib/utils/role.util";
 import { useSession } from "next-auth/react";
 
@@ -11,6 +12,6 @@ export function useRole() {
     role,
     status,
     isLoading: status === "loading",
-    can: (allowedRoles: string[]) => can(role, allowedRoles),
+    can: (allowedRoles: readonly ROLE[]) => can(role, allowedRoles),
   };
 }

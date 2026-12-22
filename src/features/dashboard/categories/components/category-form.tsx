@@ -9,7 +9,7 @@ import { cn } from "cn";
 import { Button } from "@/shared/ui/button";
 
 import { createCategorySchema } from "../lib/schemas/category.schema";
-import type { TCategoryFormValues } from "../types/categories.types";
+import type { TCategoryFormValues } from "../lib/types/category-management.types";
 import { TitleImageFields } from "./title-image-fields";
 
 interface CategoryFormProps {
@@ -34,15 +34,15 @@ export function CategoryForm({
 
   const form = useForm<TCategoryFormValues>({
     resolver: zodResolver(
-      createCategorySchema(
-        {
+      createCategorySchema({
+        mode,
+        messages: {
           titleRequired: t("title-required"),
           imgRequired: t("image-required"),
           imgSize: t("image-size"),
           imgType: t("image-type"),
         },
-        { mode },
-      ),
+      }),
     ),
     mode: "onChange",
     defaultValues: { title: defaultTitle },

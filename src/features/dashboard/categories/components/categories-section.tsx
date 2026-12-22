@@ -1,23 +1,30 @@
-import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 
-import { getCategories } from "../lib/apis/categories.api";
-import { getCategoriesQuery } from "../lib/utils/categories-query.util";
+import { RetryButton } from "@/shared/components/retry-button";
+import { SuspenseReveal } from "@/shared/components/suspense-reveal";
+
+import {
+  getCategoriesQuery,
+  getDashboardCategories,
+} from "../lib/utils/categories-query.util";
 import { CategoriesTableSkeleton } from "../skeletons/categories-table.skeleton";
-import type { CategoriesQueryProps } from "../types/categories.types";
+import type { CategoriesQueryProps } from "../lib/types/category-management.types";
 import { CategoriesTable } from "./categories-table";
 
 async function CategoriesContent({ searchParams }: CategoriesQueryProps) {
   const t = await getTranslations("Dashboard");
 
   const query = getCategoriesQuery(await searchParams);
-  const result = await getCategories(query).catch(() => null);
+  const result = await getDashboardCategories(query).catch(() => null);
 
   if (!result) {
     return (
-      <p role="alert" className="text-text-danger py-10 text-center">
-        {t("categories-error")}
-      </p>
+      <div className="flex flex-col items-center gap-3 py-10">
+        <p role="alert" className="text-text-danger text-center">
+          {t("categories-error")}
+        </p>
+        <RetryButton label={t("retry")} />
+      </div>
     );
   }
 
@@ -26,8 +33,8 @@ async function CategoriesContent({ searchParams }: CategoriesQueryProps) {
 
 export function CategoriesSection({ searchParams }: CategoriesQueryProps) {
   return (
-    <Suspense fallback={<CategoriesTableSkeleton />}>
+    <SuspenseReveal fallback={<CategoriesTableSkeleton />}>
       <CategoriesContent searchParams={searchParams} />
-    </Suspense>
+    </SuspenseReveal>
   );
 }

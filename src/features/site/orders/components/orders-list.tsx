@@ -4,7 +4,7 @@ import { Link, redirect } from "@/i18n/navigation";
 import { Button } from "@/shared/ui/button";
 import { Pagination } from "@/shared/ui/pagination";
 
-import { getOrders } from "../lib/apis/orders.api";
+import { getOrders } from "@/shared/lib/apis/orders.api";
 import { OrderCard } from "./order-card";
 
 interface OrdersListProps {

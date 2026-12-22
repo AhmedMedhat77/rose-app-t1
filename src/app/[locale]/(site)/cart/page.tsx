@@ -1,11 +1,19 @@
+import { getTranslations } from "next-intl/server";
+
 import CartSide from "@/features/site/cart/components/cart-side";
-import Summary from "@/features/site/summary/components/summary";
 import ProductsYouMayLike from "@/features/site/products/components/products-you-may-like";
+import Summary from "@/features/site/summary/components/summary";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
+
+export const generateMetadata = pageMetadata("cart", "/cart", { index: false });
 
 export default async function CartPage() {
+  const t = await getTranslations("Cart");
+
   return (
     <section className="mx-auto flex w-full flex-col gap-12.5 px-4 py-8 lg:px-20 lg:py-30">
-      <div className="flex flex-col gap-10 xl:flex-row">
+      <h1 className="sr-only">{t("title")}</h1>
+      <div className="flex flex-col gap-10 lg:flex-row">
         <div className="flex-5">
           <CartSide />
         </div>

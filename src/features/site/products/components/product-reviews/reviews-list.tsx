@@ -1,7 +1,7 @@
 "use client";
 import { RatingStars } from "@/shared/components/rating-stars";
 import { useLocale, useTranslations } from "next-intl";
-import { IProductReview } from "../../types/product";
+import { IProductReview } from "../../../../../shared/lib/types/product";
 
 interface ReviewsListProps {
   reviews: IProductReview[];
@@ -39,9 +39,9 @@ export default function ReviewsList({ reviews }: ReviewsListProps) {
               </div>
 
               <div className="flex flex-col">
-                <h4 className="text-text-plain text-base font-semibold">
+                <h3 className="text-text-plain text-base font-semibold">
                   {fullName || review.user.username}
-                </h4>
+                </h3>
 
                 <span className="text-sm font-medium text-zinc-400">
                   {new Date(review.createdAt).toLocaleDateString(locale, {
@@ -64,9 +64,9 @@ export default function ReviewsList({ reviews }: ReviewsListProps) {
 
             {/* Title && Description */}
             <div>
-              <h4 className="align-middle text-base font-semibold">
+              <h3 className="align-middle text-base font-semibold">
                 {review.headline}
-              </h4>
+              </h3>
 
               <p className="text-text-default pb-4 align-middle text-base leading-[125%] tracking-normal">
                 {review.content}

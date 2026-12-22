@@ -5,7 +5,7 @@ import {
   getGuestWishlistServerSnapshot,
   getGuestWishlistSnapshot,
   subscribeToGuestWishlist,
-} from "../lib/utils/guest-wishlist-storage";
+} from "../lib/utils/guest-wishlist-storage.util";
 
 export function useGuestWishlist() {
   const ids = useSyncExternalStore(
