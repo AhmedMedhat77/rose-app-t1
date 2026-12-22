@@ -159,7 +159,17 @@
     "addressesError": "We couldn't load your addresses",
     "retry": "Try again",
     "noAddresses": "You have no saved addresses",
-    "noAddressesHint": "Add an address to continue"
+    "noAddressesHint": "Add an address to continue",
+    "checkout": "Checkout",
+    "processing": "Processing...",
+    "error": "Something went wrong. Please try again.",
+    "insufficientStock": "There isn't enough stock for {productName}. Please adjust the quantity or remove it from your cart.",
+    "payment": {
+      "cash": "Cash On Delivery",
+      "cashTitle": "You’ll pay in cash when your order is delivered.",
+      "creditCard": "Credit Card",
+      "creditCardTitle": "You’ll be securely redirected to Stripe to complete your payment."
+    }
   },
   "Footer": {
     "discover": "Discover our website",
