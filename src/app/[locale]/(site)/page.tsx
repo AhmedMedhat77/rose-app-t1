@@ -55,7 +55,6 @@ export default async function HomePage({ searchParams }: Props) {
         <BestSelling />
 
         <MostPopular searchParams={searchParams} />
-        <MostPopular searchParams={searchParams} />
 
         <AboutSection />
 

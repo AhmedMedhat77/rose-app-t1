@@ -10,6 +10,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { getPathname, Link } from "@/i18n/navigation";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import type { UserProfile } from "@/shared/lib/types/profile.types";
+import { getAvatarFallbackClass } from "@/shared/lib/utils/avatar-fallback.util";
 import { Avatar, AvatarFallback, AvatarImage } from "@/shared/ui/avatar";
 import { Button } from "@/shared/ui/button";
 import {
@@ -43,9 +44,10 @@ export function DashboardUserMenuClient({
 
   // Variables
   const name = [user?.firstName, user?.lastName].filter(Boolean).join(" ");
-  const initials = [user?.firstName, user?.lastName]
-    .map((part) => part?.trim().at(0) ?? "")
-    .join("");
+  const avatarLabel =
+    user?.firstName.trim() || user?.lastName.trim() || user?.email.trim() || "";
+  const avatarInitial = avatarLabel.at(0)?.toLocaleUpperCase(locale) ?? "";
+  const avatarFallbackClass = getAvatarFallbackClass(user?.email || name);
   const isDesktop = variant === "desktop";
   const TriggerIcon = isDesktop ? EllipsisVertical : Menu;
 
@@ -67,8 +69,8 @@ export function DashboardUserMenuClient({
     <div className="flex min-w-0 items-center gap-2">
       <Avatar className={isDesktop ? "size-12" : "size-10"}>
         {user?.photo && <AvatarImage src={user.photo} alt="" />}
-        <AvatarFallback className="bg-bg-primary-fade text-text-maroon dark:bg-bg-danger-fade">
-          {initials || <UserRound aria-hidden="true" className="size-5" />}
+        <AvatarFallback className={avatarFallbackClass}>
+          {avatarInitial || <UserRound aria-hidden="true" className="size-5" />}
         </AvatarFallback>
       </Avatar>
       {isDesktop && (
