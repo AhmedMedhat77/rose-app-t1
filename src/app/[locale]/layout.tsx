@@ -14,6 +14,7 @@ import {
 } from "@/shared/lib/utils/theme.util";
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { routing } from "../../i18n/routing";
@@ -22,15 +23,47 @@ import "../globals.css";
 import NextAuthProvider from "@/shared/providers/next-auth.provider";
 import { ThemeProvider } from "@/shared/providers/theme.context";
 import { QueryProvider } from "@/shared/providers/query-provider";
-import { CartProvider } from "@/features/cart/context/cart-provider";
-import { CouponProvider } from "@/features/summary/context/coupon-provider";
+import { CartProvider } from "@/features/site/cart/context/cart-provider";
+import { CouponProvider } from "@/features/site/summary/context/coupon-provider";
 import { Toaster } from "@/shared/ui/toast";
-import { GuestWishlistMerger } from "@/features/wishlist/components/guest-wishlist-merger";
-export const metadata: Metadata = {
-  title: "Rose App",
-  description: "Rose Application",
-  icons: "../favicon.ico",
-};
+import { GuestWishlistMerger } from "@/features/site/wishlist/components/guest-wishlist-merger";
+import { DeliveryLocationProvider } from "@/features/site/addresses/context/delivery-location-context";
+import {
+  getMetadataBaseUrl,
+  getOpenGraphLocale,
+  resolveMetadataLocale,
+} from "@/shared/lib/utils/metadata.util";
+
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  const resolvedLocale = resolveMetadataLocale(locale);
+  const t = await getTranslations({
+    locale: resolvedLocale,
+    namespace: "Metadata",
+  });
+
+  return {
+    metadataBase: getMetadataBaseUrl(),
+    title: {
+      default: t("siteTitle"),
+      template: `%s | ${t("siteName")}`,
+    },
+    description: t("siteDescription"),
+    icons: "/favicon.ico",
+    openGraph: {
+      type: "website",
+      siteName: t("siteName"),
+      locale: getOpenGraphLocale(resolvedLocale),
+      alternateLocale: routing.locales
+        .filter((loc) => loc !== resolvedLocale)
+        .map(getOpenGraphLocale),
+      title: t("siteTitle"),
+      description: t("siteDescription"),
+    },
+  };
+}
 
 // The <html> theme class is resolved from the request cookie, so this route
 // cannot be prerendered into a static shell. Block on the server instead of
@@ -79,7 +112,9 @@ export default async function RootLayout({
                 <CartProvider>
                   <CouponProvider>
                     <GuestWishlistMerger />
-                    <main className="flex-1">{children}</main>
+                    <DeliveryLocationProvider>
+                      <main className="flex-1">{children}</main>
+                    </DeliveryLocationProvider>
                   </CouponProvider>
                 </CartProvider>
               </QueryProvider>

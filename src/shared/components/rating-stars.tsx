@@ -1,4 +1,5 @@
 import { Star } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 const STAR_COUNT = 5;
 const MAX_RATING = 5;
@@ -43,11 +44,13 @@ export function RatingStars({
   size = 16,
   onRatingChange,
 }: RatingStarsProps) {
+  const t = useTranslations("Product");
   const starFills = getRatingStarFills(rating);
 
-  return starFills.map((fill, index) => {
+  const stars = starFills.map((fill, index) => {
     const star = (
       <span
+        aria-hidden="true"
         className="relative inline-flex"
         style={{ width: size, height: size }}
       >
@@ -75,7 +78,7 @@ export function RatingStars({
       <button
         key={index}
         type="button"
-        aria-label={`Rate ${index + 1} out of 5`}
+        aria-label={t("rateValue", { rating: index + 1 })}
         aria-pressed={rating === index + 1}
         onClick={() => onRatingChange(index + 1)}
       >
@@ -83,4 +86,16 @@ export function RatingStars({
       </button>
     );
   });
+
+  if (onRatingChange) return stars;
+
+  return (
+    <span
+      role="img"
+      aria-label={t("ratingValue", { rating: Number(rating.toFixed(1)) })}
+      className="inline-flex"
+    >
+      {stars}
+    </span>
+  );
 }

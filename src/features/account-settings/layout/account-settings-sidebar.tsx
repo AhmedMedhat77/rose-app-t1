@@ -12,7 +12,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";
 import { addToast } from "@/shared/ui/toast";
-import { disablePush } from "@/features/notifications/lib/utils/push.util";
+import { disablePush } from "@/features/site/notifications/lib/utils/push.util";
 
 function SidebarContent() {
   // Translation

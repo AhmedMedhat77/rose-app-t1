@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   experimental: {
     agentUpgrade: "security",
+    serverActions: {
+      bodySizeLimit: "5mb",
+    },
   },
   turbopack: {
     rules: {
@@ -18,6 +21,7 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    qualities: [65, 75],
     remotePatterns: [
       {
         protocol: "https",

@@ -43,3 +43,6 @@ next-env.d.ts
 project-code.txt
 
 CLAUDE.md
+
+# Claude Code local config
+.claude/

@@ -97,12 +97,22 @@
   --color-zinc-900: #18181b;
   --color-zinc-950: #09090b;
   --color-amber-500: #fba707;
+  --color-product-overlay: #e7969f;
+  --color-rating-star: #f9a825;
+  --color-overview-category: #753cbf;
+  --color-overview-rank-gold: #dfac16;
+  --color-overview-rank-silver: #757f95;
+  --color-overview-rank-bronze: #914400;
 }
 
 /* Dark faint/fade opacity follows the swatches where reference labels conflict. */
 /* Semantic roles: bg-*, text-*, and border-* remain independent. */
 :root {
   color-scheme: light;
+  --overview-category: var(--color-overview-category);
+  --overview-rank-gold: var(--color-overview-rank-gold);
+  --overview-rank-silver: var(--color-overview-rank-silver);
+  --overview-rank-bronze: var(--color-overview-rank-bronze);
   --bg-maroon: var(--color-maroon-500);
   --bg-maroon-secondary: var(--color-maroon-600);
   --text-maroon: var(--color-maroon-600);
@@ -231,6 +241,7 @@
   --shadow-soft-sm: 0 2px 5px rgb(0 0 0 / 10%);
   --shadow-soft: 0 4px 10px rgb(0 0 0 / 10%);
   --shadow-soft-lg: 0 4px 18px rgb(0 0 0 / 10%);
+  --shadow-outline: 0 0 2px rgb(0 0 0 / 25%);
 }
 
 /* Explicit .light overrides the system preference; .dark forces dark mode. */
@@ -561,10 +572,12 @@
   --font-mono: var(--font-geist-mono);
   --font-monsieur: var(--font-monsieur);
   --font-great-vibes: var(--font-great-vibes);
+  --font-aref-ruqaa: var(--font-aref-ruqaa);
   --radius-sm: 4px;
   --radius-md: var(--radius);
   --radius-lg: 8px;
   --radius-xl: 10px;
+  --radius-2xl: 16px;
 }
 
 /* The lang attribute updates with locale navigation. */
@@ -619,4 +632,9 @@
 .container {
   width: max(90vw, 90%);
   margin-inline: auto;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
 }

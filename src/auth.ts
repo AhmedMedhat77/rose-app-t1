@@ -1,21 +1,39 @@
 import { AuthOptions } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { loginMutation } from "./features/auth/server";
+
+import {
+  SESSION_COOKIE,
+  SESSION_MAX_AGE,
+  SESSION_SECRET,
+} from "@/shared/lib/constants/session-token.constant";
+
+import { loginMutation } from "./features/site/auth/server";
 
 export const authOptions: AuthOptions = {
+  cookies: {
+    sessionToken: SESSION_COOKIE,
+  },
+
+  session: {
+    strategy: "jwt",
+    maxAge: SESSION_MAX_AGE,
+  },
+
   pages: {
     signIn: "/login",
     error: "/login",
   },
+
   providers: [
     Credentials({
       credentials: {
         username: {},
         password: {},
       },
+
       authorize: async (credentials) => {
         if (!credentials?.username || !credentials?.password) {
-          throw new Error("invalid credentials");
+          throw new Error("Invalid credentials");
         }
 
         const data = await loginMutation({
@@ -31,14 +49,15 @@ export const authOptions: AuthOptions = {
       },
     }),
   ],
+
   callbacks: {
     jwt: ({ token, user, trigger, session }) => {
       if (user) {
         token.accessToken = user.accessToken;
         token.user = user.user;
+        token.role = user.user.role;
       }
 
-      // `update({ accessToken })` is the only path that replaces the login token.
       if (
         trigger === "update" &&
         session &&
@@ -49,13 +68,25 @@ export const authOptions: AuthOptions = {
 
       return token;
     },
+
     session: ({ token, session }) => {
-      session.user = token.user;
-      if (typeof token.accessToken === "string") {
-        session.accessToken = token.accessToken;
+      if (token.user) {
+        session.user = {
+          ...token.user,
+          role: token.role ?? token.user.role,
+        };
       }
+
+      if (typeof token.accessToken === "string") {
+        // No need to modify Session type
+        Object.assign(session, {
+          accessToken: token.accessToken,
+        });
+      }
+
       return session;
     },
   },
-  secret: process.env.NEXT_AUTH_SECRET,
+
+  secret: SESSION_SECRET,
 };

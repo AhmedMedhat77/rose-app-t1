@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { getUnreadCountApi } from "@/features/notifications/lib/apis/get-unread-count.api";
+import { getUnreadCountApi } from "@/features/site/notifications/lib/apis/get-unread-count.api";
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 
 export async function GET() {

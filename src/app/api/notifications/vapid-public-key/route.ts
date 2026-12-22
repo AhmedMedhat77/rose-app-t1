@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { ApiError } from "@/shared/lib/apis/fetch.api";
-import { getVapidPublicKeyApi } from "@/features/notifications/lib/apis/notification-vapid-public-key.api";
+import { getVapidPublicKeyApi } from "@/features/site/notifications/lib/apis/notification-vapid-public-key.api";
 
 export async function GET() {
   try {

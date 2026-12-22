@@ -1,6 +1,10 @@
 {
   "welcome": "مرحبا",
   "language": "اللغة",
+  "RouteError": {
+    "message": "حدث خطأ أثناء تحميل هذه الصفحة.",
+    "retry": "حاول مرة أخرى"
+  },
   "theme": {
     "label": "السمة",
     "light": "فاتح",
@@ -20,12 +24,18 @@
   },
   "Hero": {
     "buy": "اشتري الآن!",
+    "previousSlide": "الشريحة السابقة",
+    "nextSlide": "الشريحة التالية",
+    "goToSlide": "الانتقال إلى الشريحة {number}",
     "side": {
       "badge": "تبدأ من 10.99 جنيه مصري",
       "title": "هدايا مميزة للأشخاص الذين تحبهم",
       "button": "تسوق الآن"
     },
     "slides": {
+      "goToSlide": "الانتقال إلى الشريحة {number}",
+      "previousSlide": "الشريحة السابقة",
+      "nextSlide": "الشريحة التالية",
       "flowers": {
         "title": "قلها بالورود",
         "subtitle": "هدايا أنيقة لكل لحظة مميزة."
@@ -73,6 +83,7 @@
     }
   },
   "Header": {
+    "deliver": "توصيل إلى",
     "searchPlaceholder": "ما هي الهدية الرائعة التي تبحث عنها؟",
     "searchLabel": "بحث",
     "login": "تسجيل الدخول",
@@ -89,12 +100,15 @@
     "pushEnabled": "تم تفعيل الإشعارات.",
     "pushDisabled": "تم إيقاف الإشعارات.",
     "pushNotEnabled": "الإشعارات غير مفعّلة.",
+    "pushRetry": "حاول مرة أخرى",
     "openMenu": "فتح القائمة",
     "menu": "القائمة",
     "menuDescription": "تصفح أقسام الموقع"
   },
   "Search": {
     "title": "منتجات قد تعجبك:",
+    "back": "رجوع",
+    "clear": "مسح البحث",
     "loading": "جاري التحميل...",
     "empty": "لا توجد منتجات",
     "error": "حدث خطأ ما، حاولي مرة أخرى",
@@ -117,7 +131,8 @@
     "exploreSimilar": "استكشف منتجات مشابهة",
     "addToCart": "أضف إلى السلة",
     "loading": "جارٍ التحميل...",
-    "error": "حدث خطأ، حاول مرة أخرى"
+    "error": "حدث خطأ، حاول مرة أخرى",
+    "retry": "حاول مرة أخرى"
   },
   "NotificationsPanel": {
     "title": "الإشعارات",
@@ -143,6 +158,30 @@
       "quality": "جودة عالية وتغليف أنيق",
       "occasion": "مناسبة لكل مناسبة",
       "delivery": "توصيل سريع وموثوق"
+    }
+  },
+  "Checkout": {
+    "shippingTitle": "عنوان الشحن",
+    "or": "أو",
+    "addNewAddress": "إضافة عنوان جديد",
+    "next": "التالي",
+    "back": "رجوع",
+    "stepOf": "الخطوة {current} من {total}",
+    "addressRequired": "يرجى اختيار عنوان الشحن",
+    "addressesLoading": "جارٍ تحميل العناوين...",
+    "addressesError": "تعذر تحميل عناوينك",
+    "retry": "إعادة المحاولة",
+    "noAddresses": "لا توجد عناوين محفوظة",
+    "noAddressesHint": "يرجى إضافة عنوان للمتابعة",
+    "checkout": "إتمام الشراء",
+    "processing": "جارٍ المعالجة...",
+    "error": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
+    "insufficientStock": "الكمية المتاحة من المنتج {productName} غير كافية. يرجى تعديل الكمية أو حذف المنتج من السلة.",
+    "payment": {
+      "cash": "الدفع نقدًا",
+      "cashTitle": "الدفع عند الاستلام",
+      "creditCard": "بطاقة الائتمان",
+      "creditCardTitle": "ادفع بأمان باستخدام بطاقتك"
     }
   },
   "Footer": {
@@ -205,6 +244,7 @@
     "sidebar": {
       "profile": "الملف الشخصي",
       "changePassword": "تغيير كلمة المرور",
+      "password": "كلمة المرور",
       "logout": "تسجيل الخروج"
     },
     "Profile": {
@@ -435,7 +475,6 @@
     "chooseSecurePassword": "اختر كلمة مرور آمنة لحماية حسابك",
     "password": "كلمة المرور",
     "confirmPassword": "تأكيد كلمة المرور",
-    "passwordPlaceholder": "********",
     "confirmRequired": "يرجى تأكيد كلمة المرور",
     "passwordsMismatch": "كلمتا المرور غير متطابقتين",
     "passwordRules": "استخدم 8 أحرف على الأقل، مع حرف كبير وحرف صغير ورقم ورمز خاص",
@@ -481,7 +520,7 @@
       "text": " الجميع ",
       "now": "الآن"
     },
-    "description": "لست متأكدًا مما تختار؟ ابدأ باكتشاف منتجاتنا الأكثر مبيعًا، فهي الهدايا التي يعود عملاؤنا لاختيارها مرارًا وتكرارًا. سواء كنت تحتفل بعيد ميلاد أو ذكرى سنوية أو حفل زفاف، فإن اختياراتنا المميزة تضمن لك ترك انطباع لا يُنسى.",
+    "description": "لست متأكدًا ماذا تختار؟\nابدأ باكتشاف منتجاتنا الأكثر مبيعًا، فهي الهدايا التي يعود عملاؤنا لاختيارها مرارًا وتكرارًا. سواء كنت تحتفل بعيد ميلاد أو ذكرى سنوية أو حفل زفاف، فإن اختياراتنا المميزة تضمن لك ترك انطباع لا يُنسى.",
     "exploreGift": "استكشف الهدايا"
   },
   "mostPopular": {
@@ -489,7 +528,8 @@
   },
   "Gallery": {
     "label": "معرض الصور",
-    "text": "تصفّح معرضنا الرائع."
+    "text": "تصفّح معرضنا الرائع.",
+    "imageAlt": "صورة من المعرض {number}"
   },
   "Testimonials": {
     "label": "آراء العملاء",
@@ -513,13 +553,16 @@
     "ratingCount": "({count} تقييمات)",
     "addToWishlist": "أضف إلى المفضلة",
     "relatedProducts": "منتجات ذات صلة",
+    "notFound": "المنتج غير موجود.",
     "loadError": "تعذر تحميل المنتج. حاول مرة أخرى.",
     "retry": "حاول مرة أخرى",
     "galleryLabel": "صور المنتج",
     "imageUnavailable": "لا توجد صورة متاحة",
     "viewImage": "عرض صورة المنتج رقم {number}",
     "previousImages": "صور المنتج السابقة",
-    "nextImages": "صور المنتج التالية"
+    "nextImages": "صور المنتج التالية",
+    "quickView": "معاينة سريعة",
+    "rateValue": "قيّم {rating} من 5"
   },
   "Cart": {
     "title": "السلة",
@@ -554,6 +597,7 @@
     "addToCart": "أضف الى السلة",
     "adding": "يتم الاضافة",
     "error": "فشل تحميل السلة",
+    "retry": "حاول مرة أخرى",
     "loading": "جارٍ تحميل السلة...",
     "no-cart": "سلتك فارغة، هل ترغب في بدء التسوق؟",
     "quantity": "الكمية",
@@ -575,7 +619,35 @@
   },
   "ProductsCarousel": {
     "empty": "لا يوجد منتجات للعرض",
-    "error": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+    "error": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "exploreMore": "اكتشف المزيد"
+  },
+  "Orders": {
+    "title": "الطلبات",
+    "orderNumber": "طلب رقم #{number}",
+    "createdIn": "تاريخ الإنشاء:",
+    "totalPrice": "السعر الإجمالي:",
+    "currency": "ج.م",
+    "paid": "مدفوع",
+    "status": "الحالة:",
+    "statusInProgress": "قيد التنفيذ",
+    "statusDone": "مكتمل",
+    "statusCancelled": "ملغي",
+    "statusRefunded": "مسترد",
+    "paymentMethod": "طريقة الدفع:",
+    "paymentCash": "نقدًا",
+    "paymentCreditCard": "بطاقة ائتمان",
+    "deliveryStatus": "حالة التوصيل:",
+    "deliveryPending": "قيد الانتظار",
+    "deliveryShipped": "تم الشحن",
+    "deliveryDelivered": "تم التوصيل",
+    "deliveryCancelled": "ملغي",
+    "orderItems": "منتجات الطلب:",
+    "showAll": "عرض الكل",
+    "showLess": "عرض أقل",
+    "empty": "ليس لديك أي طلبات بعد",
+    "startShopping": "ابدأ التسوق",
+    "error": "حدث خطأ أثناء تحميل طلباتك. يرجى المحاولة مرة أخرى."
   },
   "NoItemsFound": {
     "title": "لا توجد منتجات",
@@ -584,5 +656,253 @@
   "WishList": {
     "addToWishlist": "إضافة إلى المفضلة",
     "removeFromWishlist": "إزالة من المفضلة"
+  },
+  "Metadata": {
+    "siteName": "روز",
+    "siteTitle": "روز — زهور وصناديق هدايا",
+    "siteDescription": "تسوّق أرقى تنسيقات الزهور وصناديق الهدايا المختارة بعناية لكل مناسبة مميزة.",
+    "homeTitle": "زهور وصناديق هدايا",
+    "homeDescription": "اكتشف باقات الزهور الأكثر مبيعًا وصناديق الهدايا الفاخرة لكل مناسبة.",
+    "productsTitle": "المنتجات",
+    "productsDescription": "تصفح الزهور وصناديق الهدايا مع التصفية حسب الفئة والمناسبة والتقييم والسعر.",
+    "productFallbackTitle": "تفاصيل المنتج",
+    "productFallbackDescription": "استكشف تفاصيل المنتج والأسعار وتقييمات العملاء على روز.",
+    "productNotFoundTitle": "المنتج غير موجود",
+    "productNotFoundDescription": "تعذر العثور على المنتج المطلوب.",
+    "cartTitle": "سلة التسوق",
+    "cartDescription": "راجع المنتجات في سلة التسوق وطبّق أكواد الخصم وتابع إلى الدفع.",
+    "wishlistTitle": "المفضلة",
+    "wishlistDescription": "عرض وإدارة الهدايا والزهور المحفوظة في قائمة المفضلة.",
+    "checkoutTitle": "إتمام الطلب",
+    "checkoutDescription": "أكمل طلبك من روز وراجع ملخص السلة.",
+    "accountTitle": "إعدادات الحساب",
+    "accountDescription": "إدارة بيانات ملفك الشخصي وإعدادات كلمة المرور في روز.",
+    "contactUsTitle": "تواصل معنا",
+    "contactUsDescription": "تواصل مع فريق خدمة العملاء في روز.",
+    "loginTitle": "تسجيل الدخول",
+    "loginDescription": "سجّل الدخول إلى حسابك في روز لإدارة طلباتك وسلة التسوق والمفضلة.",
+    "registerTitle": "إنشاء حساب",
+    "registerDescription": "أنشئ حسابًا في روز لتسوق أسرع وحفظ قائمة المفضلة.",
+    "forgotPasswordTitle": "نسيت كلمة المرور",
+    "forgotPasswordDescription": "أعد تعيين كلمة المرور لحسابك في روز بأمان."
+  },
+  "DummyNotice": {
+    "text": "هذا محتوى تجريبي."
+  },
+  "Contact": {
+    "title": "تواصل معنا",
+    "subtitle": "لديك سؤال عن طلب أو هدية مخصصة؟ يسعدنا مساعدتك. تحقق من <faq>قسم الأسئلة الشائعة</faq> للمزيد من المعلومات.",
+    "info": {
+      "emailLabel": "البريد الإلكتروني",
+      "email": "support@rose-app.example",
+      "phoneLabel": "الهاتف",
+      "phone": "+20 100 000 0000",
+      "hoursLabel": "ساعات العمل",
+      "hours": "يوميًا، 9:00 ص – 9:00 م",
+      "addressLabel": "العنوان",
+      "address": "123 شارع المثال، القاهرة (عنوان تجريبي)"
+    },
+    "form": {
+      "title": "أرسل لنا رسالة",
+      "name": "الاسم",
+      "namePlaceholder": "اسمك الكامل",
+      "email": "البريد الإلكتروني",
+      "message": "الرسالة",
+      "messagePlaceholder": "كيف يمكننا مساعدتك؟",
+      "submit": "إرسال الرسالة",
+      "sending": "جارٍ الإرسال…",
+      "success": "شكرًا لك! هذا نموذج تجريبي، لذلك لم يتم إرسال رسالتك.",
+      "errors": {
+        "name": "أدخل اسمك (حرفان على الأقل).",
+        "email": "أدخل بريدًا إلكترونيًا صحيحًا.",
+        "message": "اكتب رسالة (10 أحرف على الأقل)."
+      }
+    }
+  },
+  "payment": {
+    "cash": "الدفع عند الاستلام",
+    "cashTitle": "ستدفع نقدًا عند استلام طلبك.",
+    "creditCard": "الدفع باستخدام بطاقة الأتمان",
+    "creditCardTitle": "سيتم توجيهك بشكل آمن إلى Stripe لإتمام عملية الدفع."
+  },
+  "paymentMethod": {
+    "paymentMethod": "وسيلة الدفع"
+  },
+  "checkout": {
+    "checkout": "أتمام الدفع"
+  },
+  "Addresses": {
+    "title": "عناويني",
+    "description": "إدارة عناوين التوصيل المحفوظة",
+    "addNew": "إضافة عنوان جديد",
+    "empty": "لم تضف أي عناوين بعد",
+    "editAddress": "تعديل العنوان في {city}",
+    "deleteAddress": "حذف العنوان في {city}",
+    "deleteConfirm": "هل أنت متأكد أنك تريد حذف هذا العنوان؟",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "addTitle": "إضافة عنوان جديد",
+    "editTitle": "تعديل بيانات العنوان",
+    "formDescription": "أدخل بيانات العنوان وحدد موقعك",
+    "enterAddressDetails": "أدخل بيانات العنوان",
+    "city": "المدينة",
+    "cityPlaceholder": "أدخل اسم المدينة",
+    "address": "العنوان",
+    "addressPlaceholder": "أدخل عنوانك بالكامل",
+    "phone": "رقم الهاتف",
+    "next": "التالي",
+    "back": "رجوع",
+    "findYourLocation": "حدد موقعك",
+    "addAddress": "إضافة العنوان",
+    "updateAddress": "تحديث العنوان",
+    "cityRequired": "من فضلك أدخل المدينة",
+    "addressRequired": "من فضلك أدخل عنوانك بالكامل",
+    "phoneRequired": "من فضلك أدخل رقم الهاتف",
+    "phoneInvalid": "من فضلك أدخل رقم هاتف صالح",
+    "created": "تمت إضافة العنوان",
+    "createFailed": "فشل في إضافة العنوان",
+    "updated": "تم تحديث العنوان",
+    "updateFailed": "فشل في تحديث العنوان",
+    "deleted": "تم حذف العنوان",
+    "deleteFailed": "فشل في حذف العنوان",
+    "loading": "جاري تحميل العناوين",
+    "loadError": "تعذّر تحميل عناويني",
+    "retry": "حاول مرة أخرى",
+    "deleting": "جاري الحذف...",
+    "loadingMap": "جاري تحميل الخريطة...",
+    "coordinates": "خط العرض: {latitude} | خط الطول: {longitude}",
+    "deliverTo": "التوصيل إلى:",
+    "selectAddress": "اختر عنوانًا",
+    "findMyLocation": "تحديد موقعي الحالي",
+    "selectLocation": "من فضلك حدد موقعك على الخريطة",
+    "locationError": "تعذر تحديد موقعك الحالي. اسمح بالوصول إلى الموقع وحاول مرة أخرى.",
+    "locationNotSupported": "المتصفح لا يدعم خدمة تحديد الموقع."
+  },
+  "back": {
+    "back": "رجوع"
+  },
+  "paymentVerification": {
+    "paymentLabel": "التحقق من الدفع",
+    "loadingTitle": "يرجى الانتظار",
+    "loading": "جاري التحقق من عملية الدفع. برجاء عدم إغلاق الصفحة.",
+    "successTitle": "تم الدفع بنجاح!",
+    "successDescription": "تم إتمام عملية الدفع وتأكيد طلبك بنجاح.",
+    "unpaidTitle": "لم تكتمل عملية الدفع",
+    "unpaidDescription": "لم يتم تأكيد عملية الدفع حتى الآن. برجاء المحاولة مرة أخرى.",
+    "errorTitle": "فشل التحقق من الدفع",
+    "errorDescription": "حدث خطأ أثناء التحقق من عملية الدفع. برجاء المحاولة مرة أخرى أو التواصل مع الدعم."
+  },
+  "Dashboard": {
+    "dashboard": "لوحة التحكم",
+    "overview": "نظرة عامة",
+    "categories": "الفئات",
+    "AllCategories": "جميع الفئات",
+    "occasions": "المناسبات",
+    "products": "المنتجات",
+    "account": "الحساب",
+    "account-settings": "إعدادات الحساب",
+    "profile": "الملف الشخصي",
+    "logOut": "تسجيل الخروج",
+    "logout": "تسجيل الخروج",
+    "previewWebsite": "معاينة المتجر",
+    "navigation": "التنقل في لوحة التحكم",
+    "breadcrumb": "مسار التنقل",
+    "roseDashboard": "لوحة تحكم روز",
+    "userMenu": "قائمة المستخدم",
+    "userMenuFor": "قائمة المستخدم لـ {name}",
+    "signedOut": "غير مسجل الدخول",
+    "signIn": "تسجيل الدخول",
+    "logoutError": "تعذّر تسجيل الخروج. حاول مرة أخرى.",
+    "products/add": "إضافة منتج",
+    "categories/add": "إضافة فئة",
+    "occasions/add": "إضافة مناسبة",
+    "add-product": "إضافة منتج",
+    "add-category": "إضافة فئة جديدة",
+    "add-occasion": "إضافة مناسبة",
+    "edit-product": "تعديل منتج",
+    "edit-category": "تعديل",
+    "edit-occasion": "تعديل مناسبة",
+    "delete-category": "حذف",
+    "delete-category-title": "حذف الفئة",
+    "name": "الاسم",
+    "no-categories": "لا توجد فئات",
+    "categories-error": "تعذّر تحميل الفئات. حاول مرة أخرى.",
+    "search-categories": "ابحث في الفئات...",
+    "searchPlaceholder": "ابحث...",
+    "something-went-wrong": "حدث خطأ ما. من فضلك حاول مرة أخرى.",
+    "unauthorized": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+    "request-failed": "فشل الطلب. يرجى المحاولة مرة أخرى.",
+    "image-size": "يجب ألا يزيد حجم الصورة عن 2 ميجابايت.",
+    "title-required": "عنوان الفئة مطلوب.",
+    "image-required": "صورة الفئة مطلوبة.",
+    "image-type": "يجب أن تكون الصورة بصيغة JPEG أو PNG أو WebP.",
+    "category-title": "الاسم",
+    "category-image": "صورة الفئة",
+    "view-image": "عرض صورة الفئة",
+    "save-category": "إضافة الفئة",
+    "saving-category": "جارٍ إضافة الفئة...",
+    "placeholder": {
+      "title": "أدخل اسم الفئة"
+    },
+    "category-added": "الفئة تم إضافتها بنجاح.",
+    "category-failed": "فشل في إضافة الفئة.",
+    "update-category": "تحديث الفئة",
+    "save-changes": "حفظ التعديلات",
+    "delete": "حذف",
+    "delete-category-confirm": "هل أنت متأكد أنك تريد حذف {name}؟",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "close": "إغلاق",
+    "update-category-head": "تعديل الفئة: {name}",
+    "update-category-btn": "تعديل الفئة",
+    "update-category-toast": "تم تعديل الفئة بنجاح.",
+    "saving-update": "تعديل الفئة ....",
+    "category-deleted": "تم حذف الفئة بنجاح",
+    "deleting": "جاري الحذف..."
+  },
+  "Unauthorized": {
+    "title": "غير مصرح لك بالوصول إلى هذه الصفحة.",
+    "description": "إذا كنت تعتقد أن هذا خطأ، يرجى التواصل مع الدعم.",
+    "home": "الذهاب إلى الصفحة الرئيسية"
+  },
+  "notFound": {
+    "title": "هذه الصفحة غير موجودة.",
+    "home": "العودة إلى الرئيسية",
+    "description": "لم نتمكن من العثور على الصفحة التي تبحث عنها. يُرجى التأكد من أنك تستخدم المسار الصحيح."
+  },
+  "ServerError": {
+    "errorTitle": "عذرًا، حدث خطأ ما!",
+    "errorDescription": "حدثت مشكلة غير متوقعة. يُرجى تحديث الصفحة أو المحاولة مرة أخرى بعد قليل.",
+    "retry": "حاول مرة أخرى"
+  },
+  "Overview": {
+    "totalProducts": "إجمالي المنتجات",
+    "totalOrders": "إجمالي الطلبات",
+    "totalCategories": "إجمالي الأقسام",
+    "totalRevenue": "إجمالي الإيرادات",
+    "allCategories": "كل الأقسام",
+    "ordersStatus": "حالة الطلبات",
+    "noOrders": "لا توجد طلبات بعد",
+    "completed": "مكتمل",
+    "inProgress": "قيد التنفيذ",
+    "canceled": "ملغي",
+    "revenue": "الإيرادات",
+    "monthly": "شهري",
+    "weekly": "الأسبوع الماضي",
+    "periodSelector": "فترة الإيرادات",
+    "periodChanged": "تم تغيير فترة الإيرادات إلى {period}",
+    "chartSummary": "مخطط الإيرادات. الأعلى: {highest}. الأدنى: {lowest}. الإجمالي: {total}.",
+    "revenueTableCaption": "قيم الإيرادات حسب الفترة",
+    "period": "الفترة",
+    "noMonthlyData": "لا توجد بيانات شهرية للعرض",
+    "noWeeklyData": "لا توجد بيانات أسبوعية للعرض",
+    "topSellingProducts": "المنتجات الأكثر مبيعًا",
+    "lowStockProducts": "المنتجات منخفضة المخزون",
+    "sales": "مبيعات",
+    "products": "منتجات",
+    "noData": "لا توجد بيانات",
+    "loading": "جاري تحميل الإحصائيات...",
+    "loadingMore": "جاري تحميل المزيد...",
+    "fetchError": "تعذر تحميل الإحصائيات"
   }
 }
