@@ -8,7 +8,10 @@ import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { addToast } from "@/shared/ui/toast";
 
 import { addOccasionAction } from "../lib/actions/occasion.action";
-import { ActionError, getErrorMessage } from "../lib/utils/action-error.util";
+import {
+  ActionError,
+  getErrorMessage,
+} from "../../lib/utils/action-error.util";
 
 export function useAddOccasion() {
   const t = useTranslations("Dashboard");
