@@ -53,6 +53,11 @@ export function OccasionForm({
     },
   });
 
+  const submitLabel = isEdit ? t("update-occasion-btn") : t("save-occasion");
+  const pendingLabel = isEdit
+    ? t("saving-occasion-update")
+    : t("saving-occasion");
+
   function handleValidSubmit(values: TOccasionFormValues) {
     const formData = new FormData();
     formData.append("title", values.title);
@@ -137,13 +142,7 @@ export function OccasionForm({
           disabled={!form.formState.isValid || isPending}
           aria-busy={isPending}
         >
-          {isPending
-            ? isEdit
-              ? t("saving-occasion-update")
-              : t("saving-occasion")
-            : isEdit
-              ? t("update-occasion-btn")
-              : t("save-occasion")}
+          {isPending ? pendingLabel : submitLabel}
         </Button>
       </form>
     </div>
