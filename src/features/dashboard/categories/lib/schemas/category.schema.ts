@@ -5,8 +5,6 @@ import {
   MAX_IMAGE_SIZE,
 } from "@/shared/lib/constants/image.constant";
 
-export { IMAGE_TYPES };
-
 export function createCategorySchema(
   messages: {
     titleRequired: string;
