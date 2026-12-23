@@ -31,7 +31,14 @@ export function useOccasionColumns({ onDelete }: UseOccasionColumnsOptions) {
       accessorKey: "description",
       header: t("description"),
       meta: { headClassName: detailsWidth },
-      cell: ({ row }) => <span>{row.original.description ?? ""}</span>,
+      cell: ({ row }) => (
+        <span
+          className="block truncate"
+          title={row.original.description ?? undefined}
+        >
+          {row.original.description}
+        </span>
+      ),
     },
     {
       id: "actions",
