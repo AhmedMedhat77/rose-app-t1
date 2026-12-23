@@ -96,6 +96,7 @@ export function OccasionForm({
                   </FieldLabel>
                   <Textarea
                     {...field}
+                    label=""
                     id={field.name}
                     aria-required
                     aria-invalid={fieldState.invalid}
