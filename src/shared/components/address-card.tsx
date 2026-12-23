@@ -1,15 +1,14 @@
 "use client";
 
-import { createContext, useContext, type ReactNode } from "react";
 import { MapPin, PenLine, Phone, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { createContext, useContext, type ReactNode } from "react";
 import { useFormContext } from "react-hook-form";
 
-import type { IAddress } from "@/features/site/addresses/lib/types/addresses.types";
+import type { IAddress } from "@/shared/lib/types/address.types";
 
 import { Button } from "@/shared/ui/button";
 import { Label } from "@/shared/ui/label";
-import { ICheckoutFormValues } from "@/features/site/checkout/lib/types/checkout.types";
 
 interface IAddressCardContext {
   address: IAddress;
@@ -65,7 +64,7 @@ function AddressCard({ address, children }: IAddressCardProps) {
 // Checkout Selectable
 function CheckoutSelectable() {
   const { address } = useAddressCard();
-  const { register } = useFormContext<ICheckoutFormValues>();
+  const { register } = useFormContext();
 
   return (
     <Label className="group border-border-muted bg-bg-plain text-text-plain has-checked:bg-bg-maroon-secondary has-checked:text-text-inverse has-focus-visible:ring-ring flex h-22.75 cursor-pointer items-center justify-between gap-4 rounded-lg border p-4 transition-colors has-checked:border-transparent has-focus-visible:ring-2">

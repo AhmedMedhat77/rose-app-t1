@@ -1,4 +1,4 @@
-import { IProductReview } from "../../types/product";
+import { IProductReview } from "../../../../../shared/lib/types/product";
 
 export function getReviewsSummary(reviews: IProductReview[]) {
   const total = reviews.length;

@@ -1,12 +1,10 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getTranslations } from "next-intl/server";
 
 import ProductsFilters from "@/features/site/products/components/products-filters/products-filters";
 import ProductList from "@/features/site/products/components/products-list";
-import { ProductsListSkeleton } from "@/features/site/products/skeletons/products-list.skeleton";
 import { parseProductsSearchParams } from "@/features/site/products/lib/utils/products-search-params.util";
-import { getLocalizedPageMetadata } from "@/shared/lib/utils/metadata.util";
+import { ProductsListSkeleton } from "@/features/site/products/skeletons/products-list.skeleton";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
 interface ProductsPageProps {
   params: Promise<{ locale: string }>;
@@ -17,16 +15,7 @@ interface ProductsResultsProps {
   searchParams: ProductsPageProps["searchParams"];
 }
 
-export async function generateMetadata({
-  params,
-}: Pick<ProductsPageProps, "params">): Promise<Metadata> {
-  const { locale } = await params;
-  return getLocalizedPageMetadata({
-    locale,
-    pageKey: "products",
-    path: "/products",
-  });
-}
+export const generateMetadata = pageMetadata("products", "/products");
 
 async function ProductsResults({ searchParams }: ProductsResultsProps) {
   const params = await searchParams;
@@ -36,17 +25,14 @@ async function ProductsResults({ searchParams }: ProductsResultsProps) {
 export default async function ProductsPage({
   searchParams,
 }: ProductsPageProps) {
-  const t = await getTranslations("Metadata");
-
   return (
-    <div className="container mt-18">
-      <h1 className="sr-only">{t("productsTitle")}</h1>
-      <div className="flex flex-col gap-6 lg:flex-row">
-        <div>
+    <div className="container mx-auto px-4 py-10">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
+        <Suspense fallback={null}>
           <ProductsFilters />
-        </div>
+        </Suspense>
 
-        <div className="grow">
+        <div className="min-w-0 flex-1">
           <Suspense fallback={<ProductsListSkeleton />}>
             <ProductsResults searchParams={searchParams} />
           </Suspense>

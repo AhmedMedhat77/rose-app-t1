@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { FEATURES } from "../../constants/hero";
+import { FEATURES } from "../../lib/constants/hero.constant";
 
 export function FeaturesStrip() {
   const t = useTranslations("Hero.features");

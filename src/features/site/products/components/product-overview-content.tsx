@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
 import { useProductOverview } from "../hooks/use-product-overview";
+import { getGalleryImages } from "../lib/utils/product-gallery.util";
+import type { IProductOverview } from "../../../../shared/lib/types/product";
 import { ProductOverviewSkeleton } from "../skeletons/product-overview.skeleton";
 import { ProductDetails } from "./product-description";
 import ProductGallery from "./product-gallery/product-gallery";
@@ -12,38 +14,15 @@ import { ProductOverviewError } from "./product-overview-error";
 import ProductReview from "./product-reviews/product-review";
 import { RelatedProducts } from "./related-products";
 
-function isImageSource(value: unknown): value is string {
-  if (typeof value !== "string") return false;
-  if (value.startsWith("/")) return !value.startsWith("//");
-
-  return /^https?:\/\//i.test(value) && URL.canParse(value);
-}
-
-function getGalleryImages(gallery: unknown, cover: string): string[] {
-  let images = gallery;
-
-  if (typeof gallery === "string") {
-    try {
-      images = JSON.parse(gallery);
-    } catch {
-      images = gallery;
-    }
-  }
-
-  const sources = (Array.isArray(images) ? images : [images]).filter(
-    isImageSource,
-  );
-
-  return sources.length ? sources : [cover].filter(isImageSource);
-}
-
 interface ProductOverviewContentProps {
   productId: string;
+  initialProduct?: IProductOverview | null;
   reviewsSlot: ReactNode;
 }
 
 export default function ProductOverviewContent({
   productId,
+  initialProduct,
   reviewsSlot,
 }: ProductOverviewContentProps) {
   // Translation
@@ -56,7 +35,7 @@ export default function ProductOverviewContent({
     isPending,
     refetch,
     isRefetching,
-  } = useProductOverview(productId);
+  } = useProductOverview(productId, initialProduct);
 
   if (isPending) return <ProductOverviewSkeleton />;
 

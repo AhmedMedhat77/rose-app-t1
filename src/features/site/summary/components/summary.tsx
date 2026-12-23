@@ -7,8 +7,8 @@ import { TicketPercent, Check, XIcon, MoveRightIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 
-import { useCartContext } from "@/features/site/cart/context/cart-provider";
-import { getCartSubtotal } from "@/features/site/cart/utils/cart-subtotal.util";
+import { useCartContext } from "@/shared/providers/cart.provider";
+import { getCartSubtotal } from "@/shared/lib/utils/cart-subtotal.util";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/shared/lib/utils/cn.util";
 import { Button } from "@/shared/ui/button";
@@ -326,7 +326,7 @@ export default function Summary({ className, variant }: SummaryProps) {
           disabled={isCheckoutDisabled}
           render={isCheckoutDisabled ? <span /> : <Link href="/checkout" />}
           className={cn(
-            "bg-bg-maroon-secondary h-17.5 w-full max-w-114.5 rounded-xl text-xl",
+            "bg-bg-maroon-secondary h-17.5 w-full rounded-xl text-xl",
             "data-disabled:pointer-events-none data-disabled:bg-gray-200 data-disabled:text-gray-500",
           )}
         >

@@ -1,4 +1,4 @@
-import type { IProductListParams } from "@/features/site/products/types/product";
+import { GetAllProductsParams } from "../types/all-products";
 
 type SearchParamValue = string | string[] | undefined;
 
@@ -21,7 +21,7 @@ function parseText(value: SearchParamValue): string | undefined {
 
 export function parseProductsSearchParams(
   params: Record<string, SearchParamValue>,
-): IProductListParams {
+): GetAllProductsParams {
   return {
     page: parseNumber(params.page),
     limit: parseNumber(params.limit),

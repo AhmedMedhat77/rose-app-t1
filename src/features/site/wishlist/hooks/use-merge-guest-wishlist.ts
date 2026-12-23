@@ -5,14 +5,14 @@ import { useSession } from "next-auth/react";
 import { useEffect, useRef } from "react";
 
 import { useGuestWishlist } from "./use-guest-wishlist";
-import { WISHLIST_QUERY_KEY } from "../lib/constants/wishlist-constants";
+import { WISHLIST_QUERY_KEY } from "../lib/constants/wishlist.constant";
 import {
   clearGuestWishlistOwner,
   getGuestWishlistOwner,
   getGuestWishlistSnapshot,
   removeGuestWishlistItems,
   setGuestWishlistOwner,
-} from "../lib/utils/guest-wishlist-storage";
+} from "../lib/utils/guest-wishlist-storage.util";
 import { addToWishlistAction } from "../lib/actions/wishlist.action";
 
 const FINAL_STATUSES = new Set([400, 404, 409]);

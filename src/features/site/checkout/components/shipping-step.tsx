@@ -6,9 +6,9 @@ import { useTranslations } from "next-intl";
 import { useFormContext, useFormState, useWatch } from "react-hook-form";
 import { useSession } from "next-auth/react";
 
-import { useAddresses } from "@/features/site/addresses/hooks/use-addresses";
-import { useDeliveryLocation } from "@/features/site/addresses/context/delivery-location-context";
-import AddressesDialog from "@/features/site/addresses/components/addresses-dialog";
+import { useAddresses } from "@/shared/hooks/use-addresses";
+import { useDeliveryLocation } from "@/shared/providers/delivery-location.context";
+import AddressesDialog from "@/shared/components/addresses-dialog";
 
 import AddressCard from "@/shared/components/address-card";
 import { Button } from "@/shared/ui/button";
@@ -18,7 +18,7 @@ import type {
   ICheckoutStepProps,
 } from "../lib/types/checkout.types";
 
-import AddressListSkeleton from "../skeletons/address-list-skeleton";
+import AddressListSkeleton from "../skeletons/address-list.skeleton";
 import AddressListEmpty from "./address-list-empty";
 
 export default function ShippingStep({ onNext }: ICheckoutStepProps) {

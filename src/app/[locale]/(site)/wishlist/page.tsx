@@ -1,26 +1,15 @@
-import type { Metadata } from "next";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import WishlistSide from "@/features/site/wishlist/components/wishlist-side";
+import { getWishlist } from "@/features/site/wishlist/lib/apis/wishlist.api";
 import { WishlistItem } from "@/features/site/wishlist/lib/types/wishlist.types";
-import { getWishlist } from "@/features/site/wishlist/lib/apis/get-wishlist.api";
-import { getLocalizedPageMetadata } from "@/shared/lib/utils/metadata.util";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  return getLocalizedPageMetadata({
-    locale,
-    pageKey: "wishlist",
-    path: "/wishlist",
-    noIndex: true,
-  });
-}
+export const generateMetadata = pageMetadata("wishlist", "/wishlist", {
+  index: false,
+});
 
 async function WishlistContent() {
   const session = await getSessionToken();

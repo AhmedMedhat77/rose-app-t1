@@ -3,7 +3,8 @@ import Image from "next/image";
 import { Star, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { getDiscountedPrice } from "@/shared/lib/utils/price";
+import type { TDiscountType } from "@/shared/lib/types/discount.types";
+import { getDiscountedPrice } from "@/shared/lib/utils/price.util";
 import { Button } from "@/shared/ui/button";
 import { cn } from "cn";
 import { Skeleton } from "../ui/skeleton";
@@ -41,6 +42,7 @@ function ProductImage({
   height = 140,
   className,
 }: ImageProps) {
+  if (!src) return <></>;
   return (
     <Image
       src={src}
@@ -139,7 +141,7 @@ function StockStatus({ inStock }: { inStock: boolean }) {
 
 type PriceProps = {
   price: number;
-  discountType?: string | null;
+  discountType?: TDiscountType | null;
   discountValue?: number | null;
   quantity?: number;
   showOriginal?: boolean;

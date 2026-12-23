@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-import { getRemainingSeconds } from "../lib/otp-cooldown";
+import { getRemainingSeconds } from "../lib/utils/otp-cooldown.util";
 
 export function useOtpCooldown(email: string) {
   const [secondsLeft, setSecondsLeft] = useState(() =>

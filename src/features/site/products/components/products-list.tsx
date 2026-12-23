@@ -1,22 +1,32 @@
-import { Pagination } from "@/shared/ui/pagination";
 import ProductCard from "@/shared/components/product-card";
-import { getProductsPage } from "@/shared/lib/apis/products.api";
-import type { IProductListParams } from "../types/product";
+import { getProducts } from "@/shared/lib/apis/products.api";
+import { Pagination } from "@/shared/ui/pagination";
 
+import type { GetAllProductsParams } from "../lib/types/all-products";
 import NoItemsFound from "./not-found-items";
 
 interface ProductListProps {
-  filters: IProductListParams;
+  filters: GetAllProductsParams;
 }
 
 export default async function ProductList({ filters }: ProductListProps) {
-  const { data: products, metadata } = await getProductsPage(filters, {
-    cache: "no-store",
-  });
+  const { payload } = await getProducts(
+    {
+      page: filters.page,
+      limit: filters.limit,
+      categoryId: filters.category,
+      occasionId: filters.occasion,
+      minRating: filters.rating,
+      minPrice: filters.minPrice,
+      maxPrice: filters.maxPrice,
+    },
+    { next: { revalidate: 300 } },
+  );
+  const { data: products, metadata } = payload;
 
   return (
-    <section className="mb-10 flex w-full flex-col justify-between">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <section className="flex flex-col">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
         {products.length > 0 ? (
           products.map((product) => (
             <ProductCard key={product.id} product={product} />

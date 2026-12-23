@@ -1,9 +1,10 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { ADMIN_ROLES } from "@/shared/lib/constants/role.constant";
+import { CATEGORIES_TAG } from "@/shared/lib/constants/tags.constant";
 import { can } from "@/shared/lib/utils/role.util";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
@@ -12,12 +13,12 @@ import { createCategorySchema } from "../schemas/category.schema";
 import type {
   TCategoryActionErrorKey,
   TCategoryActionResult,
-} from "../../types/categories.types";
+} from "../types/category-management.types";
 import {
   addCategory,
   deleteCategory,
   updateCategory,
-} from "../apis/categories.api";
+} from "@/shared/lib/apis/categories.api";
 
 function toErrorKey(error: unknown): TCategoryActionErrorKey {
   if (!(error instanceof ApiError)) return "request-failed";
@@ -51,6 +52,7 @@ async function withAdminToken(
   try {
     await task(accessToken);
     revalidatePath("/[locale]/dashboard/categories", "page");
+    updateTag(CATEGORIES_TAG);
     return { success: true };
   } catch (error) {
     return { success: false, error: { key: toErrorKey(error) } };

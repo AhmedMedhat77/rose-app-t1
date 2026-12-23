@@ -1,4 +1,11 @@
-import PaymentVerification from "@/features/payment/components/payment-verifications";
+import PaymentVerification from "@/features/site/checkout/components/payment-verifications";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
+
+export const generateMetadata = pageMetadata(
+  "paymentVerification",
+  "/checkout/success",
+  { index: false },
+);
 
 interface Props {
   searchParams: Promise<{

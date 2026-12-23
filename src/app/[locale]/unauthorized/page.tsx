@@ -3,6 +3,12 @@ import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
 import shieldLock from "@/assets/shieldLock.png";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
+
+export const generateMetadata = pageMetadata("unauthorized", "/unauthorized", {
+  index: false,
+  follow: false,
+});
 
 export default function UnauthorizedPage() {
   const t = useTranslations("Unauthorized");
@@ -13,7 +19,7 @@ export default function UnauthorizedPage() {
         <Image
           src={shieldLock}
           alt=""
-          priority
+          preload
           className="mb-8 h-auto w-32 object-contain sm:w-40"
         />
 

@@ -16,7 +16,7 @@ export default function ResetBtn() {
   const isAnyActive = ALL_FILTER_KEYS.some((key) => searchParams.has(key));
 
   return (
-    <div className="w-full py-4">
+    <div className="w-full pt-5">
       <Button
         variant="secondary"
         type="button"

@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  // Keep Next's default `htmlLimitedBots`. It already resolves metadata into <head>
+  // for Chrome-Lighthouse, Google, Bing and social preview bots. Matching every user
+  // agent (/.*/) blocks the shell on param-dependent metadata for real browsers too,
+  // and instant validation then fails on /products/[id] with an Invariant error.
   experimental: {
     agentUpgrade: "security",
     serverActions: {
@@ -21,6 +25,8 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    // AVIF first, WebP fallback: smaller LCP images than the source PNGs.
+    formats: ["image/avif", "image/webp"],
     qualities: [65, 75],
     remotePatterns: [
       {

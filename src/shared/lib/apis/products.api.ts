@@ -1,13 +1,14 @@
 import "server-only";
+
+import { cacheLife, cacheTag } from "next/cache";
+
+import { PRODUCTS_TAG } from "@/shared/lib/constants/tags.constant";
 import {
   apiFetch,
   ApiError,
   type ApiFetchOptions,
 } from "@/shared/lib/apis/fetch.api";
-import type {
-  IProduct,
-  IProductListParams,
-} from "@/features/site/products/types/product";
+import type { IProduct, IProductOverview } from "@/shared/lib/types/product";
 import type { IPaginatedPayload } from "@/shared/lib/types/api";
 
 export async function getProductById<T extends IProduct = IProduct>(
@@ -36,28 +37,14 @@ export async function getProducts(
   });
 }
 
-function toProductsQuery(
-  params: IProductListParams,
-): NonNullable<ApiFetchOptions["query"]> {
-  return {
-    page: params.page,
-    limit: params.limit,
-    categoryId: params.category,
-    occasionId: params.occasion,
-    minRating: params.rating,
-    minPrice: params.minPrice,
-    maxPrice: params.maxPrice,
-  };
-}
+/**
+ * Server copy of the product for metadata, JSON-LD and the first paint.
+ * `null` means the product does not exist. A failed request throws.
+ */
+export async function getProductOverview(id: string) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(PRODUCTS_TAG, `${PRODUCTS_TAG}:${id}`);
 
-export async function getProductsPage(
-  params: IProductListParams = {},
-  options?: ApiFetchOptions,
-): Promise<IPaginatedPayload<IProduct>> {
-  const response = await apiFetch<IPaginatedPayload<IProduct>>("/products", {
-    ...options,
-    query: toProductsQuery(params),
-  });
-
-  return response.payload;
+  return getProductById<IProductOverview>(id);
 }

@@ -29,7 +29,7 @@ import { useRole } from "@/features/site/auth/hooks/use-role";
 import { ADMIN_ROLES } from "@/shared/lib/constants/role.constant";
 
 const AddressesDialog = dynamic(
-  () => import("@/features/site/addresses/components/addresses-dialog"),
+  () => import("@/shared/components/addresses-dialog"),
   { ssr: false },
 );
 

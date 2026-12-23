@@ -1,24 +1,11 @@
-import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import CartSide from "@/features/site/cart/components/cart-side";
-import Summary from "@/features/site/summary/components/summary";
 import ProductsYouMayLike from "@/features/site/products/components/products-you-may-like";
-import { getLocalizedPageMetadata } from "@/shared/lib/utils/metadata.util";
+import Summary from "@/features/site/summary/components/summary";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  return getLocalizedPageMetadata({
-    locale,
-    pageKey: "cart",
-    path: "/cart",
-    noIndex: true,
-  });
-}
+export const generateMetadata = pageMetadata("cart", "/cart", { index: false });
 
 export default async function CartPage() {
   const t = await getTranslations("Cart");

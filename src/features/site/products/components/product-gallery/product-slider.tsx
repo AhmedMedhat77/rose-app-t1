@@ -37,13 +37,20 @@ export default function ProductSlider({
               aria-pressed={image === activeImage}
               className={`relative block aspect-square w-full cursor-pointer overflow-hidden rounded-xl border-2 transition ${image === activeImage ? "border-maroon-600 dark:border-border-primary" : "hover:border-border-primary border-transparent"}`}
             >
-              <Image
-                src={image}
-                alt=""
-                fill
-                sizes="100px"
-                className="object-cover"
-              />
+              {image ? (
+                <Image
+                  src={image}
+                  alt=""
+                  fill
+                  sizes="100px"
+                  className="object-cover"
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="bg-bg-muted absolute inset-0 bg-[url(/images/logo.png)] bg-size-[40%] bg-center bg-no-repeat"
+                />
+              )}
             </button>
           </CarouselItem>
         ))}

@@ -1,7 +1,7 @@
 import "server-only";
 import { NextRequest, NextResponse } from "next/server";
 
-import { getCategories } from "@/features/site/products/lib/apis/categories.api";
+import { getCategories } from "@/shared/lib/apis/categories.api";
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { getOccasions } from "@/shared/lib/apis/occasions.api";
 

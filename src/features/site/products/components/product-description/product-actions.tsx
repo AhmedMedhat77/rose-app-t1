@@ -1,9 +1,9 @@
 import AddToCartButton from "@/shared/components/add-to-cart-button";
-import { WishlistButton } from "@/features/site/wishlist/components/wishlist-button";
+import { WishlistButton } from "@/shared/components/wishlist-button";
 import { useTranslations } from "next-intl";
 
-import type { IProductOverview } from "@/features/site/products/types/product";
-import { mapToGuestCartProduct } from "@/features/site/cart/utils/cart-mapper";
+import type { IProductOverview } from "@/shared/lib/types/product";
+import { mapToGuestCartProduct } from "@/shared/lib/utils/cart-mapper.util";
 
 interface ProductActionsProps {
   product: IProductOverview;

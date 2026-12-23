@@ -1,4 +1,5 @@
-import { IProduct } from "@/features/site/products/types/product";
+import type { TDiscountType } from "@/shared/lib/types/discount.types";
+import { IProduct } from "@/shared/lib/types/product";
 export interface WishlistItem {
   id: string;
   userId: string;
@@ -23,7 +24,7 @@ export type WishlistViewItem = {
   rating: number;
   ratings: number;
   price: number;
-  discountType: "PERCENT" | "FIXED" | null;
+  discountType: TDiscountType | null;
   discountValue: number | null;
   stock: number;
   categoryId: string;

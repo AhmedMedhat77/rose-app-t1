@@ -1,5 +1,5 @@
-import { getDiscountedPrice } from "@/shared/lib/utils/price";
-import type { IProductOverview } from "../../types/product";
+import { getDiscountedPrice } from "@/shared/lib/utils/price.util";
+import type { IProductOverview } from "../../../../../shared/lib/types/product";
 import { ProductActions } from "./product-actions";
 import { ProductDescription } from "./product-description";
 import { ProductPrice } from "./product-price";

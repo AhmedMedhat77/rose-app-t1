@@ -3,16 +3,17 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 
+import { guestWishlistProductsQueryKey } from "../lib/constants/wishlist.constant";
 import { useGuestWishlist } from "./use-guest-wishlist";
-import { removeGuestWishlistItems } from "../lib/utils/guest-wishlist-storage";
-import { fetchGuestWishlistProducts } from "../lib/apis/fetch-guest-wishlist-products";
+import { removeGuestWishlistItems } from "../lib/utils/guest-wishlist-storage.util";
+import { fetchGuestWishlistProducts } from "../lib/apis/wishlist-query";
 
 export function useGuestWishlistProducts(enabled: boolean) {
   const { ids } = useGuestWishlist();
 
   const query = useQuery({
-    queryKey: ["wishlist", "guest-products", ids],
-    queryFn: () => fetchGuestWishlistProducts(ids),
+    queryKey: guestWishlistProductsQueryKey(ids),
+    queryFn: ({ signal }) => fetchGuestWishlistProducts(ids, signal),
     enabled: enabled && ids.length > 0,
     placeholderData: keepPreviousData,
   });
@@ -34,5 +35,6 @@ export function useGuestWishlistProducts(enabled: boolean) {
     products,
     isLoading: query.isLoading,
     isError: query.isError,
+    refetch: query.refetch,
   };
 }

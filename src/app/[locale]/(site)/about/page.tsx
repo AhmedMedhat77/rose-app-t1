@@ -1,5 +1,8 @@
-import AboutSection from "@/features/site/home/components/about-section/about-section";
+import { AboutScreen } from "@/features/site/about/screens/about.screen";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
+
+export const generateMetadata = pageMetadata("about", "/about");
 
 export default function AboutPage() {
-  return <AboutSection />;
+  return <AboutScreen />;
 }

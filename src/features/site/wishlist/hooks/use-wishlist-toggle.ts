@@ -6,7 +6,7 @@ import { useAddToWishlist } from "./use-add-to-wishlist";
 import { useGuestWishlist } from "./use-guest-wishlist";
 import { useRemoveWishlistItem } from "./use-remove-wishlist-item";
 import { useWishlist } from "./use-wishlist";
-import { toggleGuestWishlistItem } from "../lib/utils/guest-wishlist-storage";
+import { toggleGuestWishlistItem } from "../lib/utils/guest-wishlist-storage.util";
 
 export function useWishlistToggle(productId: string) {
   const { status } = useSession();

@@ -1,23 +1,11 @@
-import type { Metadata } from "next";
-
 import CheckoutFlow from "@/features/site/checkout/components/checkout-flow";
-import Summary from "@/features/site/summary/components/summary";
 import ProductsYouMayLike from "@/features/site/products/components/products-you-may-like";
-import { getLocalizedPageMetadata } from "@/shared/lib/utils/metadata.util";
+import Summary from "@/features/site/summary/components/summary";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  return getLocalizedPageMetadata({
-    locale,
-    pageKey: "checkout",
-    path: "/checkout",
-    noIndex: true,
-  });
-}
+export const generateMetadata = pageMetadata("checkout", "/checkout", {
+  index: false,
+});
 
 export default async function CheckoutPage() {
   return (

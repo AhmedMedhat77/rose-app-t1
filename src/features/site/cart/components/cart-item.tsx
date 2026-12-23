@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
-import type { ICartViewItem } from "../types/cart.types";
+import type { ICartViewItem } from "@/shared/lib/types/cart.types";
 import QuantityStepper from "./quantity-stepper";
 import { ProductRow } from "@/shared/components/product-row";
 
