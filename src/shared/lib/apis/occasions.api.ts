@@ -5,24 +5,6 @@ import { uploadImage } from "./upload.api";
 import type { IOccasionsItem } from "@/shared/lib/types/occasion.types";
 import type { IPaginatedPayload } from "@/shared/lib/types/api";
 
-function getOccasionImagePath(imageUrl: string) {
-  const imagePath = imageUrl.startsWith("/") ? imageUrl : getUrlPath(imageUrl);
-
-  if (!imagePath.startsWith("/api/upload/temp/")) {
-    throw new ApiError(502, "Upload API returned an invalid occasion image");
-  }
-
-  return imagePath;
-}
-
-function getUrlPath(value: string) {
-  try {
-    return new URL(value).pathname;
-  } catch {
-    throw new ApiError(502, "Upload API returned an invalid occasion image");
-  }
-}
-
 export function getOccasions(
   query: NonNullable<ApiFetchOptions["query"]>,
   signal?: AbortSignal,
@@ -81,16 +63,13 @@ export async function updateOccasion(
     image instanceof File
       ? await uploadImage(image, accessToken, "Failed to upload occasion image")
       : undefined;
-  const imagePath = uploadedImageUrl
-    ? getOccasionImagePath(uploadedImageUrl)
-    : undefined;
 
   await apiFetch<void>(`/occasions/${encodeURIComponent(id)}`, {
     method: "PATCH",
     auth: accessToken,
     body: {
       title,
-      ...(imagePath ? { image: imagePath } : {}),
+      ...(uploadedImageUrl ? { image: uploadedImageUrl } : {}),
     },
   });
 }
