@@ -1,4 +1,5 @@
 import "server-only";
+
 import {
   apiFetch,
   ApiError,
@@ -9,6 +10,8 @@ import type {
   IProductListParams,
 } from "@/features/site/products/types/product";
 import type { IPaginatedPayload } from "@/shared/lib/types/api";
+import { PRODUCTS_TAG } from "../constants/tags.constant";
+import { cache } from "react";
 
 export async function getProductById<T extends IProduct = IProduct>(
   id: string,
@@ -32,6 +35,10 @@ export async function getProducts(
 ) {
   return apiFetch<IPaginatedPayload<IProduct>>("/products", {
     ...options,
+    next: {
+      ...options?.next,
+      tags: [...(options?.next?.tags ?? []), PRODUCTS_TAG],
+    },
     query,
   });
 }
@@ -57,11 +64,25 @@ export async function getProductsPage(
 ): Promise<IPaginatedPayload<IProduct>> {
   const response = await apiFetch<IPaginatedPayload<IProduct>>("/products", {
     ...options,
+    next: {
+      ...options?.next,
+      tags: [...(options?.next?.tags ?? []), PRODUCTS_TAG],
+    },
     query: toProductsQuery(params),
   });
 
   return response.payload;
 }
+
+export const getCachedProductsPage = cache(
+  async (page: number, limit: number, search?: string) => {
+    return getProductsPage({
+      page,
+      limit,
+      search,
+    });
+  },
+);
 
 export async function deleteProduct(
   accessToken: string,

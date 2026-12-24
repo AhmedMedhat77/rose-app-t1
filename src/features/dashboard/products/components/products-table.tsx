@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import type { IProduct } from "@/features/site/products/types/product";
 
@@ -9,6 +9,7 @@ import { useDeleteProduct } from "../hooks/use-delete-product";
 import { getProductsColumns } from "./products-columns";
 import { DataTable } from "./data-table";
 import { DeleteConfirmationDialog } from "../../shared/components/delete-confirmation-dialog";
+import { useRouter } from "next/navigation";
 
 interface ProductsTableProps {
   products: IProduct[];
@@ -16,7 +17,8 @@ interface ProductsTableProps {
 
 export function ProductsTable({ products }: ProductsTableProps) {
   const t = useTranslations("Dashboard");
-
+  const locale = useLocale();
+  const router = useRouter();
   const [selectedProductId, setSelectedProductId] = useState<string | null>(
     null,
   );
@@ -42,15 +44,17 @@ export function ProductsTable({ products }: ProductsTableProps) {
     () =>
       getProductsColumns({
         t,
-        onEdit: (id) => console.log("Edit", id),
+        locale,
+        onEdit: (id) => router.push(`/dashboard/products/${id}/edit`),
         onDelete: (id) => setSelectedProductId(id),
       }),
-    [t],
+    [t, locale, router],
   );
 
   return (
     <>
       <DataTable
+        ariaLabel={t("AllProducts")}
         data={products}
         columns={columns}
         emptyMessage={t("no-products")}

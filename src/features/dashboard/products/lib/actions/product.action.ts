@@ -1,8 +1,16 @@
 "use server";
 
-import { getSessionToken } from "@/shared/lib/utils/session-token.util";
+import { revalidatePath, updateTag } from "next/cache";
+import { z } from "zod";
+
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { deleteProduct } from "@/shared/lib/apis/products.api";
+import { ADMIN_ROLES } from "@/shared/lib/constants/role.constant";
+import { can } from "@/shared/lib/utils/role.util";
+import { getSessionToken } from "@/shared/lib/utils/session-token.util";
+import { PRODUCTS_TAG } from "@/shared/lib/constants/tags.constant";
+
+const deleteProductSchema = z.string().uuid();
 
 export interface TDeleteProductActionResult {
   success: boolean;
@@ -13,7 +21,9 @@ export interface TDeleteProductActionResult {
 export async function deleteProductAction(
   id: string,
 ): Promise<TDeleteProductActionResult> {
-  if (!id.trim()) {
+  const validation = deleteProductSchema.safeParse(id);
+
+  if (!validation.success) {
     return {
       success: false,
       message: "Invalid product ID",
@@ -32,8 +42,19 @@ export async function deleteProductAction(
     };
   }
 
+  if (!can(session.role ?? session.user?.role, ADMIN_ROLES)) {
+    return {
+      success: false,
+      message: "Forbidden",
+      code: 403,
+    };
+  }
+
   try {
-    await deleteProduct(accessToken, id);
+    await deleteProduct(accessToken, validation.data);
+
+    updateTag(PRODUCTS_TAG);
+    revalidatePath("/[locale]/dashboard/products", "page");
 
     return {
       success: true,

@@ -15,11 +15,13 @@ import {
 import { formatRating } from "../lib/utils/format-rating.util";
 import { LOW_STOCK_THRESHOLD } from "../lib/constant/products.constant";
 import { dataTableFeatures } from "../../shared/components/data-table-features";
+import { formatCurrency } from "@/shared/lib/utils/currency.util";
 
 type Translator = ReturnType<typeof useTranslations<"Dashboard">>;
 
 interface ProductsColumnsOptions {
   t: Translator;
+  locale: string;
   onEdit: (id: IProduct["id"]) => void;
   onDelete: (id: IProduct["id"]) => void;
 }
@@ -28,6 +30,7 @@ const hideOnMobile = "hidden md:table-cell";
 
 export const getProductsColumns = ({
   t,
+  locale,
   onEdit,
   onDelete,
 }: ProductsColumnsOptions): ColumnDef<
@@ -53,7 +56,7 @@ export const getProductsColumns = ({
     header: t("col-price"),
     cell: ({ row }) => (
       <span className="text-xs">
-        {Number(row.original.price).toLocaleString("en-US")} EGP
+        {formatCurrency(Number(row.original.price), locale, "EGP")}
       </span>
     ),
   },
@@ -71,7 +74,7 @@ export const getProductsColumns = ({
               : "text-xs"
           }
         >
-          {stock.toLocaleString("en-US")}
+          {stock.toLocaleString(locale)}
         </span>
       );
     },
@@ -85,7 +88,7 @@ export const getProductsColumns = ({
     },
     cell: ({ row }) => (
       <span className="text-xs">
-        {row.original._count.orderItems.toLocaleString("en-US")}
+        {row.original._count.orderItems.toLocaleString(locale)}
       </span>
     ),
   },
@@ -111,7 +114,7 @@ export const getProductsColumns = ({
       cellClassName: "w-14 md:w-44",
     },
     cell: ({ row }) => {
-      const id = row.original.id;
+      const { id, title } = row.original;
 
       return (
         <>
@@ -121,6 +124,7 @@ export const getProductsColumns = ({
               variant="ghost"
               size="sm"
               className="bg-bg-info-fade text-text-info hover:bg-bg-info-faint h-6 gap-1 px-2 text-xs"
+              aria-label={`${t("edit")} ${title}`}
               onClick={() => onEdit(id)}
             >
               <Pencil className="size-3" aria-hidden="true" />
@@ -131,6 +135,7 @@ export const getProductsColumns = ({
               variant="ghost"
               size="sm"
               className="bg-bg-danger-fade text-text-danger hover:bg-bg-danger-faint h-6 gap-1 px-2 text-xs"
+              aria-label={`${t("delete")} ${title}`}
               onClick={() => onDelete(id)}
             >
               <Trash2 className="size-3" aria-hidden="true" />
@@ -144,22 +149,29 @@ export const getProductsColumns = ({
               <DropdownMenuTrigger
                 render={
                   <Button variant="ghost" size="icon" aria-label={t("actions")}>
-                    <MoreVertical className="size-4" />
+                    <MoreVertical className="size-4" aria-hidden="true" />
                   </Button>
                 }
               />
 
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => onEdit(id)}>
-                  <Pencil className="text-text-info size-4" />
+                <DropdownMenuItem
+                  aria-label={`${t("edit")} ${title}`}
+                  onClick={() => onEdit(id)}
+                >
+                  <Pencil
+                    className="text-text-info size-4"
+                    aria-hidden="true"
+                  />
                   {t("edit")}
                 </DropdownMenuItem>
 
                 <DropdownMenuItem
                   className="text-text-danger focus:text-text-danger"
+                  aria-label={`${t("delete")} ${title}`}
                   onClick={() => onDelete(id)}
                 >
-                  <Trash2 className="size-4" />
+                  <Trash2 className="size-4" aria-hidden="true" />
                   {t("delete")}
                 </DropdownMenuItem>
               </DropdownMenuContent>

@@ -24,27 +24,64 @@ export type PaginationChange = {
 
 function parsePositiveInt(value: string | null): number | null {
   if (value == null || !/^\d+$/.test(value)) return null;
+
   const parsed = Number(value);
+
   if (!Number.isSafeInteger(parsed) || parsed < 1) return null;
+
   return parsed;
 }
 
 function resolvePageSize(pageSize: number): number {
-  if (!Number.isInteger(pageSize) || pageSize < 1) return DEFAULT_PAGE_SIZE;
+  if (!Number.isInteger(pageSize) || pageSize < 1) {
+    return DEFAULT_PAGE_SIZE;
+  }
+
   return pageSize;
 }
 
-// Page numbers and ellipses between the first/previous and next/last controls.
 function getPageItems(current: number, total: number): PageToken[] {
   if (total <= 0) return [];
+
   if (total <= 7) {
     return Array.from({ length: total }, (_, index) => index + 1);
   }
-  if (current <= 4) return [1, 2, 3, 4, 5, "ellipsis", total];
+
+  if (current <= 4) {
+    return [1, 2, 3, 4, 5, "ellipsis", total];
+  }
+
   if (current >= total - 3) {
     return [1, "ellipsis", total - 4, total - 3, total - 2, total - 1, total];
   }
+
   return [1, "ellipsis", current - 1, current, current + 1, "ellipsis", total];
+}
+
+function getMobilePageItems(current: number, total: number): PageToken[] {
+  if (total <= 0) return [];
+
+  if (total <= 4) {
+    return Array.from({ length: total }, (_, index) => index + 1);
+  }
+
+  const pages = new Set<number>([1, current, total]);
+
+  // عند الأول أو الآخر نظهر الصفحة المجاورة عشان الشكل ميبقاش ناقص
+  if (current === 1) pages.add(2);
+  if (current === total) pages.add(total - 1);
+
+  const sorted = [...pages].sort((a, b) => a - b);
+  const items: PageToken[] = [];
+
+  sorted.forEach((value, index) => {
+    if (index > 0 && value - sorted[index - 1] > 1) {
+      items.push("ellipsis");
+    }
+    items.push(value);
+  });
+
+  return items;
 }
 
 /** Arabic uses Indian digits (٠١٢٣); English keeps Western digits. */
@@ -57,25 +94,16 @@ function formatPageNumber(value: number, locale: string): string {
 
 function readQuery(searchParams: URLSearchParams): Record<string, string> {
   const query: Record<string, string> = {};
+
   searchParams.forEach((value, key) => {
     if (key === "page" || key === "limit") return;
+
     query[key] = value;
   });
+
   return query;
 }
 
-/**
- * Page controls for a list. The current page and page size come from the
- * `page` and `limit` query params. Choosing a page writes both back to the URL.
- *
- * The last page is `ceil(totalItems / limit)`. A `limit` already in the URL
- * wins over `pageSize`.
- *
- * @param totalItems Number of items in the full list.
- * @param pageSize Items per page when `limit` is absent. Defaults to 10. Values below 1 fall back to 10.
- * @param onChange Called when the page or limit changes. `signal` aborts when that page is left.
- * @param className Classes added to the navigation element.
- */
 function Pagination({
   totalItems,
   pageSize = DEFAULT_PAGE_SIZE,
@@ -90,9 +118,11 @@ function Pagination({
   const t = useTranslations("pagination");
   const locale = useLocale();
   const isRtl = locale === "ar";
+
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+
   const onChangeRef = React.useRef(onChange);
 
   React.useEffect(() => {
@@ -101,23 +131,33 @@ function Pagination({
 
   const pageParam = searchParams.get("page");
   const limitParam = searchParams.get("limit");
+
   const parsedPage = parsePositiveInt(pageParam);
   const parsedLimit = parsePositiveInt(limitParam);
+
   const limit = parsedLimit ?? resolvePageSize(pageSize);
+
   const totalPages = totalItems > 0 ? Math.ceil(totalItems / limit) : 0;
+
   const page = totalPages === 0 ? 1 : Math.min(parsedPage ?? 1, totalPages);
+
   const items = getPageItems(page, totalPages);
+  const mobileItems = getMobilePageItems(page, totalPages);
+
   const isStart = totalPages === 0 || page <= 1;
   const isEnd = totalPages === 0 || page >= totalPages;
 
   React.useEffect(() => {
     const pageIsInvalid = pageParam != null && pageParam !== String(page);
     const limitIsInvalid = limitParam != null && parsedLimit == null;
+
     if (!pageIsInvalid && !limitIsInvalid) return;
 
     const query = readQuery(searchParams);
+
     if (pageParam != null) query.page = String(page);
     if (parsedLimit != null) query.limit = String(parsedLimit);
+
     router.replace({ pathname, query });
   }, [
     limitParam,
@@ -131,7 +171,13 @@ function Pagination({
 
   React.useEffect(() => {
     const controller = new AbortController();
-    onChangeRef.current?.({ page, limit, signal: controller.signal });
+
+    onChangeRef.current?.({
+      page,
+      limit,
+      signal: controller.signal,
+    });
+
     return () => controller.abort();
   }, [page, limit]);
 
@@ -146,9 +192,48 @@ function Pagination({
     }
 
     const query = readQuery(searchParams);
+
     query.page = String(nextPage);
     query.limit = String(limit);
+
     router.push({ pathname, query });
+  }
+
+  function renderPageItems(
+    pageItems: PageToken[],
+    variant: "mobile" | "desktop",
+  ) {
+    return pageItems.map((item, index) => {
+      const isEllipsis = item === "ellipsis";
+      const isActive = item === page;
+
+      return (
+        <li
+          key={`${variant}-${isEllipsis ? `ellipsis-${index}` : item}`}
+          className={variant === "mobile" ? "sm:hidden" : "hidden sm:block"}
+        >
+          {isEllipsis ? (
+            <span
+              aria-hidden="true"
+              data-slot="pagination-ellipsis"
+              className={controlClassName()}
+            >
+              ...
+            </span>
+          ) : (
+            <PaginationControl
+              label={t("page", {
+                page: formatPageNumber(item, locale),
+              })}
+              active={isActive}
+              onClick={() => goTo(item)}
+            >
+              {formatPageNumber(item, locale)}
+            </PaginationControl>
+          )}
+        </li>
+      );
+    });
   }
 
   return (
@@ -160,7 +245,6 @@ function Pagination({
       className={cn("mx-auto flex w-full justify-center", className)}
     >
       <ul className="flex items-center gap-1 sm:gap-2">
-        {/* Point outward along the reading direction. In Arabic the row is RTL, so first/previous point right and next/last point left. */}
         <li>
           <PaginationControl
             label={t("first")}
@@ -174,6 +258,7 @@ function Pagination({
             )}
           </PaginationControl>
         </li>
+
         <li>
           <PaginationControl
             label={t("previous")}
@@ -187,39 +272,10 @@ function Pagination({
             )}
           </PaginationControl>
         </li>
-        {items.map((item, index) => {
-          const isEllipsis = item === "ellipsis";
-          const isEdge = item === 1 || item === totalPages;
-          const isActive = item === page;
 
-          return (
-            <li
-              key={isEllipsis ? `ellipsis-${index}` : item}
-              className={cn(
-                // موبايل: الأول والحالي والأخير والـ … بس
-                !isEllipsis && !isEdge && !isActive && "hidden sm:block",
-              )}
-            >
-              {isEllipsis ? (
-                <span
-                  aria-hidden
-                  data-slot="pagination-ellipsis"
-                  className={controlClassName()}
-                >
-                  ...
-                </span>
-              ) : (
-                <PaginationControl
-                  label={t("page", { page: formatPageNumber(item, locale) })}
-                  active={isActive}
-                  onClick={() => goTo(item)}
-                >
-                  {formatPageNumber(item, locale)}
-                </PaginationControl>
-              )}
-            </li>
-          );
-        })}
+        {renderPageItems(items, "desktop")}
+        {renderPageItems(mobileItems, "mobile")}
+
         <li>
           <PaginationControl
             label={t("next")}
@@ -233,6 +289,7 @@ function Pagination({
             )}
           </PaginationControl>
         </li>
+
         <li>
           <PaginationControl
             label={t("last")}
@@ -253,8 +310,6 @@ function Pagination({
 
 function controlClassName(active = false) {
   return cn(
-    // No color transition: when the window shifts, the old page number moves
-    // into a new slot and would stay primary for a moment while the color faded, and it's un-needed behavior.
     "inline-flex size-8 items-center justify-center rounded-lg border text-sm leading-none font-semibold outline-none",
     "focus-visible:ring-2 focus-visible:ring-ring-default",
     "disabled:pointer-events-none disabled:text-text-muted",

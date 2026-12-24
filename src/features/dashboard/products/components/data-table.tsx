@@ -17,12 +17,17 @@ interface DataTableProps<TData extends RowData> {
   data: TData[];
   columns: ColumnDef<typeof dataTableFeatures, TData>[];
   emptyMessage: string;
+  ariaLabel: string;
 }
+
+const tableContainerClassName =
+  "max-h-[60vh] overflow-y-auto [&::-webkit-scrollbar]:hidden";
 
 export function DataTable<TData extends RowData>({
   data,
   columns,
   emptyMessage,
+  ariaLabel,
 }: DataTableProps<TData>) {
   const table = useTable({
     features: dataTableFeatures,
@@ -34,7 +39,11 @@ export function DataTable<TData extends RowData>({
   const headerGroups = table.getHeaderGroups();
 
   return (
-    <Table className="w-full table-fixed">
+    <Table
+      containerClassName={tableContainerClassName}
+      className="w-full table-fixed"
+      aria-label={ariaLabel}
+    >
       <TableHeader className="bg-bg-muted">
         {headerGroups.map((headerGroup) => (
           <TableRow key={headerGroup.id} className="hover:bg-transparent">

@@ -4,8 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useDebouncedCallback } from "use-debounce";
 
-import { TableSearchField } from "@/features/dashboard/categories/components/table-search-field";
-import { buildSearchQuery } from "@/features/dashboard/categories/lib/utils/build-search-query.util";
+import { TableSearchField } from "@/features/dashboard/shared/components/table-search-field";
+import { buildSearchQuery } from "@/features/dashboard/shared/lib/utils/build-search-query.util";
 import { usePathname, useRouter } from "@/i18n/navigation";
 
 import {

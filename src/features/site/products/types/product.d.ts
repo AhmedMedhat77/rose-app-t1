@@ -122,3 +122,7 @@ export interface IProductReview extends ITimeStamp {
     title: string;
   };
 }
+
+export interface ProductsQueryProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
