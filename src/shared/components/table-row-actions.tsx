@@ -43,7 +43,7 @@ export function RowActions({
         variant="delete"
         size="xs"
         disabled={disableDelete}
-        className="hover:bg-bg-danger/15"
+        className="bg-bg-danger-fade border-border-danger hover:bg-bg-danger hover:text-text-inverse"
         onClick={onDelete}
         aria-label={deleteAriaLabel}
       >

@@ -38,7 +38,7 @@ export function HeaderIconBadge({
   if (count <= 0) return null;
 
   return (
-    <Badge className="bg-bg-danger dark:bg-bg-danger text-text-inverse dark:text-secondary-foreground absolute inset-e-0 -top-1 flex size-3.5 items-center justify-center rounded-full">
+    <Badge className="bg-bg-danger text-text-inverse hover:bg-bg-danger absolute inset-e-0 -top-1 flex size-3.5 items-center justify-center rounded-full">
       {count > MAX_BADGE_COUNT ? `${MAX_BADGE_COUNT}+` : count}
     </Badge>
   );

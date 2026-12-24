@@ -13,7 +13,7 @@ export default function AboutSection() {
       <AboutImages />
 
       <div className="w-full min-w-0 flex-1">
-        <p className="text-soft-pink-500 dark:text-maroon-400 text-sm leading-relaxed font-medium tracking-[0.3em] rtl:tracking-normal">
+        <p className="text-soft-pink-500 text-sm leading-relaxed font-medium tracking-[0.3em] rtl:tracking-normal">
           {t("label")}
         </p>
 
@@ -43,7 +43,7 @@ export default function AboutSection() {
               key={key}
               className="text-text-plain flex items-center gap-3 text-sm"
             >
-              <Check className="text-maroon-700 size-5 shrink-0" />
+              <Check className="text-text-maroon-700 size-5 shrink-0" />
               {t(`features.${key}`)}
             </li>
           ))}

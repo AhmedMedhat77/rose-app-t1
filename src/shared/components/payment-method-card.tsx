@@ -23,7 +23,9 @@ export default function PaymentMethodCard({
       onClick={onClick}
       aria-pressed={selected}
       className={`group flex w-full cursor-pointer flex-col items-center gap-4 rounded-xl border p-4 text-start transition ${
-        selected ? "border-bg-maroon-secondary" : "border-gray-200"
+        selected
+          ? "border-bg-maroon-secondary"
+          : "hover:border-border-primary dark:border-border-soft border-gray-200"
       }`}
     >
       <div className="h-[195px] w-[196px]">

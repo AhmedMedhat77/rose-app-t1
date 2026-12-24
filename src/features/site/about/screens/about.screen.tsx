@@ -19,7 +19,7 @@ export function AboutScreen() {
       <AboutMission />
       <AboutTeam />
 
-      <section className="bg-bg-inverse dark:bg-bg-muted my-16 flex flex-col items-center gap-5 rounded-xl px-6 py-12 text-center">
+      <section className="bg-bg-inverse dark:bg-bg-plain my-16 flex flex-col items-center gap-5 rounded-xl px-6 py-12 text-center">
         <h2 className="text-text-inverse dark:text-text-plain text-3xl font-bold">
           {t("ctaTitle")}
         </h2>

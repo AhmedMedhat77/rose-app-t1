@@ -8,7 +8,7 @@ type Props = {
 };
 
 export default async function MostPopularProducts({ occasionId }: Props) {
-  const t = await getTranslations("MostPopular");
+  const t = await getTranslations("mostPopular");
 
   const query = {
     sortBy: "mostPopular",
@@ -26,7 +26,11 @@ export default async function MostPopularProducts({ occasionId }: Props) {
           <ProductCard key={product.id} product={product} />
         ))}
 
-        {products.length === 0 && <p>{t("noProducts")}</p>}
+        {products.length === 0 && (
+          <p className="text-text-muted col-span-full py-6 text-center">
+            {t("noProducts")}
+          </p>
+        )}
       </div>
     </div>
   );

@@ -19,7 +19,7 @@ export function ProductActions({
   const t = useTranslations("Wishlist");
 
   return (
-    <div className="mt-auto flex flex-col gap-3 pt-3 sm:flex-row">
+    <div className="mt-4 flex flex-col gap-3 pt-3 sm:flex-row">
       <WishlistButton
         productId={product.id}
         className="bg-bg-muted text-text-plain w-full shrink-0 rounded-lg hover:px-0 sm:size-11.5"

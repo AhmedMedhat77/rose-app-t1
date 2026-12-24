@@ -168,7 +168,7 @@ export default function AccountDetailsForm({
               <p
                 id="gender-error"
                 role="alert"
-                className="text-sm text-red-500"
+                className="dark:text-text-danger text-sm text-red-500"
               >
                 {errors.gender.message}
               </p>

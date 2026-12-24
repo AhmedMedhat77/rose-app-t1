@@ -45,7 +45,11 @@ export default function FilterResults<T>({
     return (
       <FetchFeedback>
         {t("filtersError")}
-        <button type="button" onClick={() => refetch()}>
+        <button
+          type="button"
+          className="text-text-danger underline underline-offset-4"
+          onClick={() => refetch()}
+        >
           {t("filtersRetry")}
         </button>
       </FetchFeedback>

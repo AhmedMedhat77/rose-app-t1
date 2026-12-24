@@ -124,7 +124,7 @@ export default function ShippingStep({ onNext }: ICheckoutStepProps) {
     <Button
       type="button"
       variant="secondary"
-      className="radius-md text-maroon-600 w-full"
+      className="radius-md text-text-maroon w-full"
       onClick={handleOpenAddresses}
     >
       {t("addNewAddress")}

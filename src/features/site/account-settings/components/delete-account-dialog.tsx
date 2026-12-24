@@ -46,7 +46,7 @@ export function DeleteAccountDialog() {
           <Button
             type="button"
             variant="destructive"
-            className="text-maroon-500 hover:text-maroon-600 h-auto justify-start bg-transparent px-0 hover:bg-transparent dark:text-red-500 dark:hover:text-red-400"
+            className="text-text-danger hover:bg-bg-danger-fade h-auto justify-start bg-transparent px-2 py-1"
           />
         }
       >

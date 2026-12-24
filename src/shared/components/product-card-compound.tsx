@@ -91,10 +91,7 @@ function Badges({ product }: { product: IProduct }) {
   return (
     <div className="pointer-events-none absolute inset-e-2.5 top-2.5 z-20 flex flex-wrap justify-end gap-1.5">
       {isOutOfStock && (
-        <Badge
-          variant="primary"
-          className="bg-bg-danger text-text-secondary-fade dark:text-text-plain"
-        >
+        <Badge className="bg-bg-danger text-text-inverse hover:bg-bg-danger h-6 px-2.5 font-semibold">
           <span>{t("Product.outOfStock")}</span>
         </Badge>
       )}
@@ -102,7 +99,7 @@ function Badges({ product }: { product: IProduct }) {
       {isHot && (
         <Badge
           variant="secondary"
-          className="bg-bg-primary-fade text-text-maroon dark:bg-bg-maroon-secondary dark:text-text-secondary"
+          className="bg-bg-primary-fade text-text-maroon dark:bg-bg-maroon-secondary dark:text-text-inverse"
         >
           <span>{t("Product.hot")}</span>
         </Badge>

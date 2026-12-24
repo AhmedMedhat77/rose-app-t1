@@ -28,7 +28,7 @@ export function CollectionCard({
   return (
     <Link
       href={href}
-      className="group border-border-muted bg-bg-plain dark:bg-bg-subtle shadow-subtle-sm focus-visible:ring-ring flex h-full flex-col overflow-hidden rounded-xl border transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:outline-none"
+      className="group border-border-muted bg-bg-plain shadow-subtle-sm focus-visible:ring-ring flex h-full flex-col overflow-hidden rounded-xl border transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:outline-none"
     >
       <div className="bg-bg-primary-fade dark:bg-bg-plain relative aspect-square overflow-hidden">
         {item.image ? (

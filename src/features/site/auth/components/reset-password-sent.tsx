@@ -24,7 +24,7 @@ export default function ResetPasswordSent({
           type="button"
           onClick={onBack}
           aria-label={t("back")}
-          className="bg-primary flex size-9 items-center justify-center rounded-md text-white transition-opacity hover:opacity-90"
+          className="bg-primary text-primary-foreground flex size-9 items-center justify-center rounded-md transition-opacity hover:opacity-90"
         >
           <ChevronLeft className="rtl:-scale-x-100" />
         </button>

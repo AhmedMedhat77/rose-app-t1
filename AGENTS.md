@@ -226,3 +226,11 @@ Read the matching file before working on that topic.
 - [Responsive e-commerce](.agents/rules/responsive-ecommerce.md) — read before adapting layout or styling for mobile, tablet, and desktop, after the page logic is in place
 - [SEO and performance](.agents/rules/seo-performance.md) — read before adding a page, metadata, sitemap entry, JSON-LD, above-the-fold image, font, or heavy client component; LCP and CLS rules live here
 - [Dashboard review](.agents/rules/dashboard-review.md) — read only when asked to review or audit the dashboard
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

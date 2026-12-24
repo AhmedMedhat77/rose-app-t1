@@ -36,7 +36,7 @@ export default function Stepper({
               className={cn(
                 "flex size-6.25 shrink-0 items-center justify-center rounded-full",
                 filled
-                  ? `bg-bg-primary text-white ${className}`
+                  ? `bg-bg-primary text-text-inverse ${className}`
                   : "bg-bg-primary-fade text-text-primary",
                 isActive && "ring-ring-default ring-3",
               )}

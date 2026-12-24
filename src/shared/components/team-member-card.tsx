@@ -38,7 +38,7 @@ export function TeamMemberCard({ member, className }: TeamMemberCardProps) {
   return (
     <article
       className={cn(
-        "border-border-muted bg-bg-plain dark:bg-bg-subtle flex flex-col items-center gap-4 rounded-xl border p-6 text-center",
+        "border-border-muted bg-bg-plain flex flex-col items-center gap-4 rounded-xl border p-6 text-center",
         "shadow-subtle-sm hover:border-border-primary-faint hover:shadow-soft transition-shadow",
         className,
       )}

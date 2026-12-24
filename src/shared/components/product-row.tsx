@@ -131,7 +131,9 @@ function StockStatus({ inStock }: { inStock: boolean }) {
     <p
       className={cn(
         "text-xs font-medium",
-        inStock ? "text-emerald-500" : "text-red-600",
+        inStock
+          ? "dark:text-text-success text-emerald-500"
+          : "bg-bg-danger text-text-inverse w-fit rounded-full px-2.5 py-1 font-semibold",
       )}
     >
       {inStock ? t("inStock") : t("outOfStock")}

@@ -12,7 +12,7 @@ export default function PaymentTitle({ onBack }: { onBack: () => void }) {
     <div className="flex items-center gap-5 pb-5">
       <button
         onClick={onBack}
-        className="bg-bg-muted font-mulish text-text-plain flex w-fit items-center gap-2 rounded-xl p-2 text-sm leading-[150%] font-semibold tracking-normal"
+        className="bg-bg-muted font-mulish text-text-plain hover:bg-bg-primary-fade hover:text-text-primary flex w-fit items-center gap-2 rounded-xl p-2 text-sm leading-[150%] font-semibold tracking-normal transition-colors"
       >
         {locale === "ar" ? (
           <ArrowRight className="self-center" size={20} />

@@ -44,7 +44,7 @@ export default function NotificationsPanel({
     <Card
       aria-label={t("title")}
       className={cn(
-        "dark:bg-bg-muted flex flex-col gap-0 overflow-hidden border-0 bg-white p-0 shadow-2xl",
+        "dark:bg-bg-plain flex flex-col gap-0 overflow-hidden border-0 bg-white p-0 shadow-2xl",
         className,
       )}
     >
@@ -92,7 +92,7 @@ export default function NotificationsPanel({
                 key={n.id}
                 className={cn(
                   "border-border-soft flex items-start gap-2 border-b px-4 py-3",
-                  n.isRead ? "bg-bg-soft" : "bg-bg-plain dark:bg-bg-subtle",
+                  n.isRead ? "bg-bg-soft" : "bg-bg-plain",
                 )}
               >
                 <div className="flex-1">
@@ -107,7 +107,7 @@ export default function NotificationsPanel({
                 <Popover>
                   <PopoverTrigger
                     aria-label={t("options")}
-                    className="text-text-soft hover:text-zinc-700"
+                    className="text-text-soft hover:text-text-plain"
                   >
                     <EllipsisVertical className="size-5" />
                   </PopoverTrigger>
@@ -116,7 +116,7 @@ export default function NotificationsPanel({
                       type="button"
                       disabled={n.isRead}
                       onClick={() => onMarkAsRead?.(n.id)}
-                      className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-zinc-100 disabled:cursor-not-allowed disabled:text-zinc-400 disabled:hover:bg-transparent"
+                      className="hover:bg-bg-muted flex items-center gap-2 rounded-md px-2 py-1.5 text-sm disabled:cursor-not-allowed disabled:text-zinc-400 disabled:hover:bg-transparent"
                     >
                       <Check className="size-4" />
                       {t("markAsRead")}
@@ -124,7 +124,7 @@ export default function NotificationsPanel({
                     <button
                       type="button"
                       onClick={() => onDelete?.(n.id)}
-                      className="text-text-danger flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-zinc-100"
+                      className="text-text-danger hover:bg-bg-muted flex items-center gap-2 rounded-md px-2 py-1.5 text-sm"
                     >
                       <Trash2 className="size-4" />
                       {t("delete")}

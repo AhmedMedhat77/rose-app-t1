@@ -330,6 +330,8 @@
     }
   },
   "productFilter": {
+    "filtersTitle": "Filters",
+    "filtersClose": "Close",
     "filterCategory": "Category",
     "filtersOccasion": "Occasion",
     "filtersRating": "Rating",
@@ -523,7 +525,8 @@
     "exploreGift": "Explore gifts"
   },
   "mostPopular": {
-    "label": "Most Popular"
+    "label": "Most Popular",
+    "noProducts": "No products found."
   },
   "Gallery": {
     "label": "Gallery",

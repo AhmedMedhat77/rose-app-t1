@@ -24,7 +24,7 @@ export function AboutValues() {
         {ABOUT_VALUES.map(({ id, icon: Icon }) => (
           <li
             key={id}
-            className="border-border-muted bg-bg-plain dark:bg-bg-subtle shadow-subtle-sm rounded-xl border p-6"
+            className="border-border-muted bg-bg-plain shadow-subtle-sm rounded-xl border p-6"
           >
             <span className="bg-maroon-600 text-text-inverse dark:bg-bg-primary-saturated dark:text-bg-plain flex size-14 items-center justify-center rounded-full">
               <Icon className="size-7" aria-hidden />

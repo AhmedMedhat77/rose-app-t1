@@ -50,9 +50,8 @@ export default function MostPopularTabs({
                 key={occasion.id}
                 value={occasion.id}
                 className={cn(
-                  "hover:bg-bg-muted dark:text-text-muted bg-bg-plain dark:bg-bg-subtle min-h-11 border-0",
+                  "hover:bg-bg-muted dark:text-text-muted bg-bg-plain min-h-11 border-0",
                   "data-active:bg-bg-plain data-active:text-text-maroon",
-                  "data-active:dark:bg-bg-subtle",
                   "data-active:hover:bg-bg-muted",
                   "data-disabled:bg-bg-muted data-disabled:text-text-muted",
                 )}

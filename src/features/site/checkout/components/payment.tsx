@@ -99,17 +99,21 @@ export default function Payment() {
       </div>
 
       {errors.paymentMethod && (
-        <p className="mt-2 text-sm text-red-500">
+        <p className="dark:text-text-danger mt-2 text-sm text-red-500">
           {errors.paymentMethod.message?.toString()}
         </p>
       )}
 
-      {error && <p className="mt-4 text-sm text-red-500">{errorMessage}</p>}
+      {error && (
+        <p className="dark:text-text-danger mt-4 text-sm text-red-500">
+          {errorMessage}
+        </p>
+      )}
 
       <div className="mt-6 flex justify-end">
         <button
           type="button"
-          className="bg-bg-maroon-secondary text-text-inverse flex h-[41px] w-[152px] cursor-pointer items-center justify-center gap-2 rounded-[10px] p-3 disabled:cursor-not-allowed disabled:opacity-50"
+          className="bg-bg-maroon-secondary text-text-inverse enabled:hover:bg-bg-primary-saturated flex h-[41px] w-[152px] cursor-pointer items-center justify-center gap-2 rounded-[10px] p-3 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
           disabled={!paymentMethod || isPending}
           onClick={handlePayment}
         >

@@ -49,7 +49,7 @@ export default function NewsletterForm() {
           type="email"
           placeholder={t("emailPlaceholder")}
           aria-label={t("emailPlaceholder")}
-          className="placeholder:text-text-muted text-text-white h-12 w-full min-w-0 rounded-full border-0 bg-zinc-600 ps-6 text-base font-medium focus-visible:ring-2 focus-visible:outline-none sm:pe-40"
+          className="h-12 w-full min-w-0 rounded-full border-0 bg-zinc-600 ps-6 text-base font-medium text-white placeholder:text-zinc-300 focus-visible:ring-2 focus-visible:outline-none sm:pe-40"
           {...register("email")}
         />
 
@@ -66,7 +66,10 @@ export default function NewsletterForm() {
       </div>
 
       {errors.email && (
-        <p role="alert" className="ps-6 text-sm text-red-400">
+        <p
+          role="alert"
+          className="dark:text-text-danger ps-6 text-sm text-red-400"
+        >
           {errors.email.message}
         </p>
       )}

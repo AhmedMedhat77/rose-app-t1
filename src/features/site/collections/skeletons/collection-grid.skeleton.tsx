@@ -12,7 +12,7 @@ export function CollectionGridSkeleton() {
       {Array.from({ length: SKELETON_CARD_COUNT }).map((_, i) => (
         <li
           key={i}
-          className="border-border-muted bg-bg-plain dark:bg-bg-subtle overflow-hidden rounded-xl border"
+          className="border-border-muted bg-bg-plain overflow-hidden rounded-xl border"
         >
           <Skeleton className="aspect-square w-full rounded-none" />
           <div className="flex items-center justify-between gap-3 p-3 sm:p-4">

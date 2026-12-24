@@ -188,7 +188,7 @@ export function SearchBar() {
                     <Link
                       href={`/products/${product.id}`}
                       onClick={() => setIsOpen(false)}
-                      className="flex items-center gap-3 border-t p-3"
+                      className="hover:bg-bg-muted flex items-center gap-3 border-t p-3 transition-colors"
                     >
                       {renderProductDetails(product)}
                     </Link>

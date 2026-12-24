@@ -67,7 +67,7 @@ export default function PaymentVerification({ sessionId }: Props) {
 
   return (
     <div className="flex min-h-[70vh] items-center justify-center px-4 py-12">
-      <section className="border-border bg-bg-primary w-full max-w-[480px] rounded-2xl border p-6 text-center shadow-sm sm:p-10">
+      <section className="border-border bg-bg-plain w-full max-w-[480px] rounded-2xl border p-6 text-center shadow-sm sm:p-10">
         <div className="mb-6 flex justify-center">
           <div
             className={`flex size-24 items-center justify-center rounded-full ${currentStatus.bgClass}`}
@@ -80,7 +80,7 @@ export default function PaymentVerification({ sessionId }: Props) {
           </div>
         </div>
 
-        <div className="text-text-secondary mb-4 flex items-center justify-center gap-2">
+        <div className="text-text-default mb-4 flex items-center justify-center gap-2">
           <CreditCard size={18} />
           <span className="text-sm font-medium">{t("paymentLabel")}</span>
         </div>
@@ -89,7 +89,7 @@ export default function PaymentVerification({ sessionId }: Props) {
           {currentStatus.title}
         </h1>
 
-        <p className="text-text-secondary mx-auto max-w-[340px] text-sm leading-7 sm:text-base">
+        <p className="text-text-default mx-auto max-w-[340px] text-sm leading-7 sm:text-base">
           {currentStatus.description}
         </p>
         {status === "error" && sessionId && (

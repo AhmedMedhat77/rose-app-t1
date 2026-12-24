@@ -14,7 +14,7 @@ export function ContactScreen() {
 
   return (
     <div className="container mx-auto px-4 py-10">
-      <header className="bg-bg-primary-fade dark:bg-bg-subtle rounded-xl px-6 py-12 text-center">
+      <header className="bg-bg-primary-fade dark:bg-bg-plain rounded-xl px-6 py-12 text-center">
         <p className="text-soft-pink-500 text-sm font-bold tracking-[0.3em] uppercase rtl:tracking-normal">
           {t("label")}
         </p>

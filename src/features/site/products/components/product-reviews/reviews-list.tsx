@@ -34,7 +34,7 @@ export default function ReviewsList({ reviews }: ReviewsListProps) {
           <div key={review.id} className="border-border-subtle border-b">
             {/* Name && Date */}
             <div className="flex gap-2.5">
-              <div className="bg-bg-maroon-secondary flex h-11.25 w-11.25 items-center justify-center rounded-full text-xl font-semibold text-white">
+              <div className="bg-bg-maroon-secondary text-text-inverse flex h-11.25 w-11.25 items-center justify-center rounded-full text-xl font-semibold">
                 {initials}
               </div>
 

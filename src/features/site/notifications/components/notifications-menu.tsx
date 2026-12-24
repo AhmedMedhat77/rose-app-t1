@@ -12,7 +12,7 @@ import type { INotificationItem } from "../lib/types/notification";
 import NotificationsPanel from "./notifications-panel";
 
 const ICON_BUTTON =
-  "text-zinc-700 dark:text-text-plain flex size-9 items-center justify-center transition-colors";
+  "text-zinc-700 dark:text-text-plain hover:bg-bg-muted hover:text-text-primary dark:hover:text-text-primary flex size-9 items-center justify-center rounded-md transition-colors";
 
 export function NotificationsMenu({ label }: { label: string }) {
   // State

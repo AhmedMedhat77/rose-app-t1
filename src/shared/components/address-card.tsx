@@ -85,7 +85,7 @@ function CheckoutSelectable() {
       </span>
 
       <span className="flex shrink-0 items-center gap-2">
-        <span className="bg-bg-maroon-secondary text-text-inverse group-has-checked:bg-bg-plain group-has-checked:text-text-primary flex size-7 items-center justify-center rounded-full">
+        <span className="bg-bg-maroon-secondary text-text-inverse group-has-checked:bg-bg-plain group-has-checked:text-text-primary dark:group-has-checked:text-text-inverse dark:group-has-checked:bg-bg-inverse flex size-7 items-center justify-center rounded-full">
           <Phone aria-hidden="true" className="size-4" />
         </span>
 

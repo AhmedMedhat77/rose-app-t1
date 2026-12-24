@@ -174,13 +174,13 @@ export default function Summary({ className, variant }: SummaryProps) {
                       }
                       className="w-full min-w-0 bg-white shadow-none"
                       readOnly={isReadOnly || isCartError}
-                      disabled={isReadOnly || isCartError}
+                      disabled={isReadOnly || isCheckoutDisabled}
                     />
                   </div>
                   <div className="flex shrink-0 grow">
                     <Button
                       type="submit"
-                      disabled={isPending || isReadOnly || isCartError}
+                      disabled={isPending || isReadOnly || isCheckoutDisabled}
                       className="bg-bg-maroon-secondary w-full"
                     >
                       <TicketPercent className="size-5" />

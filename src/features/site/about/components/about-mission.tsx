@@ -15,7 +15,7 @@ export function AboutMission() {
       className="grid items-center gap-10 py-16 md:grid-cols-2"
     >
       <div className="grid grid-cols-2 gap-4">
-        <div className="bg-bg-secondary-fade dark:bg-bg-subtle relative aspect-3/4 overflow-hidden rounded-xl">
+        <div className="bg-bg-secondary-fade dark:bg-bg-plain relative aspect-3/4 overflow-hidden rounded-xl">
           <Image
             src="/images/rose-red-flowers.png"
             alt={t("flowersImageAlt")}
@@ -24,7 +24,7 @@ export function AboutMission() {
             className="object-cover"
           />
         </div>
-        <div className="bg-bg-primary-fade dark:bg-bg-subtle relative mt-10 aspect-3/4 overflow-hidden rounded-xl">
+        <div className="bg-bg-primary-fade dark:bg-bg-plain relative mt-10 aspect-3/4 overflow-hidden rounded-xl">
           <Image
             src="/images/red-gifts.png"
             alt={t("giftsImageAlt")}

@@ -15,7 +15,10 @@ export function HighlightedText({
 
   return parts.map((part, i) =>
     i % 2 === 1 ? (
-      <mark key={i} className="bg-transparent text-red-500">
+      <mark
+        key={i}
+        className="dark:text-text-danger bg-transparent text-red-500"
+      >
         {part}
       </mark>
     ) : (

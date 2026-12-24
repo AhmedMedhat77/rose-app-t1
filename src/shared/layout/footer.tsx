@@ -21,7 +21,7 @@ export default async function Footer() {
 
   const year = await getCurrentYear(locale);
   return (
-    <footer className="bg-bg-inverse dark:bg-bg-muted px-4 py-10 text-zinc-100 md:px-8 lg:px-20">
+    <footer className="bg-bg-inverse dark:bg-bg-plain px-4 py-10 text-zinc-100 md:px-8 lg:px-20">
       <div className="flex flex-col flex-wrap justify-between gap-9 md:flex-row">
         <div className="flex flex-row flex-wrap justify-between gap-4">
           {/* Brand */}

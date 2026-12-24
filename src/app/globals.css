@@ -147,7 +147,7 @@
   --bg-danger-fade: var(--color-red-50);
   --text-plain: var(--color-zinc-800);
   --text-subtle: var(--color-zinc-300);
-  --text-muted: var(--color-zinc-400);
+  --text-muted: var(--color-zinc-600);
   --text-soft: var(--color-zinc-500);
   --text-default: var(--color-zinc-600);
   --text-inverse: var(--color-white);
@@ -166,7 +166,7 @@
   --text-warning: var(--color-yellow-400);
   --text-warning-faint: var(--color-yellow-100);
   --text-warning-fade: var(--color-yellow-50);
-  --text-danger: var(--color-red-600);
+  --text-danger: var(--color-red-700);
   --text-danger-faint: var(--color-red-100);
   --text-danger-fade: var(--color-red-50);
   --text-rating: var(--color-amber-500);
@@ -247,34 +247,34 @@
 /* Explicit .light overrides the system preference; .dark forces dark mode. */
 .dark {
   color-scheme: dark;
+  --color-overview-category: #c4a5ff;
   --bg-maroon: var(--color-maroon-500);
   --bg-maroon-secondary: var(--color-pink-200);
   --text-maroon: var(--color-soft-pink-200);
   --text-maroon-700: var(--color-soft-pink-200);
-  /* maroon-200: 7.1:1 on zinc-800, 4.9:1 on zinc-700 (maroon-400 was 3.8:1). */
   --text-soft-pink-500: var(--color-maroon-200);
 
-  --bg-plain: var(--color-zinc-700);
-  --bg-subtle: var(--color-zinc-800);
-  --bg-muted: var(--color-zinc-900);
+  --bg-plain: var(--color-zinc-800);
+  --bg-subtle: var(--color-zinc-900);
+  --bg-muted: var(--color-zinc-700);
   --bg-soft: var(--color-zinc-700);
-  --bg-default: var(--color-zinc-600);
+  --bg-default: var(--color-zinc-400);
   --bg-inverse: var(--color-zinc-50);
   --bg-primary: var(--color-soft-pink-300);
   --bg-primary-faint: color-mix(
     in srgb,
-    var(--color-soft-pink-300) 75%,
+    var(--color-soft-pink-300) 20%,
     transparent
   );
   --bg-primary-fade: color-mix(
     in srgb,
-    var(--color-soft-pink-300) 25%,
+    var(--color-soft-pink-300) 10%,
     transparent
   );
-  --bg-info: var(--color-blue-500);
-  --bg-info-faint: var(--color-blue-900);
+  --bg-info: var(--color-blue-400);
+  --bg-info-faint: var(--color-blue-950);
   --bg-info-fade: color-mix(in srgb, var(--color-blue-500) 25%, transparent);
-  --bg-secondary: var(--color-maroon-600);
+  --bg-secondary: var(--color-maroon-700);
   --bg-secondary-faint: color-mix(
     in srgb,
     var(--color-maroon-600) 50%,
@@ -285,14 +285,14 @@
     var(--color-maroon-600) 25%,
     transparent
   );
-  --bg-success: var(--color-emerald-500);
+  --bg-success: var(--color-emerald-400);
   --bg-success-faint: color-mix(
     in srgb,
     var(--color-emerald-500) 50%,
     transparent
   );
   --bg-success-fade: var(--color-emerald-975);
-  --bg-warning: var(--color-yellow-500);
+  --bg-warning: var(--color-yellow-400);
   --bg-warning-faint: color-mix(
     in srgb,
     var(--color-yellow-500) 50%,
@@ -303,13 +303,16 @@
     var(--color-yellow-500) 25%,
     transparent
   );
-  /* red-600: white text 4.8:1 (red-500 was 3.8:1). */
-  --bg-danger: var(--color-red-600);
-  --bg-danger-faint: color-mix(in srgb, var(--color-red-500) 50%, transparent);
-  --bg-danger-fade: var(--color-maroon-850);
+  --bg-danger: var(--color-red-400);
+  --bg-danger-faint: var(--color-red-900);
+  --bg-danger-fade: var(--color-red-950);
   --text-plain: var(--color-zinc-50);
-  --text-subtle: var(--color-zinc-500);
-  --text-muted: var(--color-zinc-400);
+  --text-subtle: var(--color-zinc-400);
+  --text-muted: color-mix(
+    in srgb,
+    var(--color-zinc-400) 55%,
+    var(--color-zinc-300)
+  );
   --text-soft: var(--color-zinc-300);
   --text-default: var(--color-zinc-200);
   --text-inverse: var(--color-zinc-800);
@@ -324,11 +327,9 @@
     var(--color-soft-pink-300) 25%,
     transparent
   );
-  /* blue-400: 5.7:1 on zinc-800 (blue-500 was 3.9:1). */
-  --text-info: var(--color-blue-400);
+  --text-info: var(--color-blue-300);
   --text-info-faint: var(--color-blue-900);
   --text-info-fade: color-mix(in srgb, var(--color-blue-500) 25%, transparent);
-  /* maroon-200: 7.1:1 on zinc-800 (maroon-600 was 2.1:1). */
   --text-secondary: var(--color-maroon-200);
   --text-secondary-faint: color-mix(
     in srgb,
@@ -340,7 +341,7 @@
     var(--color-maroon-600) 25%,
     transparent
   );
-  --text-success: var(--color-emerald-500);
+  --text-success: var(--color-emerald-300);
   --text-success-faint: color-mix(
     in srgb,
     var(--color-emerald-500) 50%,
@@ -351,7 +352,7 @@
     var(--color-emerald-500) 25%,
     transparent
   );
-  --text-warning: var(--color-yellow-500);
+  --text-warning: var(--color-yellow-300);
   --text-warning-faint: color-mix(
     in srgb,
     var(--color-yellow-500) 50%,
@@ -362,7 +363,7 @@
     var(--color-yellow-500) 25%,
     transparent
   );
-  --text-danger: var(--color-red-500);
+  --text-danger: var(--color-red-300);
   --text-danger-faint: color-mix(
     in srgb,
     var(--color-red-500) 50%,
@@ -371,9 +372,9 @@
   --text-danger-fade: color-mix(in srgb, var(--color-red-500) 25%, transparent);
   --border-plain: var(--color-zinc-50);
   --border-subtle: var(--color-zinc-700);
-  --border-muted: var(--color-zinc-800);
-  --border-soft: var(--color-zinc-600);
-  --border-default: var(--color-zinc-500);
+  --border-muted: var(--color-zinc-600);
+  --border-soft: var(--color-zinc-400);
+  --border-default: var(--color-zinc-300);
   --border-inverse: var(--color-zinc-800);
   --border-primary: var(--color-soft-pink-300);
   --border-primary-faint: color-mix(
@@ -386,14 +387,14 @@
     var(--color-soft-pink-300) 25%,
     transparent
   );
-  --border-info: var(--color-blue-500);
+  --border-info: var(--color-blue-400);
   --border-info-faint: var(--color-blue-900);
   --border-info-fade: color-mix(
     in srgb,
     var(--color-blue-500) 25%,
     transparent
   );
-  --border-secondary: var(--color-maroon-600);
+  --border-secondary: var(--color-maroon-200);
   --border-secondary-faint: color-mix(
     in srgb,
     var(--color-maroon-600) 50%,
@@ -426,7 +427,7 @@
     var(--color-yellow-500) 25%,
     transparent
   );
-  --border-danger: var(--color-red-500);
+  --border-danger: var(--color-red-400);
   --border-danger-faint: color-mix(
     in srgb,
     var(--color-red-500) 50%,
@@ -440,9 +441,14 @@
   --bg-elevated: color-mix(in srgb, var(--color-black) 20%, transparent);
   --bg-overlay: color-mix(in srgb, var(--color-black) 50%, transparent);
   --bg-primary-saturated: var(--color-soft-pink-200);
-  --bg-danger-saturated: var(--color-red-400);
-  --ring-default: #473036;
-  --ring-danger: #45282c;
+  --bg-danger-saturated: var(--color-red-300);
+  --ring-default: var(--color-soft-pink-300);
+  --ring-danger: var(--color-red-300);
+  --ring: var(--color-soft-pink-100);
+  --background: var(--bg-subtle);
+  --card: var(--bg-plain);
+  --sidebar: var(--bg-plain);
+  --destructive-foreground: var(--text-inverse);
   --primary-foreground: var(--text-inverse);
   --secondary-foreground: var(--color-white);
 }
@@ -609,6 +615,79 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body), Arial, Helvetica, sans-serif;
+  }
+
+  :where(
+    a[href],
+    button,
+    summary,
+    [role="button"],
+    [role="link"]
+  ):focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    :where(a[href]:not([data-slot], :has(img, svg, article))):hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    :where(button, [role="button"]):not(
+        :disabled,
+        [aria-disabled="true"],
+        [data-disabled],
+        :has(input)
+      ):hover {
+      background-color: var(--bg-primary-fade);
+    }
+  }
+}
+
+/* Menu and select primitives ship with cursor-default in the utilities layer. */
+:where(
+  a[href],
+  button,
+  summary,
+  input:is(
+    [type="button"],
+    [type="submit"],
+    [type="reset"],
+    [type="checkbox"],
+    [type="radio"]
+  ),
+  select,
+  label:has(
+    :is(
+      input[type="checkbox"],
+      input[type="radio"],
+      [role="checkbox"],
+      [role="radio"]
+    )
+  ),
+  [role="button"],
+  [role="link"],
+  [role="checkbox"],
+  [role="radio"],
+  [role="switch"],
+  [role="tab"],
+  [role="option"],
+  [role="menuitem"],
+  [role="menuitemcheckbox"],
+  [role="menuitemradio"],
+  [data-slot="select-trigger"],
+  [data-slot="select-item"],
+  [data-slot="command-item"]
+):not(
+  [data-slot="sidebar-rail"],
+  [data-slot="dropdown-menu-trigger"]:has(input)
+) {
+  cursor: pointer;
+
+  &:is(:disabled, [aria-disabled="true"], [data-disabled]),
+  &:where(label):has(:is(:disabled, [aria-disabled="true"], [data-disabled])) {
+    cursor: not-allowed;
   }
 }
 

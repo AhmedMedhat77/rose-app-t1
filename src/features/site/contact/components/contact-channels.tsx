@@ -19,7 +19,7 @@ interface ChannelCardProps {
 
 function ChannelCard({ icon: Icon, title, text, action }: ChannelCardProps) {
   return (
-    <li className="border-border-muted bg-bg-plain dark:bg-bg-subtle shadow-subtle-sm flex gap-4 rounded-xl border p-5">
+    <li className="border-border-muted bg-bg-plain shadow-subtle-sm flex gap-4 rounded-xl border p-5">
       <span className="bg-bg-primary-fade text-text-primary flex size-12 shrink-0 items-center justify-center rounded-full">
         <Icon className="size-6" aria-hidden />
       </span>

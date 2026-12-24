@@ -12,7 +12,7 @@ export function AboutHero() {
   const t = useTranslations("AboutPage");
 
   return (
-    <section className="bg-bg-primary-fade dark:bg-bg-subtle overflow-hidden rounded-xl">
+    <section className="bg-bg-primary-fade dark:bg-bg-plain overflow-hidden rounded-xl">
       <div className="grid items-center gap-10 p-8 md:grid-cols-2 md:p-12">
         <div>
           <p className="text-soft-pink-500 text-sm font-bold tracking-[0.3em] uppercase rtl:tracking-normal">

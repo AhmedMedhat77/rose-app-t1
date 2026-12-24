@@ -17,7 +17,7 @@ import { ThemeMode } from "../components/theme-mode";
 import Deliver from "./deliver";
 
 const ICON_BUTTON =
-  "text-zinc-700 dark:text-text-plain relative flex size-9 shrink-0 items-center justify-center rounded-md transition-colors";
+  "text-zinc-700 dark:text-text-plain hover:bg-bg-muted hover:text-text-primary dark:hover:text-text-primary relative flex size-9 shrink-0 items-center justify-center rounded-md transition-colors";
 
 export function Header() {
   const t = useTranslations("Header");
@@ -26,7 +26,7 @@ export function Header() {
     <>
       <header className="sticky top-0 z-50 w-full">
         {/* Sticky rows 1-2 on mobile and tablet; from lg up the header element itself is sticky. */}
-        <div className="bg-background dark:bg-bg-subtle sticky top-0 z-40 lg:static">
+        <div className="bg-background dark:bg-bg-plain sticky top-0 z-40 lg:static">
           <div className="px-4 pt-[max(env(safe-area-inset-top),0.625rem)] sm:px-9 lg:pt-[env(safe-area-inset-top)]">
             <div className="mx-auto flex w-full flex-col lg:flex-row">
               {/* Row 1 - mobile: menu trigger, logo, cart. Account, wishlist, notifications, language and theme live in the menu drawer. */}

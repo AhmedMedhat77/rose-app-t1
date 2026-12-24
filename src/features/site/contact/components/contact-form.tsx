@@ -52,7 +52,7 @@ export function ContactForm() {
     <form
       noValidate
       onSubmit={form.handleSubmit(onSubmit)}
-      className="border-border-muted bg-bg-plain dark:bg-bg-subtle shadow-soft-lg rounded-xl border p-6 md:p-8"
+      className="border-border-muted bg-bg-plain shadow-soft-lg rounded-xl border p-6 md:p-8"
     >
       <h2 className="text-text-maroon-700 dark:text-text-maroon text-2xl font-bold">
         {t("formTitle")}

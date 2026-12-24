@@ -330,6 +330,8 @@
     }
   },
   "productFilter": {
+    "filtersTitle": "التصفية",
+    "filtersClose": "إغلاق",
     "filterCategory": "التصنيف",
     "filtersOccasion": "المناسبة",
     "filtersRating": "التقييم",
@@ -523,7 +525,8 @@
     "exploreGift": "استكشف الهدايا"
   },
   "mostPopular": {
-    "label": "الأكثر شعبية"
+    "label": "الأكثر شعبية",
+    "noProducts": "لا توجد منتجات."
   },
   "Gallery": {
     "label": "معرض الصور",
