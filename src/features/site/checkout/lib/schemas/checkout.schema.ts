@@ -1,6 +1,5 @@
-import { z } from "zod";
-
 import { PAYMENT_METHODS } from "@/shared/lib/types/payment.types";
+import { z } from "zod";
 
 type Translate = (key: "addressRequired") => string;
 

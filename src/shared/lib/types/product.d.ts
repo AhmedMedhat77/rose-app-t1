@@ -3,6 +3,8 @@ import type { TDiscountType } from "./discount.types";
 import type { IOccasionsItem } from "./occasion.types";
 import type { ITimeStamp } from "@/shared/lib/types/time";
 
+export type { TDiscountType };
+
 export type IProduct = {
   id: string;
   title: string;
@@ -14,16 +16,18 @@ export type IProduct = {
   discountType: TDiscountType | null;
   discountValue: string | null;
   cover: string;
+  gallery?: string | string[] | null;
   categoryId: string;
   subCategoryId: string | null;
+  immutable: boolean;
   createdAt: string;
   updatedAt: string;
+  deletedAt?: string | null;
   category: { id: string; title: string };
-  immutable: boolean;
   subCategory: { id: string; title: string } | null;
-  _count: ICount;
+  occasions?: { occasionId: string }[];
+  _count?: { reviews: number };
 };
-
 // Types for product overview
 interface IProductOverviewSubCategory extends ICategoryDetails {
   categoryId: string;
@@ -98,3 +102,18 @@ export interface ProductCardProduct {
   discountValue?: number | string | null;
   createdAt?: string | Date | null;
 }
+
+export interface TAddProductPayload {
+  title: string;
+  description?: string;
+  stock: number;
+  price: number;
+  discountType?: TDiscountType;
+  discountValue?: number;
+  cover?: string;
+  gallery?: string[];
+  categoryId: string;
+  occasionIds?: string[];
+}
+
+export type TUpdateProductPayload = Partial<TAddProductPayload>;
