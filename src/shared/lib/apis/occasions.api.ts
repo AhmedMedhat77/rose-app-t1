@@ -1,9 +1,15 @@
 import "server-only";
 
+import { API_URL } from "@/shared/lib/constants/config.constant";
 import { ApiError, apiFetch, type ApiFetchOptions } from "./fetch.api";
 import { uploadImage } from "./upload.api";
 import type { IOccasionsItem } from "@/shared/lib/types/occasion.types";
 import type { IPaginatedPayload } from "@/shared/lib/types/api";
+
+function toAbsoluteImageUrl(imageUrl: string) {
+  if (!imageUrl.startsWith("/")) return imageUrl;
+  return new URL(imageUrl, API_URL).toString();
+}
 
 export function getOccasions(
   query: NonNullable<ApiFetchOptions["query"]>,
@@ -40,7 +46,7 @@ export async function addOccasion(
   await apiFetch<void>("/occasions", {
     method: "POST",
     auth: accessToken,
-    body: { title, description, image: uploadedImageUrl },
+    body: { title, description, image: toAbsoluteImageUrl(uploadedImageUrl) },
   });
 }
 
@@ -69,7 +75,9 @@ export async function updateOccasion(
     auth: accessToken,
     body: {
       title,
-      ...(uploadedImageUrl ? { image: uploadedImageUrl } : {}),
+      ...(uploadedImageUrl
+        ? { image: toAbsoluteImageUrl(uploadedImageUrl) }
+        : {}),
     },
   });
 }

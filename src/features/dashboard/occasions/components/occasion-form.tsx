@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ImageIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
 import { Button } from "@/shared/ui/button";
@@ -19,7 +20,7 @@ interface OccasionFormProps {
   defaultTitle?: string;
   currentImageUrl?: string | null;
   isPending: boolean;
-  onSubmit: (formData: FormData) => void;
+  onSubmit: (formData: FormData, options?: { onSuccess?: () => void }) => void;
 }
 
 export function OccasionForm({
@@ -32,6 +33,7 @@ export function OccasionForm({
 }: OccasionFormProps) {
   const t = useTranslations("Dashboard");
   const isEdit = mode === "edit";
+  const [resetKey, setResetKey] = useState(0);
 
   const form = useForm<TOccasionFormValues>({
     resolver: zodResolver(
@@ -65,7 +67,14 @@ export function OccasionForm({
       formData.append("description", values.description);
     }
     if (values.img) formData.append("image", values.img);
-    onSubmit(formData);
+    onSubmit(formData, {
+      onSuccess: () => {
+        if (!isEdit) {
+          form.reset();
+          setResetKey((key) => key + 1);
+        }
+      },
+    });
   }
 
   return (
@@ -73,11 +82,13 @@ export function OccasionForm({
       <h1 className="text-2xl font-semibold">{heading}</h1>
 
       <form
+        autoComplete="off"
         onSubmit={form.handleSubmit(handleValidSubmit)}
         className="bg-bg-plain flex min-h-95.5 flex-col justify-between gap-6 rounded-2xl p-6"
       >
         <div className="flex flex-col gap-4.5">
           <TitleImageFields
+            key={resetKey}
             mode={mode}
             control={form.control}
             titleLabel={t("occasion-title")}
