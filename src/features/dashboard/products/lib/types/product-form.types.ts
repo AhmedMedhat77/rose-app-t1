@@ -22,6 +22,11 @@ export type TEditProductFormValues = z.infer<
   ReturnType<typeof createEditProductSchema>
 >;
 
+/** Edit values plus the existing gallery URLs retained during submission. */
+export type TEditProductSubmitValues = TEditProductFormValues & {
+  keptGalleryUrls: string[];
+};
+
 /** Internal field shape used while React Hook Form combines either mode. */
 export type TProductFormFields = TBaseProductFormValues & {
   cover?: File;

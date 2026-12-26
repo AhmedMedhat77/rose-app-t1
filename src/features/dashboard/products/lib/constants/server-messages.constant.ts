@@ -1,0 +1,16 @@
+export const serverMessages = {
+  titleRequired: "Product title is required",
+  descriptionRequired: "Product description is required",
+  priceInvalid: "Please enter a valid price",
+  discountInvalid: "Please enter a valid discount",
+  discountRange: "Discount must be between 0 and 100",
+  discountExceedsPrice: "Fixed discount cannot exceed the product price",
+  quantityRequired: "Product quantity is required",
+  quantityInvalid: "Please enter a valid quantity",
+  categoryRequired: "Please select a category",
+  occasionRequired: "Please select an occasion",
+  coverRequired: "Product cover is required",
+  galleryRequired: "Product gallery images are required",
+  imageSize: "Image must be 5MB or less",
+  imageType: "Image must be a JPEG, PNG, GIF, or WebP file",
+};

@@ -1,4 +1,4 @@
-import type { TPaymentMethod } from "@/shared/lib/types/payment.types";
+import { TPaymentMethod } from "./payment.types";
 
 export type TOrderStatus =
   | "PENDING"

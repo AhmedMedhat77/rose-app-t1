@@ -30,8 +30,22 @@ export interface TProductSchemaMessages {
   imageType: string;
 }
 
+type TBaseProductSchemaMessages = Pick<
+  TProductSchemaMessages,
+  | "titleRequired"
+  | "descriptionRequired"
+  | "priceInvalid"
+  | "discountInvalid"
+  | "discountRange"
+  | "discountExceedsPrice"
+  | "quantityRequired"
+  | "quantityInvalid"
+  | "categoryRequired"
+  | "occasionRequired"
+>;
+
 /** Creates validation for shared add and edit product fields. */
-export function createBaseProductSchema(messages: TProductSchemaMessages) {
+export function createBaseProductSchema(messages: TBaseProductSchemaMessages) {
   const optionalNumber = z
     .union([z.number(), z.string(), z.undefined()])
     .transform((value) =>
@@ -176,6 +190,6 @@ export function createAddProductSchema(messages: TProductSchemaMessages) {
 }
 
 /** Creates validation for edit mode without image fields. */
-export function createEditProductSchema(messages: TProductSchemaMessages) {
+export function createEditProductSchema(messages: TBaseProductSchemaMessages) {
   return createBaseProductSchema(messages);
 }
