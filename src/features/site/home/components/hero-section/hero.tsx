@@ -7,6 +7,7 @@ import { cn } from "cn";
 import { HeroBadge } from "./hero-badge";
 import { HeroSlider } from "./hero-slider";
 import { CARDS } from "../../lib/constants/hero.constant";
+import Link from "next/link";
 
 const OVERLAY =
   "absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent";
@@ -41,7 +42,12 @@ export function Hero() {
             <h2 className="text-xl leading-snug font-semibold sm:text-2xl">
               {t("side.title")}
             </h2>
-            <Button type="button" className={cn(LIGHT_BUTTON, "min-h-11 px-4")}>
+            <Button
+              type="button"
+              render={<Link href="/products" />}
+              nativeButton={false}
+              className={cn(LIGHT_BUTTON, "min-h-11 px-4")}
+            >
               {t("side.button")}
               <ArrowRight aria-hidden="true" className="rtl:rotate-180" />
             </Button>

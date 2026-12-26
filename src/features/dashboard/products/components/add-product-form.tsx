@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { useAddProduct } from "../hooks/use-add-product";
-import type { TProductSelectState } from "../lib/types/product.types";
+import type { TProductSelectState } from "../lib/types/product-form.types";
 import { ProductForm } from "./product-form";
 
 interface AddProductFormProps {

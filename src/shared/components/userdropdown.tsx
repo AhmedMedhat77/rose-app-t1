@@ -60,7 +60,7 @@ export default function UserDropdown() {
             />
           }
         >
-          <UserRound aria-hidden="true" className="size-6 shrink-0" />
+          <UserRound aria-hidden="true" className="size-6 shrink-0 lg:hidden" />
           <span className="hidden flex-col items-start lg:flex">
             <span className="text-text-soft text-xs font-normal">
               {t("hello")}

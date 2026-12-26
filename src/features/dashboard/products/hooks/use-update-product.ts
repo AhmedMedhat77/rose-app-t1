@@ -9,7 +9,7 @@ import { addToast } from "@/shared/ui/toast";
 
 import { updateProductAction } from "../lib/actions/update-product.action";
 import { PRODUCTS_QUERY_KEY } from "../lib/constants/product.constant";
-import type { TEditProductSubmitValues } from "../lib/types/product.types";
+import type { TEditProductSubmitValues } from "../lib/types/product-form.types";
 import { ActionError, getErrorMessage } from "../lib/utils/action-error.util";
 
 function createFormData(values: TEditProductSubmitValues) {
@@ -25,8 +25,6 @@ function createFormData(values: TEditProductSubmitValues) {
   formData.append("stock", String(values.stock));
   formData.append("categoryId", values.categoryId);
   formData.append("occasionId", values.occasionId);
-  if (values.cover) formData.append("cover", values.cover);
-  values.gallery.forEach((file) => formData.append("gallery", file));
   values.keptGalleryUrls.forEach((url) => formData.append("keptGallery", url));
   return formData;
 }

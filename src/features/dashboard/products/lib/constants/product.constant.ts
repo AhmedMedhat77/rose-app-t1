@@ -1,4 +1,6 @@
-export const PRODUCT_IMAGE_MAX_SIZE = 5 * 1024 * 1024;
+export const PRODUCT_IMAGE_MAX_SIZE = 5 * 1024 * 1024; // 5 MB
+export const PRODUCT_GALLERY_MAX_COUNT = 5;
+export const PRODUCT_TOTAL_IMAGE_MAX_SIZE = 25 * 1024 * 1024; // 25 MB
 export const PRODUCT_IMAGE_TYPES = [
   "image/jpeg",
   "image/png",

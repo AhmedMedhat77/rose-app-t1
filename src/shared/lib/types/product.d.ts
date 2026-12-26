@@ -103,6 +103,12 @@ export interface ProductCardProduct {
   createdAt?: string | Date | null;
 }
 
+export interface ProductFormProduct extends IProduct {
+  gallery?: string | string[] | null;
+  deletedAt?: string | null;
+  occasions?: unknown[];
+}
+
 export interface TAddProductPayload {
   title: string;
   description?: string;

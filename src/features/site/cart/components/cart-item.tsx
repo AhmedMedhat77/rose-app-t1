@@ -78,6 +78,7 @@ export default function CartItem({
             label={t("remove")}
             onClick={onRemove}
             disabled={isRemoving}
+            className="dark:bg-bg-secondary-faint dark:text-text-plain dark:hover:bg-bg-secondary-fade"
           />
         </div>
 
