@@ -26,6 +26,20 @@ function toErrorKey(error: unknown): TOccasionActionErrorKey {
   return "request-failed";
 }
 
+function assertValidOccasionId(id: string) {
+  if (
+    typeof id !== "string" ||
+    !id ||
+    id.trim() !== id ||
+    id === "." ||
+    id === ".." ||
+    id.includes("/") ||
+    id.includes("\\")
+  ) {
+    throw new ApiError(400, "Invalid occasion id");
+  }
+}
+
 function assertValidOccasion(formData: FormData, mode: "add" | "edit") {
   const schema = createOccasionSchema(
     {
@@ -88,11 +102,15 @@ export async function addOccasionAction(formData: FormData) {
 
 export async function updateOccasionAction(id: string, formData: FormData) {
   return withAdminToken((token) => {
+    assertValidOccasionId(id);
     assertValidOccasion(formData, "edit");
     return updateOccasion(id, formData, token);
   });
 }
 
 export async function deleteOccasionAction(id: string) {
-  return withAdminToken((token) => deleteOccasion(id, token));
+  return withAdminToken((token) => {
+    assertValidOccasionId(id);
+    return deleteOccasion(id, token);
+  });
 }

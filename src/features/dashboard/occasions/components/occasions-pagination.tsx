@@ -2,6 +2,7 @@ import { Pagination } from "@/shared/ui/pagination";
 import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 import { PaginationSkeleton } from "@/shared/skeletons/pagination.skeleton";
 
+import { OCCASIONS_MAX_PAGE_SIZE } from "../lib/constants/occasions.constant";
 import type { OccasionsQueryProps } from "../lib/types/occasion-management.types";
 import {
   getDashboardOccasions,
@@ -23,6 +24,7 @@ async function OccasionsPaginationContent({
       className="mb-10"
       totalItems={result.metadata.total}
       pageSize={result.metadata.limit}
+      maxPageSize={OCCASIONS_MAX_PAGE_SIZE}
     />
   );
 }
