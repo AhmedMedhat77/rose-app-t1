@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 import type { TStatisticsQuery } from "../lib/schemas/statistics.schema";
-import { overviewKeys } from "../lib/constant/overview.keys";
+import { overviewKeys } from "../lib/constants/overview-keys.constant";
 import {
   fetchAdminStatistics,
   StatisticsError,
@@ -17,7 +17,7 @@ import {
   MAX_TOP_PRODUCTS_LIMIT,
   STATISTICS_STALE_TIME_MS,
   TOP_PRODUCTS_STEP,
-} from "../lib/constant/statistics.constant";
+} from "../lib/constants/statistics.constant";
 
 const MAX_RETRIES = 2;
 

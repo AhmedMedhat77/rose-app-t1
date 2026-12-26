@@ -53,7 +53,7 @@ export default function ResetPasswordSent({
       <p className="text-center text-sm font-medium">
         {t("needHelp")}{" "}
         <Link
-          href="/contact-us"
+          href="/contact"
           className="text-primary font-bold hover:underline"
         >
           {t("contactUs")}

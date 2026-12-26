@@ -11,9 +11,9 @@ import { useSendEmailVerification } from "@/features/site/auth/hooks/use-send-em
 import {
   clearOtpSent,
   getRemainingSeconds,
-} from "@/features/site/auth/lib/otp-cooldown";
-import { createConfirmEmailSchema } from "@/features/site/auth/schemas/confirm-email.schema";
-import { TConfirmEmailFormValues } from "@/features/site/auth/types/confirm-email.types";
+} from "@/features/site/auth/lib/utils/otp-cooldown.util";
+import { createConfirmEmailSchema } from "@/features/site/auth/lib/schemas/confirm-email.schema";
+import { TConfirmEmailFormValues } from "@/features/site/auth/lib/types/confirm-email.types";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/shared/ui/input-otp";
@@ -68,10 +68,7 @@ export default function ConfirmEmailVerificationForm({
           clearOtpSent();
           onConfirmed();
         },
-        onError: (error) => {
-          addToast(TOAST_STATE.Unsuccessful, error.message);
-          resetField("code");
-        },
+        onError: () => resetField("code"),
       },
     );
   });
@@ -85,9 +82,6 @@ export default function ConfirmEmailVerificationForm({
         onSuccess: () => {
           sync();
           addToast(TOAST_STATE.Successful, t("codeResent"));
-        },
-        onError: (error) => {
-          addToast(TOAST_STATE.Unsuccessful, error.message);
         },
       },
     );

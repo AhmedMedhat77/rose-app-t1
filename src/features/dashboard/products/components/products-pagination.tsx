@@ -4,7 +4,7 @@ import { Pagination } from "@/shared/ui/pagination";
 import { getCachedProductsPage } from "@/shared/lib/apis/products.api";
 
 import { getProductsQuery } from "../lib/utils/products-query.util";
-import type { ProductsQueryProps } from "@/features/site/products/types/product";
+import { ProductsQueryProps } from "@/shared/lib/types/product";
 
 async function ProductsPaginationContent({ searchParams }: ProductsQueryProps) {
   const query = getProductsQuery(await searchParams);

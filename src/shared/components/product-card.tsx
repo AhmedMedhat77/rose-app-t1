@@ -1,4 +1,4 @@
-import type { IProduct } from "@/features/site/products/types/product";
+import { IProduct } from "../lib/types/product";
 import { ProductCardCompound } from "./product-card-compound";
 
 interface ProductCardProps {

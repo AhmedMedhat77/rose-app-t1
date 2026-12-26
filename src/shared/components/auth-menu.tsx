@@ -7,12 +7,13 @@ import LoginPopover from "@/features/site/auth/components/login-popover";
 export default function AuthMenu({ loginLabel }: { loginLabel: string }) {
   const { data: session, status } = useSession();
 
-  // نحجز مكان بنفس الحجم، عشان الـ Header ما يقفزش وما يظهرش "Login" لحظة
+  // Reserve the trigger's own box (icon only on mobile, icon + label from sm)
+  // so the header row does not wrap and shift the page (CLS) while loading.
   if (status === "loading") {
     return (
       <div
         aria-hidden="true"
-        className="bg-muted h-11 w-6.5 animate-pulse rounded-md sm:w-11 lg:w-22"
+        className="bg-muted size-9 animate-pulse rounded-md sm:w-24"
       />
     );
   }

@@ -1,17 +1,18 @@
 "use client";
 
-import { useMemo, useState, type ComponentType } from "react";
-import { FormProvider, useForm } from "react-hook-form";
+import PaymentTitle from "@/features/site/checkout/components/payment-title";
+import Stepper from "@/shared/components/stepper";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
-import Stepper from "@/shared/components/stepper";
-import ShippingStep from "./shipping-step";
-import PaymentStep from "./payment-step";
+import { useMemo, useState, type ComponentType } from "react";
+import { FormProvider, useForm } from "react-hook-form";
 import { createCheckoutSchema } from "../lib/schemas/checkout.schema";
 import {
   ICheckoutFormValues,
   ICheckoutStepProps,
 } from "../lib/types/checkout.types";
+import PaymentStep from "./payment-step";
+import ShippingStep from "./shipping-step";
 
 type CheckoutStep = {
   id: string;
@@ -48,14 +49,6 @@ export default function CheckoutFlow() {
 
   const handleNext = async () => {
     const isValid = await methods.trigger(fields);
-    console.log(
-      "isValid:",
-      isValid,
-      "value:",
-      methods.getValues("addressId"),
-      "error:",
-      methods.getFieldState("addressId").error,
-    );
     if (!isValid) return;
 
     setStepIndex((index) => Math.min(index + 1, STEPS.length - 1));
@@ -66,22 +59,25 @@ export default function CheckoutFlow() {
   };
 
   return (
-    <FormProvider {...methods}>
-      <div className="flex flex-col gap-8">
-        <p className="sr-only">
-          {t("stepOf", {
-            current: stepIndex + 1,
-            total: STEPS.length,
-          })}
-        </p>
-        <Stepper
-          step={stepIndex + 1}
-          totalSteps={STEPS.length}
-          fullWidth
-          className="bg-bg-maroon-secondary"
-        />
-        <Component onNext={handleNext} onBack={handleBack} />
-      </div>
-    </FormProvider>
+    <>
+      <FormProvider {...methods}>
+        <div className="flex flex-col gap-8">
+          <p className="sr-only">
+            {t("stepOf", {
+              current: stepIndex + 1,
+              total: STEPS.length,
+            })}
+          </p>
+          <Stepper
+            step={stepIndex + 1}
+            totalSteps={STEPS.length}
+            fullWidth
+            className="bg-bg-maroon-secondary"
+          />
+          {stepIndex === 1 && <PaymentTitle onBack={handleBack} />}
+          <Component onNext={handleNext} onBack={handleBack} />
+        </div>
+      </FormProvider>
+    </>
   );
 }

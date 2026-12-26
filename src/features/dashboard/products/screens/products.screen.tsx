@@ -5,9 +5,9 @@ import { Link } from "@/i18n/navigation";
 import { Button } from "@/shared/ui/button";
 
 import { ProductsSearch } from "../components/products-search";
-import type { ProductsQueryProps } from "@/features/site/products/types/product";
 import { ProductsSection } from "../components/products-section";
 import { ProductsPagination } from "../components/products-pagination";
+import { ProductsQueryProps } from "@/shared/lib/types/product";
 
 export default async function ProductsScreen({
   searchParams,

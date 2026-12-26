@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
+import { Button } from "@/shared/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { Button } from "@/shared/ui/button";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 
 import {
   Carousel,
@@ -13,7 +13,7 @@ import {
   CarouselItem,
 } from "@/shared/ui/carousel";
 import { cn } from "cn";
-import { SLIDES } from "../../constants/hero";
+import { SLIDES } from "../../lib/constants/hero.constant";
 const LIGHT_BUTTON =
   "w-fit bg-bg-danger-fade text-red-800 hover:bg-bg-danger-faint dark:bg-maroon-50";
 export function HeroSlider() {
@@ -38,18 +38,16 @@ export function HeroSlider() {
       className="relative"
     >
       <CarouselContent>
-        {SLIDES.map((slide, index) => (
+        {SLIDES.map((slide) => (
           <CarouselItem key={slide.id}>
             <div className="text-text-inverse dark:text-secondary-foreground relative h-80 overflow-hidden rounded-2xl sm:h-96 lg:h-110">
               <Image
                 src={slide.image}
                 alt={t(`slides.${slide.id}.title`)}
                 fill
-                loading={index === 0 ? "eager" : "lazy"}
-                preload={index === 0}
-                fetchPriority={index === 0 ? "high" : undefined}
-                quality={65}
-                sizes="(min-width: 1024px) 67vw, 90vw"
+                loading="eager"
+                fetchPriority="high"
+                sizes="(min-width: 1024px) 70vw, 90vw"
                 className="h-[27.4rem] object-cover object-center"
               />
               <div className="absolute inset-0 bg-linear-to-r from-black/60 to-transparent rtl:bg-linear-to-l" />

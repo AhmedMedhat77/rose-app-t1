@@ -4,7 +4,6 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { useTranslations } from "next-intl";
 import { MoreVertical, Pencil, Trash2 } from "lucide-react";
 
-import type { IProduct } from "@/features/site/products/types/product";
 import { Button } from "@/shared/ui/button";
 import {
   DropdownMenu,
@@ -16,6 +15,7 @@ import { formatRating } from "../lib/utils/format-rating.util";
 import { LOW_STOCK_THRESHOLD } from "../lib/constant/products.constant";
 import { dataTableFeatures } from "../../shared/components/data-table-features";
 import { formatCurrency } from "@/shared/lib/utils/currency.util";
+import { IProduct } from "@/shared/lib/types/product";
 
 type Translator = ReturnType<typeof useTranslations<"Dashboard">>;
 
@@ -88,7 +88,7 @@ export const getProductsColumns = ({
     },
     cell: ({ row }) => (
       <span className="text-xs">
-        {row.original._count.orderItems.toLocaleString(locale)}
+        {row.original._count?.reviews.toLocaleString(locale) ?? "0"}
       </span>
     ),
   },

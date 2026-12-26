@@ -8,7 +8,7 @@ import { Input } from "@/shared/ui/input";
 
 import { IMAGE_TYPES } from "../lib/schemas/category.schema";
 
-import type { TCategoryFormValues } from "../types/categories.types";
+import type { TCategoryFormValues } from "../lib/types/category-management.types";
 
 interface TitleImageFieldsProps {
   mode: "add" | "edit";

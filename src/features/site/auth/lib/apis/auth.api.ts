@@ -4,25 +4,25 @@ import { apiFetch } from "@/shared/lib/apis/fetch.api";
 import {
   ILoginResponse,
   TLoginFormValues,
-} from "@/features/site/auth/types/login.types";
+} from "@/features/site/auth/lib/types/login.types";
 import {
   IConfirmEmailResponse,
   TConfirmEmailFormValues,
-} from "@/features/site/auth/types/confirm-email.types";
+} from "@/features/site/auth/lib/types/confirm-email.types";
 import {
   IForgotPasswordResponse,
   TForgotPasswordPayload,
-} from "@/features/site/auth/types/forgot-password.types";
+} from "@/features/site/auth/lib/types/forgot-password.types";
 import {
   IResetPasswordResponse,
   TResetPasswordPayload,
-} from "@/features/site/auth/types/reset-password.types";
+} from "@/features/site/auth/lib/types/reset-password.types";
 import {
   IRegisterResponse,
   ISendEmailVerificationResponse,
   TRegisterFormValues,
   TSendEmailVerificationValues,
-} from "@/features/site/auth/types/register.types";
+} from "@/features/site/auth/lib/types/register.types";
 
 async function postJson<T>(path: string, body: unknown): Promise<T> {
   const result = await apiFetch<T>(path, { method: "POST", body });

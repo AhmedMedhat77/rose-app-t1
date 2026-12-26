@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProductImage as SharedProductImage } from "@/shared/components/product-image";
 
 interface ProductImageProps {
   image: string;
@@ -7,13 +7,13 @@ interface ProductImageProps {
 
 export default function ProductImage({ image, title }: ProductImageProps) {
   return (
-    <Image
+    <SharedProductImage
       src={image}
       alt={title}
-      fill
-      priority
+      loading="eager"
+      fetchPriority="high"
       sizes="(max-width: 768px) 100vw, 50vw"
-      className="bg-white bg-center object-center"
+      className="bg-white object-contain object-center"
     />
   );
 }

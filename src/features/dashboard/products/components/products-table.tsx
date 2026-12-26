@@ -3,13 +3,12 @@
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import type { IProduct } from "@/features/site/products/types/product";
-
 import { useDeleteProduct } from "../hooks/use-delete-product";
 import { getProductsColumns } from "./products-columns";
 import { DataTable } from "./data-table";
 import { DeleteConfirmationDialog } from "../../shared/components/delete-confirmation-dialog";
 import { useRouter } from "next/navigation";
+import { IProduct } from "@/shared/lib/types/product";
 
 interface ProductsTableProps {
   products: IProduct[];

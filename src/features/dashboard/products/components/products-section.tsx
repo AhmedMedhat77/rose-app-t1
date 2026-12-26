@@ -6,8 +6,8 @@ import { getCachedProductsPage } from "@/shared/lib/apis/products.api";
 
 import { getProductsQuery } from "../lib/utils/products-query.util";
 import { ProductsTableSkeleton } from "../skeleton/product-table-skeleton";
-import type { ProductsQueryProps } from "@/features/site/products/types/product";
 import { ProductsTable } from "./products-table";
+import { ProductsQueryProps } from "@/shared/lib/types/product";
 
 async function ProductsContent({ searchParams }: ProductsQueryProps) {
   const t = await getTranslations("Dashboard");

@@ -1,9 +1,7 @@
 "use server";
 
-import { getSessionToken } from "@/shared/lib/utils/session-token.util";
-import { ApiError } from "@/shared/lib/apis/fetch.api";
-
 import { updateAddress } from "../apis/addresses.api";
+import { runAddressAction } from "../utils/address-action.util";
 import { updateAddressPayloadSchema } from "../schemas/addresses.schema";
 import type {
   TAddressActionResult,
@@ -32,36 +30,9 @@ export async function updateAddressAction(
     };
   }
 
-  const session = await getSessionToken();
-  const accessToken = session?.accessToken;
-
-  if (!accessToken) {
-    return {
-      success: false,
-      message: "Unauthorized",
-      code: 401,
-    };
-  }
-
-  try {
-    await updateAddress(accessToken, id, validation.data);
-
-    return {
-      success: true,
-      message: "Address updated successfully",
-    };
-  } catch (error) {
-    if (error instanceof ApiError) {
-      return {
-        success: false,
-        message: error.message,
-        code: error.code,
-      };
-    }
-
-    return {
-      success: false,
-      message: "Failed to update address",
-    };
-  }
+  return runAddressAction({
+    mutate: (accessToken) => updateAddress(accessToken, id, validation.data),
+    successMessage: "Address updated successfully",
+    failureMessage: "Failed to update address",
+  });
 }

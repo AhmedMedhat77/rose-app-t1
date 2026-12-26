@@ -2,7 +2,7 @@
 
 import { resetPasswordMutation } from "../lib/apis/auth.api";
 import { toActionError, TAuthActionResult } from "./action-result";
-import { TResetPasswordFormValues } from "../types/reset-password.types";
+import { TResetPasswordFormValues } from "../lib/types/reset-password.types";
 
 export async function resetPasswordAction(
   token: string,

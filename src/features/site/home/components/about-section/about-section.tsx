@@ -19,13 +19,9 @@ export default function AboutSection() {
 
         <h2 className="text-maroon-700 dark:text-soft-pink-200 mt-3 text-2xl leading-snug font-bold sm:text-3xl">
           {t("titleStart")}{" "}
-          <span className="text-soft-pink-500 dark:text-maroon-400">
-            {t("titleHighlight1")}
-          </span>{" "}
+          <span className="text-soft-pink-500">{t("titleHighlight1")}</span>{" "}
           {t("titleMiddle")}{" "}
-          <span className="text-soft-pink-500 dark:text-maroon-400">
-            {t("titleHighlight2")}
-          </span>{" "}
+          <span className="text-soft-pink-500">{t("titleHighlight2")}</span>{" "}
           {t("titleEnd")}
         </h2>
 

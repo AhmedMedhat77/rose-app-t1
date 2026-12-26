@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { ChangePasswordForm } from "@/features/site/account-settings/components/change-password-form";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("accountSettings.sidebar");
-
-  return { title: t("changePassword") };
-}
+export const generateMetadata = pageMetadata(
+  "dashboardChangePassword",
+  "/dashboard/account/change-password",
+  { index: false, follow: false },
+);
 
 export default async function AdminChangePasswordPage() {
   const t = await getTranslations("accountSettings.sidebar");

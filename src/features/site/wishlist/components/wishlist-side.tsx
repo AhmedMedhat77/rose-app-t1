@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import { Button } from "@/shared/ui/button";
 import { ProductCollection } from "@/shared/components/product-collection";
 
 import { useClearWishlist } from "../hooks/use-clear-wishlist";
@@ -16,11 +17,11 @@ import WishlistRow from "./wishlist-item";
 import {
   mapGuestWishlistProducts,
   mapWishlistItems,
-} from "../lib/utils/wishlist-mapper";
+} from "../lib/utils/wishlist-mapper.util";
 import {
   clearGuestWishlist,
   removeGuestWishlistItems,
-} from "../lib/utils/guest-wishlist-storage";
+} from "../lib/utils/guest-wishlist-storage.util";
 import { WishlistItem, WishlistViewItem } from "../lib/types/wishlist.types";
 
 type WishlistSideProps = {
@@ -30,11 +31,11 @@ type WishlistSideProps = {
 export default function WishlistSide({ initialItems }: WishlistSideProps) {
   // Translation
   const t = useTranslations("Wishlist");
+  const tError = useTranslations("RouteError");
 
   // State
   const { status } = useSession();
   const isGuest = status === "unauthenticated";
-  // const user = useWishlist();
   const user = useWishlist(initialItems);
   const guest = useGuestWishlistProducts(isGuest);
   const removeItem = useRemoveWishlistItem();
@@ -64,9 +65,17 @@ export default function WishlistSide({ initialItems }: WishlistSideProps) {
 
   if (isError) {
     return (
-      <p role="alert" className="text-text-danger">
-        {t("error")}
-      </p>
+      <div className="flex flex-col items-start gap-2">
+        <p role="alert" className="text-text-danger">
+          {t("error")}
+        </p>
+        <Button
+          variant="outline"
+          onClick={() => void (isGuest ? guest.refetch() : user.refetch())}
+        >
+          {tError("retry")}
+        </Button>
+      </div>
     );
   }
 

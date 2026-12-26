@@ -9,7 +9,6 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { getPathname, Link } from "@/i18n/navigation";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
-import type { UserProfile } from "@/shared/lib/types/profile.types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/shared/ui/avatar";
 import { Button } from "@/shared/ui/button";
 import {
@@ -22,6 +21,7 @@ import {
 } from "@/shared/ui/dropdown-menu";
 import { addToast } from "@/shared/ui/toast";
 import { DASHBOARD_ACCOUNT_PATH } from "../lib/constants/dashboard-navigation.constant";
+import { UserProfile } from "@/shared/lib/types/profile.types";
 
 export type DashboardUserMenuVariant = "desktop" | "mobile";
 

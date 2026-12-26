@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { User } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -7,7 +8,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 
-import LoginPopoverForm from "./login-popover-form";
+// The form (react-hook-form + zod) renders only when the popover opens.
+// Loading it on demand keeps it out of every page's initial JavaScript.
+const LoginPopoverForm = dynamic(() => import("./login-form"), {
+  ssr: false,
+});
 
 const TRIGGER_CLASS =
   "text-text-plain hover:text-text-primary flex items-center gap-1  transition-colors";
@@ -40,7 +45,7 @@ export default function LoginPopover({ label }: { label: string }) {
   const trigger = (
     <>
       <User aria-hidden="true" size={20} />
-      <span className="hidden lg:inline">{label}</span>
+      <span className="sr-only sm:not-sr-only">{label}</span>
     </>
   );
 
@@ -116,7 +121,7 @@ export default function LoginPopover({ label }: { label: string }) {
           </Link>
         </nav>
 
-        <LoginPopoverForm />
+        <LoginPopoverForm variant="popover" />
       </PopoverContent>
     </Popover>
   );

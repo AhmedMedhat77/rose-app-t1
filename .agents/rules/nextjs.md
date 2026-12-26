@@ -160,7 +160,9 @@ Use `retry()` to re-fetch and re-render the segment's children. Use `reset()` on
 
 ## Metadata
 
-Export `metadata` or `generateMetadata` from every page:
+Export `metadata` or `generateMetadata` from every page. For site pages use the `pageMetadata` and `buildMetadata` helpers: they add canonical, hreflang, Open Graph and robots. See `seo-performance.md`.
+
+Plain API shape:
 
 ```typescript
 // Static metadata
@@ -278,6 +280,8 @@ import Image from "next/image";
 // ❌ Bad
 <img src={product.imageUrl} alt={product.name} />
 ```
+
+Loading priority (`fetchPriority`, `loading`, `preload`) and `sizes` rules for LCP and CLS live in `seo-performance.md`.
 
 **Next 16 image config notes:**
 

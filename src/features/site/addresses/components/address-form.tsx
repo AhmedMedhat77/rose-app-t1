@@ -8,8 +8,8 @@ import Stepper from "@/shared/components/stepper";
 import AddressDetailsStep from "./address-details-step";
 import AddressLocationStep from "./address-location-step";
 
+import type { IAddress } from "@/shared/lib/types/address.types";
 import type {
-  IAddress,
   TAddressFormValues,
   TCreateAddressPayload,
 } from "../lib/types/addresses.types";

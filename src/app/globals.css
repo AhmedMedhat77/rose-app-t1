@@ -116,6 +116,7 @@
   --bg-maroon: var(--color-maroon-500);
   --bg-maroon-secondary: var(--color-maroon-600);
   --text-maroon: var(--color-maroon-600);
+  --text-maroon-500: var(--color-maroon-500);
   --text-maroon-700: var(--color-maroon-700);
   --text-soft-pink-500: #ff668b;
   --text-zinc-700: var(--color-zinc-700);
@@ -250,10 +251,10 @@
   --bg-maroon: var(--color-maroon-500);
   --bg-maroon-secondary: var(--color-pink-200);
   --text-maroon: var(--color-soft-pink-200);
+  --text-maroon-500: var(--color-maroon-500);
   --text-maroon-700: var(--color-soft-pink-200);
-  --text-soft-pink-500: var(
-    --color-maroon-400
-  ); /* --bg-primary-fade: var(--color-zinc-700); */
+  /* maroon-200: 7.1:1 on zinc-800, 4.9:1 on zinc-700 (maroon-400 was 3.8:1). */
+  --text-soft-pink-500: var(--color-maroon-200);
 
   --bg-plain: var(--color-zinc-700);
   --bg-subtle: var(--color-zinc-800);
@@ -304,7 +305,8 @@
     var(--color-yellow-500) 25%,
     transparent
   );
-  --bg-danger: var(--color-red-500);
+  /* red-600: white text 4.8:1 (red-500 was 3.8:1). */
+  --bg-danger: var(--color-red-600);
   --bg-danger-faint: color-mix(in srgb, var(--color-red-500) 50%, transparent);
   --bg-danger-fade: var(--color-maroon-850);
   --text-plain: var(--color-zinc-50);
@@ -324,10 +326,12 @@
     var(--color-soft-pink-300) 25%,
     transparent
   );
-  --text-info: var(--color-blue-500);
+  /* blue-400: 5.7:1 on zinc-800 (blue-500 was 3.9:1). */
+  --text-info: var(--color-blue-400);
   --text-info-faint: var(--color-blue-900);
   --text-info-fade: color-mix(in srgb, var(--color-blue-500) 25%, transparent);
-  --text-secondary: var(--color-maroon-600);
+  /* maroon-200: 7.1:1 on zinc-800 (maroon-600 was 2.1:1). */
+  --text-secondary: var(--color-maroon-200);
   --text-secondary-faint: color-mix(
     in srgb,
     var(--color-maroon-600) 50%,
@@ -594,6 +598,16 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body), Arial, Helvetica, sans-serif;
@@ -623,9 +637,71 @@
   }
 }
 
+/*
+ * Suspense reveal (shared/components/suspense-reveal.tsx).
+ * Asymmetric timing: the skeleton leaves fast, the content arrives gently.
+ * The ease-out curve decelerates like a damped spring.
+ */
+:root {
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-skeleton-exit: 180ms;
+  --duration-content-fade: 320ms;
+  --duration-content-rise: 520ms;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.skeleton-exit) {
+  animation: var(--duration-skeleton-exit) ease-out both reveal-fade reverse;
+}
+
+::view-transition-new(.content-enter) {
+  animation:
+    var(--duration-content-fade) var(--ease-reveal) 80ms both reveal-fade,
+    var(--duration-content-rise) var(--ease-reveal) both reveal-rise;
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes reveal-rise {
+  from {
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none !important;
+  }
+
+  /* Keep the crossfade, drop the movement and blur. */
+  ::view-transition-old(.skeleton-exit),
+  ::view-transition-new(.content-enter) {
+    animation: 150ms ease both reveal-opacity;
+  }
+
+  ::view-transition-old(.skeleton-exit) {
+    animation-direction: reverse;
+  }
+}
+
+@keyframes reveal-opacity {
+  from {
+    opacity: 0;
   }
 }
 

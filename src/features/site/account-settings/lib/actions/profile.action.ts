@@ -2,12 +2,9 @@
 
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 import { ApiError } from "@/shared/lib/apis/fetch.api";
+import { uploadImage } from "@/shared/lib/apis/upload.api";
 
-import {
-  deleteAccount,
-  updateProfile,
-  uploadProfilePhoto,
-} from "../apis/profile.api";
+import { deleteAccount, updateProfile } from "@/shared/lib/apis/profile.api";
 import { createProfileSchema } from "../schemas/profile.schema";
 import type {
   DeleteAccountActionResult,
@@ -61,7 +58,11 @@ export async function updateProfileAction(
 
   try {
     const photo = parsed.data.photo
-      ? await uploadProfilePhoto(accessToken, parsed.data.photo)
+      ? await uploadImage(
+          parsed.data.photo,
+          accessToken,
+          "Failed to upload photo",
+        )
       : undefined;
 
     const user = await updateProfile(accessToken, {

@@ -1,20 +1,7 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
-import RegisterScreen from "@/features/site/auth/screens/register.screen";
-import { getLocalizedPageMetadata } from "@/shared/lib/utils/metadata.util";
+export const generateMetadata = pageMetadata("register", "/register", {
+  index: false,
+});
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  return getLocalizedPageMetadata({
-    locale,
-    pageKey: "register",
-    path: "/register",
-    noIndex: true,
-  });
-}
-
-export default RegisterScreen;
+export { default } from "@/features/site/auth/screens/register.screen";

@@ -6,7 +6,7 @@ import { useSession } from "next-auth/react";
 import { MapPinPen } from "lucide-react";
 
 const AddressesDialog = dynamic(
-  () => import("@/features/site/addresses/components/addresses-dialog"),
+  () => import("@/shared/components/addresses-dialog"),
   { ssr: false },
 );
 

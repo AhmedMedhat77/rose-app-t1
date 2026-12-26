@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-
 import ProductsScreen from "@/features/dashboard/products/screens/products.screen";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("Dashboard");
-
-  return {
-    title: t("AllProducts"),
-  };
-}
+export const generateMetadata = pageMetadata(
+  "dashboardProducts",
+  "/dashboard/products",
+  { index: false, follow: false },
+);
 
 export default ProductsScreen;

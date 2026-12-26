@@ -68,7 +68,7 @@ export function ProfilePhotoUpload({
       <div className="relative shrink-0">
         <Avatar className="size-30">
           <AvatarImage
-            src={previewUrl ?? currentPhotoUrl ?? undefined}
+            src={previewUrl || currentPhotoUrl || undefined}
             alt=""
           />
           <AvatarFallback className="text-2xl">{initials}</AvatarFallback>
@@ -78,7 +78,7 @@ export function ProfilePhotoUpload({
           type="button"
           variant="subtle"
           size="icon"
-          className="bg-bg-subtle absolute end-0 bottom-0 size-8 rounded-full"
+          className="bg-bg-subtle absolute inset-e-0 bottom-0 size-8 rounded-full"
           aria-label={t("photo.changeAriaLabel")}
           onClick={() => inputRef.current?.click()}
         >

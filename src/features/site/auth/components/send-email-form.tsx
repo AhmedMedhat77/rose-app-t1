@@ -4,17 +4,15 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 
-import { createSendEmailVerificationSchema } from "@/features/site/auth/schemas";
-import { TSendEmailVerificationValues } from "@/features/site/auth/types";
+import { createSendEmailVerificationSchema } from "@/features/site/auth/lib/schemas";
+import { TSendEmailVerificationValues } from "@/features/site/auth/lib/types";
 import { Link } from "@/i18n/navigation";
-import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
-import { addToast } from "@/shared/ui/toast";
 
 import FormDivider from "./shared/form-divider";
 import { useSendEmailVerification } from "../hooks/use-send-email-verification";
-import { getRemainingSeconds } from "../lib/otp-cooldown";
+import { getRemainingSeconds } from "../lib/utils/otp-cooldown.util";
 
 export default function SendEmailVerificationForm({
   onSent,
@@ -49,7 +47,6 @@ export default function SendEmailVerificationForm({
 
     mutate(values, {
       onSuccess: () => onSent(values.email),
-      onError: (error) => addToast(TOAST_STATE.Unsuccessful, error.message),
     });
   });
 

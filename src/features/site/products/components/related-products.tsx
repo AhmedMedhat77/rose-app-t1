@@ -1,46 +1,18 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 
-import type { IProduct } from "@/features/site/products/types/product";
-import type { IApiResponse, IPaginatedPayload } from "@/shared/lib/types/api";
-import SectionsTitle from "@/shared/components/SectionsTitle";
 import ProductsCarousel from "@/shared/components/products-carousel";
+import SectionsTitle from "@/shared/components/sections-title";
 import { ProductsCarouselSkeleton } from "@/shared/skeletons/products-carousel.skeleton";
 
-const RELATED_PRODUCTS_LIMIT = 9;
+import { Button } from "@/shared/ui/button";
+
+import { useRelatedProducts } from "../hooks/use-related-products";
 
 interface RelatedProductsProps {
   productId: string;
   categoryId: string;
-}
-
-async function fetchRelatedProducts(
-  categoryId: string,
-  signal: AbortSignal,
-): Promise<IProduct[]> {
-  const params = new URLSearchParams({
-    categoryId,
-    limit: String(RELATED_PRODUCTS_LIMIT),
-  });
-  const response = await fetch(`/api/products/search?${params}`, {
-    cache: "no-store",
-    signal,
-  });
-
-  if (!response.ok) {
-    throw new Error(`Failed to load related products (${response.status})`);
-  }
-
-  const result: IApiResponse<IPaginatedPayload<IProduct>> =
-    await response.json();
-
-  if (!result.status) {
-    throw new Error(result.message || "Failed to load related products");
-  }
-
-  return result.payload.data;
 }
 
 export function RelatedProducts({
@@ -51,10 +23,8 @@ export function RelatedProducts({
   const t = useTranslations();
 
   // Query
-  const { data, isPending } = useQuery({
-    queryKey: ["products", "related", categoryId],
-    queryFn: ({ signal }) => fetchRelatedProducts(categoryId, signal),
-  });
+  const { data, isPending, isError, isFetching, refetch } =
+    useRelatedProducts(categoryId);
 
   return (
     <section className="mt-16 mb-24 flex flex-col">
@@ -62,7 +32,14 @@ export function RelatedProducts({
         <SectionsTitle mainTitle={t("Product.relatedProducts")} />
       </div>
       {isPending && <ProductsCarouselSkeleton />}
-      {!isPending && !data && <p>{t("ProductsCarousel.error")}</p>}
+      {isError && (
+        <div className="flex flex-col items-center gap-2">
+          <p>{t("ProductsCarousel.error")}</p>
+          <Button disabled={isFetching} onClick={() => void refetch()}>
+            {t("RouteError.retry")}
+          </Button>
+        </div>
+      )}
       {data && (
         <ProductsCarousel
           productsList={data.filter((product) => product.id !== productId)}

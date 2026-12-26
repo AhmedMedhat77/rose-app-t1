@@ -24,7 +24,7 @@ export function DashboardLogo({ className }: DashboardLogoProps) {
         height={105}
         sizes="(min-width: 64rem) 112px, 48px"
         className="h-auto w-12 lg:w-28"
-        loading="eager"
+        loading="lazy"
       />
     </Link>
   );

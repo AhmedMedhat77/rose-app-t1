@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 
 import { HeaderIconBadge } from "@/shared/components/header-icon-badge";
 
-import { useCartContext } from "../context/cart-provider";
+import { useCartContext } from "@/shared/providers/cart.provider";
 
 export default function CartCount() {
   // Translation

@@ -66,7 +66,7 @@ src/
 │       │   └── shared?/
 │       │       └── <component-name>.tsx
 │       ├── skeletons?/                  # skeleton components related to the route
-│       │   └── <component-name>-skeleton.tsx
+│       │   └── <component-name>.skeleton.tsx
 │       ├── layout?/
 │       │   └── <component-name>.tsx
 │       ├── screens?/
@@ -92,7 +92,7 @@ src/
 │   ├── components/
 │   │   └── <component-name>.tsx
 │   ├── skeletons?/                     # global skeleton components.
-│   │   └── <component-name>-skeleton.tsx
+│   │   └── <component-name>.skeleton.tsx
 │   ├── layout/
 │   │   └── <component-name>.tsx
 │   ├── providers/
@@ -133,9 +133,33 @@ src/
             └── page.tsx
 ```
 
+- Features are grouped under `features/site/` and `features/dashboard/`. Apply the feature folder structure within each group.
 - A feature never imports from a sibling feature. Promote shared code to `shared/`.
 - Route files in `app/` stay thin: import the screen from `features/`.
 - Feature skeletons live in `features/<feature-name>/skeletons/`. Shared skeleton pieces live in `shared/skeletons/`. File names end in `.skeleton.tsx`.
+- Auth keeps its Server Actions in `features/site/auth/actions/`. Auth schemas and types, including the NextAuth augmentation, live in `features/site/auth/lib/schemas/` and `features/site/auth/lib/types/`.
+
+---
+
+## Duplicate code prevention
+
+- Before adding or changing a component, hook, utility, schema, type, constant, API wrapper, or feature folder, search `src/` with `rg` and `rg --files` for existing implementations and equivalent behavior.
+- Search API definitions by HTTP method and backend endpoint, and check existing callers before introducing a new wrapper. Extend or reuse the existing API when its contract supports the use case.
+- Group related backend operations for the same resource in one `*.api.ts` module (for example, `products.api.ts` or `wishlist.api.ts`). Keep resource-specific caching helpers with the API when they are reusable, and keep feature-only query adapters with the feature.
+- Reuse feature-local code within its feature. When multiple features need the same implementation, move it to the appropriate `shared/` location and update callers.
+- Preserve behavior, caching, authorization, response shapes, and error handling when consolidating code. Keep separate implementations when they represent genuinely different contracts or behavior.
+- Shared domain contracts belong in `src/shared/lib/types/`, including products, categories, occasions, payment methods, and `TDiscountType`. Use `TDiscountType.PERCENT` and `TDiscountType.FIXED` for discount comparisons and use the shared enum for discount fields. Keep serialized enum values compatible with the backend and existing stored data.
+- A feature owns its feature-specific form values, action results, query adapters, Server Actions, and UI. The shared module owns API operations for a resource and domain types used by multiple features. Extend that shared contract rather than reintroducing a feature-local copy during a merge.
+- Before finishing, check the changed files for repeated implementations, obsolete imports, unused duplicate files, and parallel folder structures. Use the established folder and naming conventions.
+
+---
+
+## Image Fallbacks
+
+- Every image slot across the storefront and dashboard must display the Rose app icon (`/images/logo.png`) when its image source is missing, empty, or fails to load.
+- Center the icon within the existing image area, preserve the layout and aspect ratio, and use a semantic muted background where appropriate.
+- Reuse the shared image fallback implementation in `src/shared/components/product-image.tsx` for positioned image containers. Extend the shared implementation when another image layout needs the same fallback.
+- Keep loading skeletons while image data is pending. Apply the icon fallback once the source is known to be unavailable or the image fails to load.
 
 ---
 
@@ -179,7 +203,7 @@ import { useTranslations } from "next-intl";
 
 // 3. Internal aliases
 import { Button } from "@/shared/ui/button";
-import { createLoginSchema } from "@/features/auth/schemas";
+import { createLoginSchema } from "@/features/site/auth/lib/schemas/login.schema";
 
 // 4. Relative
 import { ProductCard } from "./product-card";
@@ -199,5 +223,6 @@ Read the matching file before working on that topic.
 - [i18n](.agents/rules/i18n.md) — read before touching translations, locale routing, navigation imports, or RTL layout
 - [Auth](.agents/rules/auth.md) — read before touching NextAuth v4 config, session types, or route protection in `proxy.ts`
 - [API fetch](.agents/rules/api-fetch.md) — read before writing or changing a `*.api.ts` file or `apiFetch`
-- [Dashboard review](.agents/rules/dashboard-review.md) — read only when asked to review or audit the dashboard
 - [Responsive e-commerce](.agents/rules/responsive-ecommerce.md) — read before adapting layout or styling for mobile, tablet, and desktop, after the page logic is in place
+- [SEO and performance](.agents/rules/seo-performance.md) — read before adding a page, metadata, sitemap entry, JSON-LD, above-the-fold image, font, or heavy client component; LCP and CLS rules live here
+- [Dashboard review](.agents/rules/dashboard-review.md) — read only when asked to review or audit the dashboard

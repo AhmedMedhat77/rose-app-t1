@@ -5,15 +5,13 @@ import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 
 import { useRegister } from "@/features/site/auth/hooks/use-register";
-import { createPasswordSchema } from "@/features/site/auth/schemas";
+import { createPasswordSchema } from "@/features/site/auth/lib/schemas";
 import type {
   TAccountDetailsValues,
   TCreatePasswordValues,
-} from "@/features/site/auth/types";
-import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
+} from "@/features/site/auth/lib/types";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
-import { addToast } from "@/shared/ui/toast";
 
 import FormDivider from "./shared/form-divider";
 import { ArrowRight } from "lucide-react";
@@ -61,11 +59,6 @@ export default function CreatePasswordForm({
       {
         onSuccess: () => {
           onRegistered();
-        },
-        onError: (error) => {
-          const message =
-            error instanceof Error ? error.message : "An error occurred";
-          addToast(TOAST_STATE.Unsuccessful, message);
         },
       },
     );
