@@ -10,8 +10,8 @@ import {
   CATEGORY_SEARCH_DEBOUNCE_MS,
   CATEGORY_SEARCH_MAX_LENGTH,
 } from "../lib/constants/categories.constant";
-import { buildSearchQuery } from "../lib/utils/build-search-query.util";
-import { TableSearchField } from "./table-search-field";
+import { buildSearchQuery } from "../../shared/lib/utils/build-search-query.util";
+import { TableSearchField } from "../../shared/components/table-search-field";
 
 export function CategoriesSearch() {
   const t = useTranslations("Dashboard");

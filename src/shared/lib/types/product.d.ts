@@ -115,5 +115,7 @@ export interface TAddProductPayload {
   categoryId: string;
   occasionIds?: string[];
 }
-
+export type ProductsQueryProps = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 export type TUpdateProductPayload = Partial<TAddProductPayload>;

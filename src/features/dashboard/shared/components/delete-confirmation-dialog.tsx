@@ -1,12 +1,10 @@
 "use client";
 
-import { Trash, X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Trash, X } from "lucide-react";
 
-import type { ICategoriesItem } from "@/shared/lib/types/category.types";
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -15,32 +13,31 @@ import {
 } from "@/shared/ui/alert-dialog";
 import { Button } from "@/shared/ui/button";
 
-import { useDeleteCategory } from "../hooks/use-delete-category";
-
-interface DeleteCategoryDialogProps {
-  category: ICategoriesItem | null;
+interface DeleteConfirmationDialogProps {
+  open: boolean;
+  title: string;
+  description: string;
+  isPending: boolean;
+  onConfirm: () => void;
   onClose: () => void;
 }
 
-export function DeleteCategoryDialog({
-  category,
+export function DeleteConfirmationDialog({
+  open,
+  title,
+  description,
+  isPending,
+  onConfirm,
   onClose,
-}: DeleteCategoryDialogProps) {
+}: DeleteConfirmationDialogProps) {
   const t = useTranslations("Dashboard");
 
-  const { deleteCategory, isPending } = useDeleteCategory();
-
-  function handleOpenChange(open: boolean) {
-    if (!open && !isPending) onClose();
-  }
-
-  function handleConfirm() {
-    if (!category) return;
-    deleteCategory(category.id, { onSuccess: onClose });
+  function handleOpenChange(isOpen: boolean) {
+    if (!isOpen && !isPending) onClose();
   }
 
   return (
-    <AlertDialog open={category !== null} onOpenChange={handleOpenChange}>
+    <AlertDialog open={open} onOpenChange={handleOpenChange}>
       <AlertDialogContent
         size="lg"
         className="bg-bg-plain w-full max-w-118.5 gap-6 p-6 ring-0"
@@ -66,10 +63,11 @@ export function DeleteCategoryDialog({
 
           <div className="flex flex-col gap-2.5">
             <AlertDialogTitle className="text-xl font-semibold">
-              {t("delete-category-title")}
+              {title}
             </AlertDialogTitle>
+
             <AlertDialogDescription className="text-text-danger text-base font-normal">
-              {t("delete-category-confirm", { name: category?.title ?? "" })}
+              {description}
             </AlertDialogDescription>
           </div>
         </div>
@@ -81,15 +79,16 @@ export function DeleteCategoryDialog({
           >
             {t("cancel")}
           </AlertDialogCancel>
-          <AlertDialogAction
+
+          <Button
             type="button"
             variant="destructive"
             className="h-11 w-full px-4 py-3"
             disabled={isPending}
-            onClick={handleConfirm}
+            onClick={onConfirm}
           >
             {isPending ? t("deleting") : t("confirm")}
-          </AlertDialogAction>
+          </Button>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
