@@ -2,8 +2,10 @@ import { z } from "zod";
 import { TDiscountType } from "@/shared/lib/types/discount.types";
 
 import {
+  PRODUCT_GALLERY_MAX_COUNT,
   PRODUCT_IMAGE_MAX_SIZE,
   PRODUCT_IMAGE_TYPES,
+  PRODUCT_TOTAL_IMAGE_MAX_SIZE,
 } from "../constants/product.constant";
 import { getProductDiscountError } from "../utils/product-discount.util";
 
@@ -21,8 +23,10 @@ export interface TProductSchemaMessages {
   occasionRequired: string;
   coverRequired: string;
   galleryRequired: string;
+  galleryLimit: string;
   /** Localized image-size validation message. */
   imageSize: string;
+  imageTotalSize: string;
   imageType: string;
 }
 
@@ -148,6 +152,24 @@ export function createAddProductSchema(messages: TProductSchemaMessages) {
           code: "custom",
           path: ["gallery"],
           message: messages.galleryRequired,
+        });
+      }
+      if (values.gallery.length > PRODUCT_GALLERY_MAX_COUNT) {
+        context.addIssue({
+          code: "custom",
+          path: ["gallery"],
+          message: messages.galleryLimit,
+        });
+      }
+
+      const totalImageSize =
+        (values.cover?.size ?? 0) +
+        values.gallery.reduce((total, file) => total + file.size, 0);
+      if (totalImageSize >= PRODUCT_TOTAL_IMAGE_MAX_SIZE) {
+        context.addIssue({
+          code: "custom",
+          path: ["gallery"],
+          message: messages.imageTotalSize,
         });
       }
     });

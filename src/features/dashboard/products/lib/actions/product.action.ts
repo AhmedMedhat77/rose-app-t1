@@ -1,13 +1,15 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 
 import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { addProduct, uploadProductImage } from "@/shared/lib/apis/products.api";
+import { PRODUCTS_TAG } from "@/shared/lib/constants/tags.constant";
 import { ADMIN_ROLES } from "@/shared/lib/constants/role.constant";
 import { can } from "@/shared/lib/utils/role.util";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
+import { PRODUCT_GALLERY_MAX_COUNT } from "../constants/product.constant";
 import { createAddProductSchema } from "../schemas/product.schema";
 import type { TProductActionResult } from "../types/product-form.types";
 
@@ -24,7 +26,9 @@ const serverMessages = {
   occasionRequired: "Please select an occasion",
   coverRequired: "Product cover is required",
   galleryRequired: "Product gallery images are required",
+  galleryLimit: `You can select up to ${PRODUCT_GALLERY_MAX_COUNT} gallery images`,
   imageSize: "Image must be 5MB or less",
+  imageTotalSize: "Cover and gallery images must total less than 25MB",
   imageType: "Image must be a JPEG, PNG, GIF, or WebP file",
 };
 
@@ -113,6 +117,7 @@ export async function addProductAction(
     );
 
     revalidatePath("/[locale]/dashboard/products", "page");
+    updateTag(PRODUCTS_TAG);
     return { success: true, product };
   } catch (error) {
     if (error instanceof ApiError) {

@@ -33,6 +33,7 @@ import {
 } from "@/shared/ui/select";
 import { Textarea } from "@/shared/ui/textarea";
 
+import { PRODUCT_GALLERY_MAX_COUNT } from "../lib/constants/product.constant";
 import {
   createAddProductSchema,
   createEditProductSchema,
@@ -223,7 +224,11 @@ function getSchemaMessages(
     occasionRequired: t("product-occasion-required"),
     coverRequired: t("product-cover-required"),
     galleryRequired: t("product-gallery-required"),
+    galleryLimit: t("product-gallery-limit", {
+      count: PRODUCT_GALLERY_MAX_COUNT,
+    }),
     imageSize: t("product-image-size"),
+    imageTotalSize: t("product-image-total-size"),
     imageType: t("product-image-type"),
   };
 }
@@ -257,6 +262,16 @@ export function ProductForm(props: TProductFormProps) {
     categoriesError: t("categories-error"),
     occasionsError: t("occasions-error"),
   };
+  const discountTypeItems = [
+    {
+      value: TDiscountType.PERCENT,
+      label: t("product-discount-percent"),
+    },
+    {
+      value: TDiscountType.FIXED,
+      label: t("product-discount-fixed"),
+    },
+  ];
 
   const cover =
     mode === "edit"
@@ -527,6 +542,7 @@ export function ProductForm(props: TProductFormProps) {
                     {t("product-discount-type")}
                   </FieldLabel>
                   <Select
+                    items={discountTypeItems}
                     value={field.value ?? TDiscountType.PERCENT}
                     onValueChange={(value) =>
                       field.onChange(value ?? TDiscountType.PERCENT)
@@ -546,12 +562,11 @@ export function ProductForm(props: TProductFormProps) {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value={TDiscountType.PERCENT}>
-                        {t("product-discount-percent")}
-                      </SelectItem>
-                      <SelectItem value={TDiscountType.FIXED}>
-                        {t("product-discount-fixed")}
-                      </SelectItem>
+                      {discountTypeItems.map((item) => (
+                        <SelectItem key={item.value} value={item.value}>
+                          {item.label}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                   {fieldState.invalid && (
