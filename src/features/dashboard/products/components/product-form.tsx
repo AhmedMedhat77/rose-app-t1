@@ -1,36 +1,18 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ImageIcon, ImagesIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   Controller,
   type Control,
   type Resolver,
   useForm,
-  useWatch,
 } from "react-hook-form";
 
 import { TDiscountType } from "@/shared/lib/types/discount.types";
-import { getDiscountedPrice } from "@/shared/lib/utils/price.util";
 import { Button } from "@/shared/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/shared/ui/dialog";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/shared/ui/field";
 import { Input } from "@/shared/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/ui/select";
 import { Textarea } from "@/shared/ui/textarea";
 
 import { PRODUCT_GALLERY_MAX_COUNT } from "../lib/constants/product.constant";
@@ -48,8 +30,8 @@ import type {
   TProductFormFields,
   TProductSelectState,
 } from "../lib/types/product-form.types";
-import { getProductDiscountError } from "../lib/utils/product-discount.util";
-import { ImageUploadField } from "./image-upload-field";
+import { ProductImageFields } from "./product-image-fields";
+import { ProductPricingFields } from "./product-pricing-fields";
 import { ProductSelectField } from "./product-select-field";
 
 /** Common props for both product form modes. */
@@ -150,64 +132,6 @@ function ProductSelectFields({
   );
 }
 
-type ProductPreview =
-  { kind: "cover"; url: string } | { kind: "gallery"; urls: string[] };
-
-interface ProductPreviewDialogProps {
-  preview: ProductPreview | null;
-  onOpenChange: (open: boolean) => void;
-  coverTitle: string;
-  galleryTitle: string;
-}
-
-function ProductPreviewDialog({
-  preview,
-  onOpenChange,
-  coverTitle,
-  galleryTitle,
-}: ProductPreviewDialogProps) {
-  return (
-    <Dialog open={preview !== null} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-xl">
-        <DialogHeader>
-          <DialogTitle>
-            {preview?.kind === "cover" ? coverTitle : galleryTitle}
-          </DialogTitle>
-        </DialogHeader>
-        {preview?.kind === "cover" && (
-          <div className="relative aspect-video w-full overflow-hidden rounded-lg">
-            <Image
-              src={preview.url}
-              alt=""
-              fill
-              sizes="(max-width: 640px) 100vw, 600px"
-              className="object-contain"
-            />
-          </div>
-        )}
-        {preview?.kind === "gallery" && (
-          <div className="grid max-h-[70vh] grid-cols-2 gap-3 overflow-y-auto">
-            {preview.urls.map((url) => (
-              <div
-                key={url}
-                className="relative aspect-square overflow-hidden rounded-lg"
-              >
-                <Image
-                  src={url}
-                  alt=""
-                  fill
-                  sizes="300px"
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        )}
-      </DialogContent>
-    </Dialog>
-  );
-}
-
 function getSchemaMessages(
   t: ReturnType<typeof useTranslations>,
 ): TProductSchemaMessages {
@@ -251,7 +175,6 @@ export function ProductForm(props: TProductFormProps) {
     onSubmit,
   } = props;
   const t = useTranslations("Dashboard");
-  const [preview, setPreview] = useState<ProductPreview | null>(null);
   const selectLabels = {
     category: t("category"),
     occasion: t("occasion"),
@@ -262,29 +185,15 @@ export function ProductForm(props: TProductFormProps) {
     categoriesError: t("categories-error"),
     occasionsError: t("occasions-error"),
   };
-  const discountTypeItems = [
-    {
-      value: TDiscountType.PERCENT,
-      label: t("product-discount-percent"),
-    },
-    {
-      value: TDiscountType.FIXED,
-      label: t("product-discount-fixed"),
-    },
-  ];
 
   const cover =
     mode === "edit"
       ? (props.cover ?? props.existingCoverUrl ?? null)
-      : mode === "add"
-        ? (props.existingCoverUrl ?? null)
-        : null;
+      : (props.existingCoverUrl ?? null);
   const gallery =
     mode === "edit"
       ? (props.gallery ?? props.existingGalleryUrls ?? [])
-      : mode === "add"
-        ? (props.existingGalleryUrls ?? [])
-        : [];
+      : (props.existingGalleryUrls ?? []);
 
   const schema =
     mode === "add"
@@ -311,34 +220,6 @@ export function ProductForm(props: TProductFormProps) {
       ...defaultValues,
     },
   });
-
-  const price = useWatch({ control: form.control, name: "price" });
-  const discount = useWatch({ control: form.control, name: "discount" });
-  const discountType = useWatch({
-    control: form.control,
-    name: "discountType",
-  });
-
-  const numericPrice = typeof price === "number" ? price : Number(price);
-  const numericDiscount = discount === undefined ? undefined : Number(discount);
-  const resolvedDiscountType = discountType ?? TDiscountType.PERCENT;
-  const discountError =
-    numericDiscount === undefined
-      ? null
-      : getProductDiscountError({
-          price: numericPrice,
-          discount: numericDiscount,
-          discountType: resolvedDiscountType,
-        });
-  const canDisplayDiscountedPrice =
-    Number.isFinite(numericPrice) && numericPrice > 0 && discountError === null;
-  const discountedPrice = canDisplayDiscountedPrice
-    ? getDiscountedPrice({
-        price: numericPrice,
-        discountType: resolvedDiscountType,
-        discountValue: numericDiscount ?? 0,
-      })
-    : "";
 
   function handleServerFieldError(
     fieldName: TProductFormFieldName,
@@ -451,154 +332,7 @@ export function ProductForm(props: TProductFormProps) {
             )}
           />
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <Controller
-              control={form.control}
-              name="price"
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="product-price">
-                    {t("price")}
-                    <span aria-hidden="true" className="text-text-danger ms-1">
-                      *
-                    </span>
-                  </FieldLabel>
-                  <Input
-                    {...field}
-                    value={field.value === 0 ? "" : (field.value ?? "")}
-                    onChange={(event) =>
-                      field.onChange(
-                        event.target.value === ""
-                          ? ""
-                          : Number(event.target.value),
-                      )
-                    }
-                    id="product-price"
-                    variant="number"
-                    type="number"
-                    step="any"
-                    placeholder={t("placeholder-price")}
-                    aria-invalid={fieldState.invalid}
-                    aria-describedby={
-                      fieldState.invalid ? "product-price-error" : undefined
-                    }
-                    isError={fieldState.invalid}
-                  />
-                  {fieldState.invalid && (
-                    <FieldError
-                      id="product-price-error"
-                      errors={[fieldState.error]}
-                    />
-                  )}
-                </Field>
-              )}
-            />
-
-            <Controller
-              control={form.control}
-              name="discount"
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="product-discount">
-                    {t("discount")}
-                  </FieldLabel>
-                  <Input
-                    {...field}
-                    value={field.value ?? ""}
-                    onChange={(event) =>
-                      field.onChange(
-                        event.target.value === ""
-                          ? undefined
-                          : Number(event.target.value),
-                      )
-                    }
-                    id="product-discount"
-                    variant="number"
-                    type="number"
-                    step="any"
-                    placeholder={t("placeholder-discount")}
-                    aria-invalid={fieldState.invalid}
-                    aria-describedby={
-                      fieldState.invalid ? "product-discount-error" : undefined
-                    }
-                    isError={fieldState.invalid}
-                  />
-                  {fieldState.invalid && (
-                    <FieldError
-                      id="product-discount-error"
-                      errors={[fieldState.error]}
-                    />
-                  )}
-                </Field>
-              )}
-            />
-
-            <Controller
-              control={form.control}
-              name="discountType"
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="product-discount-type">
-                    {t("product-discount-type")}
-                  </FieldLabel>
-                  <Select
-                    items={discountTypeItems}
-                    value={field.value ?? TDiscountType.PERCENT}
-                    onValueChange={(value) =>
-                      field.onChange(value ?? TDiscountType.PERCENT)
-                    }
-                  >
-                    <SelectTrigger
-                      id="product-discount-type"
-                      ref={field.ref}
-                      onBlur={field.onBlur}
-                      aria-invalid={fieldState.invalid}
-                      aria-describedby={
-                        fieldState.invalid
-                          ? "product-discount-type-error"
-                          : undefined
-                      }
-                    >
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {discountTypeItems.map((item) => (
-                        <SelectItem key={item.value} value={item.value}>
-                          {item.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  {fieldState.invalid && (
-                    <FieldError
-                      id="product-discount-type-error"
-                      errors={[fieldState.error]}
-                    />
-                  )}
-                </Field>
-              )}
-            />
-
-            <Field>
-              <FieldLabel htmlFor="product-price-after-discount">
-                {t("price-after-discount")}
-              </FieldLabel>
-              <Input
-                id="product-price-after-discount"
-                value={
-                  typeof discountedPrice === "number"
-                    ? Number.isInteger(discountedPrice)
-                      ? String(discountedPrice)
-                      : discountedPrice.toFixed(2)
-                    : ""
-                }
-                readOnly
-                disabled
-                className="bg-bg-muted"
-                placeholder={t("placeholder-price-after-discount")}
-              />
-            </Field>
-          </div>
+          <ProductPricingFields control={form.control} />
 
           <Controller
             control={form.control}
@@ -644,48 +378,13 @@ export function ProductForm(props: TProductFormProps) {
 
           {mode === "add" ? (
             <>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <Controller
-                  control={form.control}
-                  name="cover"
-                  render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                      <ImageUploadField
-                        id="product-cover"
-                        label={t("product-cover-image")}
-                        required
-                        mode="single"
-                        value={field.value ? [field.value] : []}
-                        existingUrls={cover ? [cover] : undefined}
-                        onChange={(files) => field.onChange(files[0])}
-                        error={fieldState.error?.message}
-                        disabled={isPending}
-                      />
-                    </Field>
-                  )}
-                />
-
-                <Controller
-                  control={form.control}
-                  name="gallery"
-                  render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                      <ImageUploadField
-                        id="product-gallery"
-                        label={t("product-gallery")}
-                        required
-                        mode="multiple"
-                        value={field.value ?? []}
-                        existingUrls={gallery}
-                        onChange={(files) => field.onChange(files)}
-                        error={fieldState.error?.message}
-                        disabled={isPending}
-                      />
-                    </Field>
-                  )}
-                />
-              </div>
-
+              <ProductImageFields
+                control={form.control}
+                mode={mode}
+                isPending={isPending}
+                cover={cover}
+                gallery={gallery}
+              />
               <ProductSelectFields
                 control={form.control}
                 categories={categories}
@@ -701,42 +400,13 @@ export function ProductForm(props: TProductFormProps) {
                 occasions={occasions}
                 labels={selectLabels}
               />
-
-              <div className="flex flex-wrap justify-end gap-2">
-                <Button
-                  className="text-text-info border-border-muted"
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={!cover}
-                  onClick={() =>
-                    cover && setPreview({ kind: "cover", url: cover })
-                  }
-                >
-                  <ImageIcon
-                    className="text-text-info size-4.5"
-                    aria-hidden="true"
-                  />
-                  {t("view-product-cover")}
-                </Button>
-                <Button
-                  className="text-text-info border-border-muted"
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={gallery.length === 0}
-                  onClick={() =>
-                    gallery.length > 0 &&
-                    setPreview({ kind: "gallery", urls: gallery })
-                  }
-                >
-                  <ImagesIcon
-                    className="text-text-info size-4.5"
-                    aria-hidden="true"
-                  />
-                  {t("view-product-gallery")}
-                </Button>
-              </div>
+              <ProductImageFields
+                control={form.control}
+                mode={mode}
+                isPending={isPending}
+                cover={cover}
+                gallery={gallery}
+              />
             </>
           )}
 
@@ -755,13 +425,6 @@ export function ProductForm(props: TProductFormProps) {
           </Button>
         </FieldGroup>
       </form>
-
-      <ProductPreviewDialog
-        preview={preview}
-        onOpenChange={(open) => !open && setPreview(null)}
-        coverTitle={t("view-product-cover")}
-        galleryTitle={t("view-product-gallery")}
-      />
     </div>
   );
 }

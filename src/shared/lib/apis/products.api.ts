@@ -53,26 +53,6 @@ export async function getProductOverview(id: string) {
   return getProductById<IProductOverview>(id);
 }
 
-export async function uploadProductImage(
-  file: File,
-  accessToken: string,
-): Promise<string> {
-  const formData = new FormData();
-  formData.append("image", file);
-
-  const { payload } = await apiFetch<{ url: string }>("/upload", {
-    method: "POST",
-    auth: accessToken,
-    body: formData,
-  });
-
-  if (!payload?.url) {
-    throw new ApiError(500, "Failed to upload product image");
-  }
-
-  return payload.url;
-}
-
 export async function addProduct(
   payload: TAddProductPayload,
   accessToken: string,

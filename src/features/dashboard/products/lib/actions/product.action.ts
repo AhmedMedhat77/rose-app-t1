@@ -3,7 +3,8 @@
 import { revalidatePath, updateTag } from "next/cache";
 
 import { ApiError } from "@/shared/lib/apis/fetch.api";
-import { addProduct, uploadProductImage } from "@/shared/lib/apis/products.api";
+import { addProduct } from "@/shared/lib/apis/products.api";
+import { uploadImage } from "@/shared/lib/apis/upload.api";
 import { PRODUCTS_TAG } from "@/shared/lib/constants/tags.constant";
 import { ADMIN_ROLES } from "@/shared/lib/constants/role.constant";
 import { can } from "@/shared/lib/utils/role.util";
@@ -89,9 +90,15 @@ export async function addProductAction(
       };
     }
 
-    const coverUrl = await uploadProductImage(result.data.cover, accessToken);
+    const coverUrl = await uploadImage(
+      result.data.cover,
+      accessToken,
+      "Failed to upload product image",
+    );
     const galleryUrls = await Promise.all(
-      result.data.gallery.map((file) => uploadProductImage(file, accessToken)),
+      result.data.gallery.map((file) =>
+        uploadImage(file, accessToken, "Failed to upload product image"),
+      ),
     );
 
     const discount = result.data.discount;

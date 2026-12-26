@@ -1,16 +1,14 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getTranslations } from "next-intl/server";
 
 import { AddProductScreen } from "@/features/dashboard/products/screens/add-product.screen";
 import { ProductFormSkeleton } from "@/features/dashboard/products/skeletons/product-form.skeleton";
+import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("Dashboard");
-  return {
-    title: t("add-new-product"),
-  };
-}
+export const generateMetadata = pageMetadata(
+  "dashboardProductAdd",
+  "/dashboard/products/add",
+  { index: false, follow: false },
+);
 
 export default function AddProductPage() {
   return (
