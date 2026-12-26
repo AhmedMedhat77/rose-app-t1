@@ -1,6 +1,7 @@
 import { Pagination } from "@/shared/ui/pagination";
 import { SuspenseReveal } from "@/shared/components/suspense-reveal";
 
+import { CATEGORIES_MAX_PAGE_SIZE } from "../lib/constants/categories.constant";
 import {
   getCategoriesQuery,
   getDashboardCategories,
@@ -25,6 +26,7 @@ async function CategoriesPaginationContent({
       className="mb-10"
       totalItems={metadata.total}
       pageSize={metadata.limit}
+      maxPageSize={CATEGORIES_MAX_PAGE_SIZE}
     />
   );
 }

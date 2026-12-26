@@ -23,11 +23,12 @@ export default async function CategoriesScreen({
           <h1 className="text-2xl font-semibold">{t("AllCategories")}</h1>
           <Button
             nativeButton={false}
-            variant="primary"
+            className="bg-bg-maroon-secondary"
+            aria-label={t("add-category")}
             render={<Link href="/dashboard/categories/add" />}
           >
             <Plus aria-hidden="true" className="size-5.5" />
-            {t("add-category")}
+            <span className="hidden md:inline">{t("add-category")}</span>
           </Button>
         </header>
 

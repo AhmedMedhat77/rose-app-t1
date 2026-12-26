@@ -23,11 +23,12 @@ export default async function OccasionsScreen({
           <h1 className="text-2xl font-semibold">{t("AllOccasions")}</h1>
           <Button
             nativeButton={false}
-            variant="primary"
+            className="bg-bg-maroon-secondary"
+            aria-label={t("add-occasion")}
             render={<Link href="/dashboard/occasions/add" />}
           >
             <Plus aria-hidden="true" className="size-5.5" />
-            {t("add-occasion")}
+            <span className="hidden md:inline">{t("add-occasion")}</span>
           </Button>
         </header>
 

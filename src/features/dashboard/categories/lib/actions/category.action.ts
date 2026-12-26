@@ -7,6 +7,7 @@ import { CATEGORIES_TAG } from "@/shared/lib/constants/tags.constant";
 import { ADMIN_ROLES, can } from "@/shared/lib/utils/role.util";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
+import { assertValidResourceId } from "../../../lib/utils/resource-id.util";
 import { createCategorySchema } from "../schemas/category.schema";
 
 import type {
@@ -72,11 +73,15 @@ export async function addCategoryAction(formData: FormData) {
 
 export async function updateCategoryAction(id: string, formData: FormData) {
   return withAdminToken((token) => {
+    assertValidResourceId(id, "category");
     assertValidCategory(formData, "edit");
     return updateCategory(id, formData, token);
   });
 }
 
 export async function deleteCategoryAction(id: string) {
-  return withAdminToken((token) => deleteCategory(id, token));
+  return withAdminToken((token) => {
+    assertValidResourceId(id, "category");
+    return deleteCategory(id, token);
+  });
 }

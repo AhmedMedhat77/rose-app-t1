@@ -14,9 +14,9 @@ interface UseOccasionColumnsOptions {
 export function useOccasionColumns({ onDelete }: UseOccasionColumnsOptions) {
   const t = useTranslations("Dashboard");
   const locale = useLocale();
-  const nameWidth = locale === "ar" ? "w-1/4" : "w-1/6";
-  const detailsWidth = locale === "ar" ? "w-1/2" : "w-7/12";
-  const actionsWidth = "w-1/4";
+  const nameWidth = locale === "ar" ? "w-2/5 md:w-1/4" : "w-2/5 md:w-1/6";
+  const detailsWidth = locale === "ar" ? "w-auto md:w-1/2" : "w-auto md:w-7/12";
+  const actionsWidth = "w-14 md:w-1/4";
 
   const columns: ColumnDef<typeof dataTableFeatures, IOccasionsItem>[] = [
     {
@@ -24,7 +24,12 @@ export function useOccasionColumns({ onDelete }: UseOccasionColumnsOptions) {
       header: t("name"),
       meta: { headClassName: nameWidth },
       cell: ({ row }) => (
-        <span className="font-semibold">{row.original.title}</span>
+        <span
+          className="block truncate font-semibold"
+          title={row.original.title}
+        >
+          {row.original.title}
+        </span>
       ),
     },
     {
@@ -54,6 +59,7 @@ export function useOccasionColumns({ onDelete }: UseOccasionColumnsOptions) {
           deleteAriaLabel={t("delete-occasion-named", {
             name: row.original.title,
           })}
+          actionsAriaLabel={t("actions")}
           editHref={`/dashboard/occasions/update/${row.original.id}`}
           onDelete={() => onDelete(row.original)}
         />

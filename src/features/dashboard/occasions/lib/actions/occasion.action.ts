@@ -12,6 +12,7 @@ import { OCCASIONS_TAG } from "@/shared/lib/constants/tags.constant";
 import { ADMIN_ROLES, can } from "@/shared/lib/utils/role.util";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
+import { assertValidResourceId } from "../../../lib/utils/resource-id.util";
 import { createOccasionSchema } from "../schemas/occasion.schema";
 import type {
   TOccasionActionErrorKey,
@@ -24,20 +25,6 @@ function toErrorKey(error: unknown): TOccasionActionErrorKey {
   if (error.code === 403) return "forbidden";
   if (error.fieldPaths.includes("image")) return "occasion-image-invalid";
   return "request-failed";
-}
-
-function assertValidOccasionId(id: string) {
-  if (
-    typeof id !== "string" ||
-    !id ||
-    id.trim() !== id ||
-    id === "." ||
-    id === ".." ||
-    id.includes("/") ||
-    id.includes("\\")
-  ) {
-    throw new ApiError(400, "Invalid occasion id");
-  }
 }
 
 function assertValidOccasion(formData: FormData, mode: "add" | "edit") {
@@ -102,7 +89,7 @@ export async function addOccasionAction(formData: FormData) {
 
 export async function updateOccasionAction(id: string, formData: FormData) {
   return withAdminToken((token) => {
-    assertValidOccasionId(id);
+    assertValidResourceId(id, "occasion");
     assertValidOccasion(formData, "edit");
     return updateOccasion(id, formData, token);
   });
@@ -110,7 +97,7 @@ export async function updateOccasionAction(id: string, formData: FormData) {
 
 export async function deleteOccasionAction(id: string) {
   return withAdminToken((token) => {
-    assertValidOccasionId(id);
+    assertValidResourceId(id, "occasion");
     return deleteOccasion(id, token);
   });
 }
