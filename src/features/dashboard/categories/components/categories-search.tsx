@@ -10,8 +10,8 @@ import {
   CATEGORY_SEARCH_DEBOUNCE_MS,
   CATEGORY_SEARCH_MAX_LENGTH,
 } from "../lib/constants/categories.constant";
-import { buildSearchQuery } from "../lib/utils/build-search-query.util";
-import { TableSearchField } from "./table-search-field";
+import { buildTableSearchQuery } from "@/shared/lib/utils/build-table-search-query.util";
+import { TableSearchField } from "@/shared/components/table-search-field";
 
 export function CategoriesSearch() {
   const t = useTranslations("Dashboard");
@@ -21,7 +21,10 @@ export function CategoriesSearch() {
   const searchParams = useSearchParams();
 
   const updateSearchQuery = useDebouncedCallback((value: string) => {
-    router.replace({ pathname, query: buildSearchQuery(searchParams, value) });
+    router.replace({
+      pathname,
+      query: buildTableSearchQuery(searchParams, value),
+    });
   }, CATEGORY_SEARCH_DEBOUNCE_MS);
 
   return (

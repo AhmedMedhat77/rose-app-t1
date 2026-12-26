@@ -9,7 +9,10 @@ import { addToast } from "@/shared/ui/toast";
 import { DASHBOARD_QUERY_KEYS } from "../../lib/constants/dashboard-query-keys.constant";
 
 import { deleteCategoryAction } from "../lib/actions/category.action";
-import { ActionError, getErrorMessage } from "../lib/utils/action-error.util";
+import {
+  ActionError,
+  getErrorMessage,
+} from "../../lib/utils/action-error.util";
 
 export function useDeleteCategory() {
   const t = useTranslations("Dashboard");

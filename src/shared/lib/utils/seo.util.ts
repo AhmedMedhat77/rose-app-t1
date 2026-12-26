@@ -41,6 +41,8 @@ export type SeoPageKey =
   | "dashboardProductAdd"
   | "dashboardCategoryEdit"
   | "dashboardOccasions"
+  | "dashboardOccasionAdd"
+  | "dashboardOccasionEdit"
   | "dashboardAccount"
   | "dashboardChangePassword"
   | "notFound";

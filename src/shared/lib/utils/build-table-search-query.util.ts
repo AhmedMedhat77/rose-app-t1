@@ -1,6 +1,9 @@
 const FIRST_PAGE = "1";
 
-export function buildSearchQuery(searchParams: URLSearchParams, value: string) {
+export function buildTableSearchQuery(
+  searchParams: URLSearchParams,
+  value: string,
+) {
   const params = new URLSearchParams(searchParams.toString());
   const trimmedValue = value.trim();
 

@@ -7,7 +7,7 @@ import {
   getCategoriesQuery,
   getDashboardCategories,
 } from "../lib/utils/categories-query.util";
-import { CategoriesTableSkeleton } from "../skeletons/categories-table.skeleton";
+import { DataTableSkeleton } from "@/shared/skeletons/data-table.skeleton";
 import type { CategoriesQueryProps } from "../lib/types/category-management.types";
 import { CategoriesTable } from "./categories-table";
 
@@ -33,7 +33,7 @@ async function CategoriesContent({ searchParams }: CategoriesQueryProps) {
 
 export function CategoriesSection({ searchParams }: CategoriesQueryProps) {
   return (
-    <SuspenseReveal fallback={<CategoriesTableSkeleton />}>
+    <SuspenseReveal fallback={<DataTableSkeleton />}>
       <CategoriesContent searchParams={searchParams} />
     </SuspenseReveal>
   );

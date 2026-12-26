@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import type { ICategoriesItem } from "@/shared/lib/types/category.types";
 
 import { useCategoryColumns } from "../hooks/use-category-columns";
-import { DataTable } from "./data-table";
+import { DataTable } from "@/shared/components/data-table";
 import { DeleteCategoryDialog } from "./delete-category-dialog";
 
 interface CategoriesTableProps {
