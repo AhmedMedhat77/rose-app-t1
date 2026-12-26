@@ -8,8 +8,9 @@ import {
   deleteOccasion,
   updateOccasion,
 } from "@/shared/lib/apis/occasions.api";
+import { ADMIN_ROLES } from "@/shared/lib/constants/role.constant";
 import { OCCASIONS_TAG } from "@/shared/lib/constants/tags.constant";
-import { ADMIN_ROLES, can } from "@/shared/lib/utils/role.util";
+import { can } from "@/shared/lib/utils/role.util";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
 import { assertValidResourceId } from "../../../lib/utils/resource-id.util";
