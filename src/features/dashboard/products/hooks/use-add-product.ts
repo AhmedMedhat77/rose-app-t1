@@ -7,6 +7,7 @@ import { useRouter } from "@/i18n/navigation";
 import { TOAST_STATE } from "@/shared/lib/constants/toast-states.constant";
 import { addToast } from "@/shared/ui/toast";
 
+import { DASHBOARD_QUERY_KEYS } from "../../lib/constants/dashboard-query-keys.constant";
 import { addProductAction } from "../lib/actions/product.action";
 import { PRODUCTS_QUERY_KEY } from "../lib/constants/product.constant";
 import type {
@@ -15,17 +16,6 @@ import type {
   TProductFormFieldName,
 } from "../lib/types/product-form.types";
 import { ActionError, getErrorMessage } from "../lib/utils/action-error.util";
-
-type TProductFieldMessageKey =
-  | "product-title-required"
-  | "product-description-required"
-  | "price-invalid"
-  | "product-discount-invalid"
-  | "product-quantity-invalid"
-  | "product-category-required"
-  | "product-occasion-required"
-  | "product-cover-required"
-  | "product-gallery-required";
 
 const SERVER_FIELD_NAMES: Record<string, TProductFormFieldName> = {
   title: "title",
@@ -39,20 +29,6 @@ const SERVER_FIELD_NAMES: Record<string, TProductFormFieldName> = {
   occasionIds: "occasionId",
   cover: "cover",
   gallery: "gallery",
-};
-
-const PRODUCT_FIELD_MESSAGE_KEYS: Partial<
-  Record<TProductFormFieldName, TProductFieldMessageKey>
-> = {
-  title: "product-title-required",
-  description: "product-description-required",
-  price: "price-invalid",
-  discount: "product-discount-invalid",
-  stock: "product-quantity-invalid",
-  categoryId: "product-category-required",
-  occasionId: "product-occasion-required",
-  cover: "product-cover-required",
-  gallery: "product-gallery-required",
 };
 
 function resolveServerFieldName(
@@ -100,9 +76,7 @@ export function useAddProduct() {
       const fieldName = resolveServerFieldName(fieldPath);
       if (!fieldName) continue;
 
-      const messageKey = PRODUCT_FIELD_MESSAGE_KEYS[fieldName];
-      const message = messageKey ? t(messageKey) : t("validation-failed");
-      setFieldError(fieldName, message);
+      setFieldError(fieldName, t("product-server-field-invalid"));
     }
   }
 
@@ -114,6 +88,9 @@ export function useAddProduct() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: PRODUCTS_QUERY_KEY });
+      queryClient.invalidateQueries({
+        queryKey: DASHBOARD_QUERY_KEYS.overview,
+      });
       addToast(TOAST_STATE.Successful, t("product-added"));
       router.push("/dashboard/products");
     },

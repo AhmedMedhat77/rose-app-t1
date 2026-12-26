@@ -838,6 +838,7 @@
     "view-product-gallery": "View product gallery",
     "product-added": "Product added successfully.",
     "product-failed": "Failed to add product.",
+    "product-server-field-invalid": "The server did not accept this value.",
     "validation-failed": "Product validation failed. Please review the highlighted fields.",
     "no-occasions": "No occasions found",
     "occasions-error": "Couldn't load occasions. Please try again.",

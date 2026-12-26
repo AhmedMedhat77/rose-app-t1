@@ -838,6 +838,7 @@
     "view-product-gallery": "عرض معرض المنتج",
     "product-added": "تم إضافة المنتج بنجاح.",
     "product-failed": "فشل في إضافة المنتج.",
+    "product-server-field-invalid": "لم يقبل الخادم هذه القيمة.",
     "validation-failed": "فشل التحقق من المنتج. يرجى مراجعة الحقول المحددة.",
     "no-occasions": "لا توجد مناسبات",
     "occasions-error": "تعذّر تحميل المناسبات. حاول مرة أخرى.",
