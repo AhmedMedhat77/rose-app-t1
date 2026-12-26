@@ -14,6 +14,7 @@ import {
 } from "@/shared/ui/carousel";
 import { cn } from "cn";
 import { SLIDES } from "../../lib/constants/hero.constant";
+import Link from "next/link";
 const LIGHT_BUTTON =
   "w-fit bg-bg-danger-fade text-red-800 hover:bg-bg-danger-faint dark:bg-maroon-50";
 export function HeroSlider() {
@@ -58,7 +59,12 @@ export function HeroSlider() {
                 <p className="text-sm leading-relaxed sm:text-base">
                   {t(`slides.${slide.id}.subtitle`)}
                 </p>
-                <Button className={cn(LIGHT_BUTTON, "min-h-11 px-4")}>
+                <Button
+                  type="button"
+                  render={<Link href="/products" />}
+                  nativeButton={false}
+                  className={cn(LIGHT_BUTTON, "min-h-11 px-4")}
+                >
                   {t("buy")}
                 </Button>
               </div>

@@ -34,15 +34,15 @@ export function CategoryForm({
 
   const form = useForm<TCategoryFormValues>({
     resolver: zodResolver(
-      createCategorySchema(
-        {
+      createCategorySchema({
+        mode,
+        messages: {
           titleRequired: t("title-required"),
           imgRequired: t("image-required"),
           imgSize: t("image-size"),
           imgType: t("image-type"),
         },
-        { mode },
-      ),
+      }),
     ),
     mode: "onChange",
     defaultValues: { title: defaultTitle },

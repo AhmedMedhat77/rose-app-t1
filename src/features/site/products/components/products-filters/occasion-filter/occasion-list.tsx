@@ -27,7 +27,7 @@ export default function OccasionList() {
             type="button"
             onClick={() => select(el.id)}
             aria-pressed={isActive}
-            className="relative h-18.5 w-full overflow-hidden rounded-lg"
+            className="relative h-18.5 w-full cursor-pointer overflow-hidden rounded-lg"
           >
             {el.image && (
               <Image

@@ -1,4 +1,6 @@
-import { ROLE, IUser } from "./auth.types";
+import type { ROLE } from "@/shared/lib/constants/role.constant";
+
+import type { IUser } from "./auth.types";
 
 declare module "next-auth" {
   interface User {

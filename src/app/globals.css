@@ -116,6 +116,7 @@
   --bg-maroon: var(--color-maroon-500);
   --bg-maroon-secondary: var(--color-maroon-600);
   --text-maroon: var(--color-maroon-600);
+  --text-maroon-500: var(--color-maroon-500);
   --text-maroon-700: var(--color-maroon-700);
   --text-soft-pink-500: #ff668b;
   --text-zinc-700: var(--color-zinc-700);
@@ -250,6 +251,7 @@
   --bg-maroon: var(--color-maroon-500);
   --bg-maroon-secondary: var(--color-pink-200);
   --text-maroon: var(--color-soft-pink-200);
+  --text-maroon-500: var(--color-maroon-500);
   --text-maroon-700: var(--color-soft-pink-200);
   /* maroon-200: 7.1:1 on zinc-800, 4.9:1 on zinc-700 (maroon-400 was 3.8:1). */
   --text-soft-pink-500: var(--color-maroon-200);

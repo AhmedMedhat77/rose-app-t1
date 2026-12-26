@@ -8,7 +8,7 @@ type Props = {
 };
 
 export default async function MostPopularProducts({ occasionId }: Props) {
-  const t = await getTranslations("MostPopular");
+  const t = await getTranslations("mostPopular");
 
   const query = {
     sortBy: "mostPopular",

@@ -10,20 +10,20 @@ export const TEAM_MEMBERS = [
   {
     id: "radwa-ahmed",
     name: "Radwa Ahmed",
-    email: null,
+    email: "radwaahhmed4869@gmail.com",
     github: "RadwaAhmed4869",
   },
   {
     id: "thoraya-rabea",
     name: "Thoraya Rabea",
     email: "thorayarabea@gmail.com",
-    github: null,
+    github: "ThorayaRabea",
   },
   {
     id: "abdelhamed-mohamed",
     name: "Abdelhamed Mohamed",
     email: "abdelhamedelkholy59@gmail.com",
-    github: null,
+    github: "abdelhamed59",
   },
   {
     id: "fatma-osama",
