@@ -3,6 +3,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { PRODUCTS_TAG } from "@/shared/lib/constants/tags.constant";
+
 import {
   apiFetch,
   ApiError,
@@ -15,6 +16,7 @@ import type {
   TUpdateProductPayload,
 } from "@/shared/lib/types/product";
 import type { IPaginatedPayload } from "@/shared/lib/types/api";
+import { cache } from "react";
 
 export async function getProductById<T extends IProduct = IProduct>(
   id: string,
@@ -53,6 +55,10 @@ export async function getProducts(
 ) {
   return apiFetch<IPaginatedPayload<IProduct>>("/products", {
     ...options,
+    next: {
+      ...options?.next,
+      tags: [...(options?.next?.tags ?? []), PRODUCTS_TAG],
+    },
     query,
   });
 }
@@ -106,4 +112,42 @@ export async function addProduct(
   }
 
   return responsePayload.product;
+}
+
+export async function getProductsPage({
+  page,
+  limit,
+  search,
+}: {
+  page: number;
+  limit: number;
+  search?: string;
+}) {
+  const { payload } = await getProducts({
+    page,
+    limit,
+    ...(search ? { search } : {}),
+  });
+
+  return payload;
+}
+
+export const getCachedProductsPage = cache(
+  async (page: number, limit: number, search?: string) => {
+    return getProductsPage({
+      page,
+      limit,
+      search,
+    });
+  },
+);
+
+export async function deleteProduct(
+  accessToken: string,
+  id: string,
+): Promise<void> {
+  await apiFetch<unknown>(`/products/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    auth: accessToken,
+  });
 }

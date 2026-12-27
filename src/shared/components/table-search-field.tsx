@@ -31,7 +31,7 @@ export function TableSearchField({
     <div className={cn("relative py-4.5", className)}>
       <Search
         aria-hidden="true"
-        className="text-text-muted pointer-events-none absolute start-4 top-1/2 z-10 size-4.5 -translate-y-1/2"
+        className="text-text-muted pointer-events-none absolute inset-s-4 top-1/2 z-10 size-4.5 -translate-y-1/2"
       />
       <label className="sr-only" htmlFor={searchInputId}>
         {placeholder}

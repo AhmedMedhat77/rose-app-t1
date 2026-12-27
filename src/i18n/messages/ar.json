@@ -975,7 +975,24 @@
     "delete-category-named": "حذف {name}",
     "edit-category-title": "تحديث الفئة",
     "retry": "حاول مرة أخرى",
-    "loading": "جارٍ التحميل..."
+    "loading": "جارٍ التحميل...",
+    "AllProducts": "كل المنتجات",
+    "search-products": "ابحث عن المنتجات...",
+    "col-price": "السعر",
+    "col-stock": "المخزون",
+    "col-sales": "المبيعات",
+    "col-ratings": "التقييمات",
+    "edit": "تعديل",
+    "no-products": "لا توجد منتجات",
+    "loading-products": "جارٍ تحميل المنتجات...",
+    "products-error": "تعذّر تحميل المنتجات. حاول مرة أخرى.",
+
+    "delete-product-title": "حذف المنتج",
+    "delete-product-confirm": "هل أنت متأكد أنك تريد حذف المنتج {name}؟",
+    "delete-product-failed": "فشل حذف المنتج.",
+    "product-deleted": "تم حذف المنتج بنجاح.",
+
+    "delete-category-failed": "فشل حذف الفئة."
   },
   "Unauthorized": {
     "title": "غير مصرح لك بالوصول إلى هذه الصفحة.",
