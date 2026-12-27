@@ -38,8 +38,11 @@ export type SeoPageKey =
   | "dashboardProducts"
   | "dashboardCategories"
   | "dashboardCategoryAdd"
+  | "dashboardProductAdd"
   | "dashboardCategoryEdit"
   | "dashboardOccasions"
+  | "dashboardOccasionAdd"
+  | "dashboardOccasionEdit"
   | "dashboardAccount"
   | "dashboardChangePassword"
   | "notFound";

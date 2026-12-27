@@ -104,7 +104,7 @@ export default function WishlistItem({ item, onRemove }: WishlistRowProps) {
         {/* Delete — end of action row on mobile; top-right on desktop */}
         <ProductRow.RemoveButton
           iconOnly
-          className="bg-bg-danger-fade text-text-danger hover:bg-bg-danger-faint h-12 w-13 shrink-0 px-4 py-3.5 md:order-first md:h-12 md:w-13"
+          className="bg-bg-danger-fade text-text-danger hover:bg-bg-danger-faint dark:bg-bg-secondary-faint dark:text-text-plain dark:hover:bg-bg-secondary-fade h-12 w-13 shrink-0 px-4 py-3.5 md:order-first md:h-12 md:w-13"
           label={t("remove")}
           onClick={onRemove}
         />

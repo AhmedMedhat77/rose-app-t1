@@ -3,10 +3,15 @@
 import { useTranslations } from "next-intl";
 
 import type { IProduct } from "@/shared/lib/types/product";
+import { TDiscountType } from "@/shared/lib/types/discount.types";
+import { parseProductGallery } from "@/shared/lib/utils/product-gallery.util";
+
 import { useUpdateProduct } from "../hooks/use-update-product";
-import type { TProductSelectState } from "../lib/types/product.types";
+import type {
+  TEditProductFormValues,
+  TProductSelectState,
+} from "../lib/types/product-form.types";
 import { ProductForm } from "./product-form";
-import { parseProductGallery } from "../../../../shared/lib/utils/product-gallery.util";
 
 interface EditProductFormProps {
   product: IProduct;
@@ -27,6 +32,13 @@ export function EditProductForm({
       ? Number(product.discountValue)
       : undefined;
 
+  function handleSubmit(values: TEditProductFormValues) {
+    updateProduct({
+      ...values,
+      keptGalleryUrls: parseProductGallery(product.gallery),
+    });
+  }
+
   return (
     <ProductForm
       mode="edit"
@@ -35,7 +47,7 @@ export function EditProductForm({
         description: product.description,
         price: Number(product.price),
         discount: discountValue,
-        discountType: product.discountType ?? "PERCENT",
+        discountType: product.discountType ?? TDiscountType.PERCENT,
         stock: product.stock,
         categoryId: product.categoryId,
         occasionId: product.occasions?.[0]?.occasionId ?? "",
@@ -47,7 +59,7 @@ export function EditProductForm({
       isPending={isPending}
       submitLabel={t("update-product")}
       pendingLabel={t("updating-product")}
-      onSubmit={updateProduct}
+      onSubmit={handleSubmit}
     />
   );
 }

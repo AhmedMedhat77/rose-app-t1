@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import OccasionsScreen from "@/features/dashboard/occasions/screens/occasions.screen";
 import { pageMetadata } from "@/shared/lib/utils/seo.util";
 
 export const generateMetadata = pageMetadata(
@@ -7,8 +7,4 @@ export const generateMetadata = pageMetadata(
   { index: false, follow: false },
 );
 
-export default async function DashboardOccasionsPage() {
-  const t = await getTranslations("Dashboard");
-
-  return <h1 className="text-2xl font-semibold">{t("occasions")}</h1>;
-}
+export default OccasionsScreen;

@@ -2,7 +2,7 @@ import { getCategories } from "@/shared/lib/apis/categories.api";
 import { getOccasions } from "@/shared/lib/apis/occasions.api";
 
 import { PRODUCT_OPTIONS_PAGE_SIZE } from "../constants/product.constant";
-import type { TProductSelectState } from "../types/product.types";
+import type { TProductSelectState } from "../types/product-form.types";
 
 type TOptionsResult = PromiseSettledResult<{
   payload: { data: { id: string; title: string }[] };

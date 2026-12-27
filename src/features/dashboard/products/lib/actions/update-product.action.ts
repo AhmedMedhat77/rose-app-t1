@@ -3,19 +3,16 @@
 import { revalidatePath, updateTag } from "next/cache";
 
 import { ApiError } from "@/shared/lib/apis/fetch.api";
-import {
-  getProductById,
-  updateProduct,
-  uploadProductImage,
-} from "@/shared/lib/apis/products.api";
+import { getProductById, updateProduct } from "@/shared/lib/apis/products.api";
+import { ADMIN_ROLES } from "@/shared/lib/constants/role.constant";
 import { PRODUCTS_TAG } from "@/shared/lib/constants/tags.constant";
-import type { TDiscountType } from "@/shared/lib/types/discount.types";
+import { can } from "@/shared/lib/utils/role.util";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
 
 import { serverMessages } from "../constants/server-messages.constant";
 import { createEditProductSchema } from "../schemas/product.schema";
-import type { TProductActionResult } from "../types/product.types";
-import { parseProductGallery } from "../../../../../shared/lib/utils/product-gallery.util";
+import type { TProductActionResult } from "../types/product-form.types";
+import { parseProductGallery } from "@/shared/lib/utils/product-gallery.util";
 
 function getTextField(formData: FormData, name: string) {
   const value = formData.get(name);
@@ -26,13 +23,17 @@ export async function updateProductAction(
   id: string,
   formData: FormData,
 ): Promise<TProductActionResult> {
+  const session = await getSessionToken();
+  const accessToken = session?.accessToken;
+  if (!accessToken) {
+    return { success: false, error: { key: "unauthorized" } };
+  }
+  if (!can(session.role ?? session.user?.role, ADMIN_ROLES)) {
+    return { success: false, error: { key: "forbidden" } };
+  }
+
   const current = await getProductById(id, { cache: "no-store" });
   if (!current) return { success: false, error: { key: "request-failed" } };
-
-  const cover = formData.get("cover");
-  const newGallery = formData
-    .getAll("gallery")
-    .filter((item): item is File => item instanceof File);
 
   const originalGallery = parseProductGallery(current.gallery ?? []);
 
@@ -47,10 +48,7 @@ export async function updateProductAction(
 
   const discountText = getTextField(formData, "discount");
 
-  const result = createEditProductSchema(serverMessages, {
-    hasExistingCover: Boolean(current.cover),
-    hasExistingGallery: keptGallery.length > 0,
-  }).safeParse({
+  const result = createEditProductSchema(serverMessages).safeParse({
     title: getTextField(formData, "title"),
     description: getTextField(formData, "description"),
     price: Number(getTextField(formData, "price")),
@@ -59,8 +57,6 @@ export async function updateProductAction(
     stock: Number(getTextField(formData, "stock")),
     categoryId: getTextField(formData, "categoryId"),
     occasionId: getTextField(formData, "occasionId"),
-    cover: cover instanceof File && cover.size > 0 ? cover : undefined,
-    gallery: newGallery,
   });
 
   if (!result.success) {
@@ -73,20 +69,9 @@ export async function updateProductAction(
     };
   }
 
-  const session = await getSessionToken();
-  const accessToken = session?.accessToken;
-  if (!accessToken) return { success: false, error: { key: "unauthorized" } };
-
   try {
     const data = result.data;
-    const newCoverUrl = data.cover
-      ? await uploadProductImage(data.cover, accessToken)
-      : undefined;
-    const uploadedUrls = await Promise.all(
-      data.gallery.map((file) => uploadProductImage(file, accessToken)),
-    );
-
-    const finalGallery = [...keptGallery, ...uploadedUrls];
+    const finalGallery = keptGallery;
     const galleryChanged =
       finalGallery.length !== originalGallery.length ||
       finalGallery.some((url, i) => url !== originalGallery[i]);
@@ -97,7 +82,7 @@ export async function updateProductAction(
     const discountPayload =
       data.discount !== undefined
         ? {
-            discountType: data.discountType as TDiscountType,
+            discountType: data.discountType,
             discountValue: data.discount,
           }
         : hadDiscount
@@ -114,7 +99,6 @@ export async function updateProductAction(
         categoryId: data.categoryId,
         occasionIds: [data.occasionId],
         ...discountPayload,
-        ...(newCoverUrl ? { cover: newCoverUrl } : {}),
         ...(galleryChanged ? { gallery: finalGallery } : {}),
       },
       accessToken,

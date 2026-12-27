@@ -107,11 +107,13 @@ function readQuery(searchParams: URLSearchParams): Record<string, string> {
 function Pagination({
   totalItems,
   pageSize = DEFAULT_PAGE_SIZE,
+  maxPageSize,
   onChange,
   className,
 }: {
   totalItems: number;
   pageSize?: number;
+  maxPageSize?: number;
   onChange?: (state: PaginationChange) => void;
   className?: string;
 }) {
@@ -134,9 +136,15 @@ function Pagination({
 
   const parsedPage = parsePositiveInt(pageParam);
   const parsedLimit = parsePositiveInt(limitParam);
-
-  const limit = parsedLimit ?? resolvePageSize(pageSize);
-
+  const effectiveMaxPageSize =
+    maxPageSize != null && Number.isInteger(maxPageSize) && maxPageSize >= 1
+      ? maxPageSize
+      : undefined;
+  const rawLimit = parsedLimit ?? resolvePageSize(pageSize);
+  const limit =
+    effectiveMaxPageSize != null
+      ? Math.min(rawLimit, effectiveMaxPageSize)
+      : rawLimit;
   const totalPages = totalItems > 0 ? Math.ceil(totalItems / limit) : 0;
 
   const page = totalPages === 0 ? 1 : Math.min(parsedPage ?? 1, totalPages);
@@ -149,17 +157,20 @@ function Pagination({
 
   React.useEffect(() => {
     const pageIsInvalid = pageParam != null && pageParam !== String(page);
-    const limitIsInvalid = limitParam != null && parsedLimit == null;
-
+    const limitIsInvalid =
+      limitParam != null &&
+      (parsedLimit == null ||
+        (effectiveMaxPageSize != null && parsedLimit > effectiveMaxPageSize));
     if (!pageIsInvalid && !limitIsInvalid) return;
 
     const query = readQuery(searchParams);
 
     if (pageParam != null) query.page = String(page);
-    if (parsedLimit != null) query.limit = String(parsedLimit);
-
+    if (parsedLimit != null) query.limit = String(limit);
     router.replace({ pathname, query });
   }, [
+    effectiveMaxPageSize,
+    limit,
     limitParam,
     page,
     pageParam,

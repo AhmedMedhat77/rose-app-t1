@@ -10,7 +10,7 @@ import { Button } from "@/shared/ui/button";
 
 import { createCategorySchema } from "../lib/schemas/category.schema";
 import type { TCategoryFormValues } from "../lib/types/category-management.types";
-import { TitleImageFields } from "./title-image-fields";
+import { TitleImageFields } from "@/shared/components/title-image-fields";
 
 interface CategoryFormProps {
   heading: string;

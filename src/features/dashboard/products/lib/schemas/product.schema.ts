@@ -1,12 +1,13 @@
 import { z } from "zod";
+import { TDiscountType } from "@/shared/lib/types/discount.types";
 
 import {
+  PRODUCT_GALLERY_MAX_COUNT,
   PRODUCT_IMAGE_MAX_SIZE,
   PRODUCT_IMAGE_TYPES,
-  PRODUCT_MAX_DISCOUNT,
+  PRODUCT_TOTAL_IMAGE_MAX_SIZE,
 } from "../constants/product.constant";
-
-const DISCOUNT_TYPE_VALUES = ["PERCENT", "FIXED"] as const;
+import { getProductDiscountError } from "../utils/product-discount.util";
 
 /** Localized validation messages used by product schema factories. */
 export interface TProductSchemaMessages {
@@ -22,24 +23,29 @@ export interface TProductSchemaMessages {
   occasionRequired: string;
   coverRequired: string;
   galleryRequired: string;
+  galleryLimit: string;
   /** Localized image-size validation message. */
   imageSize: string;
+  imageTotalSize: string;
   imageType: string;
 }
 
-/** Tells the edit schema whether the product already has images. */
-export interface TProductImageOptions {
-  hasExistingCover?: boolean;
-  hasExistingGallery?: boolean;
-}
-
-/** Options retained by the legacy schema factory. */
-export interface TProductSchemaOptions extends TProductImageOptions {
-  mode?: "add" | "edit";
-}
+type TBaseProductSchemaMessages = Pick<
+  TProductSchemaMessages,
+  | "titleRequired"
+  | "descriptionRequired"
+  | "priceInvalid"
+  | "discountInvalid"
+  | "discountRange"
+  | "discountExceedsPrice"
+  | "quantityRequired"
+  | "quantityInvalid"
+  | "categoryRequired"
+  | "occasionRequired"
+>;
 
 /** Creates validation for shared add and edit product fields. */
-export function createBaseProductSchema(messages: TProductSchemaMessages) {
+export function createBaseProductSchema(messages: TBaseProductSchemaMessages) {
   const optionalNumber = z
     .union([z.number(), z.string(), z.undefined()])
     .transform((value) =>
@@ -75,7 +81,7 @@ export function createBaseProductSchema(messages: TProductSchemaMessages) {
             : value,
         )
         .pipe(z.number({ error: messages.discountInvalid }).optional()),
-      discountType: z.enum(DISCOUNT_TYPE_VALUES),
+      discountType: z.enum(TDiscountType),
       stock: optionalNumber,
       categoryId: z.string().trim().min(1, messages.categoryRequired),
       occasionId: z.string().trim().min(1, messages.occasionRequired),
@@ -96,25 +102,25 @@ export function createBaseProductSchema(messages: TProductSchemaMessages) {
       }
 
       if (values.discount !== undefined) {
-        if (!Number.isFinite(values.discount) || values.discount < 0) {
+        const discountError = getProductDiscountError({
+          price: values.price,
+          discount: values.discount,
+          discountType: values.discountType,
+        });
+
+        if (discountError === "invalid") {
           context.addIssue({
             code: "custom",
             path: ["discount"],
             message: messages.discountInvalid,
           });
-        } else if (
-          values.discountType === "PERCENT" &&
-          values.discount > PRODUCT_MAX_DISCOUNT
-        ) {
+        } else if (discountError === "range") {
           context.addIssue({
             code: "custom",
             path: ["discount"],
             message: messages.discountRange,
           });
-        } else if (
-          values.discountType === "FIXED" &&
-          values.discount > values.price
-        ) {
+        } else if (discountError === "exceeds-price") {
           context.addIssue({
             code: "custom",
             path: ["discount"],
@@ -125,14 +131,8 @@ export function createBaseProductSchema(messages: TProductSchemaMessages) {
     });
 }
 
-/** Shared by add and edit: same fields plus cover and gallery, with rules that depend on existing images. */
-function createProductWithImagesSchema(
-  messages: TProductSchemaMessages,
-  {
-    hasExistingCover = false,
-    hasExistingGallery = false,
-  }: TProductImageOptions = {},
-) {
+/** Creates validation for add mode, including required cover and gallery files. */
+export function createAddProductSchema(messages: TProductSchemaMessages) {
   const imageSchema = z
     .instanceof(File)
     .refine((file) => file.size <= PRODUCT_IMAGE_MAX_SIZE, {
@@ -154,49 +154,42 @@ function createProductWithImagesSchema(
       gallery: z.array(imageSchema),
     })
     .superRefine((values, context) => {
-      if (!values.cover && !hasExistingCover) {
+      if (!values.cover) {
         context.addIssue({
           code: "custom",
           path: ["cover"],
           message: messages.coverRequired,
         });
       }
-      if (values.gallery.length === 0 && !hasExistingGallery) {
+      if (values.gallery.length === 0) {
         context.addIssue({
           code: "custom",
           path: ["gallery"],
           message: messages.galleryRequired,
         });
       }
+      if (values.gallery.length > PRODUCT_GALLERY_MAX_COUNT) {
+        context.addIssue({
+          code: "custom",
+          path: ["gallery"],
+          message: messages.galleryLimit,
+        });
+      }
+
+      const totalImageSize =
+        (values.cover?.size ?? 0) +
+        values.gallery.reduce((total, file) => total + file.size, 0);
+      if (totalImageSize >= PRODUCT_TOTAL_IMAGE_MAX_SIZE) {
+        context.addIssue({
+          code: "custom",
+          path: ["gallery"],
+          message: messages.imageTotalSize,
+        });
+      }
     });
 }
 
-/** Creates validation for add mode, including required cover and gallery files. */
-export function createAddProductSchema(messages: TProductSchemaMessages) {
-  return createProductWithImagesSchema(messages);
-}
-
-/** Creates validation for edit mode; existing images satisfy the cover and gallery rules. */
-export function createEditProductSchema(
-  messages: TProductSchemaMessages,
-  options: TProductImageOptions = {},
-) {
-  return createProductWithImagesSchema(messages, options);
-}
-
-/** Backward-compatible name for the shared product schema factory. */
-export const createProductBaseSchema = createBaseProductSchema;
-/** Backward-compatible name for the add product schema factory. */
-export const createProductAddSchema = createAddProductSchema;
-/** Backward-compatible name for the edit product schema factory. */
-export const createProductEditSchema = createEditProductSchema;
-
-/** Creates the schema for add or edit mode. */
-export function createProductSchema(
-  messages: TProductSchemaMessages,
-  options: TProductSchemaOptions = {},
-) {
-  return options.mode === "edit"
-    ? createEditProductSchema(messages, options)
-    : createAddProductSchema(messages);
+/** Creates validation for edit mode without image fields. */
+export function createEditProductSchema(messages: TBaseProductSchemaMessages) {
+  return createBaseProductSchema(messages);
 }

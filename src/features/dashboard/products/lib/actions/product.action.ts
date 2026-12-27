@@ -1,26 +1,48 @@
 "use server";
 
 import { revalidatePath, updateTag } from "next/cache";
-import { z } from "zod";
-
-import { ApiError } from "@/shared/lib/apis/fetch.api";
 import { deleteProduct } from "@/shared/lib/apis/products.api";
+import { z } from "zod";
+import { ApiError } from "@/shared/lib/apis/fetch.api";
+import { addProduct } from "@/shared/lib/apis/products.api";
+import { uploadImage } from "@/shared/lib/apis/upload.api";
+import { PRODUCTS_TAG } from "@/shared/lib/constants/tags.constant";
 import { ADMIN_ROLES } from "@/shared/lib/constants/role.constant";
 import { can } from "@/shared/lib/utils/role.util";
 import { getSessionToken } from "@/shared/lib/utils/session-token.util";
-import { PRODUCTS_TAG } from "@/shared/lib/constants/tags.constant";
-import { addProduct } from "@/shared/lib/apis/products.api";
-import { uploadProductImage } from "@/shared/lib/apis/products.api";
-import { serverMessages } from "../constants/server-messages.constant";
+
+import { PRODUCT_GALLERY_MAX_COUNT } from "../constants/product.constant";
 import { createAddProductSchema } from "../schemas/product.schema";
-import type { TProductActionResult } from "../types/product.types";
-import { TDiscountType } from "@/shared/lib/types/discount.types";
+import type { TProductActionResult } from "../types/product-form.types";
 const deleteProductSchema = z.string().uuid();
 
 export interface TDeleteProductActionResult {
   success: boolean;
   message: string;
   code?: number;
+}
+const serverMessages = {
+  titleRequired: "Product title is required",
+  descriptionRequired: "Product description is required",
+  priceInvalid: "Please enter a valid price",
+  discountInvalid: "Please enter a valid discount",
+  discountRange: "Discount must be between 0 and 100",
+  discountExceedsPrice: "Fixed discount cannot exceed the product price",
+  quantityRequired: "Product quantity is required",
+  quantityInvalid: "Please enter a valid quantity",
+  categoryRequired: "Please select a category",
+  occasionRequired: "Please select an occasion",
+  coverRequired: "Product cover is required",
+  galleryRequired: "Product gallery images are required",
+  galleryLimit: `You can select up to ${PRODUCT_GALLERY_MAX_COUNT} gallery images`,
+  imageSize: "Image must be 5MB or less",
+  imageTotalSize: "Cover and gallery images must total less than 25MB",
+  imageType: "Image must be a JPEG, PNG, GIF, or WebP file",
+};
+
+function getTextField(formData: FormData, name: string) {
+  const value = formData.get(name);
+  return typeof value === "string" ? value : "";
 }
 
 export async function deleteProductAction(
@@ -81,14 +103,18 @@ export async function deleteProductAction(
   }
 }
 
-function getTextField(formData: FormData, name: string) {
-  const value = formData.get(name);
-  return typeof value === "string" ? value : "";
-}
-
 export async function addProductAction(
   formData: FormData,
 ): Promise<TProductActionResult> {
+  const session = await getSessionToken();
+  const accessToken = session?.accessToken;
+  if (!accessToken) {
+    return { success: false, error: { key: "unauthorized" } };
+  }
+  if (!can(session.role ?? session.user?.role, ADMIN_ROLES)) {
+    return { success: false, error: { key: "forbidden" } };
+  }
+
   const cover = formData.get("cover");
   const gallery = formData
     .getAll("gallery")
@@ -121,12 +147,6 @@ export async function addProductAction(
     };
   }
 
-  const session = await getSessionToken();
-  const accessToken = session?.accessToken;
-  if (!accessToken) {
-    return { success: false, error: { key: "unauthorized" } };
-  }
-
   try {
     if (!result.data.cover) {
       return {
@@ -135,9 +155,15 @@ export async function addProductAction(
       };
     }
 
-    const coverUrl = await uploadProductImage(result.data.cover, accessToken);
+    const coverUrl = await uploadImage(
+      result.data.cover,
+      accessToken,
+      "Failed to upload product image",
+    );
     const galleryUrls = await Promise.all(
-      result.data.gallery.map((file) => uploadProductImage(file, accessToken)),
+      result.data.gallery.map((file) =>
+        uploadImage(file, accessToken, "Failed to upload product image"),
+      ),
     );
 
     const discount = result.data.discount;
@@ -154,7 +180,7 @@ export async function addProductAction(
         gallery: galleryUrls,
         ...(discount !== undefined
           ? {
-              discountType: result.data.discountType as TDiscountType,
+              discountType: result.data.discountType,
               discountValue: discount,
             }
           : {}),
@@ -163,6 +189,7 @@ export async function addProductAction(
     );
 
     revalidatePath("/[locale]/dashboard/products", "page");
+    updateTag(PRODUCTS_TAG);
     return { success: true, product };
   } catch (error) {
     if (error instanceof ApiError) {

@@ -1,14 +1,14 @@
 "use client";
 
-import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 import type { ICategoriesItem } from "@/shared/lib/types/category.types";
+import { DataTable } from "@/shared/components/data-table";
+import { DeleteConfirmationDialog } from "@/features/dashboard/shared/components/delete-confirmation-dialog";
 
 import { useCategoryColumns } from "../hooks/use-category-columns";
 import { useDeleteCategory } from "../hooks/use-delete-category";
-import { DataTable } from "./data-table";
-import { DeleteConfirmationDialog } from "../../shared/components/delete-confirmation-dialog";
 
 interface CategoriesTableProps {
   categories: ICategoriesItem[];

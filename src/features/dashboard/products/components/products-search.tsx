@@ -3,15 +3,14 @@
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useDebouncedCallback } from "use-debounce";
-
-import { TableSearchField } from "@/features/dashboard/shared/components/table-search-field";
-import { buildSearchQuery } from "@/features/dashboard/shared/lib/utils/build-search-query.util";
 import { usePathname, useRouter } from "@/i18n/navigation";
 
 import {
   PRODUCT_SEARCH_DEBOUNCE_MS,
   PRODUCT_SEARCH_MAX_LENGTH,
 } from "../lib/constant/products.constant";
+import { buildTableSearchQuery } from "@/shared/lib/utils/build-table-search-query.util";
+import { TableSearchField } from "@/shared/components/table-search-field";
 
 export function ProductsSearch() {
   const t = useTranslations("Dashboard");
@@ -23,7 +22,7 @@ export function ProductsSearch() {
   const updateSearchQuery = useDebouncedCallback((value: string) => {
     router.replace({
       pathname,
-      query: buildSearchQuery(searchParams, value),
+      query: buildTableSearchQuery(searchParams, value),
     });
   }, PRODUCT_SEARCH_DEBOUNCE_MS);
 

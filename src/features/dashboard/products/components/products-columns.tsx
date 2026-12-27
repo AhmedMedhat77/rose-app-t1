@@ -13,9 +13,9 @@ import {
 } from "@/shared/ui/dropdown-menu";
 import { formatRating } from "../lib/utils/format-rating.util";
 import { LOW_STOCK_THRESHOLD } from "../lib/constant/products.constant";
-import { dataTableFeatures } from "../../shared/components/data-table-features";
 import { formatCurrency } from "@/shared/lib/utils/currency.util";
 import { IProduct } from "@/shared/lib/types/product";
+import { dataTableFeatures } from "@/shared/components/data-table-features";
 
 type Translator = ReturnType<typeof useTranslations<"Dashboard">>;
 

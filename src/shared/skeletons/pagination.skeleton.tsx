@@ -2,7 +2,7 @@ import { Skeleton } from "@/shared/ui/skeleton";
 
 const PAGINATION_SKELETON_COUNT = 7;
 
-export function CategoriesPaginationSkeleton() {
+export function PaginationSkeleton() {
   return (
     <div
       aria-hidden="true"

@@ -1,12 +1,10 @@
-import type { TProductActionErrorKey } from "../types/product.types";
+import type {
+  TProductActionError,
+  TProductActionErrorKey,
+} from "../types/product-form.types";
 
 export class ActionError extends Error {
-  constructor(
-    readonly actionError: {
-      key: TProductActionErrorKey;
-      fieldPaths?: string[];
-    },
-  ) {
+  constructor(readonly actionError: TProductActionError) {
     super(actionError.key);
   }
 }
@@ -19,6 +17,6 @@ export function getErrorMessage(
   if (error instanceof ActionError) {
     return translate(error.actionError.key);
   }
-  if (error instanceof Error && error.message) return error.message;
+
   return fallback;
 }

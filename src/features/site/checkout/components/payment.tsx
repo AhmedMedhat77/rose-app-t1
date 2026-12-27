@@ -1,18 +1,15 @@
 "use client";
 
-import { useFormContext, useWatch } from "react-hook-form";
-import { useLocale, useTranslations } from "next-intl";
-import { ArrowRight, ArrowLeft } from "lucide-react";
-
 import { useRouter } from "@/i18n/navigation";
 
-import PaymentMethodCard from "@/shared/components/payment-method-card";
-
-import cash from "@/assets/cash.png";
-import creditCard from "@/assets/credit.png";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { useFormContext, useWatch } from "react-hook-form";
 
 import { useCreateOrder } from "@/features/site/checkout/hooks/use-create-order";
-import { ICheckoutFormValues } from "@/features/site/checkout/lib/types/checkout.types";
+import type { ICheckoutFormValues } from "@/features/site/checkout/lib/types/checkout.types";
+import PaymentMethodCard from "@/shared/components/payment-method-card";
+import { useTheme } from "@/shared/providers/theme.context";
 
 import { INSUFFICIENT_STOCK_ERROR_PREFIX } from "../lib/constants/order-errors.constant";
 
@@ -21,6 +18,8 @@ export default function Payment() {
 
   const locale = useLocale();
   const router = useRouter();
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
 
   const {
     control,
@@ -80,11 +79,11 @@ export default function Payment() {
 
   return (
     <div>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 md:min-h-74.75">
         <PaymentMethodCard
           title={t("payment.cash")}
           description={t("payment.cashTitle")}
-          image={cash}
+          image={`/images/cash-${isDark ? "1" : "2"}.png`}
           selected={paymentMethod === "CASH_ON_DELIVERY"}
           onClick={() => selectPaymentMethod("CASH_ON_DELIVERY")}
         />
@@ -92,7 +91,7 @@ export default function Payment() {
         <PaymentMethodCard
           title={t("payment.creditCard")}
           description={t("payment.creditCardTitle")}
-          image={creditCard}
+          image={`/images/credit-${isDark ? "1" : "2"}.png`}
           selected={paymentMethod === "CREDIT_CARD"}
           onClick={() => selectPaymentMethod("CREDIT_CARD")}
         />
@@ -109,7 +108,7 @@ export default function Payment() {
       <div className="mt-6 flex justify-end">
         <button
           type="button"
-          className="bg-bg-maroon-secondary text-text-inverse flex h-[41px] w-[152px] cursor-pointer items-center justify-center gap-2 rounded-[10px] p-3 disabled:cursor-not-allowed disabled:opacity-50"
+          className="bg-bg-maroon-secondary text-text-inverse flex h-10.25 w-38 cursor-pointer items-center justify-center gap-2 rounded-[10px] p-3 disabled:cursor-not-allowed disabled:opacity-50"
           disabled={!paymentMethod || isPending}
           onClick={handlePayment}
         >

@@ -1,0 +1,4 @@
+export const OCCASIONS_PAGE_SIZE = 12;
+export const OCCASIONS_MAX_PAGE_SIZE = 100;
+export const OCCASION_SEARCH_DEBOUNCE_MS = 400;
+export const OCCASION_SEARCH_MAX_LENGTH = 200;
