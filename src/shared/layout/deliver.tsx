@@ -4,6 +4,7 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useSession } from "next-auth/react";
 import { MapPinPen } from "lucide-react";
+import { useDeliveryLocation } from "../providers/delivery-location.context";
 
 const AddressesDialog = dynamic(
   () => import("@/shared/components/addresses-dialog"),
@@ -16,7 +17,7 @@ export default function Deliver({ label }: { label: string }) {
   const { data: session, status } = useSession();
   const [addressesOpen, setAddressesOpen] = useState(false);
   const [addressesMounted, setAddressesMounted] = useState(false);
-
+  const { city } = useDeliveryLocation();
   function handleOpenAddresses() {
     setAddressesMounted(true);
     setAddressesOpen(true);
@@ -46,14 +47,14 @@ export default function Deliver({ label }: { label: string }) {
           <div className="bg-bg-primary-fade dark:bg-bg-plain flex w-full items-center gap-1.5 px-4 py-2 sm:hidden">
             <MapPinPen className="text-text-maroon-700 size-5 shrink-0" />
             <span className="text-text-soft truncate text-sm">
-              {label} {DELIVER_CITY}
+              {label} {city ? city : DELIVER_CITY}
             </span>
           </div>
           {/* Tablet and below lg: pin + city only. */}
           <div className="hidden items-center gap-1.5 py-2 sm:inline-flex lg:hidden">
             <MapPinPen className="text-text-maroon-700 size-6 shrink-0" />
             <span className="text-text-maroon-700 text-sm font-medium">
-              {DELIVER_CITY}
+              {city ? city : DELIVER_CITY}
             </span>
           </div>
           {/* Desktop: labeled, label above the city. */}
@@ -61,7 +62,7 @@ export default function Deliver({ label }: { label: string }) {
             <span className="text-text-soft text-sm">{label}:</span>
             <span className="text-text-maroon-700 flex gap-1.5 font-medium">
               <MapPinPen className="size-5" />
-              {DELIVER_CITY}
+              {city ? city : DELIVER_CITY}
             </span>
           </div>
         </button>
