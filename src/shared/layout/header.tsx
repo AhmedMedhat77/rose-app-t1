@@ -1,21 +1,25 @@
 import Image from "next/image";
 import { Suspense } from "react";
 import { useTranslations } from "next-intl";
-import { LocaleSwitcher } from "@/shared/components/locale-switcher";
-import { Link } from "@/i18n/navigation";
-import { NavBar } from "./navbar";
 import { ShoppingCartIcon } from "lucide-react";
-import { MobileNav } from "./mobile-nav";
+
+import { Link } from "@/i18n/navigation";
+import { LocaleSwitcher } from "@/shared/components/locale-switcher";
+import { ShowOnPath } from "@/shared/components/show-deliver-on-path";
+import { Input } from "@/shared/ui/input";
 import { NotificationsMenu } from "@/features/site/notifications/components/notifications-menu";
 import { NotificationToggle } from "@/features/site/notifications/components/notification-toggle";
-import { Input } from "@/shared/ui/input";
 import { SearchBar } from "@/features/site/search/components/search-bar";
-import AuthMenu from "../components/auth-menu";
 import { WishlistLink } from "@/features/site/wishlist/components/wishlist-link";
 import CartCount from "@/features/site/cart/components/cart-count";
+
+import AuthMenu from "../components/auth-menu";
 import { ThemeMode } from "../components/theme-mode";
 import Deliver from "./deliver";
+import { MobileNav } from "./mobile-nav";
+import { NavBar } from "./navbar";
 
+const CHECKOUT_PATHS = ["/checkout"];
 const ICON_BUTTON =
   "text-zinc-700 dark:text-text-plain relative flex size-9 shrink-0 items-center justify-center rounded-md transition-colors";
 
@@ -67,7 +71,7 @@ export function Header() {
                 </div>
               </div>
 
-              {/* Row 1 - tablet: menu, logo, deliver, account, wishlist, cart, notifications, language, theme. */}
+              {/* Row 1 - tablet: menu, logo, deliver (checkout only), account, wishlist, cart, notifications, language, theme. */}
               <div className="hidden w-full flex-wrap items-center gap-x-4 gap-y-2 py-2.5 sm:inline-flex lg:hidden">
                 <div className="flex shrink-0 items-center gap-1">
                   <MobileNav />
@@ -83,7 +87,9 @@ export function Header() {
                 </div>
                 <div className="ms-auto flex">
                   <div className="flex pe-3">
-                    <Deliver label={t("deliver")} />
+                    <ShowOnPath paths={CHECKOUT_PATHS}>
+                      <Deliver label={t("deliver")} />
+                    </ShowOnPath>
                     <AuthMenu loginLabel={t("login")} />
                   </div>
                   <div className="border-border-muted dark:border-border-subtle flex items-center gap-1 border-s px-3 lg:px-4">
@@ -111,7 +117,7 @@ export function Header() {
                 <SearchBar />
               </div>
 
-              {/* Row 1 - desktop: logo, deliver, search, account, wishlist, cart, notifications, language, theme. */}
+              {/* Row 1 - desktop: logo, deliver (checkout only), search, account, wishlist, cart, notifications, language, theme. */}
               <div className="hidden w-full flex-wrap items-center gap-4 py-2.5 lg:flex lg:flex-nowrap lg:py-4.5">
                 <div className="flex shrink-0 items-center gap-1">
                   <MobileNav />
@@ -125,7 +131,9 @@ export function Header() {
                     />
                   </Link>
                 </div>
-                <Deliver label={t("deliver")} />
+                <ShowOnPath paths={CHECKOUT_PATHS}>
+                  <Deliver label={t("deliver")} />
+                </ShowOnPath>
                 <div className="min-w-0 grow lg:flex-1">
                   <Suspense
                     fallback={
@@ -166,10 +174,13 @@ export function Header() {
         {/* Secondary navigation (desktop) */}
         <NavBar />
       </header>
-      {/* Mobile delivery strip - scrolls away; from sm up it lives inline in the row above. */}
-      <div className="static pb-2.5 sm:hidden">
-        <Deliver label={t("deliver")} />
-      </div>
+
+      {/* Mobile delivery strip (checkout only) - scrolls away; from sm up it lives inline in the row above. */}
+      <ShowOnPath paths={CHECKOUT_PATHS}>
+        <div className="static pb-2.5 sm:hidden">
+          <Deliver label={t("deliver")} />
+        </div>
+      </ShowOnPath>
     </>
   );
 }
