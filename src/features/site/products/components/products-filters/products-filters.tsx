@@ -21,9 +21,9 @@ function Filters() {
 export default function ProductsFilters() {
   return (
     <div className="">
-      <aside className="border-border-subtle dark:border-border-soft hidden min-h-30 w-75 shrink-0 border-e pe-6 lg:block">
+      <div className="hidden min-h-30 w-75 shrink-0 pe-6 lg:block">
         <Filters />
-      </aside>
+      </div>
       <div className="border-border-subtle flex w-full flex-col justify-center border-y lg:hidden">
         <div className="flex flex-row gap-4">
           <FiltersDrawer>

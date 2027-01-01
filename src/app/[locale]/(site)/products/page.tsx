@@ -27,7 +27,7 @@ export default async function ProductsPage({
 }: ProductsPageProps) {
   return (
     <div className="container mx-auto px-4 py-10">
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
         <Suspense fallback={null}>
           <ProductsFilters />
         </Suspense>
